@@ -18,7 +18,7 @@ const OG_EN = 'en_GB';
 // case pages: path (English, under the site root) -> its FR/DE strings
 export const CASES = {
   '/work/ida-nefes/': 'assets/work/ida-nefes/i18n.js',
-  '/studio/': 'assets/studio/i18n.js',
+  '/about/': 'assets/about/i18n.js',
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,7 +40,7 @@ function once(html, re, fn, what) {
 }
 
 // links to the About page carry data-t nav_about or us_more: point them at this language's copy
-const aboutLinks = (html, lang) => html.replace(/<a\b([^>]*?) href="\/studio\/"([^>]*\sdata-t="(?:nav_about|us_more)")/g, (m, pre, rest) => `<a${pre} href="${LOCALES[lang].path}studio/"${rest}`);
+const aboutLinks = (html, lang) => html.replace(/<a\b([^>]*?) href="\/about\/"([^>]*\sdata-t="(?:nav_about|us_more)")/g, (m, pre, rest) => `<a${pre} href="${LOCALES[lang].path}about/"${rest}`);
 
 function need(dict, key, lang) {
   const v = dict[key];
