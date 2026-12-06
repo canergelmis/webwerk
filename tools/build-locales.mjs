@@ -19,6 +19,15 @@ const OG_EN = 'en_GB';
 export const CASES = {
   '/work/ida-nefes/': 'assets/work/ida-nefes/i18n.js',
   '/about/': 'assets/about/i18n.js',
+  '/work/': 'assets/work/i18n.js',
+  '/work/the-ember-review/': 'assets/work/emberreview/i18n.js',
+  '/work/ember-scholars/': 'assets/work/emberscholars/i18n.js',
+  '/work/books-worth-reading/': 'assets/work/bwr/i18n.js',
+  '/work/lounbreck/': 'assets/work/lounbreck/i18n.js',
+  '/work/pasharo/': 'assets/work/pasharo/i18n.js',
+  '/work/lux-lucis-consulting/': 'assets/work/luxlucis/i18n.js',
+  '/services/': 'assets/services/i18n.js',
+  '/contact/': 'assets/contact/i18n.js',
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,7 +49,9 @@ function once(html, re, fn, what) {
 }
 
 // links to the About page carry data-t nav_about or us_more: point them at this language's copy
-const aboutLinks = (html, lang) => html.replace(/<a\b([^>]*?) href="\/about\/"([^>]*\sdata-t="(?:nav_about|us_more)")/g, (m, pre, rest) => `<a${pre} href="${LOCALES[lang].path}about/"${rest}`);
+const aboutLinks = (html, lang) => html.replace(/<a\b([^>]*?) href="\/about\/"([^>]*\sdata-t="(?:nav_about|us_more)")/g, (m, pre, rest) => `<a${pre} href="${LOCALES[lang].path}about/"${rest}`)
+  // links to an inner page carry data-path (its English path): point them at this language's copy
+  .replace(/(<a\b[^>]*\shref=")[^"]*("[^>]*\sdata-path="([^"]*)")/g, (m, a, b, path) => `${a}${LOCALES[lang].path.slice(0, -1)}${path}${b}`);
 
 function need(dict, key, lang) {
   const v = dict[key];
