@@ -182,8 +182,9 @@ new IntersectionObserver(([e]) => e.isIntersecting ? eng.play() : eng.pause()).o
 // scorecard: each P fills when its section is read
 const rows = [...document.querySelectorAll('.r4')], tv = document.querySelector('.tv');
 const total = () => rows.reduce((a, r) => a + (r.classList.contains('on') ? +r.style.getPropertyValue('--v') : 0), 0);
-const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rows[+e.target.dataset.p].classList.add('on'); tv.textContent = total(); } }), { rootMargin: '0px 0px -35% 0px' });
-document.querySelectorAll('h2[data-p]').forEach(h => pio.observe(h));
+const heads = [...document.querySelectorAll('h2[data-p]')];
+const score = () => { heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .65) rows[i].classList.add('on'); }); tv.textContent = total(); };
+addEventListener('scroll', score, { passive: true }); score();
 const aside = document.querySelector('aside');
 new IntersectionObserver(([e]) => aside.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('.phero'));
 
