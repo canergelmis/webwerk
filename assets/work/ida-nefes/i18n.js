@@ -1,0 +1,62 @@
+// Webwerk case page /work/ida-nefes/: FR and DE strings. English lives in work/ida-nefes/index.html.
+// Keys: data-t="..." in that page, plus meta_title, meta_desc, og_desc for the <head> of the pre-rendered
+// /fr/work/ida-nefes/ and /de/work/ida-nefes/ pages (node tools/build-locales.mjs after any change).
+// 2026-12-06: drafted; a native read by Can is still the final word. "Our work" reuses the home page's wording.
+window.WW_I18N = {
+  fr: {
+    meta_title: 'Ida Nefes : logo, site web, imprimés et emballages · Webwerk',
+    meta_desc: 'Ida Nefes : logo, site web, imprimés et emballages pour une marque d’aliments naturels du mont Ida, en Turquie. Conçu par Webwerk, Luxembourg.',
+    og_desc: 'Logo, site web, imprimés et emballages.',
+    nav_contact: 'Contact',
+    kick: 'Nos réalisations',
+    scope: 'Logo, site web, imprimés et emballages',
+    intro: 'Une marque d’aliments naturels du mont Ida, en Turquie. Nous avons conçu son logo et l’avons décliné sur chaque pièce que nous avons réalisée.',
+    web_h: 'Le site web',
+    web_p: 'La page d’accueil s’ouvre sur un film. La montagne se dissout en une goutte de miel, et la goutte devient leur logo.',
+    box_h: 'Le coffret cadeau',
+    box_p: 'Sur le couvercle, le logo est en or sur fond pierre calcaire. À l’intérieur, le coffret passe au vert forêt, avec un court texte sur la terre.',
+    cap_out: 'Couvercle, extérieur',
+    cap_in: 'Couvercle, intérieur',
+    lab_h: 'Les étiquettes',
+    lab_p: 'Six étiquettes, pour deux miels, le pollen, le safran, le thym et le romarin. Le logo figure sur chaque face avant, à l’encre dorée.',
+    bro_h: 'La brochure',
+    bro_p: 'Une brochure A5 en vert forêt et or. Au dos, un QR code mène au site web.',
+    cap_cover: 'Couverture',
+    cap_back: 'Dos',
+    made_h: 'Ce que nous avons réalisé',
+    made_1: 'Le logo',
+    made_2: 'Le site web',
+    made_3: 'Le couvercle du coffret',
+    made_4: 'Les étiquettes',
+    made_5: 'La brochure A5',
+    all_work: 'Toutes nos réalisations'
+  },
+  de: {
+    meta_title: 'Ida Nefes: Logo, Website, Druck und Verpackung · Webwerk',
+    meta_desc: 'Ida Nefes: Logo, Website, Druck und Verpackung für eine Naturkostmarke vom Ida-Gebirge in der Türkei. Gestaltet von Webwerk, Luxemburg.',
+    og_desc: 'Logo, Website, Druck und Verpackung.',
+    nav_contact: 'Kontakt',
+    kick: 'Unsere Arbeiten',
+    scope: 'Logo, Website, Druck und Verpackung',
+    intro: 'Eine Naturkostmarke vom Ida-Gebirge in der Türkei. Wir haben ihr Logo gestaltet und es durch jedes Stück geführt, das wir gemacht haben.',
+    web_h: 'Die Website',
+    web_p: 'Die Startseite beginnt mit einem Film. Der Berg löst sich in einen Tropfen Honig auf, und der Tropfen wird zu ihrem Logo.',
+    box_h: 'Die Geschenkbox',
+    box_p: 'Auf dem Deckel steht das Logo in Gold auf Kalkstein. Innen wird die Box waldgrün, mit einem kurzen Text über das Land.',
+    cap_out: 'Deckel, außen',
+    cap_in: 'Deckel, innen',
+    lab_h: 'Die Glasetiketten',
+    lab_p: 'Sechs Etiketten, für zwei Honige, Pollen, Safran, Thymian und Rosmarin. Das Logo steht auf jeder Vorderseite, in Goldfarbe.',
+    bro_h: 'Die Broschüre',
+    bro_p: 'Eine A5-Broschüre in Waldgrün und Gold. Auf der Rückseite führt ein QR-Code zur Website.',
+    cap_cover: 'Titelseite',
+    cap_back: 'Rückseite',
+    made_h: 'Was wir gemacht haben',
+    made_1: 'Das Logo',
+    made_2: 'Die Website',
+    made_3: 'Der Deckel der Geschenkbox',
+    made_4: 'Die Glasetiketten',
+    made_5: 'Die A5-Broschüre',
+    all_work: 'Alle unsere Arbeiten'
+  }
+};
