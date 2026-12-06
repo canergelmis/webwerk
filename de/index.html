@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b2c52">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Webwerk","description":"Designstudio, Luxemburg.","url":"https://webwerk.lu/","email":"jean@webwerk.lu","areaServed":"LU","address":{"@type":"PostalAddress","addressCountry":"LU","addressLocality":"Luxembourg"},"knowsLanguage":["en","fr","de"],"slogan":"The web looks the same. Yours won't."}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Webwerk","description":"Designstudio, Luxemburg.","founder":[{"@type":"Person","name":"Melis Pilavci Ergelmis"},{"@type":"Person","name":"Can Ergelmis"}],"url":"https://webwerk.lu/","email":"jean@webwerk.lu","areaServed":"LU","address":{"@type":"PostalAddress","addressCountry":"LU","addressLocality":"Luxembourg"},"knowsLanguage":["en","fr","de"],"slogan":"The web looks the same. Yours won't."}
 </script>
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
@@ -290,6 +290,26 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
   .k1-img img{height:auto;object-fit:initial;transition:none}
   .k1-shot:hover .k1-img.on img{object-position:initial}
 }
+/* who we are (2026-12-06: Can + Melis, named; the studio stops being anonymous) */
+.us{background:var(--ice);color:var(--navy);padding-bottom:calc(var(--cut) + 32px)!important}
+.us.slab{z-index:4}
+.us-grid{display:grid;gap:40px}
+.us-pic{margin:0}
+.us-pic img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.us h2{margin:0;font-size:var(--t-display);font-weight:800;line-height:1.06;letter-spacing:-.015em}
+.us-who{list-style:none;margin:28px 0 0;padding:0}
+.us-who li{display:grid;gap:4px;padding:16px 0;border-top:1.5px solid rgba(11,44,82,.22)}
+.us-who li:last-child{border-bottom:1.5px solid rgba(11,44,82,.22)}
+.us-who b{font-size:var(--t-lead);font-weight:700;line-height:1.15}
+.us-who .r{font-size:var(--t-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a3322b}
+.us-who .d{max-width:44ch;opacity:.85}
+.us-more{display:inline-block;margin-top:24px;font-weight:700;color:var(--navy);text-decoration:none;box-shadow:inset 0 -2px 0 var(--red)}
+.us-more:hover{color:#a3322b}
+@media (max-width:599px){ .nav a[data-t=nav_about]{display:none} }   /* phones: no room in the header; the band and the pages link to it */
+@media (min-width:960px){
+  .us-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end}
+  .us h2{font-size:calc(var(--t-display) * 1.28)}
+}
 </style>
 <noscript><style>
 /* without the script: no scroll sequence; the line sits at the top of the hero, the name at the foot */
@@ -305,6 +325,7 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
 <header class="top">
   <a class="wm" href="#top" aria-label="Webwerk">WEB<span class="sl">/</span>WERK</a>
   <nav class="nav" aria-label="Main">
+    <a href="/de/studio/" data-t="nav_about" data-en="About">Über uns</a>
     <a href="#contact" data-t="nav_contact" data-en="Contact">Kontakt</a>
     <div class="lang">
       <a href="/" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="/fr/" lang="fr" hreflang="fr">FR</a><span aria-hidden="true">/</span><a href="/de/" aria-current="true" lang="de" hreflang="de">DE</a>
@@ -331,6 +352,20 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
       <a class="k1-shot" href="https://emberreview.org" target="_blank" rel="noopener" aria-label="Open The Ember Review"><span class="k1-img on" data-i="0"><picture><source media="(max-width:959px)" srcset="/assets/work/emberreview-strip.webp"><img class="" src="/assets/work/emberreview-desk.webp" alt=""></picture></span><span class="k1-img" data-i="1"><picture><source media="(max-width:959px)" srcset="/assets/work/emberscholars-strip.webp"><img class="" src="/assets/work/emberscholars-desk.webp" alt="" loading="lazy"></picture></span><span class="k1-img" data-i="2"><picture><source media="(max-width:959px)" srcset="/assets/work/bwr-strip.webp"><img class="" src="/assets/work/bwr-desk.webp" alt="" loading="lazy"></picture></span><span class="k1-img" data-i="3"><picture><source media="(max-width:959px)" srcset="/assets/work/lounbreck-strip.webp"><img class="" src="/assets/work/lounbreck-desk.webp" alt="" loading="lazy"></picture></span><span class="k1-img" data-i="4"><picture><source media="(max-width:959px)" srcset="/assets/work/pasharo-strip.webp"><img class="" src="/assets/work/pasharo-desk.webp" alt="" loading="lazy"></picture></span><span class="k1-img" data-i="5"><picture><source media="(max-width:959px)" srcset="/assets/work/luxlucis-strip.webp"><img class="" src="/assets/work/luxlucis-desk.webp" alt="" loading="lazy"></picture></span><span class="k1-img" data-i="6"><picture><source media="(max-width:959px)" srcset="/assets/work/idanefes-strip.webp"><img class="" src="/assets/work/idanefes-desk.webp" alt="" loading="lazy"></picture></span></a>
       <figcaption aria-live="polite"><b class="k1-n">The Ember Review</b><span class="k1-l">Ein frei zugängliches Forschungsjournal mit Online-Einreichung und durchsuchbarem Archiv.</span><a class="k1-d" href="https://emberreview.org" target="_blank" rel="noopener">emberreview.org&nbsp;↗</a><a class="k1-c" href="/work/ida-nefes/" data-t="case_link" data-en="See the case&nbsp;→" hidden>Zum Projekt →</a></figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="us slab" id="us" aria-labelledby="us-h">
+  <div class="wrap us-grid">
+    <figure class="us-pic"><img src="/assets/studio/can-melis.webp" alt="Can Ergelmis and Melis Pilavci Ergelmis" width="1200" height="1200" loading="lazy"></figure>
+    <div class="us-txt">
+      <h2 id="us-h" data-t="us_h" data-en="We are Can and Melis.">Wir sind Can und Melis.</h2>
+      <ul class="us-who">
+        <li><b>Melis Pilavci Ergelmis</b><span class="r" data-t="partner_f" data-en="Partner">Partnerin</span><span class="d" data-t="us_melis" data-en="Industrial designer. Politecnico di Milano, then Demirden Design and head of design at Famelog.">Industriedesignerin. Politecnico di Milano, danach Demirden Design und Head of Design bei Famelog.</span></li>
+        <li><b>Can Ergelmis</b><span class="r" data-t="partner_m" data-en="Partner">Partner</span><span class="d" data-t="us_can" data-en="Strategy, product and marketing. Startups, Amazon and venture investing.">Strategie, Produkt und Marketing. Startups, Amazon und Venture Capital.</span></li>
+      </ul>
+      <a class="us-more" href="/de/studio/" data-t="us_more" data-en="More about us">Mehr über uns</a>
+    </div>
   </div>
 </section>
 
@@ -722,7 +757,8 @@ void main(){
     const h2t = document.getElementById('built-h').getBoundingClientRect().top + scrollY;
     const work = Math.min(grid.top + scrollY + grid.height / 2 - (vh + 72) / 2, h2t - 72 - 20);
     const cont = Math.min(Math.max(document.documentElement.scrollHeight - innerHeight, 0), contact.getBoundingClientRect().top + scrollY);
-    return [hTop + hSpan * .9, work, cont];
+    const us = document.getElementById('us').getBoundingClientRect().top + scrollY - 72;
+    return [hTop + hSpan * .9, work, us, cont];
   }
   const nextStop = () => stops().find(y => y > scrollY + 24);
   function glide(to = nextStop()) {
