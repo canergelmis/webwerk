@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#0b2c52">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.WebGLRenderingContext)d.classList.add('dust')}catch(e){}setTimeout(function(){if(!window.Dust){d.classList.remove('dust');var t=document.querySelector('[data-dust-title]');t&&t.classList.add('on')}},3500)})(document.documentElement)</script>
 <style>
 :root{
   --navy:#0b2c52; --red:#ff5b51; --amber:#ffcf6b; --ice:#bcd7f2; --ink:#eaf3ff;
@@ -70,7 +70,6 @@ figure{margin:0}
 @media (max-width:479px){ .nav{gap:14px;font-size:.9375rem} }
 @media (max-width:379px){ .top .wm{font-size:var(--t-body)} .nav{gap:12px} }
 
-@media (max-width:599px){ .nav a[data-t=nav_about]{display:none} }   /* phones: no room in the header; the band and the pages link to it */
 
 /* quiet reveals */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
@@ -93,7 +92,8 @@ figure{margin:0}
 
 /* the portrait, on ice */
 .pic{background:var(--ice);padding:calc(var(--gap) * .5) var(--m)}
-.pic img{width:100%;max-width:440px;margin-inline:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.pic .ph{max-width:440px;margin-inline:auto;aspect-ratio:1/1;border-radius:2px;background:rgba(11,44,82,.08)}
+.pic .ph img{object-position:50% 50%}
 
 /* one person per section */
 .piece{padding:var(--gap) var(--m)}
@@ -118,6 +118,25 @@ figure{margin:0}
 @media (prefers-reduced-motion:reduce){
   .js .rv{opacity:1;transform:none;transition:none}
 }
+
+.top{z-index:20}
+.nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--red)}
+@media (max-width:759px){ .nav .wide{display:none} }
+@media (max-width:479px){ .nav{gap:12px;font-size:.875rem} .top .wm{font-size:1.125rem} .lang{gap:7px} .lang span{display:none} }
+@media (max-width:359px){ .top .wm{font-size:1rem} .nav{gap:9px} }
+.dust [data-dust-title]{opacity:0;transition:opacity .45s var(--ease)}
+.dust [data-dust-title].on{opacity:1}
+.dust [data-dust-title].now{transition:none}
+.dimg{position:relative;overflow:hidden;background:rgba(188,215,242,.06)}
+.dimg img{width:100%;height:100%;object-fit:cover}
+.dust .dimg img{opacity:0;transition:opacity .5s var(--ease)}
+.dust .dimg.lit img{opacity:1}
+.dust .dimg.now img{transition:none}
+.foot{padding:var(--gap) var(--m) 40px;border-top:1px solid rgba(188,215,242,.18)}
+.fnav{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:1rem;font-weight:600}
+.fnav a{text-decoration:none}.fnav a:hover{text-decoration:underline;text-underline-offset:4px}
+.fnav .place{margin-left:auto;opacity:.6;font-weight:500}
+@media (max-width:599px){ .fnav .place{margin-left:0;width:100%} }
 </style>
 </head>
 <body>
@@ -125,8 +144,10 @@ figure{margin:0}
 <header class="top">
   <a class="wm" href="/" data-home="" aria-label="Webwerk">WEB<span class="sl">/</span>WERK</a>
   <nav class="nav" aria-label="Main">
-    <a href="/about/" aria-current="page" data-t="nav_about">About</a>
-    <a href="/#contact" data-home="#contact" data-t="nav_contact">Contact</a>
+    <a href="/work/" data-path="/work/" data-t="nav_work">Work</a>
+    <a href="/services/" data-path="/services/" class="wide" data-t="nav_services">Services</a>
+    <a href="/about/" data-path="/about/" class="wide" aria-current="page" data-t="nav_about">About</a>
+    <a href="/contact/" data-path="/contact/" data-t="nav_contact">Contact</a>
     <div class="lang">
       <a href="/about/" aria-current="true" lang="en">EN</a><span aria-hidden="true">/</span><a href="/fr/about/" lang="fr" hreflang="fr">FR</a><span aria-hidden="true">/</span><a href="/de/about/" lang="de" hreflang="de">DE</a>
     </div>
@@ -136,13 +157,13 @@ figure{margin:0}
 <main id="top">
   <section class="hero" aria-labelledby="h">
     <div class="head">
-      <p class="kick rv" data-t="kick">About us</p>
-      <h1 class="name rv d1" id="h">Can <span class="sl">&amp;</span> Melis</h1>
+      <p class="kick" data-t="kick">About us</p>
+      <h1 class="name ttl" id="h" data-dust-title>Can <span class="sl">&amp;</span> Melis</h1>
     </div>
-    <p class="intro rv d2" data-t="intro">Webwerk is a design studio in Luxembourg, run by the two of us. We design websites, logos and printed pieces, and we build the websites ourselves.</p>
+    <p class="intro rv d2" data-t="intro">Melis designs. Can builds. Webwerk is the two of us.</p>
   </section>
 
-  <figure class="pic"><img class="rv" src="/assets/about/can-melis.webp" alt="Melis Pilavci Ergelmis and Can Ergelmis, in a round mirror" width="1200" height="1200"></figure>
+  <figure class="pic"><div class="dimg ph"><img src="/assets/about/can-melis.webp" alt="Melis Pilavci Ergelmis and Can Ergelmis, in a round mirror" width="1200" height="1200"></div></figure>
 
   <section class="piece" aria-labelledby="melis">
     <div class="txt rv">
@@ -174,43 +195,34 @@ figure{margin:0}
   </section>
 
   <div class="next rv">
-    <a class="nx" href="/#contact" data-home="#contact" data-t="cta">Let's build yours.</a>
-    <a class="nx alt" href="/#work" data-home="#work" data-t="all_work">Our work</a>
+    <a class="nx" href="/contact/" data-path="/contact/" data-t="cta">Let's build yours.</a>
+    <a class="nx alt" href="/work/" data-path="/work/" data-t="all_work">Our work</a>
   </div>
 </main>
-
-<script>
-(() => {
-  const els = document.querySelectorAll('.rv');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
-  else {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    els.forEach(e => io.observe(e));
-  }
-})();
-</script>
+<footer class="foot">
+  
+  <nav class="fnav" aria-label="Footer">
+    <a href="/work/" data-path="/work/" data-t="nav_work">Work</a>
+    <a href="/services/" data-path="/services/" data-t="nav_services">Services</a>
+    <a href="/about/" data-path="/about/" data-t="nav_about">About</a>
+    <a href="/contact/" data-path="/contact/" data-t="nav_contact">Contact</a>
+    <a href="/legal/" data-t="legal">Legal notice</a>
+    <span class="place" data-t="foot_place">Webwerk, Luxembourg</span>
+  </nav>
+</footer>
 <script src="/assets/about/i18n.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/dust.js"></script>
 <script>
-// language: English is in the markup; FR/DE come from window.WW_I18N (this page's own strings).
-// /fr/about/ and /de/about/ are the same page pre-rendered by tools/build-locales.mjs, English kept in data-en.
+// the portrait forms from dust when it is reached; the rest of the page is still
 (() => {
-  const D = window.WW_I18N || {}, els = [...document.querySelectorAll('[data-t]')];
-  els.forEach(el => { if (!('en' in el.dataset)) el.dataset.en = el.textContent; });
-  const links = [...document.querySelectorAll('.lang a[lang]')], home = [...document.querySelectorAll('a[data-home]')];
-  function setLang(l) {
-    document.documentElement.lang = l;
-    els.forEach(el => { el.textContent = (D[l] && D[l][el.dataset.t]) || el.dataset.en; });
-    links.forEach(a => a.toggleAttribute('aria-current', a.lang === l));
-    home.forEach(a => { a.href = (l === 'en' ? '/' : '/' + l + '/') + a.dataset.home; });
-    try { localStorage.setItem('webwerk_lang', l); } catch (e) {}
-  }
-  const go = a => { try { history.replaceState(null, '', a.getAttribute('href')); } catch (e) {} };
-  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); setLang(a.lang); go(a); }));
-  if (document.documentElement.lang !== 'en') return;
-  let saved = 'en'; try { saved = localStorage.getItem('webwerk_lang') || 'en'; } catch (e) {}
-  if (saved !== 'en' && D[saved]) { setLang(saved); go(links.find(a => a.lang === saved)); }
+  const box = document.querySelector('.pic .dimg');
+  if (!window.Dust || !Dust.ready || !('IntersectionObserver' in window)) { box.classList.add('lit'); return; }
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); Dust.image(box, box.querySelector('img'), { from: document.querySelector('[data-dust-title]'), top: false }); } }, { threshold: .3 });
+  io.observe(box);
 })();
 </script>
+<!-- privacy-friendly, cookieless analytics (no consent banner needed); disclosed on /legal/ -->
 <script data-goatcounter="https://webwerklu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
