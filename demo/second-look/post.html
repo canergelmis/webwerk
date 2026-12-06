@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The coffee shop audit · Second Look</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.phero{display:grid;grid-template-columns:1fr 1fr;min-height:92vh;padding:90px clamp(16px,4vw,56px) 30px;gap:20px;align-items:center}
+.phero h1{font:800 clamp(50px,7vw,112px)/.88 var(--disp);letter-spacing:-.05em;margin:16px 0 18px}
+.phero h1 em{color:var(--pink);display:block}
+.byline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:700 12px/1 var(--mono);text-transform:uppercase;margin:18px 0 20px}
+.byline .av{width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.cvwrap{position:relative;height:min(78vh,640px)}
+#lens{position:absolute;inset:0;width:100%;height:100%}
+.note{margin:0 clamp(16px,4vw,56px);background:var(--ink);color:var(--cream);font:700 11.5px/1.4 var(--mono);text-transform:uppercase;padding:10px 14px;border-radius:12px}
+.body{display:grid;grid-template-columns:minmax(0,680px) 320px;gap:clamp(30px,6vw,100px);padding:60px clamp(16px,4vw,56px) 80px;justify-content:center}
+article p{margin-bottom:1.05em;font-size:19px;line-height:1.6}
+article h2{font:800 46px/1 var(--disp);letter-spacing:-.035em;margin:64px 0 16px;display:flex;align-items:baseline;gap:14px}
+article h2 .sc{font:700 15px/1 var(--mono);background:var(--lime);border:1.5px solid var(--ink);padding:7px 10px;border-radius:99px}
+.lede{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px)!important;line-height:1.2!important}
+.lensbox{background:var(--pink);border:2px solid var(--ink);border-radius:24px;padding:22px 24px;margin:34px 0;box-shadow:6px 6px 0 var(--ink)}
+.lensbox .k{font:700 11px/1 var(--mono);text-transform:uppercase}
+.lensbox h3{font:800 30px/1.05 var(--disp);letter-spacing:-.03em;margin:8px 0 10px}
+.lensbox p{font-size:16.5px;margin:0}
+sup.fn{font:700 10px/1 var(--mono);background:var(--ink);color:var(--cream);border-radius:99px;padding:3px 6px;margin-left:2px;vertical-align:4px}
+.photo{aspect-ratio:4/3;border:2px dashed var(--ink);border-radius:22px;margin:26px 0;display:grid;place-items:center;text-align:center;font:700 12px/1.5 var(--mono);text-transform:uppercase;background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(21,19,18,.05) 14px 28px)}
+.poll{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:20px;margin:28px 0}
+.poll .q{font:800 22px/1.15 var(--disp);margin-bottom:14px}
+.opt{position:relative;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;font-weight:700;overflow:hidden}
+.opt::before{content:"";position:absolute;inset:0;width:0;background:var(--lime);transition:width 1.3s cubic-bezier(.2,.8,.2,1);z-index:0}
+.opt.win::before{background:var(--pink)}
+.poll.in .opt::before{width:calc(var(--v)*1%)}
+.opt span,.opt b{position:relative;z-index:1}
+.poll .n{font:11px/1 var(--mono);text-transform:uppercase;margin-top:10px}
+.vn{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:28px 28px 28px 6px;padding:10px 16px 10px 10px;max-width:420px;margin-top:22px}
+.vn button{width:42px;height:42px;border-radius:50%;border:0;background:var(--lime);font-size:15px;cursor:pointer;flex:none}
+.wave{display:flex;gap:3px;align-items:center;height:34px;flex:1}
+.wave i{flex:1;background:rgba(244,239,231,.4);border-radius:3px}
+.wave i.on{background:var(--lime)}
+.vn .d{font:700 11px var(--mono)}
+.tr{font-family:var(--serif);font-size:24px;line-height:1.25;margin:10px 0 0 6px}
+.tr span{font:700 11px/1 var(--mono);text-transform:uppercase;display:block;margin-top:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.split>div{border-radius:22px;padding:20px;border:2px solid var(--ink)}
+.split .ai{background:var(--blue);color:#fff}
+.split .me{background:var(--cream)}
+.split h4{font:700 11px/1 var(--mono);text-transform:uppercase;margin-bottom:10px}
+.split p{font-size:16px;margin:0}
+.split mark{background:none;color:inherit;text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:4px}
+.split .flag{display:inline-block;margin-top:12px;font:700 10.5px/1 var(--mono);text-transform:uppercase;background:var(--pink);color:var(--ink);padding:6px 9px;border-radius:99px}
+.verdict{display:flex;align-items:center;gap:22px;background:var(--lime);border:2px solid var(--ink);border-radius:26px;padding:24px;margin:40px 0;box-shadow:6px 6px 0 var(--ink)}
+.verdict b{font:800 84px/.9 var(--disp);letter-spacing:-.05em}
+.verdict p{margin:0;font-size:17px}
+.sources{list-style:none;counter-reset:s;border-top:2px solid var(--ink);padding-top:18px;margin-top:50px}
+.sources li{counter-increment:s;display:flex;gap:12px;font-size:15px;margin-bottom:10px}
+.sources li::before{content:counter(s);font:700 11px/1 var(--mono);background:var(--ink);color:var(--cream);border-radius:99px;padding:5px 8px;height:max-content}
+/* the scorecard */
+aside .card4{position:sticky;top:90px;background:var(--cream);border:2px solid var(--ink);border-radius:24px;padding:20px;box-shadow:6px 6px 0 var(--ink)}
+.card4 h5{font:700 11px/1 var(--mono);text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+.r4{display:grid;grid-template-columns:86px 1fr 26px;gap:10px;align-items:center;margin-bottom:12px;font:700 12px/1 var(--mono);text-transform:uppercase;opacity:.35;transition:opacity .5s}
+.r4.on{opacity:1}
+.r4 .tr4{height:16px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.r4 .tr4,.r4 .f{display:block}
+.r4 .f{height:100%;width:0;background:var(--pink);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.r4.on .f{width:calc(var(--v)*10%)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);margin-top:14px;padding-top:12px;font:700 12px var(--mono);text-transform:uppercase}
+.tot b{font:800 40px/1 var(--disp);letter-spacing:-.04em}
+.next{display:block;text-decoration:none;background:var(--ink);color:var(--cream);border-radius:26px;padding:28px;margin-top:60px}
+.next small{font:700 11px/1 var(--mono);text-transform:uppercase;color:var(--lime)}
+.next span{display:block;font:800 40px/1 var(--disp);letter-spacing:-.035em;margin-top:10px}
+@media(max-width:900px){
+ .phero{grid-template-columns:1fr;padding-top:80px;min-height:0}
+ .cvwrap{height:92vw;order:-1;margin:0 -16px}
+ .phero h1{font-size:15vw}
+ .body{grid-template-columns:1fr;padding-top:36px}
+ aside{position:fixed;left:10px;right:10px;bottom:10px;z-index:15;transform:translateY(140%);transition:transform .5s}
+ aside.show{transform:none}
+ aside .card4{position:static;padding:10px 14px;border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;box-shadow:4px 4px 0 var(--ink)}
+ .card4 h5{display:none}
+ .r4{grid-template-columns:1fr;gap:5px;margin:0;font-size:9.5px}
+ .r4 .n4{display:none}
+ .r4 .tr4{height:10px}
+ .tot{border:0;margin:0;padding:0 0 0 6px;flex-direction:column}
+ .tot span{display:none}
+ .tot b{font-size:30px}
+ article h2{font-size:36px}
+ article p{font-size:18px}
+ .split{grid-template-columns:1fr}
+ .verdict b{font-size:64px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Second Look, home">Second&nbsp;L<i class="o"></i>ok</a>
+  <nav class="nav"><a href="index.html#feed">Posts</a><a href="index.html#method">Method</a><a class="sub" href="index.html#join">Subscribe</a></nav>
+</header>
+
+<section class="phero">
+  <div>
+    <p class="kicker"><span>No. 01</span> &nbsp;Places &middot; December 2026</p>
+    <h1>The coffee shop <em>audit.</em></h1>
+    <p class="dek" style="font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.2">A favourite coffee shop, reviewed like a marketer.</p>
+    <div class="byline"><span class="av" aria-hidden="true"></span><span>By [First name]</span><span>&middot; 6 min read &middot; 4 sources</span></div>
+    <ul class="tags"><li class="t-lens"><b>Lens</b>The 4Ps &middot; servicescape</li><li class="t-test"><b>Test</b>Rate it, then read its reviews</li><li class="t-ai"><b>AI check</b>A chatbot writes the review</li></ul>
+  </div>
+  <div class="cvwrap"><canvas id="lens" aria-hidden="true"></canvas></div>
+</section>
+
+<p class="note">v1 prototype &middot; sample text and sample scores, written by Webwerk to show the layout. The real post is the student&rsquo;s own.</p>
+
+<div class="body">
+  <article>
+    <p class="lede">I go to the same coffee shop three times a week. I never asked why. This month I sat at the counter with a notebook and tried to find out.</p>
+    <p>Marketers have a simple tool for this: the marketing mix, or the 4Ps.<sup class="fn">1</sup> Every business makes choices about its product, its price, its place and its promotion. I rated my coffee shop on all four, out of ten, and then compared my verdict with what its online reviews say.</p>
+
+    <div class="lensbox"><span class="k">The lens</span><h3>The marketing mix (the 4Ps)</h3><p>Product, price, place and promotion: four choices every business makes. For a caf&eacute;, &ldquo;place&rdquo; also means the room itself. Researchers call it the servicescape: the light, sound and layout that shape what customers do.<sup class="fn">2</sup></p></div>
+
+    <h2 data-p="0">Product <span class="sc">8/10</span></h2>
+    <p>Sample text. What is actually sold, how it tastes and how it looks in a photo. Two drinks, one pastry, and notes on what the menu leaves out.</p>
+
+    <h2 data-p="1">Price <span class="sc">5/10</span></h2>
+    <p>Sample text. What a latte costs here, compared with three shops on the same street, and whether the price says &ldquo;everyday&rdquo; or &ldquo;treat&rdquo;.</p>
+    <div class="poll rv"><p class="q">Would you pay $7 for a latte here?</p>
+      <div class="opt" style="--v:38"><span>Yes, for the room</span><b>38%</b></div>
+      <div class="opt win" style="--v:62"><span>No, too much</span><b>62%</b></div>
+      <p class="n">Poll of 13 friends &middot; sample numbers</p></div>
+
+    <h2 data-p="2">Place <span class="sc">9/10</span></h2>
+    <p>Sample text. Where it is, how you find it, and what the room does to you: the light, the music, the long counter where everyone sits facing the window.</p>
+    <div class="photo">Photo of the counter<br>taken by the author</div>
+
+    <h2 data-p="3">Promotion <span class="sc">6/10</span></h2>
+    <p>Sample text. How people hear about it: its Instagram, its cups in other people&rsquo;s stories, word of mouth. What it posts, and what customers post for it.</p>
+
+    <h2>What my friends said</h2>
+    <div class="vn"><button aria-label="Play voice note">&#9654;</button><div class="wave"></div><span class="d">0:38</span></div>
+    <p class="tr">&ldquo;Honestly I go for the light. The coffee is fine.&rdquo;<span>Friend, 16 &middot; sample</span></p>
+    <div class="vn"><button aria-label="Play voice note">&#9654;</button><div class="wave"></div><span class="d">0:21</span></div>
+    <p class="tr">&ldquo;It&rsquo;s where you go when you want to be seen working.&rdquo;<span>Friend, 17 &middot; sample</span></p>
+
+    <h2>The AI check</h2>
+    <p>I asked a chatbot to write a review of the same shop, then checked every claim.</p>
+    <div class="split">
+      <div class="ai"><h4>The chatbot wrote</h4><p>&ldquo;A cozy neighborhood caf&eacute; known for its <mark>award-winning croissants</mark> and friendly baristas, perfect for remote work.&rdquo;</p><span class="flag">Invented: no croissants</span></div>
+      <div class="me"><h4>What I found</h4><p>No pastries made on site, and no wifi password on the wall. It is friendly, though. The AI wrote a review of the average caf&eacute;, not this one.</p></div>
+    </div>
+
+    <div class="verdict"><b data-count="28">0</b><p><strong>out of 40.</strong> Great room, average promotion, prices that most of my friends would not pay. People come for the place, not the coffee.</p></div>
+
+    <ol class="sources">
+      <li><span>McCarthy, E. J. (1960). <i>Basic Marketing: A Managerial Approach.</i></span></li>
+      <li><span>Bitner, M. J. (1992). Servicescapes: the impact of physical surroundings on customers and employees. <i>Journal of Marketing</i>, 56(2).</span></li>
+      <li><span>The shop&rsquo;s own menu and Instagram (sample).</span></li>
+      <li><span>Poll of 13 friends (sample).</span></li>
+    </ol>
+
+    <a class="next" href="index.html#feed"><small>Next up</small><span>My home screen &rarr;</span></a>
+  </article>
+
+  <aside><div class="card4">
+    <h5><span>The 4P scorecard</span><span>/10</span></h5>
+    <div class="r4" style="--v:8"><span>Product</span><span class="tr4"><span class="f"></span></span><span class="n4">8</span></div>
+    <div class="r4" style="--v:5"><span>Price</span><span class="tr4"><span class="f"></span></span><span class="n4">5</span></div>
+    <div class="r4" style="--v:9"><span>Place</span><span class="tr4"><span class="f"></span></span><span class="n4">9</span></div>
+    <div class="r4" style="--v:6"><span>Promo</span><span class="tr4"><span class="f"></span></span><span class="n4">6</span></div>
+    <div class="tot"><span>Total</span><b class="tv">0</b></div>
+  </div></aside>
+</div>
+
+<footer><span>Second Look &middot; New York &middot; 2026</span><span>v1 prototype &middot; sample content</span><span class="ww">BUILT BY WEB<i>/</i>WERK</span></footer>
+
+<script src="lens.js"></script>
+<script>
+const cv = document.getElementById('lens');
+const eng = LensEngine({ canvas: cv, shape: 'cup', count: innerWidth < 760 ? 1000 : 1500, stage: (W, H) => ({ cx: W * .5, cy: H * .52, S: Math.min(W, H) * .36, alpha: 1 }) });
+new IntersectionObserver(([e]) => e.isIntersecting ? eng.play() : eng.pause()).observe(cv);
+
+// scorecard: each P fills when its section is read
+const rows = [...document.querySelectorAll('.r4')], tv = document.querySelector('.tv');
+const total = () => rows.reduce((a, r) => a + (r.classList.contains('on') ? +r.style.getPropertyValue('--v') : 0), 0);
+const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rows[+e.target.dataset.p].classList.add('on'); tv.textContent = total(); } }), { rootMargin: '0px 0px -35% 0px' });
+document.querySelectorAll('h2[data-p]').forEach(h => pio.observe(h));
+const aside = document.querySelector('aside');
+new IntersectionObserver(([e]) => aside.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('.phero'));
+
+// voice notes: waveform + fake playback (the real site plays her friends' recordings, with consent)
+document.querySelectorAll('.vn').forEach((v, k) => {
+  const w = v.querySelector('.wave'); let html = '';
+  for (let i = 0; i < 34; i++) html += `<i style="height:${18 + Math.abs(Math.sin(i * 1.7 + k * 3) * 70 + Math.sin(i * .5) * 12)}%"></i>`;
+  w.innerHTML = html; const bars = w.querySelectorAll('i');
+  v.querySelector('button').onclick = () => { let i = 0; bars.forEach(b => b.classList.remove('on'));
+    const t = setInterval(() => { if (i >= bars.length) return clearInterval(t); bars[i++].classList.add('on'); }, 90); };
+});
+// poll + verdict
+const rv = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); rv.unobserve(e.target);
+  const c = e.target.querySelector?.('[data-count]'); if (c) { let n = 0; const end = +c.dataset.count; const t = setInterval(() => { c.textContent = ++n; if (n >= end) clearInterval(t); }, 40); } }), { threshold: .3 });
+document.querySelectorAll('.rv,.verdict').forEach(el => rv.observe(el));
+const bar=document.querySelector('.bar');addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+</script>
+</body>
+</html>
