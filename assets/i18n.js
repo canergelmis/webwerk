@@ -1,6 +1,6 @@
 // Webwerk translations. English lives in index.html; FR and DE here, one line per key.
 // A missing key shows the English. Keys: data-t="..." in index.html, plus the ones used from script:
-// cap0..cap6 (the line under each site in "We built"), f_sending, f_sent, f_thanks, f_failed.
+// cap0..cap6 (the line under each site in "We built"; case_link is the link to a case page under it), f_sending, f_sent, f_thanks, f_failed.
 // meta_title, meta_desc, og_desc: the <head> of the pre-rendered /fr/ and /de/ pages (node tools/build-locales.mjs after any change).
 // 2026-09-28: reviewed (grammar, register, typography); a native read by Can is still the final word. Wording reuses the previous site's approved
 // phrases where they fit (FR "Construisons le vôtre", "revue de recherche"; DE "Bauen wir Ihre Seite").
@@ -30,7 +30,8 @@ window.WW_I18N = {
     cap3: 'Un logiciel de conformité de la paie pour les employeurs de travailleurs frontaliers.',
     cap4: 'Le site d’un cabinet de conseil en finance d’entreprise à Londres.',
     cap5: 'Le site d’un cabinet de conseil, avec sa série de publications.',
-    cap6: 'Le site d’une marque d’aliments naturels des Kaz Dağları, en Turquie.',
+    cap6: 'Logo, site web, imprimés et emballages pour une marque d’aliments naturels des Kaz Dağları, en Turquie.',
+    case_link: 'Voir le projet →',
     contact: 'Construisons le vôtre.',
     f_name: 'Nom',
     f_email: 'E-mail',
@@ -68,7 +69,8 @@ window.WW_I18N = {
     cap3: 'Lohn-Compliance-Software für Arbeitgeber mit Grenzgängern.',
     cap4: 'Die Website einer Corporate-Finance-Beratung in London.',
     cap5: 'Die Website einer Beratungsfirma mit ihrer Publikationsreihe.',
-    cap6: 'Die Website einer Naturkostmarke aus dem Kaz-Dağları-Gebirge in der Türkei.',
+    cap6: 'Logo, Website, Druck und Verpackung für eine Naturkostmarke aus dem Kaz-Dağları-Gebirge in der Türkei.',
+    case_link: 'Zum Projekt →',
     contact: 'Bauen wir Ihre Seite.',
     f_name: 'Name',
     f_email: 'E-Mail',
