@@ -299,9 +299,12 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
 .us h2{margin:0;font-size:var(--t-display);font-weight:800;line-height:1.06;letter-spacing:-.015em}
 .us h2 span{display:block}
 .us h2 span:last-child{color:#a3322b}
-.us-names{margin:32px 0 0;font-size:var(--t-lead);font-weight:700;line-height:1.2}
-.us-names .nm{white-space:nowrap}
-.us-names .dot{color:#a3322b;padding:0 .2em}
+.us h2.us-names{margin:0;font-size:clamp(1.375rem,2vw,1.75rem);font-weight:700;line-height:1.25;letter-spacing:-.005em}
+.us h2.us-names span:last-child{color:inherit}
+.us h2.us-names .nm{display:block}
+.us-names .nm{display:block}
+.us-names .dot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.us-r{margin-top:18px!important}
 .us-r{margin:6px 0 0;font-size:var(--t-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
 .us-more{display:inline-block;margin-top:24px;font-weight:700;color:var(--navy);text-decoration:none;box-shadow:inset 0 -2px 0 var(--red)}
 .us-more:hover{color:#a3322b}
@@ -309,7 +312,7 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
 @media (max-width:479px){ .nav{gap:12px;font-size:.875rem} .top .wm{font-size:1.125rem} .lang{gap:7px} .lang span{display:none} }
 @media (min-width:960px){
   .us-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
-  .us h2{font-size:calc(var(--t-display) * 1.28)}
+  .us h2:not(.us-names){font-size:calc(var(--t-display) * 1.28)}
 }
 </style>
 <noscript><style>
@@ -362,8 +365,7 @@ html[lang=fr] .k1 h2{font-size:calc(var(--t-display) * .9)}
   <div class="wrap us-grid">
     <figure class="us-pic"><img src="/assets/about/can-melis.webp" alt="Can Ergelmis and Melis Pilavci Ergelmis" width="1200" height="1200" loading="lazy"></figure>
     <div class="us-txt">
-      <h2 id="us-h"><span data-t="us_1" data-en="Melis designs.">Melis dessine.</span> <span data-t="us_2" data-en="Can builds.">Can construit.</span> <span data-t="us_3" data-en="Webwerk is the two of us.">Webwerk, c’est nous deux.</span></h2>
-      <p class="us-names"><span class="nm">Melis Pilavci Ergelmis</span> <span class="dot" aria-hidden="true">·</span> <span class="nm">Can Ergelmis</span></p>
+      <h2 id="us-h" class="us-names"><span class="nm">Melis Pilavci Ergelmis</span><span class="dot" aria-hidden="true"> · </span><span class="nm">Can Ergelmis</span></h2>
       <p class="us-r" data-t="us_role" data-en="Partners">Associés</p>
       <a class="us-more" href="/fr/about/" data-path="/about/" data-t="us_more" data-en="More about us">Qui sommes-nous</a>
     </div>
