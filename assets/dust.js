@@ -11,7 +11,8 @@
 (() => {
   const D = document.documentElement, KEY = 'ww-dust';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const live = D.classList.contains('dust') && !reduce;
+  // 2026-12-07 Can: "It's a no from me" on the dust. Off site-wide until the new system; the engine stays below for reference.
+  const live = false;
   const titleEl = document.querySelector('[data-dust-title]');
 
   // ---------- the hand-off: what the visitor was looking at when they clicked ----------
