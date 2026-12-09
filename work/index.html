@@ -100,37 +100,63 @@ figure{margin:0}
 @media (max-width:599px){ .fnav .place{margin-left:0;width:100%} }
 @media (prefers-reduced-motion:reduce){ .js .rv{opacity:1;transform:none;transition:none} }
 
-.ttl{font-size:calc((100vw - 2 * var(--m)) * .215)}
-@media (min-width:960px){ .ttl{font-size:min(calc((100vw - 2 * var(--m)) * .16), 30svh)} }
-.work{padding:0 var(--m) var(--gap)}
-.rows{list-style:none;margin:0;padding:0}
-.row{display:block;text-decoration:none;padding:22px 0 26px;border-top:1px solid rgba(188,215,242,.2)}
-.rows li:last-child .row{border-bottom:1px solid rgba(188,215,242,.2)}
-.row .n{display:block;font-size:var(--t-small);font-weight:700;color:var(--red);letter-spacing:.04em}
-.row .nm{display:block;margin-top:4px;font-size:clamp(34px,8.6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;transition:color .3s}
-.row .ln{display:block;margin-top:10px;max-width:40ch;color:var(--ice);opacity:.9;font-size:1rem}
-.row .go{display:inline-block;margin-top:10px;font-size:var(--t-small);font-weight:600;box-shadow:inset 0 -1.5px 0 var(--amber)}
-.row .shot{display:block;margin-top:18px;aspect-ratio:390/250;border-radius:2px}
-.row.on .nm,.row:hover .nm,.row:focus-visible .nm{color:var(--amber)}
-.view{display:none}
-@media (min-width:960px){
-  .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:start}
-  .row{padding:20px 0 22px}
-  .row .nm{font-size:clamp(40px,4vw,64px)}
-  .row .ln,.row .go{display:none}
-  .row.on .ln{display:block}.row.on .go{display:inline-block}
-  .row .shot{display:none}
-  .view{display:block;position:sticky;top:calc(72px + 32px)}
-  .win{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:2px;background:rgba(188,215,242,.06)}
-  .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .5s var(--ease)}
-  .win img.lit{opacity:1}
-  .dust .win img.now{transition:none}
-  .view figcaption{margin-top:14px;font-size:var(--t-small);font-weight:600;color:var(--ice)}
-  .view figcaption a{text-decoration:none;box-shadow:inset 0 -1.5px 0 var(--amber)}
-}
+:root{--paper:#fbfaf7;--rd:#a3322b}
+body{background:var(--paper);color:var(--navy);font-size:1rem}
+.top{background:transparent;box-shadow:none;color:var(--hc,#fff);transition:background .3s var(--ease),color .3s var(--ease)}
+.top.solid{background:rgba(251,250,247,.95);color:var(--navy);box-shadow:0 1px 0 rgba(11,44,82,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .wm{font-size:1.125rem}
+.top .wm .sl,.lang span{color:var(--rd)}
+.nav{font-weight:500}
+.nav a:hover,.nav a[aria-current=page]{text-decoration-color:var(--rd)}
+img{width:100%}
+/* footer stays navy */
+.foot{background:var(--navy);color:var(--ink);border-top:0}
+.foot .cta{font-size:clamp(2rem,4.6vw,3.75rem);font-weight:700;letter-spacing:-.02em;box-shadow:inset 0 -4px 0 var(--red)}
+.foot .cta:hover{color:var(--amber)}
+.fnav{margin-top:clamp(48px,6vw,80px);font-weight:500}
+/* gallery blocks */
+.g{position:relative}
+.field{display:flex;align-items:center;justify-content:center;padding:clamp(40px,8vw,128px) var(--m);background:var(--f,#eee)}
+.field > *{width:100%;max-width:var(--w,62%)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair > *{min-width:0}
+.pair .cell{display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,80px);background:var(--f,#eee)}
+.pair .cell > *{width:100%;max-width:var(--w,78%)}
+.pair.bleed img{height:100%;object-fit:cover}
+@media (max-width:700px){ .pair{grid-template-columns:1fr} }
+.shadow{box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 12px 24px -12px rgba(0,0,0,.25)}
+.car{padding:clamp(40px,6vw,96px) 0 clamp(28px,4vw,56px);background:var(--f,transparent)}
+.car .track{display:flex;gap:clamp(12px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18vw;scrollbar-width:none;cursor:grab}
+.car .track::-webkit-scrollbar{display:none}
+.car .slide{flex:0 0 64vw;max-height:78vh;scroll-snap-align:center;aspect-ratio:3/2;overflow:hidden}
+.car .slide img{height:100%;object-fit:cover}
+.car .count{text-align:center;margin:22px 0 0;font-size:.8125rem;letter-spacing:.06em;opacity:.6;font-variant-numeric:tabular-nums}
+@media (max-width:700px){ .car .track{padding:0 8vw} .car .slide{flex-basis:84vw} }
+.ph{background:#111;border-radius:13%/6.2%;padding:3.6%;box-shadow:inset 0 0 0 1.5px #3a3a3a,0 30px 50px -18px rgba(0,0,0,.45)}
+.ph img{border-radius:10%/4.8%;aspect-ratio:390/844;object-fit:cover;object-position:50% 0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3.5vw,56px);align-items:center}
+.trio .ph:nth-child(2){transform:translateY(-6%)}
+.browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -22px rgba(0,0,0,.4)}
+.browser .bar{height:clamp(18px,2vw,28px);background:#ececee;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#c9c9cd}
+.browser img{aspect-ratio:16/10;object-fit:cover;object-position:50% 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);padding:clamp(40px,6vw,96px) var(--m);background:var(--f,transparent)}
+@media (max-width:700px){ .grid{grid-template-columns:1fr 1fr} }
+
+.whead{padding:clamp(112px,12vw,160px) var(--m) clamp(32px,4vw,56px);max-width:1100px}
+.whead h1{margin:0;font-size:clamp(2rem,3.2vw,2.75rem);font-weight:600;letter-spacing:-.015em;line-height:1.1}
+.whead p{margin:10px 0 0;font-size:1.0625rem;opacity:.7}
+.tiles{list-style:none;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) clamp(16px,2vw,28px);padding:0 var(--m) clamp(64px,9vw,140px)}
+.tile{text-decoration:none;display:block}
+.tile .pic{aspect-ratio:3/2;overflow:hidden;background:#e9e5dc}
+.tile .pic img{height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile:hover .pic img{transform:scale(1.03)}
+.tile p{margin:14px 0 0;font-size:1rem;line-height:1.45;max-width:46ch;color:rgba(11,44,82,.68)}
+.tile p b{font-weight:600;margin-right:.35em;color:var(--navy)}
+@media (max-width:700px){ .tiles{grid-template-columns:1fr} }
 </style>
 </head>
-<body>
+<body style="--hc:#0b2c52">
 <header class="top">
   <a class="wm" href="/" data-home="" aria-label="Webwerk">WEB<span class="sl">/</span>WERK</a>
   <nav class="nav" aria-label="Main">
@@ -145,24 +171,16 @@ figure{margin:0}
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="h">
-    <p class="kick"><b>07</b> <span data-t="kick_n">projects</span></p>
-    <h1 class="ttl" id="h" data-dust-title data-t="ttl">Our work</h1>
-  </section>
-  <section class="work" aria-label="Projects">
-    <div class="grid">
-      <ol class="rows">
-      <li><a class="row" href="/work/the-ember-review/" data-path="/work/the-ember-review/" data-dom="emberreview.org" data-url="https://emberreview.org/"><span class="n">01</span><span class="nm" data-dust-src>The Ember Review</span><span class="ln" data-t="line_emberreview">An open research journal, with submissions and a searchable archive.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/emberreview-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/ember-scholars/" data-path="/work/ember-scholars/" data-dom="emberscholars.com" data-url="https://emberscholars.com/"><span class="n">02</span><span class="nm" data-dust-src>Ember Scholars</span><span class="ln" data-t="line_emberscholars">The site for a research mentorship programme.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/emberscholars-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/books-worth-reading/" data-path="/work/books-worth-reading/" data-dom="books-worth-reading.com" data-url="https://books-worth-reading.com/"><span class="n">03</span><span class="nm" data-dust-src>Books Worth Reading</span><span class="ln" data-t="line_bwr">A catalogue of 1,278 books by 620 TED speakers, each paired with the talk.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/bwr-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/lounbreck/" data-path="/work/lounbreck/" data-dom="lounbreck.com" data-url="https://lounbreck.com/"><span class="n">04</span><span class="nm" data-dust-src>Lounbrëck</span><span class="ln" data-t="line_lounbreck">Payroll compliance software for employers with cross-border staff.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/lounbreck-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/pasharo/" data-path="/work/pasharo/" data-dom="pasharo.com" data-url="https://www.pasharo.com/"><span class="n">05</span><span class="nm" data-dust-src>Pasharo</span><span class="ln" data-t="line_pasharo">The site for a London corporate-finance advisory.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/pasharo-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/lux-lucis-consulting/" data-path="/work/lux-lucis-consulting/" data-dom="luxlucisconsulting.com" data-url="https://luxlucisconsulting.com/"><span class="n">06</span><span class="nm" data-dust-src>Lux Lucis Consulting</span><span class="ln" data-t="line_luxlucis">An advisory firm's site, with its research series.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/luxlucis-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      <li><a class="row" href="/work/ida-nefes/" data-path="/work/ida-nefes/" data-dom="idanefes.com" data-url="https://www.idanefes.com/"><span class="n">07</span><span class="nm" data-dust-src>Ida Nefes</span><span class="ln" data-t="line_idanefes">Logo, website, print and packaging for a natural-foods brand.</span><span class="go" data-t="see">See the project →</span><span class="shot dimg"><img src="/assets/work/idanefes-strip.webp" alt="" width="390" height="250" loading="lazy"></span></a></li>
-      </ol>
-      <figure class="view" aria-hidden="true"><div class="win"><img src="/assets/work/emberreview-desk.webp" alt="" width="1200" height="2250"><img src="/assets/work/emberscholars-desk.webp" alt="" width="1200" height="2250" loading="lazy"><img src="/assets/work/bwr-desk.webp" alt="" width="1200" height="2250" loading="lazy"><img src="/assets/work/lounbreck-desk.webp" alt="" width="1200" height="2250" loading="lazy"><img src="/assets/work/pasharo-desk.webp" alt="" width="1200" height="2250" loading="lazy"><img src="/assets/work/luxlucis-desk.webp" alt="" width="1200" height="2250" loading="lazy"><img src="/assets/work/idanefes-desk.webp" alt="" width="1200" height="2250" loading="lazy"></div><figcaption><a href="https://emberreview.org/" rel="noopener" target="_blank" tabindex="-1">emberreview.org&nbsp;↗</a></figcaption></figure>
-    </div>
-  </section>
+  <section class="whead"><h1 data-t="ttl">Work</h1><p data-t="sub">Websites, brands and print we have designed and built.</p></section>
+  <ul class="tiles" aria-label="Projects">
+    <li><a class="tile rv" href="/work/ida-nefes/" data-path="/work/ida-nefes/"><div class="pic"><img src="/assets/work/ida-nefes/sc-desk.webp" alt="Ida Nefes: the site on a screen" decoding="async" loading="lazy"></div><p><b>Ida Nefes</b> <span data-t="line_idanefes">Logo, website, print and packaging for a natural-foods brand.</span></p></a></li>
+    <li><a class="tile rv" href="/work/the-ember-review/" data-path="/work/the-ember-review/"><div class="pic"><img src="/assets/work/emberreview/sc-desk.webp" alt="The Ember Review: the site on a screen" decoding="async" loading="lazy"></div><p><b>The Ember Review</b> <span data-t="line_emberreview">An open research journal, with submissions and a searchable archive.</span></p></a></li>
+    <li><a class="tile rv" href="/work/books-worth-reading/" data-path="/work/books-worth-reading/"><div class="pic"><img src="/assets/work/bwr/sc-desk.webp" alt="Books Worth Reading: the site on a screen" decoding="async" loading="lazy"></div><p><b>Books Worth Reading</b> <span data-t="line_bwr">A catalogue of 1,278 books by 620 TED speakers, each paired with the talk.</span></p></a></li>
+    <li><a class="tile rv" href="/work/lounbreck/" data-path="/work/lounbreck/"><div class="pic"><img src="/assets/work/lounbreck/sc-desk.webp" alt="Lounbrëck: the site on a screen" decoding="async" loading="lazy"></div><p><b>Lounbrëck</b> <span data-t="line_lounbreck">Payroll compliance software for employers with cross-border staff.</span></p></a></li>
+    <li><a class="tile rv" href="/work/pasharo/" data-path="/work/pasharo/"><div class="pic"><img src="/assets/work/pasharo/sc-desk.webp" alt="Pasharo: the site on a screen" decoding="async" loading="lazy"></div><p><b>Pasharo</b> <span data-t="line_pasharo">The site for a London corporate-finance advisory.</span></p></a></li>
+    <li><a class="tile rv" href="/work/ember-scholars/" data-path="/work/ember-scholars/"><div class="pic"><img src="/assets/work/emberscholars/sc-desk.webp" alt="Ember Scholars: the site on a screen" decoding="async" loading="lazy"></div><p><b>Ember Scholars</b> <span data-t="line_emberscholars">The site for a research mentorship programme.</span></p></a></li>
+    <li><a class="tile rv" href="/work/lux-lucis-consulting/" data-path="/work/lux-lucis-consulting/"><div class="pic"><img src="/assets/work/luxlucis/sc-desk.webp" alt="Lux Lucis Consulting: the site on a screen" decoding="async" loading="lazy"></div><p><b>Lux Lucis Consulting</b> <span data-t="line_luxlucis">An advisory firm's site, with its research series.</span></p></a></li>
+  </ul>
 </main>
 <footer class="foot">
   <a class="cta" href="/contact/" data-path="/contact/" data-t="foot_cta">Let's build yours.</a>
@@ -179,39 +197,24 @@ figure{margin:0}
 <script src="/assets/site.js"></script>
 <script src="/assets/dust.js"></script>
 <script>
-// the index: on a desk, pointing at a project draws it in the viewer (the site on screen breaks into its dots first);
-// on a phone, each picture draws itself as it reaches the middle of the screen.
+// the header sits on the hero, then turns solid; carousels count "n / N" and drag with a mouse
 (() => {
-  const rows = [...document.querySelectorAll('.row')], win = document.querySelector('.win'), wimgs = [...win.querySelectorAll('img')], cap = document.querySelector('.view figcaption a');
-  const desk = () => innerWidth >= 960;
-  let cur = -1;
-  function pick(i) {
-    if (i === cur) return;
-    const prevI = cur; cur = i;
-    rows.forEach((r, j) => r.classList.toggle('on', j === i));
-    if (desk()) {
-      const prev = prevI >= 0 && wimgs[prevI].classList.contains('lit') ? wimgs[prevI] : null;
-      cap.textContent = rows[i].dataset.dom + ' ↗'; cap.href = rows[i].dataset.url;
-      const show = () => { wimgs.forEach((w, j) => { w.classList.toggle('lit', j === i); w.classList.add('now'); }); };
-      if (!window.Dust || !Dust.ready) { show(); return; }
-      win.classList.remove('lit');
-      Dust.image(win, wimgs[i], prev ? { fromImg: prev, onFrom: () => prev.classList.remove('lit') } : { from: rows[i].querySelector('.nm') }).then(() => { if (cur === i) show(); });
-    } else {
-      const box = rows[i].querySelector('.shot');
-      if (!window.Dust) { box.classList.add('lit'); return; }
-      Dust.image(box, box.querySelector('img'), { from: rows[i].querySelector('.nm') });
-    }
-  }
-  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => desk() && pick(i)); r.addEventListener('focus', () => pick(i)); });
-  addEventListener('scroll', () => {
-    if (desk()) return;
-    const mid = innerHeight * .55; let best = -1, bd = 1e9;
-    rows.forEach((r, i) => { const s = r.querySelector('.shot').getBoundingClientRect(); const d = Math.abs(s.top + s.height / 2 - mid); if (s.bottom > 72 && s.top < innerHeight && d < bd) { bd = d; best = i; } });
-    if (best >= 0 && bd < innerHeight * .28 && !rows[best].querySelector('.shot').classList.contains('lit')) pick(best);
-    rows.forEach(r => { const s = r.querySelector('.shot'); if (s.getBoundingClientRect().bottom < 72) s.classList.add('lit', 'now'); });
-  }, { passive: true });
-  if (desk()) { const t = document.querySelector('[data-dust-title]'); const go = () => cur < 0 && pick(0); if (t && document.documentElement.classList.contains('dust')) { const mo = new MutationObserver(() => { if (t.classList.contains('on')) { mo.disconnect(); setTimeout(go, 500); } }); mo.observe(t, { attributes: true }); } else go(); }
-  if (!document.documentElement.classList.contains('dust')) document.querySelectorAll('.shot').forEach(s => s.classList.add('lit'));
+  const top = document.querySelector('.top'), hero = document.querySelector('.hero');
+  const solid = () => top.classList.toggle('solid', !hero || scrollY > hero.offsetHeight - 72);
+  solid(); addEventListener('scroll', solid, { passive: true });
+  document.querySelectorAll('.car').forEach(c => {
+    const t = c.querySelector('.track'), s = [...t.children], n = c.querySelector('.count');
+    const near = () => { const mid = t.scrollLeft + t.clientWidth / 2; let k = 0, best = 1e9;
+      s.forEach((e, i) => { const d = Math.abs(e.offsetLeft + e.offsetWidth / 2 - mid); if (d < best) { best = d; k = i; } }); return k; };
+    const upd = () => { n.textContent = `${near() + 1} / ${s.length}`; };
+    t.addEventListener('scroll', upd, { passive: true });
+    requestAnimationFrame(() => { if (s[1]) t.scrollLeft = s[1].offsetLeft + s[1].offsetWidth / 2 - t.clientWidth / 2; upd(); });
+    let down = null;
+    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, l: t.scrollLeft }; t.style.scrollSnapType = 'none'; });
+    addEventListener('pointermove', e => { if (down) t.scrollLeft = down.l - (e.clientX - down.x); });
+    addEventListener('pointerup', () => { if (!down) return; down = null; t.style.scrollSnapType = '';
+      const e = s[near()]; t.scrollTo({ left: e.offsetLeft + e.offsetWidth / 2 - t.clientWidth / 2, behavior: 'smooth' }); });
+  });
 })();
 </script>
 <!-- privacy-friendly, cookieless analytics (no consent banner needed); disclosed on /legal/ -->

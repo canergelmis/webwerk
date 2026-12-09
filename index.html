@@ -811,7 +811,9 @@ void main(){
       const box = el.parentElement.getBoundingClientRect().width;
       el.style.setProperty('--fs', '100px');
       const w = el.getBoundingClientRect().width;
-      el.style.setProperty('--fs', (100 * box / w * 0.995).toFixed(2) + 'px');
+      // Can 12-08: "the fonts are super huge ... we need to be more reasonable": the lines stop filling the width
+      const cap = el.closest('#contact') ? 76 : el.matches('em') ? 104 : 56;
+      el.style.setProperty('--fs', Math.min(100 * box / w * 0.995, cap).toFixed(2) + 'px');
     });
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); fitLines(); });
