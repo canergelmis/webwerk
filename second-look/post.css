@@ -111,3 +111,23 @@ figure.ai figcaption b{background:var(--blue);color:#fff;padding:2px 6px;border-
 @media(max-width:900px){.steps3{grid-template-columns:1fr}}
 .note.draft{background:var(--lime);color:var(--ink);border:2px solid var(--ink)}
 .chip{font:700 12px/1 var(--mono);text-transform:uppercase;padding:4px 8px;border:1.5px solid var(--ink);border-radius:99px;white-space:nowrap}
+/* AI disclosure: three labels, used in the "how this post was made" box and on every visual */
+.lbl{display:inline-block;font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em;padding:5px 8px;border-radius:99px;border:1.5px solid var(--ink);white-space:nowrap;vertical-align:1px}
+.lbl.me{background:var(--cream);color:var(--ink)}
+.lbl.ast{background:#fff;color:var(--blue);border-color:var(--blue)}
+.lbl.gen{background:var(--blue);color:#fff;border-color:var(--blue)}
+.made{margin:0 auto;max-width:1240px;padding:0 clamp(16px,4vw,56px)}
+.made details{border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.made summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 18px;font:700 12px/1.3 var(--mono);text-transform:uppercase}
+.made summary::-webkit-details-marker{display:none}
+.made summary::after{content:"+";margin-left:auto;font:800 20px/1 var(--disp)}
+.made details[open] summary::after{content:"\2013"}
+.made ul{list-style:none;border-top:1.5px solid var(--ink)}
+.made li{display:grid;grid-template-columns:170px 130px 1fr;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid rgba(21,19,18,.15);font-size:15px;line-height:1.4}
+.made li:first-child{border-top:0}
+.made li b{font:700 11px/1.3 var(--mono);text-transform:uppercase}
+.made .key{padding:12px 18px;border-top:1.5px solid var(--ink);font-size:13.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.made .key a{font:700 11px var(--mono);text-transform:uppercase}
+.vlabel{display:flex;gap:8px;align-items:baseline;font:11px/1.4 var(--mono);text-transform:uppercase;margin-top:8px}
+@media(max-width:760px){.made li{grid-template-columns:1fr auto;gap:4px 10px}.made li span:last-child{grid-column:1/-1}}
+.made li .lbl{justify-self:start}
