@@ -25,12 +25,7 @@ window.WW_I18N = {
   "o3_a": "Les étiquettes →",
   "o4_h": "Emballages",
   "o4_p": "Coffrets et emballages qui portent la marque du rayon jusqu’à la maison.",
-  "o4_a": "Le coffret →",
-  "how_h": "Notre façon de travailler",
-  "s1": "Nous étudions d’abord votre activité : ce que vous vendez, qui l’achète, et ce qui vous distingue.",
-  "s2": "Nous vous montrons des pistes avant de construire quoi que ce soit, et vous en choisissez une.",
-  "s3": "Nous le concevons et le développons nous-mêmes. Sans modèle.",
-  "s4": "Nous le mettons en ligne, et nous en assurons le suivi."
+  "o4_a": "Le coffret →"
  },
  "de": {
   "nav_work": "Arbeiten",
@@ -57,11 +52,6 @@ window.WW_I18N = {
   "o3_a": "Die Etiketten →",
   "o4_h": "Verpackung",
   "o4_p": "Geschenkboxen und Verpackungen, die die Marke vom Regal bis nach Hause tragen.",
-  "o4_a": "Die Geschenkbox →",
-  "how_h": "So arbeiten wir",
-  "s1": "Zuerst lernen wir Ihr Geschäft kennen: was Sie verkaufen, wer es kauft und was Sie unterscheidet.",
-  "s2": "Wir zeigen Ihnen Richtungen, bevor wir etwas bauen, und Sie wählen eine aus.",
-  "s3": "Wir gestalten und bauen es selbst. Ohne Vorlagen.",
-  "s4": "Wir bringen es online und halten es am Laufen."
+  "o4_a": "Die Geschenkbox →"
  }
 };
