@@ -13,7 +13,7 @@
   }
 
   // page titles (.ttl) stay on one line: the CSS size is the cap, shrunk to fit the column in any language.
-  // Runs before the dust samples the title (dust.js waits for document.fonts.ready, registered after this).
+  // Runs now, and again once the fonts are ready.
   const ttls = [...document.querySelectorAll('.ttl')];
   function fit() {
     ttls.forEach(el => {
