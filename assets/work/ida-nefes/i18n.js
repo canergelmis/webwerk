@@ -11,16 +11,16 @@ window.WW_I18N = {
   "scope_h": "Périmètre du projet",
   "prev": "Projet précédent",
   "next": "Projet suivant",
-  "meta_title": "Ida Nefes : logo, site web, imprimÃ©s et emballages Â· Webwerk",
-  "scope": "Logo, site web, imprimÃ©s et emballages",
-  "intro": "Une marque dâ€™aliments naturels du mont Ida, en Turquie. Nous avons conÃ§u son logo et lâ€™avons dÃ©clinÃ© sur chaque piÃ¨ce que nous avons rÃ©alisÃ©e.",
-  "web_p": "La page dâ€™accueil sâ€™ouvre sur un film. La montagne se dissout en une goutte de miel, et la goutte devient leur logo.",
-  "meta_desc": "Ida Nefes : logo, site web, imprimÃ©s et emballages pour une marque dâ€™aliments naturels du mont Ida, en Turquie. ConÃ§u par Webwerk, Luxembourg.",
-  "og_desc": "Logo, site web, imprimÃ©s et emballages.",
+  "meta_title": "Ida Nefes : logo, site web, imprimés et emballages · Webwerk",
+  "scope": "Logo, site web, imprimés et emballages",
+  "intro": "Une marque d’aliments naturels du mont Ida, en Turquie. Nous avons conçu son logo et l’avons décliné sur chaque pièce que nous avons réalisée.",
+  "web_p": "La page d’accueil s’ouvre sur un film. La montagne se dissout en une goutte de miel, et la goutte devient leur logo.",
+  "meta_desc": "Ida Nefes : logo, site web, imprimés et emballages pour une marque d’aliments naturels du mont Ida, en Turquie. Conçu par Webwerk, Luxembourg.",
+  "og_desc": "Logo, site web, imprimés et emballages.",
   "made_1": "Le logo",
   "made_2": "Le site web",
   "made_3": "Le couvercle du coffret",
-  "made_4": "Les Ã©tiquettes",
+  "made_4": "Les étiquettes",
   "made_5": "La brochure A5"
  },
  "de": {
@@ -36,14 +36,14 @@ window.WW_I18N = {
   "next": "Nächstes Projekt",
   "meta_title": "Ida Nefes: Logo, Website, Druck und Verpackung Â· Webwerk",
   "scope": "Logo, Website, Druck und Verpackung",
-  "intro": "Eine Naturkostmarke vom Ida-Gebirge in der TÃ¼rkei. Wir haben ihr Logo gestaltet und es durch jedes StÃ¼ck gefÃ¼hrt, das wir gemacht haben.",
-  "web_p": "Die Startseite beginnt mit einem Film. Der Berg lÃ¶st sich in einen Tropfen Honig auf, und der Tropfen wird zu ihrem Logo.",
-  "meta_desc": "Ida Nefes: Logo, Website, Druck und Verpackung fÃ¼r eine Naturkostmarke vom Ida-Gebirge in der TÃ¼rkei. Gestaltet von Webwerk, Luxemburg.",
+  "intro": "Eine Naturkostmarke vom Ida-Gebirge in der Türkei. Wir haben ihr Logo gestaltet und es durch jedes Stück geführt, das wir gemacht haben.",
+  "web_p": "Die Startseite beginnt mit einem Film. Der Berg löst sich in einen Tropfen Honig auf, und der Tropfen wird zu ihrem Logo.",
+  "meta_desc": "Ida Nefes: Logo, Website, Druck und Verpackung für eine Naturkostmarke vom Ida-Gebirge in der Türkei. Gestaltet von Webwerk, Luxemburg.",
   "og_desc": "Logo, Website, Druck und Verpackung.",
   "made_1": "Das Logo",
   "made_2": "Die Website",
   "made_3": "Der Deckel der Geschenkbox",
   "made_4": "Die Glasetiketten",
-  "made_5": "Die A5-BroschÃ¼re"
+  "made_5": "Die A5-Broschüre"
  }
 };
