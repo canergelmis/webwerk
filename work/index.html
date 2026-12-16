@@ -139,14 +139,15 @@ img{width:100%}
 .whead{padding:clamp(112px,12vw,160px) var(--m) clamp(32px,4vw,56px);max-width:1100px}
 .whead h1{margin:0;font-size:clamp(2rem,3.2vw,2.75rem);font-weight:600;letter-spacing:-.015em;line-height:1.1}
 .whead p{margin:10px 0 0;font-size:1.0625rem;opacity:.7}
-.tiles{list-style:none;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) clamp(16px,2vw,28px);padding:0 var(--m) clamp(64px,9vw,140px)}
+.tiles{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(16px,2vw,28px);padding:0 var(--m) clamp(64px,9vw,140px)}
 .tile{text-decoration:none;display:block}
 .tile .pic{aspect-ratio:3/2;overflow:hidden;background:#e9e5dc}
-.tile .pic img{height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile .pic img{height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
 .tile:hover .pic img{transform:scale(1.03)}
 .tile p{margin:14px 0 0;font-size:1rem;line-height:1.45;max-width:46ch;color:rgba(20,22,28,.68)}
 .tile p b{font-weight:600;margin-right:.35em;color:var(--navy)}
-@media (max-width:700px){ .tiles{grid-template-columns:1fr} }
+@media (max-width:1000px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){ .tiles{grid-template-columns:1fr} }
 
 /* 2026-12-15 paper system: the same ground, ink, red, type and header as the home page and /about/ */
 :root{--navy:#14161c;--ink:#f3efe7;--paper:#f3efe7;--red:#ff4a3a;--rd:#ff4a3a;--amber:#ff4a3a;--ice:#6a6b70}
