@@ -1,9 +1,17 @@
-// Webwerk home page: FR and DE strings. English lives in index.html (built from studio/board9/c5.html by studio/tools/port9.py).
+// Webwerk home page: FR and DE strings. English lives in index.html (built from studio/board9/c5.html by studio/tools/port9.py; since 2026-12-16 the work grid is edited in index.html directly).
 // Keys: data-t="..." in index.html; f_sending, f_sent, f_thanks, f_failed are used from script;
 // meta_title, meta_desc, og_desc, lead: the <head> and JSON-LD of the pre-rendered /fr/ and /de/ pages (node tools/build-locales.mjs).
 // 2026-09-28 strings reviewed; 2026-12-15 the work-scene strings (w_*, c_open, foot_place) drafted. A native read by Can is still the final word.
 window.WW_I18N = {
   fr: {
+    w_h: 'Nos réalisations',
+    line_idanefes: "Logo, site web, imprimés et emballages pour une marque d’aliments naturels.",
+    line_emberreview: "Une revue de recherche ouverte, avec soumissions et archives consultables.",
+    line_bwr: "Un catalogue de 1 278 livres de 620 intervenants TED, chacun associé à sa conférence.",
+    line_lounbreck: "Un logiciel de conformité de paie pour les employeurs de frontaliers.",
+    line_pasharo: "Le site d’un conseil en finance d’entreprise à Londres.",
+    line_emberscholars: "Le site d’un programme de mentorat en recherche.",
+    line_luxlucis: "Le site d’un cabinet de conseil, avec sa série de recherches.",
     meta_title: 'Webwerk, agence de design web à Luxembourg',
     meta_desc: 'Webwerk est un studio de design web à Luxembourg. Tous les sites se ressemblent. Pas le vôtre. Nous avons conçu une revue de recherche, un programme de mentorat académique, un catalogue de livres, un logiciel de paie, un conseil en finance d’entreprise, un cabinet de conseil, une marque d’aliments naturels, et d’autres.',
     og_desc: 'Tous les sites se ressemblent. Pas le vôtre.',
@@ -44,6 +52,14 @@ window.WW_I18N = {
     foot_place: 'Webwerk, Luxembourg'
   },
   de: {
+    w_h: 'Unsere Arbeiten',
+    line_idanefes: "Logo, Website, Druck und Verpackung für eine Naturkostmarke.",
+    line_emberreview: "Ein offenes Forschungsjournal, mit Einreichungen und durchsuchbarem Archiv.",
+    line_bwr: "Ein Katalog mit 1.278 Büchern von 620 TED-Sprechern, jedes mit dem passenden Talk.",
+    line_lounbreck: "Compliance-Software für die Lohnabrechnung von Grenzgängern.",
+    line_pasharo: "Die Website einer Corporate-Finance-Beratung in London.",
+    line_emberscholars: "Die Website eines Mentoring-Programms für Forschung.",
+    line_luxlucis: "Die Website einer Beratungsfirma, mit ihrer Research-Reihe.",
     meta_title: 'Webwerk, Webdesign-Studio in Luxemburg',
     meta_desc: 'Webwerk ist ein Webdesign-Studio in Luxemburg. Alle Websites sehen gleich aus. Ihre nicht. Von uns gestaltet: ein Forschungsjournal, ein akademisches Mentoring-Programm, ein Buchkatalog, eine Lohnsoftware, eine Corporate-Finance-Beratung, eine Beratungsfirma, eine Naturkostmarke und weitere.',
     og_desc: 'Alle Websites sehen gleich aus. Ihre nicht.',
