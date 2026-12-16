@@ -5,6 +5,7 @@
 window.WW_I18N = {
   fr: {
     w_h: 'Nos réalisations',
+    line_ember: 'Une revue de recherche ouverte et son programme de mentorat.',
     line_idanefes: "Logo, site web, imprimés et emballages pour une marque d’aliments naturels.",
     line_emberreview: "Une revue de recherche ouverte, avec soumissions et archives consultables.",
     line_bwr: "Un catalogue de 1 278 livres de 620 intervenants TED, chacun associé à sa conférence.",
@@ -53,6 +54,7 @@ window.WW_I18N = {
   },
   de: {
     w_h: 'Unsere Arbeiten',
+    line_ember: 'Ein offenes Forschungsjournal und sein Mentoring-Programm.',
     line_idanefes: "Logo, Website, Druck und Verpackung für eine Naturkostmarke.",
     line_emberreview: "Ein offenes Forschungsjournal, mit Einreichungen und durchsuchbarem Archiv.",
     line_bwr: "Ein Katalog mit 1.278 Büchern von 620 TED-Sprechern, jedes mit dem passenden Talk.",
