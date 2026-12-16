@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 img{display:block}
 
 .nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);font-size:14px;letter-spacing:.02em;color:#fff;transition:color .4s}
-.nav.dark{color:var(--ink)}
+.nav.dark{color:var(--ink);background:rgba(243,239,231,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);mix-blend-mode:normal}
 .nav b{font-weight:640;letter-spacing:.04em}
 .nav b i{font-style:normal;color:var(--red);font-weight:500;margin:0 1px}
 .nav nav{display:flex;gap:28px}
@@ -77,7 +77,7 @@ img{display:block}
 
 /* work: one clear grid of thumbnails */
 .work{background:var(--paper);color:var(--ink);padding:clamp(80px,12vh,140px) var(--pad) clamp(72px,10vh,120px)}
-.work h2{font-weight:620;font-stretch:96%;font-size:clamp(40px,5.4vw,84px);line-height:.95;letter-spacing:-.025em;margin-bottom:clamp(28px,5vh,56px)}
+.work h2{font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:clamp(28px,5vh,56px)}
 .tiles{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .tile{display:block}
 .tile .pic{aspect-ratio:16/10;overflow:hidden;background:#e9e5dc;border-radius:2px;box-shadow:0 0 0 1px rgba(20,22,28,.12)}
@@ -103,7 +103,7 @@ img{display:block}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
 .hero::after{transition:opacity .25s}
 .hero:not(.s-photo):not(.s-neon)::after{opacity:0}
-.nav.inhero{mix-blend-mode:difference;color:#fff}
+.nav.inhero:not(.dark){mix-blend-mode:difference;color:#fff}
 .mark{pointer-events:none}
 .mark h1,.mark p{transition:color .2s,text-shadow .2s,letter-spacing .2s}
 .s-blue .hd{font-weight:300;font-stretch:68%;letter-spacing:.16em;color:#e8f1ff}
@@ -186,7 +186,7 @@ img{display:block}
 .contact canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;z-index:0}
 .contact::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,12,18,.55));pointer-events:none;z-index:1}
 .contact>*:not(canvas){position:relative;z-index:2}
-.cmark .hd{font-weight:620;font-stretch:96%;font-size:clamp(44px,6.6vw,104px);line-height:.95;letter-spacing:-.02em;color:#fff}
+.cmark .hd{font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:.95;letter-spacing:-.02em;color:#fff}
 .cmark .mail{display:inline-block;margin-top:18px;font-size:clamp(17px,1.5vw,21px);color:#fff;border-bottom:1px solid rgba(255,255,255,.6)}
 .cmark .legal{margin-top:28px;font-size:13px;color:#fff;opacity:.7}
 .card{background:rgba(243,239,231,.96);color:var(--ink);padding:24px;border-radius:2px;display:grid;gap:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
@@ -224,7 +224,7 @@ img{display:block}
 </style>
 </head>
 <body>
-<header class="nav"><a href="/de/" data-home="" aria-label="Webwerk"><b>WEB<i>/</i>WERK</b></a><nav aria-label="Main"><a href="#work" class="wide" data-t="nav_work" data-en="Work">Arbeiten</a><a href="/de/services/" data-path="/services/" class="wide" data-t="nav_services" data-en="Services">Leistungen</a><a href="/de/about/" data-path="/about/" data-t="nav_about" data-en="About">Über uns</a><a href="#contact" data-t="nav_contact" data-en="Contact">Kontakt</a>
+<header class="nav"><a href="/de/" data-home="" aria-label="Webwerk"><b>WEB<i>/</i>WERK</b></a><nav aria-label="Main"><a href="#work" class="wide" data-t="nav_work" data-en="Work">Arbeiten</a><a href="/de/about/" data-path="/about/" data-t="nav_about" data-en="About">Über uns</a><a href="#contact" data-t="nav_contact" data-en="Contact">Kontakt</a>
   <div class="lang"><a href="/" lang="en" hreflang="en">EN</a><a href="/fr/" lang="fr" hreflang="fr">FR</a><a href="/de/" aria-current="true" lang="de" hreflang="de">DE</a></div></nav></header>
 
 <section class="hero s-photo" id="hero">
@@ -239,11 +239,11 @@ img{display:block}
   <h2 id="wh" data-t="w_h" data-en="Our work">Unsere Arbeiten</h2>
   <ul class="tiles">
     <li><a class="tile" href="/de/work/ida-nefes/" data-path="/work/ida-nefes/"><div class="pic"><img src="/assets/work/ida-nefes/d0.webp" alt="Ida Nefes: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Ida Nefes</b> <span data-t="line_idanefes" data-en="Logo, website, print and packaging for a natural-foods brand.">Logo, Website, Druck und Verpackung für eine Naturkostmarke.</span></p></a></li>
-    <li><a class="tile" href="/de/work/the-ember-review/" data-path="/work/the-ember-review/"><div class="pic"><img src="/assets/work/emberreview/d0.webp" alt="The Ember Review: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Ember Group</b> <span data-t="line_ember" data-en="An open research journal and its mentorship programme.">Ein offenes Forschungsjournal und sein Mentoring-Programm.</span></p></a></li>
-    <li><a class="tile" href="/de/work/books-worth-reading/" data-path="/work/books-worth-reading/"><div class="pic"><img src="/assets/work/bwr/d0.webp" alt="Books Worth Reading: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Books Worth Reading</b> <span data-t="line_bwr" data-en="A catalogue of 1,278 books by 620 TED speakers, each paired with the talk.">Ein Katalog mit 1.278 Büchern von 620 TED-Sprechern, jedes mit dem passenden Talk.</span></p></a></li>
+    <li><a class="tile" href="/de/work/the-ember-review/" data-path="/work/the-ember-review/"><div class="pic"><img src="/assets/work/emberreview/d0.webp" alt="The Ember Review: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Ember Group</b> <span data-t="line_ember" data-en="An open research journal and mentorship program.">Ein offenes Forschungsjournal und ein Mentoring-Programm.</span></p></a></li>
     <li><a class="tile" href="/de/work/lounbreck/" data-path="/work/lounbreck/"><div class="pic"><img src="/assets/work/lounbreck/d0.webp" alt="Lounbrëck: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Lounbrëck</b> <span data-t="line_lounbreck" data-en="Payroll compliance software for employers with cross-border staff.">Compliance-Software für die Lohnabrechnung von Grenzgängern.</span></p></a></li>
     <li><a class="tile" href="/de/work/pasharo/" data-path="/work/pasharo/"><div class="pic"><img src="/assets/work/pasharo/d0.webp" alt="Pasharo: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Pasharo</b> <span data-t="line_pasharo" data-en="The site for a London corporate-finance advisory.">Die Website einer Corporate-Finance-Beratung in London.</span></p></a></li>
-    <li><a class="tile" href="/de/work/lux-lucis-consulting/" data-path="/work/lux-lucis-consulting/"><div class="pic"><img src="/assets/work/luxlucis/d0.webp" alt="Lux Lucis Consulting: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Lux Lucis Consulting</b> <span data-t="line_luxlucis" data-en="An advisory firm's site, with its research series.">Die Website einer Beratungsfirma, mit ihrer Research-Reihe.</span></p></a></li>
+    <li><a class="tile" href="/de/work/lux-lucis-consulting/" data-path="/work/lux-lucis-consulting/"><div class="pic"><img src="/assets/work/luxlucis/d0.webp" alt="Lux Lucis Consulting: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Lux Lucis Consulting</b> <span data-t="line_luxlucis" data-en="The site for an advisory firm that works with European venture funds and family offices.">Die Website einer Beratungsfirma, die europäische Venture-Fonds und Family Offices begleitet.</span></p></a></li>
+    <li><a class="tile" href="/de/work/books-worth-reading/" data-path="/work/books-worth-reading/"><div class="pic"><img src="/assets/work/bwr/d0.webp" alt="Books Worth Reading: the home page" width="1344" height="896" decoding="async" loading="lazy"></div><p><b>Books Worth Reading</b> <span data-t="line_bwr" data-en="A catalog of books by TED speakers, each paired with the talk.">Ein Katalog mit Büchern von TED-Sprechern, jedes mit dem passenden Talk.</span></p></a></li>
   </ul>
 </section>
 
@@ -297,7 +297,8 @@ img{display:block}
 <script>
 /* nav: dark text over the light work grid */
 const nav=document.querySelector('.nav'),work=document.getElementById('work');
-const navDark=()=>{const r=work.getBoundingClientRect();nav.classList.toggle('dark',r.top<40&&r.bottom>40&&!nav.classList.contains('inhero'));};
+const navDark=()=>{const r=work.getBoundingClientRect(),on=r.top<60&&r.bottom>60;nav.classList.toggle('dark',on);if(on)nav.classList.remove('inhero');};
+addEventListener('hashchange',()=>requestAnimationFrame(navDark));setInterval(navDark,400);
 addEventListener('scroll',navDark,{passive:true});addEventListener('resize',navDark);navDark();
 
 /* contact: the phone card opens on a tap; the form sends to Formspree in the page, and if that fails a prefilled email opens */

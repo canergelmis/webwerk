@@ -14,12 +14,12 @@ window.WW_I18N = {
   "ttl": "Réalisations",
   "sub": "Des sites web, des marques et des imprimés que nous avons conçus et réalisés.",
   "line_emberreview": "Une revue de recherche ouverte, avec soumissions et archives consultables.",
-  "line_ember": "Une revue de recherche ouverte et son programme de mentorat.",
+  "line_ember": "Une revue de recherche ouverte et un programme de mentorat.",
   "line_emberscholars": "Le site d’un programme de mentorat en recherche.",
-  "line_bwr": "Un catalogue de 1 278 livres de 620 intervenants TED, chacun associé à sa conférence.",
+  "line_bwr": "Un catalogue de livres d’intervenants TED, chacun associé à sa conférence.",
   "line_lounbreck": "Un logiciel de conformité de paie pour les employeurs de frontaliers.",
   "line_pasharo": "Le site d’un conseil en finance d’entreprise à Londres.",
-  "line_luxlucis": "Le site d’un cabinet de conseil, avec sa série de recherches.",
+  "line_luxlucis": "Le site d’un cabinet de conseil qui accompagne des fonds de capital-risque et des family offices européens.",
   "line_idanefes": "Logo, site web, imprimés et emballages pour une marque d’aliments naturels."
  },
  "de": {
@@ -36,12 +36,12 @@ window.WW_I18N = {
   "ttl": "Arbeiten",
   "sub": "Websites, Marken und Drucksachen, die wir gestaltet und gebaut haben.",
   "line_emberreview": "Ein offenes Forschungsjournal, mit Einreichungen und durchsuchbarem Archiv.",
-  "line_ember": "Ein offenes Forschungsjournal und sein Mentoring-Programm.",
+  "line_ember": "Ein offenes Forschungsjournal und ein Mentoring-Programm.",
   "line_emberscholars": "Die Website eines Mentoring-Programms für Forschung.",
-  "line_bwr": "Ein Katalog mit 1.278 Büchern von 620 TED-Sprechern, jedes mit dem passenden Talk.",
+  "line_bwr": "Ein Katalog mit Büchern von TED-Sprechern, jedes mit dem passenden Talk.",
   "line_lounbreck": "Compliance-Software für die Lohnabrechnung von Grenzgängern.",
   "line_pasharo": "Die Website einer Corporate-Finance-Beratung in London.",
-  "line_luxlucis": "Die Website einer Beratungsfirma, mit ihrer Research-Reihe.",
+  "line_luxlucis": "Die Website einer Beratungsfirma, die europäische Venture-Fonds und Family Offices begleitet.",
   "line_idanefes": "Logo, Website, Druck und Verpackung für eine Naturkostmarke."
  }
 };
