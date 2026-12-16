@@ -55,18 +55,26 @@ img{display:block}
 .lang{display:flex;gap:10px;padding-left:18px;border-left:1px solid rgba(20,22,28,.3)}
 .lang a{opacity:.6}.lang a[aria-current]{opacity:1}
 
-.hero{padding:clamp(120px,22vh,220px) var(--pad) clamp(40px,7vh,80px)}
-.kick{font-size:13px;letter-spacing:.1em;font-weight:500;opacity:.6;text-transform:uppercase}
+/* the portrait fills the first screen; the name sits on it */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px var(--pad) clamp(40px,8vh,88px);color:var(--paper);overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,22,28,.55) 0,rgba(20,22,28,0) 26%,rgba(20,22,28,0) 50%,rgba(20,22,28,.72) 100%)}
+.hero .head{position:relative;z-index:2}
+@media (min-width:821px){
+  .hero{align-items:flex-start;padding-top:clamp(104px,16vh,180px)}
+  .hero::after{background:linear-gradient(180deg,rgba(20,22,28,.5) 0,rgba(20,22,28,0) 22%),linear-gradient(90deg,rgba(20,22,28,.45) 0,rgba(20,22,28,0) 55%)}
+  .name{font-size:min(11vw,14vh,170px);line-height:.9}
+}
+.kick{font-size:13px;letter-spacing:.1em;font-weight:500;opacity:.75;text-transform:uppercase}
 .name{margin-top:14px;font-weight:620;font-stretch:96%;font-size:clamp(64px,13vw,200px);line-height:.88;letter-spacing:-.03em;white-space:nowrap}
 .name .sl{color:var(--red);font-weight:420}
-
-/* the portrait develops like a print in a tray */
-.pic{padding:0 var(--pad) clamp(72px,12vh,140px)}
-@media (min-width:821px){.pic{margin-top:calc(-1 * clamp(40px,7vh,80px))}.pic .f{margin-left:auto;margin-right:6vw}}
-.pic .f{max-width:min(560px,44vw);aspect-ratio:1;background:#ebe6dc;overflow:hidden;border-radius:2px}
-.pic img{width:100%;height:100%;object-fit:cover}
-.js .pic img{opacity:0;filter:brightness(1.9) contrast(.3) saturate(.2);transform:scale(1.025);transition:opacity 1.2s ease-out,filter 2.6s cubic-bezier(.3,.6,.2,1),transform 3.2s var(--ease)}
-.js .pic.dev img{opacity:1;filter:none;transform:none}
+/* the print develops in the tray on arrival */
+.js .hero .bg img{opacity:0;filter:brightness(1.9) contrast(.3) saturate(.2);transform:scale(1.04);transition:opacity 1.2s ease-out,filter 2.6s cubic-bezier(.3,.6,.2,1),transform 3.2s var(--ease)}
+.js .hero.dev .bg img{opacity:1;filter:none;transform:none}
+/* header: light text over the photo, paper band after it */
+.top.on{color:var(--paper);background:none}
+.top.on .lang{border-left-color:rgba(243,239,231,.4)}
 
 .piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,72px);padding:clamp(48px,8vh,96px) var(--pad);border-top:1px solid rgba(20,22,28,.14)}
 .piece h2{font-weight:560;font-size:clamp(30px,3.4vw,52px);line-height:1.05;letter-spacing:-.015em}
@@ -98,18 +106,19 @@ img{display:block}
 .js .rv.in{opacity:1;transform:none}
 
 @media (max-width:820px){
-  .pic .f{max-width:none}
+  .hero .bg img{object-position:46% 60%}
+  .dbr{display:none}
   .nav{gap:16px}.nav .wide{display:none}.lang{gap:8px;padding-left:12px}
   .piece,.how li{grid-template-columns:1fr}
   .fnav .place{margin-left:0;width:100%}
 }
 @media (max-width:379px){.nav{gap:12px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.js .pic img,.js .rv{transition:none;opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .hero .bg img,.js .rv{transition:none;opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top on">
   <a class="wm" href="/" data-home="" aria-label="Webwerk"><b>WEB<i>/</i>WERK</b></a>
   <nav class="nav" aria-label="Main">
     <a href="/work/" data-path="/work/" data-t="nav_work">Work</a>
@@ -124,13 +133,13 @@ img{display:block}
 
 <main id="top">
   <section class="hero" aria-labelledby="h">
+    <div class="bg"><img src="/assets/about/can-melis.webp" alt="Melis Pilavci Ergelmis and Can Ergelmis, in a round mirror" width="1200" height="1200" fetchpriority="high"></div>
     <div class="head">
       <p class="kick" data-t="kick">About us</p>
-      <h1 class="name" id="h">Can <span class="sl">&amp;</span> Melis</h1>
+      <h1 class="name" id="h">Can <span class="sl">&amp;</span><br class="dbr"> Melis</h1>
     </div>
   </section>
 
-  <figure class="pic"><div class="f"><img src="/assets/about/can-melis.webp" alt="Melis Pilavci Ergelmis and Can Ergelmis, in a round mirror" width="1200" height="1200"></div></figure>
 
   <section class="piece rv" aria-labelledby="melis">
       <div>
@@ -150,10 +159,11 @@ img{display:block}
         <span class="role" data-t="partner_m">Partner</span>
       </div>
       <div>
-        <p data-t="can_1">Can has spent twenty years building and growing consumer businesses, as a founder, an operator and an investor.</p>
-        <p data-t="can_2">He co-founded DoktorTakvimi, Turkey's leading online doctor-booking platform, and led its sale to Docplanner. At Hepsiburada he founded Hepsipay, the group's payments business. As chief strategy officer at Jolly Tur, he grew online sales by 120% in a year.</p>
-        <p data-t="can_3">At Amazon he was commercial leader for the launches in Sweden and Turkey, then led marketing and Prime expansion across 16 European countries, growing active customers by 40% a year.</p>
-        <p data-t="can_4">Since 2024 he has invested in software companies across Europe and the Middle East. He is a computer engineer, with an MBA from London Business School.</p>
+        <p data-t="can_1">Can worked at Amazon in Luxembourg from 2017 to 2023. He was commercial leader for its launches in Sweden and Turkey, then led marketing and Prime expansion across 16 European countries, growing active customers by 40% a year.</p>
+        <p data-t="can_2">Since 2024 he has invested in software companies across Europe and the Middle East.</p>
+        <p data-t="can_3">Before Amazon he built companies. He co-founded Turkey's leading online doctor-booking platform and led its sale to Docplanner, then set up the payments business of one of Turkey's largest e-commerce companies.</p>
+        <p data-t="can_4">He went on to lead the digital transformation of a leading travel company, where online sales grew 120% in a year.</p>
+        <p data-t="can_5">He is a computer engineer, with an MBA from London Business School.</p>
       </div>
   </section>
 
@@ -185,12 +195,12 @@ img{display:block}
 <script src="/assets/about/i18n.js"></script>
 <script src="/assets/site.js"></script>
 <script>
-// the portrait develops like a print when it is reached
+// the portrait develops like a print on arrival; the header turns light over it
 (() => {
-  const pic = document.querySelector('.pic');
-  if (!('IntersectionObserver' in window)) { pic.classList.add('dev'); return; }
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); pic.classList.add('dev'); } }, { threshold: .25 });
-  io.observe(pic);
+  const hero = document.querySelector('.hero'), top = document.querySelector('.top');
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('dev')));
+  const on = () => top.classList.toggle('on', hero.getBoundingClientRect().bottom > 70);
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
 })();
 </script>
 <!-- privacy-friendly, cookieless analytics (no consent banner needed); disclosed on /legal/ -->
