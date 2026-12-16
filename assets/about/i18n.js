@@ -29,12 +29,6 @@ window.WW_I18N = {
   "nav_services": "Services",
   "legal": "Mentions légales",
   "foot_place": "Webwerk, Luxembourg",
-  "how_h": "Notre façon de travailler",
-  "s1": "Nous étudions d’abord votre activité : ce que vous vendez, qui l’achète, et ce qui vous distingue.",
-  "s2": "Nous vous montrons des pistes avant de construire quoi que ce soit, et vous en choisissez une.",
-  "s3": "Nous le concevons et le développons nous-mêmes. Sans modèle.",
-  "s4": "Nous le mettons en ligne, et nous en assurons le suivi.",
-  "how_film": "Le film en haut de notre page d’accueil montre cette étape : un même pont, réalisé de bien des façons."
  },
  "de": {
   "meta_title": "Über uns: Can und Melis · Webwerk",
@@ -62,11 +56,5 @@ window.WW_I18N = {
   "nav_services": "Leistungen",
   "legal": "Impressum",
   "foot_place": "Webwerk, Luxemburg",
-  "how_h": "So arbeiten wir",
-  "s1": "Zuerst lernen wir Ihr Geschäft kennen: was Sie verkaufen, wer es kauft und was Sie unterscheidet.",
-  "s2": "Wir zeigen Ihnen Richtungen, bevor wir etwas bauen, und Sie wählen eine aus.",
-  "s3": "Wir gestalten und bauen es selbst. Ohne Vorlagen.",
-  "s4": "Wir bringen es online und halten es am Laufen.",
-  "how_film": "Der Film oben auf unserer Startseite zeigt genau diesen Schritt: eine Brücke, auf viele Arten gemacht."
  }
 };

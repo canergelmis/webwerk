@@ -26,7 +26,6 @@ export const CASES = {
   '/work/lounbreck/': 'assets/work/lounbreck/i18n.js',
   '/work/pasharo/': 'assets/work/pasharo/i18n.js',
   '/work/lux-lucis-consulting/': 'assets/work/luxlucis/i18n.js',
-  '/services/': 'assets/services/i18n.js',
   '/contact/': 'assets/contact/i18n.js',
 };
 
