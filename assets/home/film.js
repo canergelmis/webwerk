@@ -6,7 +6,7 @@
 (() => {
 const DEBUG = /debug/.test(location.search);
 /* in the film (Can 12-15: shorter, more exciting, one more cinematic). Can 12-15: Print and Bauhaus back. Benched, still built below: paper, stitch, chalk */
-const ORDER = ['blue', 'sketch', 'ascii', 'water', 'neon', 'print', 'swiss', 'glass', 'thermal', 'bauhaus', 'cinema', 'photo'], N = ORDER.length, PH = N - 1;
+const ORDER = ['blue', 'sketch', 'ascii', 'water', 'neon', 'print', 'swiss', 'thermal', 'bauhaus', 'cinema', 'photo'], N = ORDER.length, PH = N - 1;
 const TOUCH = matchMedia('(hover:none)').matches;
 const HINT = { blue: 'Drag to measure', sketch: 'Drag to draw', ascii: TOUCH ? 'Drag across the code' : 'Move over the code', water: 'Drag to paint',
   neon: 'Drag to bend a tube', chalk: 'Drag to write', glass: TOUCH ? 'Drag the sun' : 'Move the sun', paper: TOUCH ? 'Drag to look around' : 'Move to look around', photo: '' };
