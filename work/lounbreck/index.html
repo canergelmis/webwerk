@@ -186,6 +186,30 @@ img{width:100%}
 .np .th{aspect-ratio:16/10;box-shadow:0 0 0 1px rgba(20,22,28,.12)}
 .ph{background:none;border-radius:10px;padding:0;overflow:hidden;box-shadow:0 0 0 1px rgba(20,22,28,.12),0 24px 44px -20px rgba(0,0,0,.35)}
 .ph img{border-radius:0}
+
+/* elegance: one centred column, nothing edge to edge */
+main{--col:min(1080px,calc(100vw - 2 * var(--m)))}
+main > section,main > .np{width:var(--col);margin-left:auto;margin-right:auto}
+.hero,.hero.shot{display:flex;flex-direction:column;height:auto;min-height:0;background:none;overflow:visible;padding:calc(72px + clamp(40px,6vw,88px)) 0 0}
+.hero::after,.hero.shot::after{display:none}
+.hero h1,.hero.shot h1{order:-1;position:static;color:#14161c;margin:0 0 clamp(28px,4vw,48px)}
+.hero > img{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+.intro{padding:clamp(40px,6vw,80px) 0 0}
+.g{margin-top:clamp(56px,8vw,112px)}
+.g.full,.g.screen,.grid{padding:0}
+.g.full img{border-radius:2px}
+.field{padding:clamp(32px,6vw,88px) clamp(20px,4vw,56px);border-radius:2px}
+.pair{gap:clamp(12px,1.6vw,20px)}
+.pair .cell,.pair.bleed img{border-radius:2px}
+.car{padding:0;background:none}
+.car .track{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);overflow:visible;padding:0;cursor:auto}
+.car .slide{flex:none;max-height:none;border-radius:2px}
+.car .count{display:none}
+.browser{border-radius:8px;box-shadow:0 24px 48px -28px rgba(0,0,0,.35),0 0 0 1px rgba(20,22,28,.08)}
+.trio{max-width:760px;margin:0 auto}
+.np{margin-top:clamp(72px,10vw,140px)}
+.np a:first-child{padding-left:0}.np a + a{padding-right:0}
+@media (max-width:700px){ .pair .cell{padding:20px} .car .track{grid-template-columns:1fr} }
 </style>
 </head>
 <body style="--hc:#14161c">
