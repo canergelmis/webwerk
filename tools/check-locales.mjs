@@ -50,7 +50,9 @@ for (const [lang, path] of Object.entries(PAGES)) {
 // 3. the sitemap lists every language of every page, each <url> with that page's full alternate set
 const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
 const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
+const hidden = p => readFileSync(join(ROOT, p.slice(1) + 'index.html'), 'utf8').includes('<meta name="robots" content="noindex">');
 for (const [PAGES] of GROUPS) for (const p of Object.values(PAGES)) {
+  if (hidden(p)) { if (sm.includes(`<loc>${SITE + p}</loc>`)) fail('sitemap.xml', `noindex page listed: ${p}`); continue; }   // the concept pages stay out of search
   const u = urls.find(x => x.includes(`<loc>${SITE + p}</loc>`));
   if (!u) { fail('sitemap.xml', `no <loc> ${SITE + p}`); continue; }
   for (const [l, q] of Object.entries({ ...PAGES, 'x-default': PAGES.en }))
