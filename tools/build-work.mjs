@@ -92,7 +92,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="theme-color" content="${color}">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css?v=4">
+<link rel="stylesheet" href="/assets/worlds.css?v=5">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
