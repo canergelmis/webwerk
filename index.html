@@ -41,7 +41,7 @@
 <link rel="preload" href="/assets/hero/bridge.jpg" as="image" media="(min-width:821px)">
 <link rel="preload" href="/assets/hero/bridge-m.jpg" as="image" media="(max-width:820px)">
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css">
+<link rel="stylesheet" href="/assets/worlds.css?v=3">
 <style>
 @font-face{font-family:PlayfairI;src:url(/fonts/playfair-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:SpaceMono;src:url(/fonts/spacemono.woff2) format("woff2");font-display:swap}
@@ -160,10 +160,17 @@ img{display:block}
 .cmark .hd{font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:.95;letter-spacing:-.02em;color:#fff}
 .cmark .mail{display:inline-block;margin-top:18px;font-size:clamp(17px,1.5vw,21px);color:#fff;border-bottom:1px solid rgba(255,255,255,.6)}
 .cmark .legal{margin-top:28px;font-size:13px;color:#fff;opacity:.7}
-.card{background:rgba(243,239,231,.96);color:var(--ink);padding:24px;border-radius:2px;display:grid;gap:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
-.card label{display:grid;gap:4px;font-size:13px;opacity:.85}
-.card input,.card textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid rgba(20,22,28,.25);background:#fff;border-radius:2px;color:var(--ink)}
-.card button{font:inherit;font-weight:600;padding:12px;border:0;background:var(--ink);color:var(--paper);border-radius:2px;cursor:pointer}
+/* the form: a dark glass panel in the dusk, fields as plain lines */
+.card{--fc:#fff;--fl:rgba(255,255,255,.42);background:rgba(13,19,33,.62);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.16);color:var(--fc);padding:30px 30px 26px;border-radius:4px;display:grid;gap:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.card label{display:grid;gap:2px;font-size:13px}
+.card label span{opacity:.78}
+.card input,.card textarea{font:inherit;font-size:17px;padding:5px 0 9px;border:0;border-bottom:1px solid var(--fl);background:transparent;border-radius:0;color:var(--fc);outline:0;resize:none;transition:border-color .2s,box-shadow .2s}
+.card input:focus,.card textarea:focus{border-bottom-color:var(--fc);box-shadow:0 1px 0 var(--fc)}
+.card input:-webkit-autofill{-webkit-text-fill-color:var(--fc);caret-color:var(--fc);transition:background-color 99999s}
+.card button{font:inherit;font-weight:600;margin-top:6px;padding:14px;border:0;background:var(--paper);color:var(--ink);border-radius:3px;cursor:pointer;transition:background .2s}
+.card button:hover{background:#fff}
+.card button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (min-width:821px) and (max-height:720px){.card{gap:13px;padding:22px 28px 20px}.card textarea{height:58px}}
 .contact .slabel{top:96px;bottom:auto;position:absolute}
 .opencard{display:none}
 @media (max-width:820px){
@@ -176,7 +183,8 @@ img{display:block}
   .cmark .hd{color:var(--ink)!important;text-shadow:none!important;font-size:clamp(36px,10vw,48px)}
   .cmark .mail,.cmark .legal{color:var(--ink);border-color:rgba(20,22,28,.4)}
   .cmark .legal{margin-top:14px}
-  .card{border-radius:0 0 2px 2px;box-shadow:none}
+  .card{--fc:var(--ink);--fl:rgba(20,22,28,.35);background:rgba(243,239,231,.96);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0 0 2px 2px;box-shadow:none;padding:24px}
+  .card button{background:var(--ink);color:var(--paper)}.card button:hover{background:#000}
   .card textarea{min-height:64px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -199,8 +207,6 @@ img{display:block}
 @media (max-width:380px){.nav{font-size:12px;padding-inline:14px}.nav nav{gap:8px!important}.nav .lang{gap:5px!important;padding-left:7px!important}}
 @media (max-width:480px){.nav nav{font-size:inherit!important}}
 /* between the film and the wall: who we are, in one sentence; after it, what we make */
-.say1{background:var(--paper);color:var(--ink);padding:clamp(84px,11vw,168px) var(--pad) 0}
-.say1 p{font-size:clamp(26px,3.5vw,52px);line-height:1.16;letter-spacing:-.018em;font-weight:420;max-width:29ch;text-wrap:pretty}
 .make{background:var(--paper);color:var(--ink);padding:0 var(--pad) clamp(88px,11vw,160px)}
 .make .in{display:grid;grid-template-columns:1fr 2fr;gap:24px clamp(14px,1.7vw,24px);border-top:1px solid rgba(20,22,28,.2);padding-top:26px}
 .make dl{display:grid}
@@ -226,15 +232,12 @@ img{display:block}
 </section>
 
 <div id="work">
-  <section class="say1" aria-label="Webwerk">
-    <p data-t="who">We are a design studio in Luxembourg. We design and build websites, logos, print and packaging, and no two of them look alike.</p>
-  </section>
   <section class="walls" aria-labelledby="wh"><!-- wall -->
     <h2 class="wh" id="wh" data-t="w_h">Our work</h2>
     <ul class="wall">
       <li class="w-ida"><a class="poster" href="/work/ida-nefes/" data-path="/work/ida-nefes/"><span class="frame w-ida" style="view-transition-name:w-ida"><video data-src="/assets/worlds/ida/poster.mp4" poster="/assets/worlds/ida/poster.webp" width="640" height="800" muted loop playsinline preload="none" aria-hidden="true"></video><span class="nm">Ida Nefes</span></span><span class="cap" data-t="cap_ida">Logo, website, print and packaging for a natural-foods brand.</span></a></li>
       <li class="w-pasharo"><a class="poster" href="/work/pasharo/" data-path="/work/pasharo/"><span class="frame w-pasharo" style="view-transition-name:w-pasharo"><video data-src="/assets/worlds/pasharo/poster.mp4" poster="/assets/worlds/pasharo/poster.webp" width="640" height="800" muted loop playsinline preload="none" aria-hidden="true"></video><span class="nm">Pasharo</span></span><span class="cap" data-t="cap_pasharo">Website for a corporate-finance advisory in London.</span></a></li>
-      <li class="w-ember"><a class="poster" href="/work/the-ember-review/" data-path="/work/the-ember-review/"><span class="frame w-ember" style="view-transition-name:w-ember"><span class="deck" data-cycle="2600"><img src="/assets/worlds/ember/c07.webp" alt="" width="840" height="560" decoding="async" style="--r:-2deg"><img data-src="/assets/worlds/ember/c02.webp" alt="" width="840" height="560" decoding="async" style="--r:1.5deg"><img data-src="/assets/worlds/ember/c05.webp" alt="" width="840" height="560" decoding="async" style="--r:-1deg"><img data-src="/assets/worlds/ember/c10.webp" alt="" width="840" height="560" decoding="async" style="--r:2deg"><img data-src="/assets/worlds/ember/c12.webp" alt="" width="840" height="560" decoding="async" style="--r:-1.5deg"><img data-src="/assets/worlds/ember/c00.webp" alt="" width="840" height="560" decoding="async" style="--r:1deg"></span><span class="nm">Ember</span></span><span class="cap" data-t="cap_ember">Websites and cover art for a research journal and its mentorship program.</span></a></li>
+      <li class="w-ember"><a class="poster" href="/work/the-ember-review/" data-path="/work/the-ember-review/"><span class="frame w-ember" style="view-transition-name:w-ember"><span class="deck" data-cycle="2600"><img src="/assets/worlds/ember/c07.webp" alt="" width="840" height="560" decoding="async"><img data-src="/assets/worlds/ember/c02.webp" alt="" width="840" height="560" decoding="async"><img data-src="/assets/worlds/ember/c05.webp" alt="" width="840" height="560" decoding="async"><img data-src="/assets/worlds/ember/c10.webp" alt="" width="840" height="560" decoding="async"><img data-src="/assets/worlds/ember/c12.webp" alt="" width="840" height="560" decoding="async"><img data-src="/assets/worlds/ember/c00.webp" alt="" width="840" height="560" decoding="async"></span><span class="nm">Ember</span></span><span class="cap" data-t="cap_ember">Websites and cover art for a research journal and its mentorship program.</span></a></li>
     </ul>
 
     <div class="also"><h2 class="wh" data-t="wa_h">Also by us</h2>
@@ -247,10 +250,10 @@ img{display:block}
   <section class="make" aria-labelledby="mh"><div class="in">
     <h2 class="wh" id="mh" data-t="m_h">What we make</h2>
     <dl>
-      <div><dt data-t="m1">Websites</dt><dd data-t="m1p">Designed around your business, built by hand, and fast on a phone.</dd></div>
-      <div><dt data-t="m2">Logos</dt><dd data-t="m2p">A mark that holds up everywhere: in gold on a gift box, and in a browser tab.</dd></div>
-      <div><dt data-t="m3">Labels and print</dt><dd data-t="m3p">Jar labels, brochures and printed pieces, drawn in the same hand as the rest and ready for the printer.</dd></div>
-      <div><dt data-t="m4">Packaging</dt><dd data-t="m4p">Gift boxes and packaging that carry the brand from the shelf into the home.</dd></div>
+      <div><dt data-t="m1">Web design</dt><dd data-t="m1p">We design and build websites for businesses, in Luxembourg and beyond.</dd></div>
+      <div><dt data-t="m2">Logo and brand identity</dt><dd data-t="m2p">Logos and a full visual identity: colors, typefaces and how to use them.</dd></div>
+      <div><dt data-t="m3">Print design</dt><dd data-t="m3p">Brochures, flyers, labels, menus and business cards, ready for the printer.</dd></div>
+      <div><dt data-t="m4">Packaging design</dt><dd data-t="m4p">Packaging and gift boxes for your products.</dd></div>
     </dl>
   </div></section>
 </div>
@@ -341,7 +344,7 @@ document.querySelector('.opencard').addEventListener('click', e => { document.ge
 })();
 </script>
 <script src="/assets/home/film.js?v=2"></script>
-<script src="/assets/worlds.js"></script>
+<script src="/assets/worlds.js?v=3"></script>
 <!-- privacy-friendly, cookieless analytics (no consent banner needed); disclosed on /legal/ -->
 <script data-goatcounter="https://webwerklu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

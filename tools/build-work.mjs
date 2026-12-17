@@ -94,7 +94,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="theme-color" content="${color}">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css">
+<link rel="stylesheet" href="/assets/worlds.css?v=3">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
@@ -118,7 +118,7 @@ const end = i18n => `
 </div></footer>
 <script src="/${i18n}"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/worlds.js"></script>
+<script src="/assets/worlds.js?v=3"></script>
 <!-- privacy-friendly, cookieless analytics (no consent banner needed); disclosed on /legal/ -->
 <script data-goatcounter="https://webwerklu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

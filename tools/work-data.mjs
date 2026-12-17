@@ -39,7 +39,7 @@ const ALL = [
     cap: ['Websites and cover art for a research journal and its mentorship program.', 'Sites web et couvertures pour une revue de recherche et son programme de mentorat.', 'Websites und Titelbilder für ein Forschungsjournal und sein Mentoring-Programm.'],
     scope: ['Two websites and the cover art', 'Deux sites web et les couvertures', 'Zwei Websites und die Titelbilder'],
     made: ['Both websites, the article pages, archive and search, the submission form, and a cover for every article.', 'Les deux sites, les pages d’articles, les archives et la recherche, le formulaire de soumission, et une couverture pour chaque article.', 'Beide Websites, die Artikelseiten, Archiv und Suche, das Einreichungsformular und ein Titelbild für jeden Artikel.'],
-    frame: () => `<span class="deck" data-cycle="2600">${['07', '02', '05', '10', '12', '00'].map((n, i) => `<img ${i ? 'data-src' : 'src'}="${W}/ember/c${n}.webp" alt="" width="840" height="560" decoding="async" style="--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg">`).join('')}</span>`,
+    frame: () => `<span class="deck" data-cycle="2600">${['07', '02', '05', '10', '12', '00'].map((n, i) => `<img ${i ? 'data-src' : 'src'}="${W}/ember/c${n}.webp" alt="" width="840" height="560" decoding="async">`).join('')}</span>`,
     body: h => `
   <div class="belt" aria-hidden="true">${[[7, 2, 5, 10, 12, 0, 3], [1, 4, 6, 8, 9, 11, 13]].map(r => `<div>${r.map(n => `<img src="${W}/ember/c${String(n).padStart(2, '0')}.webp" alt="" width="840" height="560" decoding="async">`).join('')}</div>`).join('')}</div>` +
       h.say('idea', ['Every article gets a cover of its own.', 'Chaque article a sa propre couverture.', 'Jeder Artikel bekommt sein eigenes Titelbild.'],
