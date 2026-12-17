@@ -54,9 +54,9 @@ const wall = H => `
     <${H} class="wh" id="wh"${t('w_h', ['Our work', 'Nos réalisations', 'Unsere Arbeiten'])}</${H}>
     <ul class="wall">${group('work')}
     </ul>
-    <div class="whead"><h2 class="wh"${t('wc_h', ['Concepts', 'Concepts', 'Konzepte'])}</h2><p${t('wc_p', ['Three restaurants in Luxembourg that we redesigned on our own initiative. None of them commissioned it.', 'Trois restaurants du Luxembourg que nous avons repensés de notre propre initiative. Aucun ne nous l’a commandé.', 'Drei Restaurants in Luxemburg, die wir aus eigenem Antrieb neu gestaltet haben. Keines hat es beauftragt.'])}</p></div>
+${P.some(p => p.group === 'concept') ? `<div class="whead"><h2 class="wh"${t('wc_h', ['Concepts', 'Concepts', 'Konzepte'])}</h2><p${t('wc_p', ['Three restaurants in Luxembourg that we redesigned on our own initiative. None of them commissioned it.', 'Trois restaurants du Luxembourg que nous avons repensés de notre propre initiative. Aucun ne nous l’a commandé.', 'Drei Restaurants in Luxemburg, die wir aus eigenem Antrieb neu gestaltet haben. Keines hat es beauftragt.'])}</p></div>
     <ul class="wall">${group('concept')}
-    </ul>
+    </ul>` : ''}
     <div class="also"><h2 class="wh"${t('wa_h', ['Also by us', 'Également de nous', 'Auch von uns'])}</h2>
     <ul class="wall small">${group('also')}
     </ul></div>`;

@@ -3,7 +3,9 @@
 // h is the helper set from build-work.mjs: video, img, stage, say, t.
 export const W = '/assets/worlds', A = '/assets/work';
 
-export const P = [
+// The three restaurant concepts (group 'concept') are parked: Can, 2026-12-17, "get rid of the restaurants for now".
+// Their pages and images were removed from the site; restore them from commit 85d0c83 before showing them again.
+const ALL = [
   { w: 'ida', dir: 'ida-nefes', slug: 'ida-nefes', name: 'Ida Nefes', group: 'work', color: '#dbe3d2', url: 'https://www.idanefes.com/',
     cap: ['Logo, website, print and packaging for a natural-foods brand.', 'Logo, site web, imprimés et emballages pour une marque d’aliments naturels.', 'Logo, Website, Druck und Verpackung für eine Naturkostmarke.'],
     scope: ['Logo, website, print and packaging', 'Logo, site web, imprimés et emballages', 'Logo, Website, Druck und Verpackung'],
@@ -30,7 +32,7 @@ export const P = [
         ['The bird never lands and never hurries. Over it sits the firm’s own line: corporate finance advisory for decisive moments.', 'L’oiseau ne se pose jamais et ne se presse jamais. Au-dessus, la phrase du cabinet : le conseil en finance d’entreprise pour les moments décisifs.', 'Der Vogel landet nie und eilt nie. Darüber steht der Satz der Firma: Corporate-Finance-Beratung für entscheidende Momente.']]) + `
   <div class="col set scr">${h.img(`${W}/pasharo/firm.webp`, 'Pasharo: who the firm is, in cream type on navy')}</div>` +
       h.say('quiet', ['Below the film, the page goes quiet.', 'Sous le film, la page se fait calme.', 'Unter dem Film wird die Seite ruhig.'],
-        [['Navy, cream and short columns. Fees, timelines and deliverables are written out, so a founder can judge the fit before the first call.', 'Bleu marine, crème et colonnes courtes. Honoraires, délais et livrables sont écrits noir sur blanc : un fondateur peut juger avant le premier appel.', 'Navy, Creme und kurze Spalten. Honorare, Zeitrahmen und Ergebnisse stehen da, damit Gründer vor dem ersten Gespräch wissen, ob es passt.']], true) + `
+        [['Navy, cream and short columns. The exit-readiness program states its fee, timeline and deliverables, so a founder can judge the fit before the first call.', 'Bleu marine, crème et colonnes courtes. Le programme de préparation à la cession annonce ses honoraires, son calendrier et ses livrables : un fondateur peut juger avant le premier appel.', 'Navy, Creme und kurze Spalten. Das Exit-Readiness-Programm nennt Honorar, Zeitrahmen und Ergebnisse, damit Gründer vor dem ersten Gespräch wissen, ob es passt.']], true) + `
   <div class="col set scr">${h.img(`${W}/pasharo/who.webp`, 'Pasharo: who the firm works with, and its exit-readiness offer')}</div>` },
 
   { w: 'ember', dir: 'emberreview', slug: 'the-ember-review', name: 'Ember', group: 'work', color: '#26215c', url: 'https://emberreview.org/',
@@ -117,3 +119,4 @@ export const P = [
         ['Each of its six services is paired with a piece from the firm’s own research series.', 'Chacun de ses six services est associé à un texte de la série de recherches du cabinet.', 'Jede ihrer sechs Leistungen ist mit einem Text aus der eigenen Research-Reihe der Firma verbunden.']]) + `
   <div class="col set mini"><span class="frame w-luxlucis"><img class="fill" src="${W}/luxlucis/dusk.webp" alt="Lux Lucis Consulting: the gold skyline over Luxembourg at dusk" width="1040" height="1300" loading="lazy" decoding="async"><i class="gl"></i></span></div>` },
 ];
+export const P = ALL.filter(p => p.group !== 'concept');
