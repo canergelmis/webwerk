@@ -84,7 +84,7 @@ const ALL = [
         [['Giant festival banners hang in the shop on Avenue Monterey: a one-eyed oni with a beer, a carp in the waves. We made our own digital versions and let them unroll as you scroll.', 'De grandes bannières de festival sont accrochées dans le restaurant de l’avenue Monterey : un oni borgne avec une bière, une carpe dans les vagues. Nous en avons créé nos propres versions numériques, qui se déroulent au fil du défilement.', 'Im Lokal an der Avenue Monterey hängen riesige Festivalbanner: ein einäugiger Oni mit Bier, ein Karpfen in den Wellen. Wir haben unsere eigenen digitalen Versionen gemacht und lassen sie beim Scrollen ausrollen.']]) + `
   <div class="col set two">${h.img(`${W}/ramen/tonkotsu.webp`, 'The menu mural for tonkotsu ramen')}${h.img(`${W}/ramen/cats.webp`, 'The ramen cats')}</div>` },
 
-  { w: 'lounbreck', dir: 'lounbreck', slug: 'lounbreck', name: 'Lounbrëck', group: 'also', color: '#f4f6f9', url: 'https://www.lounbreck.com/',
+  { w: 'lounbreck', dir: 'lounbreck', slug: 'lounbreck', name: 'Lounbrëck', group: 'work', color: '#f4f6f9', url: 'https://www.lounbreck.com/',
     cap: ['Payroll compliance software for cross-border staff.', 'Logiciel de conformité de paie pour les frontaliers.', 'Compliance-Software für die Lohnabrechnung von Grenzgängern.'],
     scope: ['Website and software', 'Site web et logiciel', 'Website und Software'],
     made: ['The website, in English, French and German, and the product: the compliance register and its alerts.', 'Le site web, en anglais, en français et en allemand, et le produit : le registre de conformité et ses alertes.', 'Die Website auf Englisch, Französisch und Deutsch und das Produkt: das Compliance-Register und seine Warnungen.'],
@@ -97,7 +97,7 @@ const ALL = [
   <div class="col set scr">${h.img(`${W}/lounbreck/register.webp`, 'The Lounbrëck compliance register')}</div>
   <div class="col set scr">${h.img(`${W}/lounbreck/home.webp`, 'The Lounbrëck home page')}</div>` },
 
-  { w: 'bwr', dir: 'bwr', slug: 'books-worth-reading', name: 'Books Worth Reading', group: 'also', color: '#f8f4ec', url: 'https://www.books-worth-reading.com/',
+  { w: 'bwr', dir: 'bwr', slug: 'books-worth-reading', name: 'Books Worth Reading', group: 'work', color: '#f8f4ec', url: 'https://www.books-worth-reading.com/',
     cap: ['A catalog of books by TED speakers, each paired with the talk.', 'Un catalogue de livres d’intervenants TED, chacun associé à sa conférence.', 'Ein Katalog mit Büchern von TED-Sprechern, jedes mit dem passenden Talk.'],
     scope: ['Website for a book catalog', 'Site web d’un catalogue de livres', 'Website für einen Buchkatalog'],
     made: ['The website, the catalog with its speaker, category and collection pages, and the reading lists.', 'Le site web, le catalogue avec ses pages intervenants, catégories et collections, et les listes de lecture.', 'Die Website, der Katalog mit Seiten für Sprecher, Kategorien und Sammlungen und die Leselisten.'],
@@ -108,7 +108,7 @@ const ALL = [
         ['Browse by speaker, talk, category, collection or reading list. Each book sits next to the talk of the person who wrote it.', 'On parcourt par intervenant, conférence, catégorie, collection ou liste de lecture. Chaque livre est présenté à côté de la conférence de son auteur.', 'Man stöbert nach Sprecher, Talk, Kategorie, Sammlung oder Leseliste. Jedes Buch steht neben dem Talk der Person, die es geschrieben hat.']]) + `
   <div class="col set scr">${h.img(`${W}/bwr/book.webp`, 'A book page, with its paired TED talk')}</div>` },
 
-  { w: 'luxlucis', dir: 'luxlucis', slug: 'lux-lucis-consulting', name: 'Lux Lucis Consulting', group: 'also', color: '#0a1628', url: 'https://www.luxlucisconsulting.com/',
+  { w: 'luxlucis', dir: 'luxlucis', slug: 'lux-lucis-consulting', name: 'Lux Lucis Consulting', group: 'work', color: '#0a1628', url: 'https://www.luxlucisconsulting.com/',
     cap: ['Website for an advisory firm in Luxembourg.', 'Le site d’un cabinet de conseil à Luxembourg.', 'Website für eine Beratungsfirma in Luxemburg.'],
     scope: ['Website for an advisory firm', 'Site web d’un cabinet de conseil', 'Website für eine Beratungsfirma'],
     made: ['The website and the pages of the research series.', 'Le site web et les pages de la série de recherches.', 'Die Website und die Seiten der Research-Reihe.'],

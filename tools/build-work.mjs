@@ -50,16 +50,14 @@ const frame = p => `<span class="frame w-${p.w}" style="view-transition-name:w-$
 const tile = p => `
       <li class="w-${p.w}"><a class="poster" href="/work/${p.slug}/" data-path="/work/${p.slug}/">${frame(p)}<span class="cap"${t('cap_' + p.w, p.cap)}</span></a></li>`;
 const group = g => P.filter(p => p.group === g).map(tile).join('');
-const wall = H => `
-    <${H} class="wh" id="wh"${t('w_h', ['Our work', 'Nos réalisations', 'Unsere Arbeiten'])}</${H}>
+// on the home page the frames speak for themselves: the heading is kept for screen readers only
+const wall = (H, quiet) => `
+    <${H} class="wh${quiet ? ' sr' : ''}" id="wh"${t('w_h', ['Our work', 'Nos réalisations', 'Unsere Arbeiten'])}</${H}>
     <ul class="wall">${group('work')}
     </ul>
 ${P.some(p => p.group === 'concept') ? `<div class="whead"><h2 class="wh"${t('wc_h', ['Concepts', 'Concepts', 'Konzepte'])}</h2><p${t('wc_p', ['Three restaurants in Luxembourg that we redesigned on our own initiative. None of them commissioned it.', 'Trois restaurants du Luxembourg que nous avons repensés de notre propre initiative. Aucun ne nous l’a commandé.', 'Drei Restaurants in Luxemburg, die wir aus eigenem Antrieb neu gestaltet haben. Keines hat es beauftragt.'])}</p></div>
     <ul class="wall">${group('concept')}
-    </ul>` : ''}
-    <div class="also"><h2 class="wh"${t('wa_h', ['Also by us', 'Également de nous', 'Auch von uns'])}</h2>
-    <ul class="wall small">${group('also')}
-    </ul></div>`;
+    </ul>` : ''}`;
 
 // ---------- page shell ----------
 const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctype html>
@@ -94,7 +92,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="theme-color" content="${color}">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css?v=3">
+<link rel="stylesheet" href="/assets/worlds.css?v=4">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
@@ -168,7 +166,7 @@ function between(file, a, b, s) {
   if (i < 0 || j < i) throw new Error(`${file}: markers ${a} ${b} missing`);
   save(file, src.slice(0, i + a.length) + s + src.slice(j));
 }
-between('index.html', '<!-- wall -->', '<!-- /wall -->', wall('h2') + '\n  ');
+between('index.html', '<!-- wall -->', '<!-- /wall -->', wall('h2', true) + '\n  ');
 const lines = i => Object.entries(dict).map(([k, v]) => `\n    ${k}: ${JSON.stringify(v[i])},`).join('') + '\n    ';
 between('assets/i18n.js', '/* wall fr */', '/* end fr */', lines(1));
 between('assets/i18n.js', '/* wall de */', '/* end de */', lines(2));
