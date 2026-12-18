@@ -30,7 +30,7 @@ const ALL = [
     frame: h => h.video(`${W}/pasharo/poster`, 640, 800),
     media: h => h.video(`${W}/pasharo/wide`, 1920, 1080),
     body: h => `
-  <div class="col set scr">${h.img(`${W}/pasharo/site.webp`, 'The Pasharo website, from the opening film to the contact form')}</div>` },
+  <div class="col set scr">${h.img(`${W}/pasharo/site-2.webp`, 'The Pasharo website, from the firm’s statement to the contact form')}</div>` },
 
   { w: 'ember', dir: 'emberreview', slug: 'the-ember-review', name: 'Ember', group: 'work', color: '#26215c', url: 'https://emberreview.org/',
     cap: ['Websites and cover art for a research journal and its mentorship program.', 'Sites web et couvertures pour une revue de recherche et son programme de mentorat.', 'Websites und Titelbilder für ein Forschungsjournal und sein Mentoring-Programm.'],
@@ -79,8 +79,8 @@ const ALL = [
   { w: 'lounbreck', dir: 'lounbreck', slug: 'lounbreck', name: 'Lounbrëck', group: 'work', color: '#f4f6f9', url: 'https://www.lounbreck.com/',
     cap: ['Payroll compliance software for cross-border staff.', 'Logiciel de conformité de paie pour les frontaliers.', 'Compliance-Software für die Lohnabrechnung von Grenzgängern.'],
     about: ['Payroll compliance software for Luxembourg employers with cross-border staff.', 'Un logiciel de conformité de paie pour les employeurs luxembourgeois de frontaliers.', 'Compliance-Software für die Lohnabrechnung Luxemburger Arbeitgeber mit Grenzgängern.'],
-    did: ['We designed and built the website and the product.', 'Nous avons conçu et réalisé le site web et le produit.', 'Wir haben die Website und das Produkt gestaltet und gebaut.'],
-    scope: ['Website and software', 'Site web et logiciel', 'Website und Software'],
+    did: ['We designed the logo and visual identity, and built the website and the product.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web et le produit.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website und das Produkt gebaut.'],
+    scope: ['Logo, visual identity, website and software', 'Logo, identité visuelle, site web et logiciel', 'Logo, Erscheinungsbild, Website und Software'],
     made: ['The website, in English, French and German, and the product: the compliance register and its alerts.', 'Le site web, en anglais, en français et en allemand, et le produit : le registre de conformité et ses alertes.', 'Die Website auf Englisch, Französisch und Deutsch und das Produkt: das Compliance-Register und seine Warnungen.'],
     frame: () => '<span class="days" aria-hidden="true"></span>',
     body: h => `
