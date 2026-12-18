@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, openSync, readSync, closeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { P } from './work-data.mjs';
+import { P, ALTS } from './work-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -17,7 +17,7 @@ const COMMON = {
   nav_contact: ['Contact', 'Contact', 'Kontakt'],
   legal: ['Legal notice', 'Mentions légales', 'Impressum'],
   foot_place: ['Webwerk, Luxembourg', 'Webwerk, Luxembourg', 'Webwerk, Luxemburg'],
-  cta: ["Let's build yours.", 'Construisons le vôtre.', 'Bauen wir Ihre Seite.'],
+  cta: ["Let's build yours.", 'Construisons le vôtre.', 'Sprechen wir über Ihr Projekt.'],
 };
 const NEXT = ['Next project', 'Projet suivant', 'Nächstes Projekt'];
 const LIVE = ['Visit the site', 'Voir le site', 'Zur Website'];
@@ -35,10 +35,15 @@ function size(src) {
 // t(key, [en, fr, de]) registers a string for the page being written; returns the attribute, ">" and the English text
 let dict;
 const t = (key, v) => { dict[key] = v; return ` data-t="${key}">${esc(v[0])}`; };
+let altN = 0;
+const ta = alt => { const v = ALTS[alt]; if (!v) { if (alt) console.warn('no FR/DE alt for: ' + alt); return ''; } const k = 'alt_' + (++altN); dict[k] = [alt, ...v]; return ` data-ta="${k}"`; };
 const h = {
   t,
   video: (src, w, ht) => `<video data-src="${src}.mp4" poster="${src}.webp" width="${w}" height="${ht}" muted loop playsinline preload="none" aria-hidden="true"></video>`,
-  img: (src, alt, cls = '') => { const [w, ht] = size(src); return `<img src="${src}" alt="${attr(alt)}" width="${w}" height="${ht}" loading="lazy" decoding="async"${cls && ` class="${cls}"`}>`; },
+  // alt text is English in the markup; ALTS gives its French and German, which build-locales writes into /fr/ and /de/ (data-ta)
+  img: (src, alt, cls = '') => { const [w, ht] = size(src); return `<img src="${src}" alt="${attr(alt)}"${ta(alt)} width="${w}" height="${ht}" loading="lazy" decoding="async"${cls && ` class="${cls}"`}>`; },
+  // a screenshot of a client site: the laptop capture, and on phones the phone capture of the same page
+  shot: (src, msrc, alt) => { const [w, ht] = size(src), [mw, mh] = size(msrc); return `<picture><source media="(max-width:700px)" srcset="${msrc}" width="${mw}" height="${mh}"><img src="${src}" alt="${attr(alt)}"${ta(alt)} width="${w}" height="${ht}" loading="lazy" decoding="async"></picture>`; },
   say: (k, head, paras, flip) => `
   <section class="col say${flip ? ' flip' : ''}"><h2 class="hd"${t(k, head)}</h2><div>${paras.map((p, i) => `<p${t(`${k}_${i + 1}`, p)}</p>`).join('')}</div></section>`,
   stage: (dir, n, cls, cw, ch, inner, style = '') => `
@@ -92,7 +97,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="theme-color" content="${color}">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css?v=7">
+<link rel="stylesheet" href="/assets/worlds.css?v=8">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
@@ -106,7 +111,7 @@ const top = (path, here) => `
   </nav>
 </header>`;
 const end = i18n => `
-<footer class="end"><div class="col">
+<footer class="end"><div class="pad">
   <a class="cta" href="/contact/" data-path="/contact/"${t('cta', COMMON.cta)}</a>
   <nav aria-label="Footer">
     ${links()}
@@ -129,7 +134,7 @@ const saveDict = file => save(file, `// FR/DE strings (English is in the markup)
 
 // ---------- one page per project ----------
 P.forEach((p, i) => {
-  dict = {};
+  dict = {}; altN = 0;
   const path = `/work/${p.slug}/`, i18n = `assets/work/${p.dir}/i18n.js`, n = P[(i + 1) % P.length], concept = p.group === 'concept';
   const title = `${p.name} · Webwerk`, vt = `view-transition-name:w-${p.w}`;
   dict.meta_title = [title, title, title]; dict.meta_desc = p.cap; dict.og_desc = p.cap;
@@ -142,7 +147,7 @@ P.forEach((p, i) => {
     robots: concept ? '\n<meta name="robots" content="noindex">' : '' }) + `
 <body class="world w-${p.w}">` + top(path) + `
 <main>${hero}${p.body(h)}
-  <div class="col made"><a class="go" href="${p.url}"${concept ? '' : ' target="_blank" rel="noopener"'}${t('go', concept ? OPEN : LIVE)}</a></div>
+  <div class="col made">${(p.links || [[p.url, concept ? OPEN : LIVE]]).map(([u, label], k) => `<a class="go" href="${u}"${concept ? '' : ' target="_blank" rel="noopener"'}${t('go' + (k || ''), label)}</a>`).join('')}</div>
 </main>
 <a class="next w-${n.w}" href="/work/${n.slug}/" data-path="/work/${n.slug}/"><span class="col in"><span><small${t('next', NEXT)}</small><span class="hd">${esc(n.name)}</span></span>${frame(n)}</span></a>` + end(i18n));
   saveDict(i18n);

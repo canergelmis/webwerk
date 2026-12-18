@@ -2,13 +2,14 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Pasharo · Webwerk",
-  "meta_desc": "Le site d’un conseil en finance d’entreprise à Londres.",
-  "og_desc": "Le site d’un conseil en finance d’entreprise à Londres.",
-  "about": "Un conseil en finance d’entreprise à Londres.",
+  "meta_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres.",
+  "og_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres.",
+  "about": "Un cabinet de conseil en finance d’entreprise à Londres.",
   "did": "Nous avons conçu et réalisé le site web.",
   "nav_work": "Projets",
   "nav_about": "À propos",
   "nav_contact": "Contact",
+  "alt_1": "Le site Pasharo, de la présentation du cabinet à son programme de préparation à la cession",
   "go": "Voir le site",
   "next": "Projet suivant",
   "cta": "Construisons le vôtre.",
@@ -24,9 +25,10 @@ window.WW_I18N = {
   "nav_work": "Arbeiten",
   "nav_about": "Über uns",
   "nav_contact": "Kontakt",
+  "alt_1": "Die Pasharo-Website, von der Vorstellung der Firma bis zu ihrem Exit-Readiness-Programm",
   "go": "Zur Website",
   "next": "Nächstes Projekt",
-  "cta": "Bauen wir Ihre Seite.",
+  "cta": "Sprechen wir über Ihr Projekt.",
   "legal": "Impressum",
   "foot_place": "Webwerk, Luxemburg"
  }
