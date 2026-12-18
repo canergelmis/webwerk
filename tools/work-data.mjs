@@ -17,33 +17,35 @@ const ALL = [
     stage: ['ida/f', 64, 'st-wide', 1360, 798],
     body: h => `
   <div class="col set logo">${h.img(`${A}/ida-nefes/logo-forest.webp`, 'The Ida Nefes logo: a mountain line with a drop of honey at its foot')}</div>
+  <div class="col set scr">${h.shot(`${W}/ida/icons.webp`, `${W}/ida/icons-m.webp`, 'The product icons on the Ida Nefes website')}</div>
   <div class="col set three">${h.img(`${W}/ida/jar-bal.webp`, 'Ida Nefes honey jar')}${h.img(`${W}/ida/jar-kekik.webp`, 'Ida Nefes thyme jar')}${h.img(`${W}/ida/jar-safran.webp`, 'Ida Nefes saffron jar')}</div>
   <div class="col set">${h.img(`${A}/ida-nefes/render-hero.webp`, 'The Ida Nefes gift box')}</div>
   <div class="col set two">${h.img(`${A}/ida-nefes/bro-cover.webp`, 'The brochure cover')}${h.img(`${A}/ida-nefes/bro-back.webp`, 'The back of the brochure')}</div>` },
 
   { w: 'pasharo', dir: 'pasharo', slug: 'pasharo', name: 'Pasharo', group: 'work', color: '#15263c', url: 'https://www.pasharo.com/',
-    cap: ['Website for a corporate-finance advisory in London.', 'Le site d’un conseil en finance d’entreprise à Londres.', 'Website für eine Corporate-Finance-Beratung in London.'],
-    about: ['A corporate-finance advisory in London.', 'Un conseil en finance d’entreprise à Londres.', 'Eine Corporate-Finance-Beratung in London.'],
+    cap: ['Website for a corporate-finance advisory in London.', 'Le site d’un cabinet de conseil en finance d’entreprise à Londres.', 'Website für eine Corporate-Finance-Beratung in London.'],
+    about: ['A corporate-finance advisory in London.', 'Un cabinet de conseil en finance d’entreprise à Londres.', 'Eine Corporate-Finance-Beratung in London.'],
     did: ['We designed and built the website.', 'Nous avons conçu et réalisé le site web.', 'Wir haben die Website gestaltet und gebaut.'],
     scope: ['Website', 'Site web', 'Website'],
     made: ['The website, from the opening film to the contact form.', 'Le site web, du film d’ouverture au formulaire de contact.', 'Die Website, vom Eröffnungsfilm bis zum Kontaktformular.'],
     frame: h => h.video(`${W}/pasharo/poster`, 640, 800),
     media: h => h.video(`${W}/pasharo/wide`, 1920, 1080),
     body: h => `
-  <div class="col set scr">${h.img(`${W}/pasharo/site-2.webp`, 'The Pasharo website, from the firm’s statement to the contact form')}</div>` },
+  <div class="col set scr">${h.shot(`${W}/pasharo/site-3.webp`, `${W}/pasharo/site-m.webp`, 'The Pasharo website, from the firm’s statement to its exit-readiness program')}</div>` },
 
   { w: 'ember', dir: 'emberreview', slug: 'the-ember-review', name: 'Ember', group: 'work', color: '#26215c', url: 'https://emberreview.org/',
+    links: [['https://emberreview.org/', ['Visit The Ember Review', 'Voir The Ember Review', 'Zu The Ember Review']], ['https://emberscholars.com/', ['Visit Ember Scholars', 'Voir Ember Scholars', 'Zu Ember Scholars']]],
     cap: ['Websites and print design for a research journal and its mentorship program.', 'Sites web et version imprimée pour une revue de recherche et son programme de mentorat.', 'Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm.'],
-    about: ['The Ember Review is an open-access research journal. Ember Scholars is the mentorship program that publishes it.', 'The Ember Review est une revue de recherche en libre accès. Ember Scholars est le programme de mentorat qui la publie.', 'The Ember Review ist ein frei zugängliches Forschungsjournal. Ember Scholars ist das Mentoring-Programm, das es herausgibt.'],
+    about: ['The Ember Review is an open-access research journal. Ember Scholars is the mentorship program that publishes it.', 'The Ember Review est une revue de recherche en libre accès. Ember Scholars est le programme de mentorat qui la publie.', 'The Ember Review ist eine Open-Access-Fachzeitschrift. Ember Scholars ist das Mentoring-Programm, das sie herausgibt.'],
     did: ['We designed and built both websites, and designed the print version of the publication.', 'Nous avons conçu et réalisé les deux sites web, et conçu la version imprimée de la revue.', 'Wir haben beide Websites gestaltet und gebaut und die Druckausgabe der Publikation gestaltet.'],
     scope: ['Two websites and the cover art', 'Deux sites web et les couvertures', 'Zwei Websites und die Titelbilder'],
     made: ['Both websites, the article pages, archive and search, the submission form, and a cover for every article.', 'Les deux sites, les pages d’articles, les archives et la recherche, le formulaire de soumission, et une couverture pour chaque article.', 'Beide Websites, die Artikelseiten, Archiv und Suche, das Einreichungsformular und ein Titelbild für jeden Artikel.'],
     frame: () => `<span class="deck" data-cycle="2600">${['07', '02', '05', '10', '12', '00'].map((n, i) => `<img ${i ? 'data-src' : 'src'}="${W}/ember/c${n}.webp" alt="" width="840" height="560" decoding="async">`).join('')}</span>`,
     body: h => `
   <div class="belt" aria-hidden="true">${[[7, 2, 5, 10, 12, 0, 3], [1, 4, 6, 8, 9, 11, 13]].map(r => `<div>${r.map(n => `<img src="${W}/ember/c${String(n).padStart(2, '0')}.webp" alt="" width="840" height="560" decoding="async">`).join('')}</div>`).join('')}</div>
-  <div class="col set scr">${h.img(`${W}/ember/article.webp`, 'An article page in The Ember Review')}</div>
-  <div class="col set two">${h.img(`${A}/emberreview/pdf-p0.webp`, 'First page of an article PDF')}${h.img(`${A}/emberreview/pdf-p1.webp`, 'Second page of an article PDF')}</div>
-  <div class="col set scr">${h.img(`${W}/ember/scholars.webp`, 'The Ember Scholars home page')}</div>` },
+  <div class="col set scr">${h.shot(`${W}/ember/article.webp`, `${W}/ember/article-m.webp`, 'An article page in The Ember Review')}</div>
+  <div class="col set print"><div class="bk3">${h.img(`${W}/ember/issue-cover.webp`, 'Issue 2 of The Ember Review, Autumn 2026, shown as a printed copy')}<i class="e1"></i><i class="e2"></i></div><div class="sp3" aria-hidden="true"><span>${h.img(`${W}/ember/issue-p1.webp`, '')}</span><span>${h.img(`${W}/ember/issue-p2.webp`, '')}</span></div></div>
+  <div class="col set scr">${h.shot(`${W}/ember/scholars.webp`, `${W}/ember/scholars-m.webp`, 'The Ember Scholars home page')}</div>` },
 
   { w: 'thanhs', dir: 'thanhs', slug: 'thanhs', name: 'Thanh’s', group: 'concept', color: '#e6f0ef', url: '/demo/thanhs/',
     cap: ['Website concept for a Vietnamese lunch place in Luxembourg City.', 'Concept de site web pour un restaurant vietnamien à Luxembourg-ville.', 'Website-Konzept für ein vietnamesisches Mittagslokal in Luxemburg-Stadt.'],
@@ -78,25 +80,27 @@ const ALL = [
 
   { w: 'lounbreck', dir: 'lounbreck', slug: 'lounbreck', name: 'Lounbrëck', group: 'work', color: '#f4f6f9', url: 'https://www.lounbreck.com/',
     cap: ['Payroll compliance software for cross-border staff.', 'Logiciel de conformité de paie pour les frontaliers.', 'Compliance-Software für die Lohnabrechnung von Grenzgängern.'],
-    about: ['Payroll compliance software for Luxembourg employers with cross-border staff.', 'Un logiciel de conformité de paie pour les employeurs luxembourgeois de frontaliers.', 'Compliance-Software für die Lohnabrechnung Luxemburger Arbeitgeber mit Grenzgängern.'],
+    about: ['Payroll compliance software for Luxembourg employers with cross-border staff.', 'Un logiciel de conformité de paie pour les employeurs luxembourgeois qui emploient des frontaliers.', 'Compliance-Software für die Lohnabrechnung Luxemburger Arbeitgeber mit Grenzgängern.'],
     did: ['We designed the logo and visual identity, and built the website and the product.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web et le produit.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website und das Produkt gebaut.'],
     scope: ['Logo, visual identity, website and software', 'Logo, identité visuelle, site web et logiciel', 'Logo, Erscheinungsbild, Website und Software'],
     made: ['The website, in English, French and German, and the product: the compliance register and its alerts.', 'Le site web, en anglais, en français et en allemand, et le produit : le registre de conformité et ses alertes.', 'Die Website auf Englisch, Französisch und Deutsch und das Produkt: das Compliance-Register und seine Warnungen.'],
     frame: () => '<span class="days" aria-hidden="true"></span>',
     body: h => `
   <div class="col set day35" aria-hidden="true"></div>
-  <div class="col set scr">${h.img(`${W}/lounbreck/landing.webp`, 'The Lounbrëck home page')}</div>
-  <div class="col set scr">${h.img(`${W}/lounbreck/product.webp`, 'The Lounbrëck compliance register')}</div>` },
+  <div class="col set idn"><div class="lg" role="img" aria-label="Lounbrëck logo"><b>Lounbrëck<i>.</i></b></div><div class="side" aria-hidden="true"><div class="sw"><i style="background:#0e1726"></i><i style="background:#b03a30"></i><i style="background:#e0e5ed"></i><i style="background:#ffffff"></i></div><div class="ty"><b>Aa</b><span>Aa</span></div></div></div>
+  <div class="col set scr">${h.shot(`${W}/lounbreck/landing-2.webp`, `${W}/lounbreck/landing-m.webp`, 'The Lounbrëck home page')}</div>
+  <div class="col set scr">${h.shot(`${W}/lounbreck/product-2.webp`, `${W}/lounbreck/product-m.webp`, 'The Lounbrëck compliance register')}</div>` },
 
   { w: 'bwr', dir: 'bwr', slug: 'books-worth-reading', name: 'Books Worth Reading', group: 'work', color: '#f8f4ec', url: 'https://www.books-worth-reading.com/',
-    cap: ['Logo, visual identity and website for books by TED speakers.', 'Logo, identité visuelle et site web pour des livres d’intervenants TED.', 'Logo, Erscheinungsbild und Website für Bücher von TED-Sprechern.'],
-    about: ['Books by TED speakers, each paired with the speaker’s talk.', 'Des livres d’intervenants TED, chacun associé à la conférence de son auteur.', 'Bücher von TED-Sprechern, jedes mit dem Talk seines Autors.'],
+    cap: ['Logo, visual identity and website for books by TED speakers.', 'Logo, identité visuelle et site web pour des livres de conférenciers TED.', 'Logo, Erscheinungsbild und Website für Bücher von TED-Rednern.'],
+    about: ['Books by TED speakers, each paired with the speaker’s talk.', 'Des livres de conférenciers TED, chacun associé à la conférence de son auteur.', 'Bücher von TED-Rednern, jedes mit dem Talk seines Autors.'],
     did: ['We designed the logo and visual identity, and built the website.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.'],
     scope: ['Website for a book catalog', 'Site web d’un catalogue de livres', 'Website für einen Buchkatalog'],
     made: ['The website, the catalog with its speaker, category and collection pages, and the reading lists.', 'Le site web, le catalogue avec ses pages intervenants, catégories et collections, et les listes de lecture.', 'Die Website, der Katalog mit Seiten für Sprecher, Kategorien und Sammlungen und die Leselisten.'],
     frame: () => '<span class="bk" aria-hidden="true"><u class="pg"></u><u class="cv"></u></span>',
-    media: h => h.img(`${W}/bwr/home.webp`, 'The Books Worth Reading home page'),
-    body: () => '' },
+    media: h => h.shot(`${W}/bwr/home.webp`, `${W}/bwr/home-m.webp`, 'The Books Worth Reading home page'),
+    body: h => `
+  <div class="col set idn"><div class="lg" role="img" aria-label="Books Worth Reading logo"><b>Books Worth <em>Reading</em></b></div><div class="side" aria-hidden="true"><div class="sw"><i style="background:#1a1a1a"></i><i style="background:#c43127"></i><i style="background:#f8f4ec"></i><i style="background:#ffffff"></i></div><div class="ty"><b>Aa</b><em>Aa</em></div></div></div>` },
 
   { w: 'luxlucis', dir: 'luxlucis', slug: 'lux-lucis-consulting', name: 'Lux Lucis Consulting', group: 'work', color: '#0a1628', url: 'https://www.luxlucisconsulting.com/',
     cap: ['Logo, visual identity and website for an advisory firm in Luxembourg.', 'Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.', 'Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.'],
@@ -105,7 +109,27 @@ const ALL = [
     scope: ['Website for an advisory firm', 'Site web d’un cabinet de conseil', 'Website für eine Beratungsfirma'],
     made: ['The website and the pages of the research series.', 'Le site web et les pages de la série de recherches.', 'Die Website und die Seiten der Research-Reihe.'],
     frame: () => `<img class="fill" src="${W}/luxlucis/dusk.webp" alt="" width="1040" height="1300" decoding="async"><i class="gl"></i>`,
-    media: h => h.img(`${A}/luxlucis/d0.webp`, 'The Lux Lucis Consulting home page'),
+    media: h => h.shot(`${A}/luxlucis/d0.webp`, `${W}/luxlucis/home-m.webp`, 'The Lux Lucis Consulting home page'),
     body: () => '' },
 ];
 export const P = ALL.filter(p => p.group !== 'concept');
+
+// French and German for the image descriptions above, keyed by the English text
+export const ALTS = {
+  'The Ida Nefes logo: a mountain line with a drop of honey at its foot': ['Le logo Ida Nefes : une ligne de montagne, une goutte de miel à son pied', 'Das Ida-Nefes-Logo: eine Berglinie mit einem Honigtropfen an ihrem Fuß'],
+  'The product icons on the Ida Nefes website': ['Les icônes des produits sur le site Ida Nefes', 'Die Produkt-Icons auf der Ida-Nefes-Website'],
+  'Ida Nefes honey jar': ['Pot de miel Ida Nefes', 'Ida-Nefes-Honigglas'],
+  'Ida Nefes thyme jar': ['Pot de thym Ida Nefes', 'Ida-Nefes-Thymianglas'],
+  'Ida Nefes saffron jar': ['Pot de safran Ida Nefes', 'Ida-Nefes-Safranglas'],
+  'The Ida Nefes gift box': ['Le coffret Ida Nefes', 'Die Ida-Nefes-Geschenkbox'],
+  'The brochure cover': ['La couverture de la brochure', 'Die Titelseite der Broschüre'],
+  'The back of the brochure': ['Le dos de la brochure', 'Die Rückseite der Broschüre'],
+  'The Pasharo website, from the firm’s statement to its exit-readiness program': ['Le site Pasharo, de la présentation du cabinet à son programme de préparation à la cession', 'Die Pasharo-Website, von der Vorstellung der Firma bis zu ihrem Exit-Readiness-Programm'],
+  'An article page in The Ember Review': ['Une page d’article de The Ember Review', 'Eine Artikelseite von The Ember Review'],
+  'Issue 2 of The Ember Review, Autumn 2026, shown as a printed copy': ['Le numéro 2 de The Ember Review, automne 2026, présenté comme un exemplaire imprimé', 'Ausgabe 2 von The Ember Review, Herbst 2026, als gedrucktes Exemplar dargestellt'],
+  'The Ember Scholars home page': ['La page d’accueil d’Ember Scholars', 'Die Startseite von Ember Scholars'],
+  'The Lounbrëck home page': ['La page d’accueil de Lounbrëck', 'Die Startseite von Lounbrëck'],
+  'The Lounbrëck compliance register': ['Le registre de conformité Lounbrëck', 'Das Compliance-Register von Lounbrëck'],
+  'The Books Worth Reading home page': ['La page d’accueil de Books Worth Reading', 'Die Startseite von Books Worth Reading'],
+  'The Lux Lucis Consulting home page': ['La page d’accueil de Lux Lucis Consulting', 'Die Startseite von Lux Lucis Consulting'],
+};

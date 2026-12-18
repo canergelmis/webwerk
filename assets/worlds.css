@@ -124,7 +124,7 @@ body.world{margin:0;background:var(--g);color:var(--i);font-family:Archivo,syste
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.7vw,24px)}
 @media (max-width:700px){.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.three>:first-child{grid-column:1/-1}}
 .scr{border-radius:6px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(0,0,0,.5)}
-.made{margin-top:clamp(40px,5vw,72px)}
+.made{margin-top:clamp(40px,5vw,72px);display:flex;flex-wrap:wrap;gap:14px 36px}
 .go{font-weight:600;text-decoration:none;border-bottom:2px solid var(--a);padding-bottom:3px;white-space:nowrap}
 .note{margin:0;font-size:15px;opacity:.85;max-width:60ch}
 /* the next world starts here */
@@ -136,6 +136,7 @@ body.world{margin:0;background:var(--g);color:var(--i);font-family:Archivo,syste
 .next:hover .hd{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 @media (max-width:700px){.next .in{grid-template-columns:1fr 120px;gap:20px}}
 .end{background:#14161c;color:#f3efe7;padding:clamp(56px,7vw,96px) 0 36px}
+.end .pad{padding-inline:var(--pad)}
 .end .cta{font-size:clamp(28px,3vw,40px);letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid #ff4a3a}
 .end nav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(48px,6vw,80px);font-size:15px}
 .end nav a{text-decoration:none}.end nav a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -179,3 +180,35 @@ body.paper{--g:#f3efe7;--i:#14161c;--a:#ff4a3a}
 .stage h2.hd{font-size:calc(clamp(30px,3.9vw,56px)*var(--fs))}
 /* Ida's film ends on the wordmark, low in the picture: no fade at its foot */
 .w-ida .stage canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 16%);mask-composite:intersect}
+/* screenshots: a picture element swaps in the phone capture on phones */
+.scr picture{display:block}
+.w-pasharo .scr{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 24px 60px -28px rgba(0,0,0,.6)}
+/* logo and visual identity: the logo alone, the colors, the typeface */
+.idn{display:grid;grid-template-columns:3fr 2fr;gap:clamp(12px,1.7vw,24px)}
+.idn .lg{display:grid;place-items:center;aspect-ratio:3/2;border-radius:6px;background:#fff;color:var(--i);font-family:var(--f);font-size:clamp(30px,5.6vw,80px);line-height:1;box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
+.idn .lg b{font-weight:700;letter-spacing:var(--ls)}
+.idn .lg i,.idn .lg em{color:var(--a)}.idn .lg i{font-style:normal}
+.idn .side{display:grid;grid-template-rows:1fr 1fr;gap:clamp(12px,1.7vw,24px)}
+.idn .sw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
+.idn .sw i{display:block}
+.idn .ty{display:flex;align-items:center;justify-content:space-evenly;border-radius:6px;background:var(--i);color:#fff;font-family:var(--f);font-size:clamp(44px,6.6vw,96px);line-height:1}
+.idn .ty b{font-weight:700}.idn .ty span{font-weight:400}.idn .ty em{color:var(--a);filter:brightness(1.25)}
+@media (max-width:700px){.idn{grid-template-columns:1fr}.idn .side{grid-template-rows:84px 110px}}
+/* the printed issue: the real cover and pages, set in space as a copy and an open spread */
+.print{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:2%;padding:clamp(48px,8vw,120px) 0 clamp(28px,5vw,72px);perspective:2600px}
+.bk3{--w:min(27vw,330px);--t:calc(var(--w)*.055);position:relative;width:var(--w);aspect-ratio:1000/1415;margin:auto;transform-style:preserve-3d;transform:rotateX(54deg) rotateZ(-27deg)}
+.bk3::before{content:"";position:absolute;inset:2%;background:rgba(0,0,0,.5);box-shadow:-18px 26px 46px 14px rgba(0,0,0,.5)}
+.bk3 img{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(var(--t))}
+.bk3 i{position:absolute;background:repeating-linear-gradient(var(--d),#f6f1e7 0 1px,#cfc8ba 1px 2px)}
+.bk3 .e1{--d:0deg;left:0;bottom:0;width:100%;height:var(--t);transform-origin:bottom;transform:rotateX(-90deg)}
+.bk3 .e2{--d:90deg;right:0;top:0;height:100%;width:var(--t);transform-origin:right;transform:rotateY(90deg);filter:brightness(.86)}
+.sp3{display:flex;width:min(50vw,620px);margin:auto;transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(16deg)}
+.sp3 span{flex:1;position:relative;background:#fff;box-shadow:0 30px 50px -10px rgba(0,0,0,.55)}
+.sp3 span:first-child{transform-origin:right;transform:rotateY(9deg)}
+.sp3 span:last-child{transform-origin:left;transform:rotateY(-9deg)}
+.sp3 span::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--s,270deg),rgba(0,0,0,.22),transparent 16%)}
+.sp3 span:last-child::after{--s:90deg}
+.sp3 img{display:block;width:100%;height:auto}
+@media (max-width:700px){.print{grid-template-columns:1fr;gap:0;padding-top:36px}.bk3{--w:54vw}.sp3{width:82vw;margin-top:-6vw}}
+/* phones: header links are tall enough to tap */
+@media (max-width:820px){.world .top{padding-block:9px}.world .top a{padding-block:13px}.world .lang{gap:0!important}.world .lang a{padding-inline:5px}}

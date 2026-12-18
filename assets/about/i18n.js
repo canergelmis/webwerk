@@ -4,7 +4,8 @@
 // 2026-12-06: drafted; 2026-12-15: how_h, s1..s4 moved here from /services/, how_film drafted. A native read by Can is still the final word. Names stay in plain letters (Can's call).
 window.WW_I18N = {
  "fr": {
-  "pov": "Une entreprise devrait se ressembler.",
+  "alt_1": "Melis Pilavci Ergelmis et Can Ergelmis, dans un miroir rond",
+  "pov": "Une entreprise doit ressembler à ce qu’elle est.",
   "meta_title": "À propos : Can et Melis · Webwerk",
   "meta_desc": "Webwerk est un studio de design à Luxembourg, dirigé par Melis Pilavci Ergelmis et Can Ergelmis.",
   "og_desc": "Un studio de design à Luxembourg, tenu par nous deux.",
@@ -28,7 +29,8 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg",
  },
  "de": {
-  "pov": "Ein Unternehmen sollte aussehen wie es selbst.",
+  "alt_1": "Melis Pilavci Ergelmis und Can Ergelmis in einem runden Spiegel",
+  "pov": "Ein Unternehmen sollte so aussehen, wie es ist.",
   "meta_title": "Über uns: Can und Melis · Webwerk",
   "meta_desc": "Webwerk ist ein Designstudio in Luxemburg, geführt von Melis Pilavci Ergelmis und Can Ergelmis.",
   "og_desc": "Ein Designstudio in Luxemburg, geführt von uns beiden.",
@@ -40,12 +42,12 @@ window.WW_I18N = {
   "melis_2": "Sie war mehrere Jahre bei Demirden Design, einem 1994 gegründeten Istanbuler Studio mit 19 internationalen Auszeichnungen, darunter Red Dot und iF Gold. Im Lauf der Jahre arbeitete das Studio für Microsoft, Nokia, Turkcell, Paşabahçe und viele andere internationale Marken.",
   "melis_3": "Danach leitete sie das Design bei Famelog, einem Istanbuler Startup, das Prominente, Fans und Marken in einer App zusammenbrachte, bevor sie Webwerk mitgründete.",
   "melis_4": "Sie hat Industriedesign am Politecnico di Milano studiert.",
-  "can_1": "Can baut seit zwanzig Jahren Konsumentenunternehmen auf und aus: bei Amazon, als Unternehmer und als Investor.",
+  "can_1": "Can baut seit zwanzig Jahren Unternehmen für Endkunden auf und lässt sie wachsen: bei Amazon, als Unternehmer und als Investor.",
   "can_2": "Bei Amazon in Luxemburg leitete er Marketing und die Prime-Expansion in 16 europäischen Ländern.",
   "can_3": "Als Unternehmer hat er die führende Plattform für Online-Arzttermine in der Türkei mitgegründet und den Verkauf an Docplanner geführt. Danach baute er das Zahlungsgeschäft eines der größten türkischen E-Commerce-Unternehmen auf. Später leitete er digitale Transformation, Technologie, Marketing und Vertrieb bei einem von Goldman Sachs finanzierten Reiseveranstalter.",
   "can_4": "Seit 2024 investiert er in Softwareunternehmen in Europa und im Nahen Osten.",
   "can_5": "Er hat Informatik studiert und einen MBA der London Business School.",
-  "cta": "Bauen wir Ihre Seite.",
+  "cta": "Sprechen wir über Ihr Projekt.",
   "all_work": "Unsere Arbeiten",
   "nav_work": "Arbeiten",
   "legal": "Impressum",
