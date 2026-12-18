@@ -19,7 +19,7 @@ const COMMON = {
   foot_place: ['Webwerk, Luxembourg', 'Webwerk, Luxembourg', 'Webwerk, Luxemburg'],
   cta: ["Let's build yours.", 'Construisons le vôtre.', 'Sprechen wir über Ihr Projekt.'],
 };
-const BY = ['By Webwerk, a web design studio in Luxembourg.', 'Par Webwerk, studio de web design à Luxembourg.', 'Von Webwerk, einem Webdesign-Studio in Luxemburg.'];
+const BY = ['By Webwerk, a web design agency in Luxembourg.', 'Par Webwerk, agence de web design à Luxembourg.', 'Von Webwerk, einer Webdesign-Agentur in Luxemburg.'];
 const NEXT = ['Next project', 'Projet suivant', 'Nächstes Projekt'];
 const LIVE = ['Visit the site', 'Voir le site', 'Zur Website'];
 const OPEN = ['Open the concept', 'Ouvrir le concept', 'Konzept öffnen'];
@@ -199,7 +199,7 @@ between('assets/i18n.js', '/* wall de */', '/* end de */', lines(2));
 // Every line restates what the site already says; nothing here may go beyond it.
 save('llms.txt', `# Webwerk
 
-> Webwerk is a web design studio in Luxembourg. We design and build websites in English, French and German, and make logos, brand identities, print and packaging. The web looks the same. Yours won't.
+> Webwerk is a web design and branding agency in Luxembourg (we call ourselves a design studio). We design and build websites in English, French and German, and make logos, brand identities, print and packaging. The web looks the same. Yours won't.
 
 Webwerk is run by its two partners, Melis Pilavci Ergelmis and Can Ergelmis, and is published by Lux Lucis Consulting S.à r.l. S, Luxembourg. Contact: hello@webwerk.lu. The site is in English, French (/fr/) and German (/de/).
 

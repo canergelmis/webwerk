@@ -2,7 +2,7 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Pasharo · Webwerk",
-  "meta_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres. Par Webwerk, studio de web design à Luxembourg.",
+  "meta_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres.",
   "about": "Un cabinet de conseil en finance d’entreprise à Londres.",
   "did": "Nous avons conçu et réalisé le site web.",
@@ -18,7 +18,7 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Pasharo · Webwerk",
-  "meta_desc": "Website für eine Corporate-Finance-Beratung in London. Von Webwerk, einem Webdesign-Studio in Luxemburg.",
+  "meta_desc": "Website für eine Corporate-Finance-Beratung in London. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Website für eine Corporate-Finance-Beratung in London.",
   "about": "Eine Corporate-Finance-Beratung in London.",
   "did": "Wir haben die Website gestaltet und gebaut.",
