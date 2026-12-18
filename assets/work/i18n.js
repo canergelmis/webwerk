@@ -1,8 +1,8 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Réalisations · Webwerk",
-  "meta_desc": "Sites web, logos, imprimés et emballages conçus et réalisés par Webwerk, studio de design à Luxembourg.",
+  "meta_title": "Réalisations : sites web, logos, imprimés et emballages · Webwerk",
+  "meta_desc": "Sites web, logos, imprimés et emballages conçus et réalisés par Webwerk, studio de web design à Luxembourg.",
   "og_desc": "Un studio, un monde différent pour chaque client.",
   "nav_work": "Projets",
   "nav_about": "À propos",
@@ -19,8 +19,8 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Arbeiten · Webwerk",
-  "meta_desc": "Websites, Logos, Drucksachen und Verpackungen, gestaltet und gebaut von Webwerk, einem Designstudio in Luxemburg.",
+  "meta_title": "Arbeiten: Websites, Logos, Drucksachen und Verpackungen · Webwerk",
+  "meta_desc": "Websites, Logos, Drucksachen und Verpackungen, gestaltet und gebaut von Webwerk, einem Webdesign-Studio in Luxemburg.",
   "og_desc": "Ein Studio, für jeden Kunden eine eigene Welt.",
   "nav_work": "Arbeiten",
   "nav_about": "Über uns",

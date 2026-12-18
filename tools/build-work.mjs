@@ -19,6 +19,7 @@ const COMMON = {
   foot_place: ['Webwerk, Luxembourg', 'Webwerk, Luxembourg', 'Webwerk, Luxemburg'],
   cta: ["Let's build yours.", 'Construisons le vôtre.', 'Sprechen wir über Ihr Projekt.'],
 };
+const BY = ['By Webwerk, a web design studio in Luxembourg.', 'Par Webwerk, studio de web design à Luxembourg.', 'Von Webwerk, einem Webdesign-Studio in Luxemburg.'];
 const NEXT = ['Next project', 'Projet suivant', 'Nächstes Projekt'];
 const LIVE = ['Visit the site', 'Voir le site', 'Zur Website'];
 const OPEN = ['Open the concept', 'Ouvrir le concept', 'Konzept öffnen'];
@@ -65,7 +66,18 @@ ${P.some(p => p.group === 'concept') ? `<div class="whead"><h2 class="wh"${t('wc
     </ul>` : ''}`;
 
 // ---------- page shell ----------
-const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctype html>
+// structured data (schema.org JSON-LD): the page, what it shows, and where it sits. build-locales.mjs localizes it for /fr/ and /de/.
+const SITE = 'https://webwerk.lu', STUDIO = { '@id': SITE + '/#studio' };
+const ldPage = ({ path, title, desc, type = 'WebPage', main, crumb, extra = [] }) => {
+  const url = SITE + path, crumbs = [['Webwerk', SITE + '/'], ...(crumb || [])];
+  return [{ '@type': type, '@id': url, url, name: title, description: desc, inLanguage: 'en',
+    isPartOf: { '@id': SITE + '/#website' }, publisher: STUDIO, breadcrumb: { '@id': url + '#breadcrumb' }, ...(main ? { mainEntity: main } : {}) },
+  { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+    itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, ...extra];
+};
+const ldTag = graph => `\n<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}\n</script>`;
+
+const head = ({ path, title, desc, og, image, color, robots = '', ld = '' }) => `<!doctype html>
 <!-- Written by tools/build-work.mjs from tools/work-data.mjs. Edit those, not this file. -->
 <html lang="en">
 <head>
@@ -94,7 +106,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="twitter:image" content="https://webwerk.lu${image}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="${color}">
+<meta name="theme-color" content="${color}">${ld}
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
 <link rel="stylesheet" href="/assets/worlds.css?v=8">
@@ -137,14 +149,18 @@ P.forEach((p, i) => {
   dict = {}; altN = 0;
   const path = `/work/${p.slug}/`, i18n = `assets/work/${p.dir}/i18n.js`, n = P[(i + 1) % P.length], concept = p.group === 'concept';
   const title = `${p.name} · Webwerk`, vt = `view-transition-name:w-${p.w}`;
-  dict.meta_title = [title, title, title]; dict.meta_desc = p.cap; dict.og_desc = p.cap;
+  dict.meta_title = [title, title, title]; dict.meta_desc = p.cap.map((c, k) => `${c} ${BY[k]}`); dict.og_desc = p.cap;
   // the opening: the name, what the brand is, what we did. Nothing else is said on the page.
   const h1 = `<div class="col"><h1 class="hd">${esc(p.name)}</h1><div class="intro"><p${t('about', p.about || p.scope)}</p><p${t('did', p.did || p.made)}</p></div></div>`;
   const hero = p.stage ? h.stage(...p.stage, h1, ';' + vt) : `
   <section class="open">${h1}${p.media ? `
   <div class="col still-hero"><div class="scr" style="${vt}">${p.media(h).replace(' loading="lazy"', '')}</div></div>` : ''}</section>`;
-  save(`work/${p.slug}/index.html`, head({ path, title, desc: p.cap[0], og: p.cap[0], image: `/assets/work/${p.dir}/og.jpg`, color: p.color,
-    robots: concept ? '\n<meta name="robots" content="noindex">' : '' }) + `
+  save(`work/${p.slug}/index.html`, head({ path, title, desc: dict.meta_desc[0], og: p.cap[0], image: `/assets/work/${p.dir}/og.jpg`, color: p.color,
+    robots: concept ? '\n<meta name="robots" content="noindex">' : '',
+    ld: concept ? '' : ldTag(ldPage({ path, title, desc: dict.meta_desc[0], main: { '@id': SITE + path + '#work' },
+      crumb: [['Work', SITE + '/work/'], [p.name, SITE + path]],
+      extra: [{ '@type': 'CreativeWork', '@id': SITE + path + '#work', name: p.name, description: p.cap[0],
+        creator: STUDIO, image: SITE + `/assets/work/${p.dir}/og.jpg`, ...(/^https:/.test(p.url) ? { url: p.url } : {}) }] })) }) + `
 <body class="world w-${p.w}">` + top(path) + `
 <main>${hero}${p.body(h)}
   <div class="col made">${(p.links || [[p.url, concept ? OPEN : LIVE]]).map(([u, label], k) => `<a class="go" href="${u}"${concept ? '' : ' target="_blank" rel="noopener"'}${t('go' + (k || ''), label)}</a>`).join('')}</div>
@@ -155,11 +171,13 @@ P.forEach((p, i) => {
 
 // ---------- the work page ----------
 dict = {
-  meta_title: ['Work · Webwerk', 'Réalisations · Webwerk', 'Arbeiten · Webwerk'],
-  meta_desc: ['Websites, logos, print and packaging designed and built by Webwerk, a design studio in Luxembourg.', 'Sites web, logos, imprimés et emballages conçus et réalisés par Webwerk, studio de design à Luxembourg.', 'Websites, Logos, Drucksachen und Verpackungen, gestaltet und gebaut von Webwerk, einem Designstudio in Luxemburg.'],
+  meta_title: ['Work: websites, logos, print and packaging · Webwerk', 'Réalisations : sites web, logos, imprimés et emballages · Webwerk', 'Arbeiten: Websites, Logos, Drucksachen und Verpackungen · Webwerk'],
+  meta_desc: ['Websites, logos, print and packaging designed and built by Webwerk, a web design studio in Luxembourg.', 'Sites web, logos, imprimés et emballages conçus et réalisés par Webwerk, studio de web design à Luxembourg.', 'Websites, Logos, Drucksachen und Verpackungen, gestaltet und gebaut von Webwerk, einem Webdesign-Studio in Luxemburg.'],
   og_desc: ['One studio, a different world for every client.', 'Un studio, un monde différent pour chaque client.', 'Ein Studio, für jeden Kunden eine eigene Welt.'],
 };
-save('work/index.html', head({ path: '/work/', title: dict.meta_title[0], desc: dict.meta_desc[0], og: dict.og_desc[0], image: '/og.png', color: '#f3efe7' }) + `
+save('work/index.html', head({ path: '/work/', title: dict.meta_title[0], desc: dict.meta_desc[0], og: dict.og_desc[0], image: '/og.png', color: '#f3efe7',
+  ld: ldTag(ldPage({ path: '/work/', title: dict.meta_title[0], desc: dict.meta_desc[0], type: 'CollectionPage', crumb: [['Work', SITE + '/work/']],
+    main: { '@type': 'ItemList', itemListElement: P.filter(p => p.group === 'work').map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}/work/${p.slug}/` })) } })) }) + `
 <body class="world paper">` + top('/work/', true) + `
 <main class="walls pagewalls">${wall('h1')}
 </main>` + end('assets/work/i18n.js'));
@@ -176,3 +194,34 @@ between('index.html', '<!-- wall -->', '<!-- /wall -->', wall('h2', true) + '\n 
 const lines = i => Object.entries(dict).map(([k, v]) => `\n    ${k}: ${JSON.stringify(v[i])},`).join('') + '\n    ';
 between('assets/i18n.js', '/* wall fr */', '/* end fr */', lines(1));
 between('assets/i18n.js', '/* wall de */', '/* end de */', lines(2));
+
+// ---------- llms.txt: the studio in plain text, for AI assistants and answer engines (llmstxt.org) ----------
+// Every line restates what the site already says; nothing here may go beyond it.
+save('llms.txt', `# Webwerk
+
+> Webwerk is a web design studio in Luxembourg. We design and build websites in English, French and German, and make logos, brand identities, print and packaging. The web looks the same. Yours won't.
+
+Webwerk is run by its two partners, Melis Pilavci Ergelmis and Can Ergelmis, and is published by Lux Lucis Consulting S.à r.l. S, Luxembourg. Contact: hello@webwerk.lu. The site is in English, French (/fr/) and German (/de/).
+
+## What we make
+
+- Web design: we design and build websites, in as many languages as your customers speak.
+- Logo and brand identity: a logo and a visual identity your customers recognize at a glance.
+- Print design: brochures, flyers, menus and business cards, ready for the printer.
+- Packaging design: boxes, labels and gift packaging for your products.
+
+## Work
+
+${P.filter(p => p.group === 'work').map(p => `- [${p.name}](${SITE}/work/${p.slug}/): ${p.cap[0]}${/^https:/.test(p.url) ? ` Live at ${p.url}` : ''}`).join('\n')}
+
+## About
+
+- [About us](${SITE}/about/): who we are. Melis is an industrial designer (Politecnico di Milano; Demirden Design, Istanbul; led design at Famelog). Can spent twenty years building consumer businesses, including leading marketing and Prime expansion across 16 European countries at Amazon in Luxembourg.
+- [Contact](${SITE}/contact/): tell us about your business. hello@webwerk.lu
+
+## Optional
+
+- [Français](${SITE}/fr/)
+- [Deutsch](${SITE}/de/)
+- [Legal notice and privacy](${SITE}/legal/)
+`);

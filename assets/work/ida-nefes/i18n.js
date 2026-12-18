@@ -2,7 +2,7 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Ida Nefes · Webwerk",
-  "meta_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.",
+  "meta_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels. Par Webwerk, studio de web design à Luxembourg.",
   "og_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.",
   "about": "Une marque d’aliments naturels du mont Ida, en Turquie.",
   "did": "Nous avons conçu le logo et l’identité visuelle, le site web, le coffret, les étiquettes et une brochure.",
@@ -25,7 +25,7 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Ida Nefes · Webwerk",
-  "meta_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.",
+  "meta_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke. Von Webwerk, einem Webdesign-Studio in Luxemburg.",
   "og_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.",
   "about": "Eine Naturkostmarke vom Ida-Gebirge in der Türkei.",
   "did": "Wir haben das Logo und das Erscheinungsbild, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.",

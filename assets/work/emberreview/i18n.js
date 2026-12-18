@@ -2,7 +2,7 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Ember · Webwerk",
-  "meta_desc": "Sites web et version imprimée pour une revue de recherche et son programme de mentorat.",
+  "meta_desc": "Sites web et version imprimée pour une revue de recherche et son programme de mentorat. Par Webwerk, studio de web design à Luxembourg.",
   "og_desc": "Sites web et version imprimée pour une revue de recherche et son programme de mentorat.",
   "about": "The Ember Review est une revue de recherche en libre accès. Ember Scholars est le programme de mentorat qui la publie.",
   "did": "Nous avons conçu et réalisé les deux sites web, et conçu la version imprimée de la revue.",
@@ -21,7 +21,7 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Ember · Webwerk",
-  "meta_desc": "Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm.",
+  "meta_desc": "Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm. Von Webwerk, einem Webdesign-Studio in Luxemburg.",
   "og_desc": "Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm.",
   "about": "The Ember Review ist eine Open-Access-Fachzeitschrift. Ember Scholars ist das Mentoring-Programm, das sie herausgibt.",
   "did": "Wir haben beide Websites gestaltet und gebaut und die Druckausgabe der Publikation gestaltet.",
