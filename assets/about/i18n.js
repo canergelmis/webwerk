@@ -5,7 +5,6 @@
 window.WW_I18N = {
  "fr": {
   "pov": "Une entreprise devrait se ressembler.",
-  "pov_1": "Nous cherchons donc la chose qui est vraie d’elle et de personne d’autre : une montagne, un oiseau en vol, un décompte de jours. Puis nous construisons tout à partir de là.",
   "pov_2": "Nous sommes Can et Melis. Nous dirigeons Webwerk ensemble, à Luxembourg.",
   "meta_title": "À propos : Can et Melis · Webwerk",
   "meta_desc": "Webwerk est un studio de design à Luxembourg, dirigé par Melis Pilavci Ergelmis et Can Ergelmis.",
@@ -31,7 +30,6 @@ window.WW_I18N = {
  },
  "de": {
   "pov": "Ein Unternehmen sollte aussehen wie es selbst.",
-  "pov_1": "Deshalb suchen wir das Eine, das nur auf dieses Unternehmen zutrifft: einen Berg, einen Vogel im Flug, eine Zahl von Tagen. Von dort aus bauen wir alles auf.",
   "pov_2": "Wir sind Can und Melis. Wir führen Webwerk gemeinsam, in Luxemburg.",
   "meta_title": "Über uns: Can und Melis · Webwerk",
   "meta_desc": "Webwerk ist ein Designstudio in Luxemburg, geführt von Melis Pilavci Ergelmis und Can Ergelmis.",
