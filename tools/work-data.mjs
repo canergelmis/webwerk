@@ -8,10 +8,10 @@ export const W = '/assets/worlds', A = '/assets/work';
 // Their pages and images were removed from the site; restore them from commit 85d0c83 before showing them again.
 const ALL = [
   { w: 'ida', dir: 'ida-nefes', slug: 'ida-nefes', name: 'Ida Nefes', group: 'work', color: '#dbe3d2', url: 'https://www.idanefes.com/',
-    cap: ['Logo, website, print and packaging for a natural-foods brand.', 'Logo, site web, imprimés et emballages pour une marque d’aliments naturels.', 'Logo, Website, Druck und Verpackung für eine Naturkostmarke.'],
+    cap: ['Logo, visual identity, website, print and packaging for a natural-foods brand.', 'Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.', 'Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.'],
     about: ['A natural-foods brand from Mount Ida, in Türkiye.', 'Une marque d’aliments naturels du mont Ida, en Turquie.', 'Eine Naturkostmarke vom Ida-Gebirge in der Türkei.'],
-    did: ['We designed the logo, the website, the gift box, the labels and a brochure.', 'Nous avons conçu le logo, le site web, le coffret, les étiquettes et une brochure.', 'Wir haben das Logo, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.'],
-    scope: ['Logo, website, print and packaging', 'Logo, site web, imprimés et emballages', 'Logo, Website, Druck und Verpackung'],
+    did: ['We designed the logo and visual identity, the website, the gift box, the labels and a brochure.', 'Nous avons conçu le logo et l’identité visuelle, le site web, le coffret, les étiquettes et une brochure.', 'Wir haben das Logo und das Erscheinungsbild, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.'],
+    scope: ['Logo, visual identity, website, print and packaging', 'Logo, identité visuelle, site web, imprimés et emballages', 'Logo, Erscheinungsbild, Website, Druck und Verpackung'],
     made: ['The logo, the website, the gift-box lid, the jar labels and an A5 brochure.', 'Le logo, le site web, le couvercle du coffret, les étiquettes des pots et une brochure A5.', 'Das Logo, die Website, der Deckel der Geschenkbox, die Glasetiketten und eine A5-Broschüre.'],
     frame: h => h.video(`${W}/ida/poster`, 640, 800),
     stage: ['ida/f', 64, 'st-wide', 1360, 798],
@@ -23,15 +23,14 @@ const ALL = [
 
   { w: 'pasharo', dir: 'pasharo', slug: 'pasharo', name: 'Pasharo', group: 'work', color: '#15263c', url: 'https://www.pasharo.com/',
     cap: ['Website for a corporate-finance advisory in London.', 'Le site d’un conseil en finance d’entreprise à Londres.', 'Website für eine Corporate-Finance-Beratung in London.'],
-    about: ['A corporate-finance advisory in London, established in 2018.', 'Un conseil en finance d’entreprise à Londres, fondé en 2018.', 'Eine Corporate-Finance-Beratung in London, gegründet 2018.'],
+    about: ['A corporate-finance advisory in London.', 'Un conseil en finance d’entreprise à Londres.', 'Eine Corporate-Finance-Beratung in London.'],
     did: ['We designed and built the website.', 'Nous avons conçu et réalisé le site web.', 'Wir haben die Website gestaltet und gebaut.'],
     scope: ['Website', 'Site web', 'Website'],
     made: ['The website, from the opening film to the contact form.', 'Le site web, du film d’ouverture au formulaire de contact.', 'Die Website, vom Eröffnungsfilm bis zum Kontaktformular.'],
     frame: h => h.video(`${W}/pasharo/poster`, 640, 800),
     media: h => h.video(`${W}/pasharo/wide`, 1920, 1080),
     body: h => `
-  <div class="col set scr">${h.img(`${W}/pasharo/firm.webp`, 'Pasharo: who the firm is, in cream type on navy')}</div>
-  <div class="col set scr">${h.img(`${W}/pasharo/who.webp`, 'Pasharo: who the firm works with, and its exit-readiness offer')}</div>` },
+  <div class="col set scr">${h.img(`${W}/pasharo/site.webp`, 'The Pasharo website, from the opening film to the contact form')}</div>` },
 
   { w: 'ember', dir: 'emberreview', slug: 'the-ember-review', name: 'Ember', group: 'work', color: '#26215c', url: 'https://emberreview.org/',
     cap: ['Websites and cover art for a research journal and its mentorship program.', 'Sites web et couvertures pour une revue de recherche et son programme de mentorat.', 'Websites und Titelbilder für ein Forschungsjournal und sein Mentoring-Programm.'],
@@ -86,29 +85,27 @@ const ALL = [
     frame: () => '<span class="days" aria-hidden="true"></span>',
     body: h => `
   <div class="col set day35" aria-hidden="true"></div>
-  <div class="col set scr">${h.img(`${W}/lounbreck/register.webp`, 'The Lounbrëck compliance register')}</div>
-  <div class="col set scr">${h.img(`${W}/lounbreck/home.webp`, 'The Lounbrëck home page')}</div>` },
+  <div class="col set scr">${h.img(`${W}/lounbreck/landing.webp`, 'The Lounbrëck home page')}</div>
+  <div class="col set scr">${h.img(`${W}/lounbreck/product.webp`, 'The Lounbrëck compliance register')}</div>` },
 
   { w: 'bwr', dir: 'bwr', slug: 'books-worth-reading', name: 'Books Worth Reading', group: 'work', color: '#f8f4ec', url: 'https://www.books-worth-reading.com/',
-    cap: ['A catalog of books by TED speakers, each paired with the talk.', 'Un catalogue de livres d’intervenants TED, chacun associé à sa conférence.', 'Ein Katalog mit Büchern von TED-Sprechern, jedes mit dem passenden Talk.'],
-    about: ['A catalog of books by TED speakers, each paired with the speaker’s talk.', 'Un catalogue de livres d’intervenants TED, chacun associé à la conférence de son auteur.', 'Ein Katalog mit Büchern von TED-Sprechern, jedes mit dem Talk seines Autors.'],
-    did: ['We designed and built the website and the catalog.', 'Nous avons conçu et réalisé le site web et le catalogue.', 'Wir haben die Website und den Katalog gestaltet und gebaut.'],
+    cap: ['Logo, visual identity and website for books by TED speakers.', 'Logo, identité visuelle et site web pour des livres d’intervenants TED.', 'Logo, Erscheinungsbild und Website für Bücher von TED-Sprechern.'],
+    about: ['Books by TED speakers, each paired with the speaker’s talk.', 'Des livres d’intervenants TED, chacun associé à la conférence de son auteur.', 'Bücher von TED-Sprechern, jedes mit dem Talk seines Autors.'],
+    did: ['We designed the logo and visual identity, and built the website.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.'],
     scope: ['Website for a book catalog', 'Site web d’un catalogue de livres', 'Website für einen Buchkatalog'],
     made: ['The website, the catalog with its speaker, category and collection pages, and the reading lists.', 'Le site web, le catalogue avec ses pages intervenants, catégories et collections, et les listes de lecture.', 'Die Website, der Katalog mit Seiten für Sprecher, Kategorien und Sammlungen und die Leselisten.'],
     frame: () => '<span class="bk" aria-hidden="true"><u class="pg"></u><u class="cv"></u></span>',
     media: h => h.img(`${W}/bwr/home.webp`, 'The Books Worth Reading home page'),
-    body: h => `
-  <div class="col set scr">${h.img(`${W}/bwr/book.webp`, 'A book page, with its paired TED talk')}</div>` },
+    body: () => '' },
 
   { w: 'luxlucis', dir: 'luxlucis', slug: 'lux-lucis-consulting', name: 'Lux Lucis Consulting', group: 'work', color: '#0a1628', url: 'https://www.luxlucisconsulting.com/',
-    cap: ['Website for an advisory firm in Luxembourg.', 'Le site d’un cabinet de conseil à Luxembourg.', 'Website für eine Beratungsfirma in Luxemburg.'],
+    cap: ['Logo, visual identity and website for an advisory firm in Luxembourg.', 'Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.', 'Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.'],
     about: ['An advisory firm in Luxembourg for European venture funds and family offices.', 'Un cabinet de conseil à Luxembourg, pour des fonds de capital-risque et des family offices européens.', 'Eine Beratungsfirma in Luxemburg für europäische Venture-Fonds und Family Offices.'],
-    did: ['We designed and built the website.', 'Nous avons conçu et réalisé le site web.', 'Wir haben die Website gestaltet und gebaut.'],
+    did: ['We designed the logo and visual identity, and built the website.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.'],
     scope: ['Website for an advisory firm', 'Site web d’un cabinet de conseil', 'Website für eine Beratungsfirma'],
     made: ['The website and the pages of the research series.', 'Le site web et les pages de la série de recherches.', 'Die Website und die Seiten der Research-Reihe.'],
     frame: () => `<img class="fill" src="${W}/luxlucis/dusk.webp" alt="" width="1040" height="1300" decoding="async"><i class="gl"></i>`,
     media: h => h.img(`${A}/luxlucis/d0.webp`, 'The Lux Lucis Consulting home page'),
-    body: h => `
-  <div class="col set mini"><span class="frame w-luxlucis"><img class="fill" src="${W}/luxlucis/dusk.webp" alt="Lux Lucis Consulting: the gold skyline over Luxembourg at dusk" width="1040" height="1300" loading="lazy" decoding="async"><i class="gl"></i></span></div>` },
+    body: () => '' },
 ];
 export const P = ALL.filter(p => p.group !== 'concept');
