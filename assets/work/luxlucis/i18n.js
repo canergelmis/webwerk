@@ -2,10 +2,10 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Lux Lucis Consulting · Webwerk",
-  "meta_desc": "Le site d’un cabinet de conseil à Luxembourg.",
-  "og_desc": "Le site d’un cabinet de conseil à Luxembourg.",
+  "meta_desc": "Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.",
+  "og_desc": "Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.",
   "about": "Un cabinet de conseil à Luxembourg, pour des fonds de capital-risque et des family offices européens.",
-  "did": "Nous avons conçu et réalisé le site web.",
+  "did": "Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.",
   "nav_work": "Projets",
   "nav_about": "À propos",
   "nav_contact": "Contact",
@@ -17,10 +17,10 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Lux Lucis Consulting · Webwerk",
-  "meta_desc": "Website für eine Beratungsfirma in Luxemburg.",
-  "og_desc": "Website für eine Beratungsfirma in Luxemburg.",
+  "meta_desc": "Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.",
+  "og_desc": "Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.",
   "about": "Eine Beratungsfirma in Luxemburg für europäische Venture-Fonds und Family Offices.",
-  "did": "Wir haben die Website gestaltet und gebaut.",
+  "did": "Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.",
   "nav_work": "Arbeiten",
   "nav_about": "Über uns",
   "nav_contact": "Kontakt",

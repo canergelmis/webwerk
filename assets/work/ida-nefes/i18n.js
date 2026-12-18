@@ -2,10 +2,10 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Ida Nefes · Webwerk",
-  "meta_desc": "Logo, site web, imprimés et emballages pour une marque d’aliments naturels.",
-  "og_desc": "Logo, site web, imprimés et emballages pour une marque d’aliments naturels.",
+  "meta_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.",
+  "og_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.",
   "about": "Une marque d’aliments naturels du mont Ida, en Turquie.",
-  "did": "Nous avons conçu le logo, le site web, le coffret, les étiquettes et une brochure.",
+  "did": "Nous avons conçu le logo et l’identité visuelle, le site web, le coffret, les étiquettes et une brochure.",
   "nav_work": "Projets",
   "nav_about": "À propos",
   "nav_contact": "Contact",
@@ -17,10 +17,10 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Ida Nefes · Webwerk",
-  "meta_desc": "Logo, Website, Druck und Verpackung für eine Naturkostmarke.",
-  "og_desc": "Logo, Website, Druck und Verpackung für eine Naturkostmarke.",
+  "meta_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.",
+  "og_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.",
   "about": "Eine Naturkostmarke vom Ida-Gebirge in der Türkei.",
-  "did": "Wir haben das Logo, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.",
+  "did": "Wir haben das Logo und das Erscheinungsbild, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.",
   "nav_work": "Arbeiten",
   "nav_about": "Über uns",
   "nav_contact": "Kontakt",
