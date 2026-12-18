@@ -92,7 +92,7 @@ const head = ({ path, title, desc, og, image, color, robots = '' }) => `<!doctyp
 <meta name="theme-color" content="${color}">
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css?v=5">
+<link rel="stylesheet" href="/assets/worlds.css?v=6">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
@@ -133,7 +133,8 @@ P.forEach((p, i) => {
   const path = `/work/${p.slug}/`, i18n = `assets/work/${p.dir}/i18n.js`, n = P[(i + 1) % P.length], concept = p.group === 'concept';
   const title = `${p.name} · Webwerk`, vt = `view-transition-name:w-${p.w}`;
   dict.meta_title = [title, title, title]; dict.meta_desc = p.cap; dict.og_desc = p.cap;
-  const h1 = `<div class="col"><h1 class="hd">${esc(p.name)}</h1><p class="scope"${t('scope', p.scope)}</p></div>`;
+  // the opening: the name, what the brand is, what we did. Nothing else is said on the page.
+  const h1 = `<div class="col"><h1 class="hd">${esc(p.name)}</h1><div class="intro"><p${t('about', p.about || p.scope)}</p><p${t('did', p.did || p.made)}</p></div></div>`;
   const hero = p.stage ? h.stage(...p.stage, h1, ';' + vt) : `
   <section class="open">${h1}${p.media ? `
   <div class="col still-hero"><div class="scr" style="${vt}">${p.media(h).replace(' loading="lazy"', '')}</div></div>` : ''}</section>`;
@@ -141,7 +142,7 @@ P.forEach((p, i) => {
     robots: concept ? '\n<meta name="robots" content="noindex">' : '' }) + `
 <body class="world w-${p.w}">` + top(path) + `
 <main>${hero}${p.body(h)}
-  <div class="col made"><p${t('made', p.made)}</p><a class="go" href="${p.url}"${concept ? '' : ' target="_blank" rel="noopener"'}${t('go', concept ? OPEN : LIVE)}</a></div>
+  <div class="col made"><a class="go" href="${p.url}"${concept ? '' : ' target="_blank" rel="noopener"'}${t('go', concept ? OPEN : LIVE)}</a></div>
 </main>
 <a class="next w-${n.w}" href="/work/${n.slug}/" data-path="/work/${n.slug}/"><span class="col in"><span><small${t('next', NEXT)}</small><span class="hd">${esc(n.name)}</span></span>${frame(n)}</span></a>` + end(i18n));
   saveDict(i18n);
