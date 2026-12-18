@@ -2,7 +2,7 @@
 window.WW_I18N = {
  "fr": {
   "meta_title": "Books Worth Reading · Webwerk",
-  "meta_desc": "Logo, identité visuelle et site web pour des livres de conférenciers TED. Par Webwerk, studio de web design à Luxembourg.",
+  "meta_desc": "Logo, identité visuelle et site web pour des livres de conférenciers TED. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Logo, identité visuelle et site web pour des livres de conférenciers TED.",
   "about": "Des livres de conférenciers TED, chacun associé à la conférence de son auteur.",
   "did": "Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.",
@@ -18,7 +18,7 @@ window.WW_I18N = {
  },
  "de": {
   "meta_title": "Books Worth Reading · Webwerk",
-  "meta_desc": "Logo, Erscheinungsbild und Website für Bücher von TED-Rednern. Von Webwerk, einem Webdesign-Studio in Luxemburg.",
+  "meta_desc": "Logo, Erscheinungsbild und Website für Bücher von TED-Rednern. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Logo, Erscheinungsbild und Website für Bücher von TED-Rednern.",
   "about": "Bücher von TED-Rednern, jedes mit dem Talk seines Autors.",
   "did": "Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.",
