@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Ida Nefes · Webwerk",
+  "meta_title": "Ida Nefes : logo, site web et emballages · Webwerk",
   "meta_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.",
   "about": "Une marque d’aliments naturels du mont Ida, en Turquie.",
@@ -24,7 +24,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Ida Nefes · Webwerk",
+  "meta_title": "Ida Nefes: Logo, Website und Verpackung · Webwerk",
   "meta_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.",
   "about": "Eine Naturkostmarke vom Ida-Gebirge in der Türkei.",

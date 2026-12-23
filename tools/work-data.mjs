@@ -1,5 +1,6 @@
 // The projects: every text is [English, French, German]. tools/build-work.mjs turns this into pages.
 // about / did: the two lines that open a project page (what the brand is, what we did). After them the page is pictures only.
+// title: what we made, for the page's <title> (after the project's name).
 // frame: what lives in the 4:5 poster. hero / media: what opens the project page. body: the page itself.
 // h is the helper set from build-work.mjs: video, img, stage, say, t.
 export const W = '/assets/worlds', A = '/assets/work';
@@ -8,6 +9,7 @@ export const W = '/assets/worlds', A = '/assets/work';
 // Their pages and images were removed from the site; restore them from commit 85d0c83 before showing them again.
 const ALL = [
   { w: 'ida', dir: 'ida-nefes', slug: 'ida-nefes', name: 'Ida Nefes', group: 'work', color: '#dbe3d2', url: 'https://www.idanefes.com/',
+    title: ['logo, website and packaging', 'logo, site web et emballages', 'Logo, Website und Verpackung'],
     cap: ['Logo, visual identity, website, print and packaging for a natural-foods brand.', 'Logo, identité visuelle, site web, imprimés et emballages pour une marque d’aliments naturels.', 'Logo, Erscheinungsbild, Website, Druck und Verpackung für eine Naturkostmarke.'],
     about: ['A natural-foods brand from Mount Ida, in Türkiye.', 'Une marque d’aliments naturels du mont Ida, en Turquie.', 'Eine Naturkostmarke vom Ida-Gebirge in der Türkei.'],
     did: ['We designed the logo and visual identity, the website, the gift box, the labels and a brochure.', 'Nous avons conçu le logo et l’identité visuelle, le site web, le coffret, les étiquettes et une brochure.', 'Wir haben das Logo und das Erscheinungsbild, die Website, die Geschenkbox, die Etiketten und eine Broschüre gestaltet.'],
@@ -23,6 +25,7 @@ const ALL = [
   <div class="col set two">${h.img(`${A}/ida-nefes/bro-cover.webp`, 'The brochure cover')}${h.img(`${A}/ida-nefes/bro-back.webp`, 'The back of the brochure')}</div>` },
 
   { w: 'pasharo', dir: 'pasharo', slug: 'pasharo', name: 'Pasharo', group: 'work', color: '#15263c', url: 'https://www.pasharo.com/',
+    title: ['website design', 'création du site web', 'Webdesign'],
     cap: ['Website for a corporate-finance advisory in London.', 'Le site d’un cabinet de conseil en finance d’entreprise à Londres.', 'Website für eine Corporate-Finance-Beratung in London.'],
     about: ['A corporate-finance advisory in London.', 'Un cabinet de conseil en finance d’entreprise à Londres.', 'Eine Corporate-Finance-Beratung in London.'],
     did: ['We designed and built the website.', 'Nous avons conçu et réalisé le site web.', 'Wir haben die Website gestaltet und gebaut.'],
@@ -34,6 +37,7 @@ const ALL = [
   <div class="col set scr">${h.shot(`${W}/pasharo/site-3.webp`, `${W}/pasharo/site-m.webp`, 'The Pasharo website, from the firm’s statement to its exit-readiness program')}</div>` },
 
   { w: 'ember', dir: 'emberreview', slug: 'the-ember-review', name: 'Ember', group: 'work', color: '#26215c', url: 'https://emberreview.org/',
+    title: ['website and print design', 'sites web et version imprimée', 'Websites und Druckausgabe'],
     links: [['https://emberreview.org/', ['Visit The Ember Review', 'Voir The Ember Review', 'Zu The Ember Review']], ['https://emberscholars.com/', ['Visit Ember Scholars', 'Voir Ember Scholars', 'Zu Ember Scholars']]],
     cap: ['Websites and print design for a research journal and its mentorship program.', 'Sites web et version imprimée pour une revue de recherche et son programme de mentorat.', 'Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm.'],
     about: ['The Ember Review is an open-access research journal. Ember Scholars is the mentorship program that publishes it.', 'The Ember Review est une revue de recherche en libre accès. Ember Scholars est le programme de mentorat qui la publie.', 'The Ember Review ist eine Open-Access-Fachzeitschrift. Ember Scholars ist das Mentoring-Programm, das sie herausgibt.'],
@@ -79,6 +83,7 @@ const ALL = [
   <div class="col set two">${h.img(`${W}/ramen/tonkotsu.webp`, 'The menu mural for tonkotsu ramen')}${h.img(`${W}/ramen/cats.webp`, 'The ramen cats')}</div>` },
 
   { w: 'lounbreck', dir: 'lounbreck', slug: 'lounbreck', name: 'Lounbrëck', group: 'work', color: '#f4f6f9', url: 'https://www.lounbreck.com/',
+    title: ['logo, website and software', 'logo, site web et logiciel', 'Logo, Website und Software'],
     cap: ['Payroll compliance software for cross-border staff.', 'Logiciel de conformité de paie pour les frontaliers.', 'Compliance-Software für die Lohnabrechnung von Grenzgängern.'],
     about: ['Payroll compliance software for Luxembourg employers with cross-border staff.', 'Un logiciel de conformité de paie pour les employeurs luxembourgeois qui emploient des frontaliers.', 'Compliance-Software für die Lohnabrechnung Luxemburger Arbeitgeber mit Grenzgängern.'],
     did: ['We designed the logo and visual identity, and built the website and the product.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web et le produit.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website und das Produkt gebaut.'],
@@ -92,6 +97,7 @@ const ALL = [
   <div class="col set scr">${h.shot(`${W}/lounbreck/product-2.webp`, `${W}/lounbreck/product-m.webp`, 'The Lounbrëck compliance register')}</div>` },
 
   { w: 'bwr', dir: 'bwr', slug: 'books-worth-reading', name: 'Books Worth Reading', group: 'work', color: '#f8f4ec', url: 'https://www.books-worth-reading.com/',
+    title: ['logo and website design', 'logo et site web', 'Logo und Website'],
     cap: ['Logo, visual identity and website for books by TED speakers.', 'Logo, identité visuelle et site web pour des livres de conférenciers TED.', 'Logo, Erscheinungsbild und Website für Bücher von TED-Rednern.'],
     about: ['Books by TED speakers, each paired with the speaker’s talk.', 'Des livres de conférenciers TED, chacun associé à la conférence de son auteur.', 'Bücher von TED-Rednern, jedes mit dem Talk seines Autors.'],
     did: ['We designed the logo and visual identity, and built the website.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.'],
@@ -103,6 +109,7 @@ const ALL = [
   <div class="col set idn"><div class="lg" role="img" aria-label="Books Worth Reading logo"><b>Books Worth <em>Reading</em></b></div><div class="side" aria-hidden="true"><div class="sw"><i style="background:#1a1a1a"></i><i style="background:#c43127"></i><i style="background:#f8f4ec"></i><i style="background:#ffffff"></i></div><div class="ty"><b>Aa</b><em>Aa</em></div></div></div>` },
 
   { w: 'luxlucis', dir: 'luxlucis', slug: 'lux-lucis-consulting', name: 'Lux Lucis Consulting', group: 'work', color: '#0a1628', url: 'https://www.luxlucisconsulting.com/',
+    title: ['logo and website design', 'logo et site web', 'Logo und Website'],
     cap: ['Logo, visual identity and website for an advisory firm in Luxembourg.', 'Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.', 'Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.'],
     about: ['An advisory firm in Luxembourg for European venture funds and family offices.', 'Un cabinet de conseil à Luxembourg, pour des fonds de capital-risque et des family offices européens.', 'Eine Beratungsfirma in Luxemburg für europäische Venture-Fonds und Family Offices.'],
     did: ['We designed the logo and visual identity, and built the website.', 'Nous avons conçu le logo et l’identité visuelle, et réalisé le site web.', 'Wir haben das Logo und das Erscheinungsbild gestaltet und die Website gebaut.'],

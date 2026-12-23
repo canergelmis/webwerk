@@ -1,7 +1,7 @@
 // Writes the project wall and the project pages from tools/work-data.mjs, in English, with their FR/DE strings:
 //   work/index.html, work/<slug>/index.html, assets/work/<dir>/i18n.js, assets/work/i18n.js,
 //   and the wall + its strings inside index.html and assets/i18n.js (between the wall markers).
-// Run:  node tools/build-work.mjs && node tools/build-locales.mjs
+// Run:  node tools/build-work.mjs && node tools/build-locales.mjs && node tools/sitemap-lastmod.mjs
 import { readFileSync, writeFileSync, mkdirSync, openSync, readSync, closeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -148,8 +148,8 @@ const saveDict = file => save(file, `// FR/DE strings (English is in the markup)
 P.forEach((p, i) => {
   dict = {}; altN = 0;
   const path = `/work/${p.slug}/`, i18n = `assets/work/${p.dir}/i18n.js`, n = P[(i + 1) % P.length], concept = p.group === 'concept';
-  const title = `${p.name} · Webwerk`, vt = `view-transition-name:w-${p.w}`;
-  dict.meta_title = [title, title, title]; dict.meta_desc = p.cap.map((c, k) => `${c} ${BY[k]}`); dict.og_desc = p.cap;
+  const titles = [0, 1, 2].map(k => p.title ? `${p.name}${k === 1 ? ' :' : ':'} ${p.title[k]} · Webwerk` : `${p.name} · Webwerk`), title = titles[0], vt = `view-transition-name:w-${p.w}`;
+  dict.meta_title = titles; dict.meta_desc = p.cap.map((c, k) => `${c} ${BY[k]}`); dict.og_desc = p.cap;
   // the opening: the name, what the brand is, what we did. Nothing else is said on the page.
   const h1 = `<div class="col"><h1 class="hd">${esc(p.name)}</h1><div class="intro"><p${t('about', p.about || p.scope)}</p><p${t('did', p.did || p.made)}</p></div></div>`;
   const hero = p.stage ? h.stage(...p.stage, h1, ';' + vt) : `

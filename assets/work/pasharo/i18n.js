@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Pasharo · Webwerk",
+  "meta_title": "Pasharo : création du site web · Webwerk",
   "meta_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Le site d’un cabinet de conseil en finance d’entreprise à Londres.",
   "about": "Un cabinet de conseil en finance d’entreprise à Londres.",
@@ -17,7 +17,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Pasharo · Webwerk",
+  "meta_title": "Pasharo: Webdesign · Webwerk",
   "meta_desc": "Website für eine Corporate-Finance-Beratung in London. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Website für eine Corporate-Finance-Beratung in London.",
   "about": "Eine Corporate-Finance-Beratung in London.",

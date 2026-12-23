@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Ember · Webwerk",
+  "meta_title": "Ember : sites web et version imprimée · Webwerk",
   "meta_desc": "Sites web et version imprimée pour une revue de recherche et son programme de mentorat. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Sites web et version imprimée pour une revue de recherche et son programme de mentorat.",
   "about": "The Ember Review est une revue de recherche en libre accès. Ember Scholars est le programme de mentorat qui la publie.",
@@ -20,7 +20,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Ember · Webwerk",
+  "meta_title": "Ember: Websites und Druckausgabe · Webwerk",
   "meta_desc": "Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Websites und Druckausgabe für ein Forschungsjournal und sein Mentoring-Programm.",
   "about": "The Ember Review ist eine Open-Access-Fachzeitschrift. Ember Scholars ist das Mentoring-Programm, das sie herausgibt.",
