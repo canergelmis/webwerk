@@ -59,5 +59,12 @@ for (const [PAGES] of GROUPS) for (const p of Object.values(PAGES)) {
     if (!u.includes(`hreflang="${l}" href="${SITE + q}"`)) fail('sitemap.xml', `${SITE + p}: no alternate ${l}`);
 }
 
+// 4. every sitemap entry has one real date, not in the future (written by tools/sitemap-lastmod.mjs)
+for (const u of urls) {
+  const loc = u.match(/<loc>([^<]*)/)[1], d = [...u.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map(m => m[1]);
+  if (d.length !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(d[0]) || Number.isNaN(Date.parse(d[0])) || Date.parse(d[0]) > Date.now() + 864e5)
+    fail('sitemap.xml', `${loc}: lastmod ${JSON.stringify(d)}; run node tools/sitemap-lastmod.mjs`);
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`ok: ${GROUPS.reduce((n, [g]) => n + Object.keys(g).length, 0)} pages, fresh, tags and sitemap consistent`);

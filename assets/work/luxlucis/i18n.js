@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Lux Lucis Consulting · Webwerk",
+  "meta_title": "Lux Lucis Consulting : logo et site web · Webwerk",
   "meta_desc": "Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.",
   "about": "Un cabinet de conseil à Luxembourg, pour des fonds de capital-risque et des family offices européens.",
@@ -17,7 +17,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Lux Lucis Consulting · Webwerk",
+  "meta_title": "Lux Lucis Consulting: Logo und Website · Webwerk",
   "meta_desc": "Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.",
   "about": "Eine Beratungsfirma in Luxemburg für europäische Venture-Fonds und Family Offices.",

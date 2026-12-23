@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Lounbrëck · Webwerk",
+  "meta_title": "Lounbrëck : logo, site web et logiciel · Webwerk",
   "meta_desc": "Logiciel de conformité de paie pour les frontaliers. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Logiciel de conformité de paie pour les frontaliers.",
   "about": "Un logiciel de conformité de paie pour les employeurs luxembourgeois qui emploient des frontaliers.",
@@ -18,7 +18,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Lounbrëck · Webwerk",
+  "meta_title": "Lounbrëck: Logo, Website und Software · Webwerk",
   "meta_desc": "Compliance-Software für die Lohnabrechnung von Grenzgängern. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Compliance-Software für die Lohnabrechnung von Grenzgängern.",
   "about": "Compliance-Software für die Lohnabrechnung Luxemburger Arbeitgeber mit Grenzgängern.",

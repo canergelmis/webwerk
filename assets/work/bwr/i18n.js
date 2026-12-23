@@ -1,7 +1,7 @@
 // FR/DE strings (English is in the markup). Written by tools/build-work.mjs; edit tools/work-data.mjs.
 window.WW_I18N = {
  "fr": {
-  "meta_title": "Books Worth Reading · Webwerk",
+  "meta_title": "Books Worth Reading : logo et site web · Webwerk",
   "meta_desc": "Logo, identité visuelle et site web pour des livres de conférenciers TED. Par Webwerk, agence de web design à Luxembourg.",
   "og_desc": "Logo, identité visuelle et site web pour des livres de conférenciers TED.",
   "about": "Des livres de conférenciers TED, chacun associé à la conférence de son auteur.",
@@ -17,7 +17,7 @@ window.WW_I18N = {
   "foot_place": "Webwerk, Luxembourg"
  },
  "de": {
-  "meta_title": "Books Worth Reading · Webwerk",
+  "meta_title": "Books Worth Reading: Logo und Website · Webwerk",
   "meta_desc": "Logo, Erscheinungsbild und Website für Bücher von TED-Rednern. Von Webwerk, einer Webdesign-Agentur in Luxemburg.",
   "og_desc": "Logo, Erscheinungsbild und Website für Bücher von TED-Rednern.",
   "about": "Bücher von TED-Rednern, jedes mit dem Talk seines Autors.",
