@@ -196,9 +196,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dish-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s2);width:100%;padding:18px 0;text-align:left}
 .dish-row .dn{font-family:var(--serif);font-weight:300;font-size:var(--t-h2);line-height:1.1;letter-spacing:-.01em}
 .dish-row .dd{grid-column:1;margin-top:6px;font-size:var(--t-small);line-height:1.5;font-style:italic;color:var(--cream-dim);max-width:52ch}
-.dish-row .pm{grid-column:2;grid-row:1/3;width:40px;height:40px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;color:var(--cream);transition:background-color .3s,border-color .3s,color .3s}
-.dish-row .pm svg{width:11px;height:12px;margin-left:2px}
-button.dish-row:hover .pm,button.dish-row:focus-visible .pm{background:var(--cream);border-color:var(--cream);color:var(--night)}
+.dish-row:has(.win) .dn{align-self:end}
+.dish-row:has(.win) .dd{align-self:start}
+.dish-row .win{grid-column:2;grid-row:1/3;position:relative;width:84px;aspect-ratio:3/4;overflow:hidden;background:var(--night-2) center/cover no-repeat;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dish-row .win video,.dish-row .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dish-row .win::after{content:"";position:absolute;inset:0;border:1px solid rgba(239,230,214,.22);pointer-events:none}
+.dish-row .pm{position:absolute;right:6px;bottom:6px;z-index:1;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(18,12,9,.6);color:var(--cream);transition:background-color .3s,color .3s}
+.dish-row .pm svg{width:7px;height:8px;margin-left:1px}
+button.dish-row:hover .pm,button.dish-row:focus-visible .pm{background:var(--cream);color:var(--night)}
+button.dish-row:hover .win{transform:scale(1.04)}
+button.dish-row:active .win{transform:scale(.97)}
 button.dish-row:hover .dn{color:var(--amber)}
 .dn{transition:color .3s}
 .grp{margin-top:var(--s5);color:var(--brass)}
@@ -208,6 +215,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   .carte-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
   .carte-in > *{grid-column:3/-3}
   .dish-row{padding:22px 0}
+  .dish-row .win{width:108px}
 }
 
 /* ---------- the viewer: one dish, full screen ---------- */
@@ -224,7 +232,14 @@ button.dish-row:hover .dn{color:var(--amber)}
 .vw-close{position:absolute;top:var(--s2);right:var(--s2);z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(18,12,9,.55);border:1px solid rgba(239,230,214,.35);color:var(--cream);transition:background-color .3s,color .3s}
 .vw-close:hover{background:var(--cream);color:var(--night)}
 .vw-close svg{width:16px;height:16px}
+.vw-bars{position:absolute;top:var(--s2);left:var(--s2);right:76px;z-index:2;display:flex;gap:4px;height:48px;align-items:center;pointer-events:none}
+.vw-bars i{flex:1;height:2px;background:rgba(239,230,214,.3)}
+.vw-bars i.on{background:var(--cream)}
+.vw-next{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-top:var(--s3);min-height:44px;font-family:var(--sans);font-weight:500;font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.vw-next .nn{color:var(--amber)}
+.vw-next svg{width:18px;height:10px}
 @media (min-width:900px){
+  .vw-bars{left:50%;right:auto;top:var(--s3);width:calc(56.25vh - 48px);transform:translateX(-50%)}
   /* desktop: the 9:16 clip stands full height in the centre over a blurred copy of itself */
   .vw-amb{display:block;position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(40px) brightness(.4) saturate(.85)}
   .vw-amb.still{background:center/cover no-repeat}
@@ -336,17 +351,17 @@ button.dish-row:hover .dn{color:var(--amber)}
   <div class="carte-in">
     <h2 class="carte-h" id="s3-h" data-i18n="s3_title">Spécialités luxembourgeoises</h2>
     <ul class="carte-list">
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen.mp4" data-poster="assets/clips/kniddelen-poster.jpg"><span class="dn">Kniddelen mat Speck</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span><span class="dd" data-i18n="d_knid">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen-seq.mp4" data-poster="assets/clips/kniddelen-seq-poster.jpg"><span class="dn">Kniddelen mat Speck</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/kniddelen-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/kniddelen-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_knid">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
       <li><div class="dish-row"><span class="dn">Vegetaresch Kniddelen</span><span class="dd" data-i18n="d_veg">Quenelles de farine à la luxembourgeoise, sauce tomate séchée, rucola et parmesan</span></div></li>
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/wainzoossiss.mp4" data-poster="assets/clips/wainzoossiss-poster.jpg"><span class="dn">Wäinzoossiss</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span><span class="dd" data-i18n="d_wain">Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde</span></button></li>
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-still="assets/img/paschteit.webp"><span class="dn">Paschtéit</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span><span class="dd" data-i18n="d_pasch">Bouchée à la reine avec frites et salade</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/wainzoossiss-seq.mp4" data-poster="assets/clips/wainzoossiss-seq-poster.jpg"><span class="dn">Wäinzoossiss</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/wainzoossiss-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/wainzoossiss-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_wain">Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-still="assets/img/paschteit.webp"><span class="dn">Paschtéit</span><span class="win" aria-hidden="true"><img loading="lazy" src="assets/img/paschteit.webp" alt=""><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_pasch">Bouchée à la reine avec frites et salade</span></button></li>
       <li><div class="dish-row"><span class="dn">Judd mat Gaardebounen</span><span class="dd" data-i18n="d_judd">Collet de porc fumé, fèves et pommes de terre</span></div></li>
       <li><div class="dish-row"><span class="dn">Bouneschlupp</span><span class="dd" data-i18n="d_boune">Mettwurscht, haricots verts, pommes de terre, lard et oignons</span></div></li>
       <li><div class="dish-row"><span class="dn">Gromperenkichelscher</span><span class="dd" data-i18n="d_gromp">Galette de pommes de terre</span></div></li>
     </ul>
     <p class="grp label" data-i18n="grp_viande">Viande</p>
     <ul class="carte-list">
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/cordonbleu.mp4" data-poster="assets/clips/cordonbleu-poster.jpg"><span class="dn">Cordon Bleu de Veau</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span><span class="dd" data-i18n="d_cordon">Escalope de veau avec sauce champignon, jambon et fromage, légumes, frites</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/cordonbleu-seq.mp4" data-poster="assets/clips/cordonbleu-seq-poster.jpg"><span class="dn">Cordon Bleu de Veau</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/cordonbleu-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/cordonbleu-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_cordon">Escalope de veau avec sauce champignon, jambon et fromage, légumes, frites</span></button></li>
     </ul>
     <p class="also"><span class="runin" data-i18n="also_label">Et aussi :</span> <span data-i18n="also_text">viande, poissons, pinsa, burgers, salades et desserts faits maison.</span></p>
   </div>
@@ -389,11 +404,12 @@ button.dish-row:hover .dn{color:var(--amber)}
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-name" hidden>
   <div class="vw-amb" aria-hidden="true"></div>
+  <div class="vw-bars" aria-hidden="true"></div>
   <div class="vw-stage">
     <video class="vw-media" muted loop playsinline preload="none" aria-hidden="true"></video>
     <img class="vw-media" alt="" hidden>
     <div class="vw-shade"></div>
-    <div class="vw-text"><h2 id="vw-name"></h2><p></p></div>
+    <div class="vw-text"><h2 id="vw-name"></h2><p></p><button type="button" class="vw-next"><span data-i18n="v_next">Ensuite</span><span class="nn"></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
   </div>
   <button type="button" class="vw-close" aria-label="Fermer" data-i18n-aria="v_close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 </div>
@@ -422,6 +438,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       s2_cap: "Les soirées au Bistrot de la presse ont quelque chose de magique.",
       grp_viande: "Viande",
       v_close: "Fermer",
+      v_next: "Ensuite",
       meta_title: "Bistrot de la Presse, face au Palais grand-ducal, Luxembourg",
       meta_desc: "Bistrot de la Presse, face au Palais grand-ducal : spécialités luxembourgeoises, vins au verre, 24 rue du Marché-aux-Herbes, Luxembourg.",
       skip: "Aller au contenu",
@@ -460,6 +477,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       s2_cap: "Die Abende im Bistrot de la Presse haben etwas Magisches.",
       grp_viande: "Fleisch",
       v_close: "Schließen",
+      v_next: "Danach",
       meta_title: "Bistrot de la Presse, gegenüber dem großherzoglichen Palast, Luxemburg",
       meta_desc: "Bistrot de la Presse, gegenüber dem großherzoglichen Palast: Luxemburger Spezialitäten, offene Weine, 24 rue du Marché-aux-Herbes, Luxemburg.",
       skip: "Zum Inhalt",
@@ -498,6 +516,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       s2_cap: "Evenings at the Bistrot de la Presse have something magical about them.",
       grp_viande: "Meat",
       v_close: "Close",
+      v_next: "Next",
       meta_title: "Bistrot de la Presse, opposite the Grand Ducal Palace, Luxembourg",
       meta_desc: "Bistrot de la Presse, opposite the Grand Ducal Palace: Luxembourgish specialities and wine by the glass, 24 rue du Marché-aux-Herbes, Luxembourg.",
       skip: "Skip to content",
@@ -603,7 +622,20 @@ button.dish-row:hover .dn{color:var(--amber)}
     new IntersectionObserver(function (en) { filmSeen = en[0].isIntersecting; syncFilm(); }, { threshold: 0 }).observe(document.querySelector(".hero"));
     new IntersectionObserver(function (en) { bandSeen = en[0].isIntersecting; syncBand(); }, { rootMargin: "200px 0px" }).observe(document.querySelector(".band"));
   } else { bandSeen = true; syncBand(); }
-  document.addEventListener("visibilitychange", function () { syncFilm(); syncBand(); });
+  /* the carte: each dish with footage carries a small silent loop of itself; it plays only on screen */
+  var wins = Array.prototype.slice.call(document.querySelectorAll(".dish-row .win video"));
+  function syncWins() {
+    wins.forEach(function (v) {
+      var on = !reduce && v._seen && !viewerOpen && !document.hidden;
+      if (on) { if (!v.getAttribute("src")) v.src = v.getAttribute("data-src"); play(v); }
+      else if (!v.paused) v.pause();
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var wio = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target._seen = e.isIntersecting; }); syncWins(); }, { rootMargin: "80px 0px" });
+    wins.forEach(function (v) { wio.observe(v); });
+  }
+  document.addEventListener("visibilitychange", function () { syncFilm(); syncBand(); syncWins(); });
   if (wide.addEventListener) wide.addEventListener("change", function () {
     if (pick(film)) syncFilm();
     if (bandLoaded && pick(band)) syncBand();
@@ -616,10 +648,19 @@ button.dish-row:hover .dn{color:var(--amber)}
   var vwName = document.getElementById("vw-name"), vwDesc = viewer.querySelector(".vw-text p");
   var vwClose = viewer.querySelector(".vw-close");
   var opener = null, closeT = 0;
+  var dishes = Array.prototype.slice.call(document.querySelectorAll("button.dish-row"));
+  var vwBars = viewer.querySelector(".vw-bars"), vwNext = viewer.querySelector(".vw-next"), vwNextName = vwNext.querySelector(".nn");
+  var first = null;
+  dishes.forEach(function () { vwBars.appendChild(document.createElement("i")); });
+  function step(d) { var i = dishes.indexOf(opener); openDish(dishes[(i + d + dishes.length) % dishes.length]); }
 
   function openDish(btn) {
     clearTimeout(closeT);
+    if (!viewerOpen) first = btn;
     opener = btn; viewerOpen = true;
+    var at = dishes.indexOf(btn);
+    Array.prototype.forEach.call(vwBars.children, function (b, i) { b.className = i === at ? "on" : ""; });
+    vwNextName.textContent = dishes[(at + 1) % dishes.length].querySelector(".dn").textContent;
     vwName.textContent = btn.querySelector(".dn").textContent;
     vwDesc.textContent = btn.querySelector(".dd").textContent;
     var clip = btn.getAttribute("data-clip"), still = btn.getAttribute("data-still");
@@ -645,10 +686,10 @@ button.dish-row:hover .dn{color:var(--amber)}
     }
     viewer.hidden = false;
     document.documentElement.style.overflow = "hidden";
-    syncFilm(); syncBand();
+    syncFilm(); syncBand(); syncWins();
     requestAnimationFrame(function () { viewer.classList.add("open"); });
     if (clip && !reduce) { play(vwVideo); var a = vwAmb.querySelector("video"); if (a) play(a); }
-    vwClose.focus();
+    if (first === btn && document.activeElement !== vwNext) vwClose.focus();
   }
   function closeDish() {
     if (!viewerOpen) return;
@@ -662,17 +703,24 @@ button.dish-row:hover .dn{color:var(--amber)}
       vwVideo.removeAttribute("src"); vwVideo.load();
     }, reduce ? 0 : 300);
     document.documentElement.style.overflow = "";
-    syncFilm(); syncBand();
-    if (opener) opener.focus();
+    syncFilm(); syncBand(); syncWins();
+    if (opener) { opener.focus(); opener.scrollIntoView({ block: "nearest" }); }
   }
   each("button.dish-row", function (b) { b.addEventListener("click", function () { openDish(b); }); });
   vwClose.addEventListener("click", closeDish);
+  vwNext.addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+  /* a tap on the picture: right half goes to the next dish, left half to the one before */
+  [vwVideo, vwImg].forEach(function (m) { m.addEventListener("click", function (e) {
+    var r = m.getBoundingClientRect(); step(e.clientX - r.left > r.width / 2 ? 1 : -1);
+  }); });
   /* a tap outside the clip (the blurred ground) closes */
   viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target === vwStage || vwAmb.contains(e.target)) closeDish(); });
   document.addEventListener("keydown", function (e) {
     if (!viewerOpen) return;
     if (e.key === "Escape") { e.preventDefault(); closeDish(); }
-    else if (e.key === "Tab") { e.preventDefault(); vwClose.focus(); } /* the close button is the only control inside */
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === vwClose ? vwNext : vwClose).focus(); } /* two controls inside */
   });
   /* swipe down to close on touch screens */
   var y0 = null, dy = 0;
