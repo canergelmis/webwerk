@@ -90,7 +90,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   padding:14px var(--gut);border-bottom:1px solid transparent;
   transition:background-color .35s ease,border-color .35s ease}
 .top.is-solid{background:rgba(16,28,56,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:rgba(202,118,67,.32)}
-.top__mark img{height:16px;width:auto}
+.top__mark img{height:20px;width:auto}
 .top__mark{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
 .top.show-mark .top__mark{opacity:1;visibility:visible}
 .top__nav{display:flex;margin-left:auto}
@@ -108,7 +108,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .lockup{position:relative;z-index:3;margin:-16vw var(--gut) 0}
 .lockup img{width:100%}
 .notes{position:relative;z-index:3;padding:22px var(--gut) 0;font-size:var(--t-body);line-height:1.55;color:var(--peach-2)}
-.notes .award{margin-top:18px;color:var(--peach-3)}
+.notes .award{margin-top:18px;color:var(--peach)}
 
 /* =====================================================================
    THE ROOM · their wall
@@ -162,32 +162,34 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .frame__pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), inset 0 12px 18px -10px rgba(0,0,0,.7)}
 .is-waiting .frame:not(.on) .frame__pic img{filter:brightness(.8) saturate(.9)}
 .frame figcaption{padding:12px 0 5px;margin:0 var(--pad);font-style:italic;font-size:var(--t-small);line-height:1.4;color:var(--peach-2)}
+/* the drink a caption speaks about, named as on the carte */
+.fig__name{font-style:normal;font-weight:600;font-size:var(--t-cap);letter-spacing:.2em;margin-right:.7em;color:var(--peach);font-variant-numeric:lining-nums}
 /* ... text panels are cut into it */
 .recess{position:relative;z-index:2;background:var(--field);border:var(--fw) solid var(--lacquer);
   box-shadow:inset 0 16px 24px -14px rgba(0,0,0,.75), inset 0 0 0 1px rgba(245,198,161,.10), 0 -2px 8px rgba(0,0,0,.55), 0 1px 0 1px rgba(255,214,170,.07)}
 
 /* a bay of wall: the lamp hangs from the rail, the picture a drop below it */
-.bay{position:relative;--P:72px;padding:var(--P) 22px 0}
+.bay{position:relative;--P:56px;padding:var(--P) 22px 0}
 /* the picture light is mounted on the frame, its hood over the top edge */
 .bay .frame .lamp{top:calc(-1 * var(--fw) - 9px);--ph:400px}
 .lamp--bare{display:none}
 
 /* the salon */
-.salon{padding-bottom:56px}
+.salon{padding-bottom:44px}
 .salon__ph{margin-right:30px}
 .salon__ph .frame__pic{aspect-ratio:1314/1400}
 .salon__ph .lamp{--lw:52%}
 .salon__text{margin:34px 30px 0 0;padding:22px var(--pad) 24px}
 
 /* lintels: solid bands of joinery across the wall */
-.lintel{position:relative;z-index:2;background:var(--field);border-block:calc(var(--fw) + 4px) solid var(--lacquer);padding:32px var(--gut) 36px;text-align:center;
+.lintel{position:relative;z-index:2;background:var(--field);border-block:calc(var(--fw) + 4px) solid var(--lacquer);padding:28px var(--gut) 30px;text-align:center;
   box-shadow:inset 0 16px 24px -16px rgba(0,0,0,.7)}
 
 /* ROUGE: the red in the middle of the blue and sea green. The page's one big type moment. */
 .rouge__name{font-weight:800;font-size:22.5vw;line-height:.84;letter-spacing:-.012em;white-space:nowrap;color:var(--peach);font-variant-numeric:lining-nums}
 .rouge__line{margin-top:16px;font-style:italic;font-size:var(--t-body);color:var(--peach-2)}
 .lintel .liner{margin:26px auto 0;max-width:34ch}
-.rouge__bay{--P:72px;padding-bottom:56px}
+.rouge__bay{--P:56px;padding-bottom:44px}
 .rouge__ph{width:78%;margin:0 auto}
 .rouge__ph .frame__pic{aspect-ratio:1400/1232}
 .rouge__ph .lamp{--lw:58%}
@@ -195,7 +197,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 /* ---------- la carte: their menu, set in panels cut into the wall ---------- */
 .carte__title{font-weight:400;font-size:var(--t-title);line-height:1.05}
 .carte__season{margin:16px auto 0;max-width:30ch;font-style:italic;font-size:var(--t-body);color:var(--peach-2)}
-.cbay{padding-bottom:48px}
+.cbay{padding-bottom:40px}
 .cbay .frame{margin:0 30px 0 0}
 .cbay .frame__pic{aspect-ratio:1/1}
 .cbay .frame .lamp{--lw:50%}
@@ -203,13 +205,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .menu__h{font-weight:400;font-size:var(--t-lead);line-height:1.15}
 .menu__h + .drinks, .menu__h + .dishes{margin-top:12px}
 .menu__h:not(:first-child){margin-top:40px}
-.drinks li,.dishes li{padding:16px 0;border-bottom:1px solid rgba(245,198,161,.12)}
+.drinks li,.dishes li{padding:13px 0;border-bottom:1px solid rgba(245,198,161,.12)}
 .drinks li:last-child,.dishes li:last-child{border-bottom:0;padding-bottom:0}
-.d__name{font-weight:600;font-size:var(--t-small);letter-spacing:.12em;line-height:1.3;font-variant-numeric:lining-nums}
+.d__name{font-weight:600;font-size:var(--t-body);letter-spacing:.12em;line-height:1.3;font-variant-numeric:lining-nums}
 /* the Japanese names in a Mincho serif, not a bold sans fallback */
 .jp{font-family:"Yu Mincho","YuMincho","Hiragino Mincho ProN","MS Mincho","Noto Serif JP",serif;font-weight:400;letter-spacing:.04em}
 .d__name small{font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--peach-3)}
-.d__style{margin-top:3px;font-style:italic;font-size:var(--t-body);color:var(--peach-2)}
+.d__style{margin-top:3px;font-style:italic;font-size:var(--t-small);color:var(--peach-2)}
 .d__what{margin-top:5px;font-size:var(--t-small);line-height:1.5;color:var(--peach-2)}
 .dishes .d__name{letter-spacing:.02em;text-transform:none;font-size:var(--t-body);font-weight:500}
 .good{margin-top:40px;padding:20px 22px 22px;border:1px solid rgba(202,118,67,.45)}
@@ -220,7 +222,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .houses li:not(:last-child)::after{content:",";margin-right:.35em}
 
 /* the room, wide: the last picture on the wall */
-.wide{padding-bottom:56px}
+.wide{padding-bottom:44px}
 .wide__ph .frame__pic{aspect-ratio:3/2}
 .wide__ph .lamp{--lw:40%}
 
@@ -237,7 +239,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   background:linear-gradient(to bottom, #051224, #12355c 40%, #173f69 55%, #0b2541 85%, #041020);box-shadow:0 4px 10px rgba(0,0,0,.6)}
 
 /* ---------- the nights · midnight, calm ---------- */
-.nights{background:var(--midnight);padding:48px 0 64px}
+.nights{background:var(--midnight);padding:44px 0 52px}
 .nights__lead{padding:0 var(--gut);font-weight:400;font-size:var(--t-lead);line-height:1.3;max-width:15em;text-wrap:balance}
 .ph{margin:0;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
@@ -246,13 +248,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .nights__text{padding:0 var(--gut)}
 .nights__one{margin-top:22px;font-size:var(--t-body);color:var(--peach-2)}
 .nights__text > .liner{margin-top:14px}
-.rule{display:block;width:44px;height:1px;border:0;background:var(--brass);opacity:.7;margin:56px 0 30px}
+.rule{display:block;width:44px;height:1px;border:0;background:var(--brass);opacity:.7;margin:44px 0 26px}
 .playlist__name{font-weight:600;font-size:var(--t-small);letter-spacing:.14em;line-height:1.3;font-variant-numeric:lining-nums}
 .playlist__sub{margin-top:6px;font-style:italic;font-size:var(--t-body);color:var(--peach-2)}
 .playlist .liner{margin-top:16px}
 
 /* ---------- finding us · back under the night's blue ---------- */
-.visit{background:var(--navy);padding:56px var(--gut) 56px;border-top:1px solid rgba(202,118,67,.22)}
+.visit{background:var(--navy);padding:48px var(--gut) 48px;border-top:1px solid rgba(202,118,67,.22)}
 .visit__title{font-weight:400;font-size:var(--t-title);line-height:1.1}
 .visit__list{margin-top:30px}
 .visit__row + .visit__row{margin-top:4px}
@@ -277,7 +279,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 @media (min-width:960px){
   :root{--fw:14px;--arch:104px;--pad:40px;--t-cap:12px;--t-small:15px;--t-body:18px;--t-lead:30px;--t-title:60px}
   .top{padding:22px var(--gut);gap:34px}
-  .top__mark img{height:20px}
+  .top__mark img{height:24px}
   .top__nav{gap:26px}
   .top__nav a + a{display:inline}
   .top__nav a{color:var(--peach-2);transition:color .2s}
@@ -377,13 +379,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .lq__ph{margin:0}
 .lq__ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .lq__ph figcaption{padding:12px var(--gut) 0;font-style:italic;font-size:var(--t-small);color:var(--peach-2)}
-.lq__menu{padding:28px var(--gut) 40px}
-.shells{position:relative;z-index:2;margin-top:48px}
+.lq__menu{padding:26px var(--gut) 32px}
+.shells{position:relative;z-index:2;margin-top:40px}
 .shells__band{height:340px;overflow:hidden;border-block:calc(var(--fw) + 4px) solid var(--lacquer)}
 .shells__band img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .shells__row{padding:0 22px}
 .shells__menu{margin-top:-72px}
-.table{padding-bottom:48px}
+.table{padding-bottom:40px}
 .table__ph .frame__pic{aspect-ratio:4/3}
 .table__ph .frame__pic img{object-position:50% 35%}
 .table__menu{margin-top:30px}
@@ -411,6 +413,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   .table__ph .frame__pic{aspect-ratio:21/9}
   .table__menu{grid-column:2/12;margin-top:40px;padding:40px var(--pad) 44px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}
   .table__menu .col + .col .menu__h{margin-top:0}
+  .table__menu .houses{display:block;margin-top:12px;line-height:1.5;color:var(--peach)}
+  .table__menu .houses li{padding:12px 0;border-bottom:1px solid rgba(245,198,161,.12);font-weight:500}
+  .table__menu .houses li:last-child{border-bottom:0;padding-bottom:0}
+  .table__menu .houses li:not(:last-child)::after{content:none}
 }
 
 /* the next room: one quiet brass control, bottom right; gone at the end of the page */
@@ -520,7 +526,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
         <div class="bay grid cbay">
           <figure class="frame on">
             <div class="frame__pic"><img src="assets/lulu.jpg" alt="LULU dans une coupe, avec un zeste d'olive noire posé sur le bord" data-i18n-alt="alt_lulu" width="1400" height="1400" loading="lazy" decoding="async"></div>
-            <figcaption lang="en">And a black olive zest. Yes, a black olive zest.</figcaption>
+            <figcaption lang="en"><b class="fig__name">LULU</b>And a black olive zest. Yes, a black olive zest.</figcaption>
           </figure>
           <div class="recess menu">
             <h3 class="menu__h" data-i18n="sec_fresh">Fraîcheur &amp; Légèreté</h3>
