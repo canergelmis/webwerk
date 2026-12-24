@@ -108,7 +108,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .staples{margin-top:28px;font-size:var(--desc)}
 
 /* ───────── 3 · stage: its top sits under the cream, so the plate rises from the cream's edge ───────── */
-.stage{position:relative;height:160vh;margin-top:-25vh;background:var(--black)}
+/* phone: the pin travels 42vh, exactly the dissolve, so the Face B heading is already rising under the plate */
+.stage{position:relative;height:142vh;margin-top:-25vh;background:var(--black)}
 .stage-pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 
@@ -128,12 +129,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .facade .ht.static canvas{display:none}
 .facade figcaption{position:absolute;left:0;bottom:0;background:var(--black);padding:6px 12px 4px 0}
 
+/* ───────── 5 · the way in: drawn plan (grooves centred on no. 29), days, actions ───────── */
+.find{margin:56px auto 0;width:min(100%, calc(60vh * 1010 / 730));text-align:left}
+.find .map{display:block}
+.plan{display:block;width:100%;height:auto}
+.plan-t{font-family:var(--sans);font-weight:500;font-size:21px;letter-spacing:.08em;text-transform:uppercase;fill:var(--white);dominant-baseline:central;paint-order:stroke;stroke:var(--black);stroke-width:6px;stroke-linejoin:round}
+.plan-29{font-family:var(--display);font-weight:900;font-size:32px;fill:var(--black);text-anchor:middle;dominant-baseline:central}
+.find .osm{margin-top:6px;font-size:var(--xs);opacity:.55}
+.find .osm a{text-underline-offset:3px}
+.find-days{margin-top:22px;font-size:var(--m)}
+.go{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:var(--l)}
+.go a{text-decoration-thickness:2px;text-underline-offset:6px}
+.go a:hover{color:var(--piment)}
+
 footer{background:var(--salmon);color:var(--sign);padding:40px var(--gut) 44px;display:grid;gap:10px}
 footer .t-cond{font-size:var(--l);letter-spacing:.03em}
 footer .ways{margin-top:4px}
 footer .fine{margin-top:8px;max-width:62em}
 footer a:hover{color:var(--black)}
 
+@media (min-width:700px){.stage{height:160vh}}
 @media (min-width:900px){
   :root{--gut:56px;--xl:min(10.4vw,150px);--l:44px;--m:26px;--s:17px;--xs:13px;--dish:26px;--desc:17px;--num:15px;--cap:1px}
   .top{padding:20px var(--gut)}
@@ -154,8 +169,11 @@ footer a:hover{color:var(--black)}
   .tracks .tx{grid-template-columns:64px 1fr;gap:0 32px}
   .tracks .thumb{width:168px;height:168px}
   .stage{height:175vh}
-  .face-b{margin-top:-54vh;padding-bottom:200px}
+  .face-b{margin-top:-54vh;padding-bottom:160px}
   .facade{width:min(60vw, calc(60vh * 1010 / 730));margin:48px auto 0}
+  .find{width:min(60vw, calc(60vh * 1010 / 730));margin-top:88px}
+  .find-days{margin-top:28px}
+  .go{margin-top:14px}
   footer{grid-template-columns:1fr 1.4fr;align-items:end}
   footer .fine{grid-column:1 / -1}
 }
@@ -238,6 +256,18 @@ footer a:hover{color:var(--black)}
     </div>
     <figcaption class="t-text">29, rue de Bonnevoie</figcaption>
   </figure>
+  <div class="find" id="find">
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Bistrot%20de%20Bonnevoie%20Luxembourg&amp;query_place_id=ChIJqylWs89IlUcRLWj70k_rClQ" target="_blank" rel="noopener" aria-label="Plan dessiné : le Bistrot de Bonnevoie au 29, rue de Bonnevoie, près de la gare. Ouvrir dans Google Maps" data-i18n-aria="map_aria">
+      <svg class="plan" viewBox="0 0 600 500" aria-hidden="true" focusable="false"><g transform="translate(338 123)" fill="none" stroke="#b5773e" stroke-opacity=".34" stroke-width="1"><circle r="34"/><circle r="47"/><circle r="60"/><circle r="73"/><circle r="86"/><circle r="99"/><circle r="112"/><circle r="125"/><circle r="138"/><circle r="151"/><circle r="164"/><circle r="177"/><circle r="190"/><circle r="203"/><circle r="216"/><circle r="229"/><circle r="242"/><circle r="255"/><circle r="268"/><circle r="281"/><circle r="294"/><circle r="307"/><circle r="320"/><circle r="333"/><circle r="346"/><circle r="359"/><circle r="372"/><circle r="385"/><circle r="398"/><circle r="411"/></g><path d="M476 -183L458 -132L409 6L405 19M315 418L334 364L338 348L340 341L342 336L344 324L346 318L347 310L348 302M300 323L341 209L348 189L350 184L360 156L362 150M303 414L334 328L342 301L345 285L349 268L350 255L356 217M312 327L338 252L346 222L348 214L351 203L357 179L363 160L365 151M290 438L264 511L247 557L236 584L226 608L219 624L214 633L210 642M208 656L223 632L233 614L247 589L258 569L264 556L269 544L273 534L278 521L315 418M369 122L359 149M363 350L361 357L343 406L336 426L306 509L299 527L293 541L286 554L278 569L274 576L266 589L254 606L242 625L230 643M230 643L243 626L251 617L257 609L269 594L281 577L295 555L305 537L315 517L324 497L348 430M220 552L221 549L262 430M232 550L282 410L291 385L304 349L312 327M278 435L284 417L298 377L304 360L312 338L323 306L335 272L341 254L342 253L350 226L354 211L356 203L358 195L361 178L364 163M230 610L241 586L248 568L263 527L303 414M389 92L400 60L458 -101L498 -214L505 -230M356 217L358 202L361 181L364 163M369 122L397 40M374 154L382 119L389 92M258 428L203 582L202 586L199 594L198 600L194 613L189 634L183 655L176 677M359 149L346 183L296 322L258 428M207 629L215 611L219 601L227 579L234 559L276 439L278 435M356 217L354 230L353 234L352 242L350 249L349 255L344 277L338 300L332 320L329 326L310 381L298 414L291 435L290 438M331 424L348 377L352 365L356 348L358 337L360 329L362 316L364 296L364 290L365 276L365 241L365 233L366 219L366 211L368 195M397 40L386 77L376 113M368 195L370 182L372 165L373 159L374 154M367 151L371 133L376 113M319 420L338 366L341 359L342 353L344 346L347 335L349 328L350 322L353 310L354 303L356 289L357 280M357 280L368 195M348 302L365 188L367 176L370 158L371 153M357 280L359 267L360 259L360 251L361 242L361 227L362 213L363 205L364 200L365 188M204 680L218 658L227 641L237 623L245 606L262 572L272 550L278 536L286 513L290 501L296 484L319 420M364 163L367 151M376 113L365 151M405 19L397 40M413 8L431 -42M389 92L397 67L404 42L413 8M371 153L377 120L385 92L397 57L413 8M405 19L417 -10L425 -27L431 -42M362 150L367 132L369 124L369 122M262 430L272 403L283 370L291 347L300 323M227 641L238 624L249 607L261 588L270 572L274 566L286 543L292 528L300 512L331 424M348 430L369 371L372 362L375 354" fill="none" stroke="#f6f3ee" stroke-opacity=".28" stroke-width="1" stroke-dasharray="7 5"/><path d="M386 578L393 560L401 531L415 478L420 473L428 470L447 466L454 463M553 160L545 163L512 177M476 289L473 289L471 290L466 291L451 295L441 298L439 298L432 300M454 463L460 461L485 455L510 447L557 430L597 402L653 363L661 357L668 352L795 262L801 257M476 289L475 286L474 283L474 282M557 430L576 472L582 481L593 491L608 497L624 500L635 500M529 336L618 286L624 282M-201 283L-149 260L-142 257L-43 213L36 178M36 178L34 171L22 138L16 122L6 94L2 82M-12 66L-17 67L-23 68L-37 73L-72 87L-105 104L-113 109L-117 111L-213 171L-233 184L-240 188M637 561L636 549L636 544L635 532L634 509L635 500M-71 -7L-72 -3L-66 7L-59 15L-49 22L-37 27L-34 33L-6 44L-2 46L4 48M73 509L92 515L107 521L122 526L128 528L140 532M-24 400L-17 402L7 410L39 421M-1 71L35 76L41 77M81 11L83 14L86 15L168 31L172 32L175 33M341 -18L337 -18L281 -29M-14 -39L-21 -36L-23 -35L-70 -9L-71 -7M503 79L508 73L536 44M546 252L517 182L512 177M73 509L17 490M39 421L136 454L153 460L163 464M-9 315L0 304L29 292L31 293L34 294L62 283L68 281L72 275L87 270L91 271L136 256L139 255L146 253M39 421L63 350M17 490L24 469L34 437L39 421M344 -36L347 -52L350 -65M189 391L179 387L113 366L107 364L84 356L63 350L5 330L-2 328M553 160L547 150L508 85L503 79L460 40L454 36L449 33L440 29L434 27L432 26L426 24M593 227L602 222L630 206M536 44L555 74L596 140L601 148L603 154L617 180L622 189L630 206M74 -94L90 -81L92 -78L93 -74L93 -70L85 -25M74 -94L72 -90L68 -86L64 -82L3 -49L1 -48L-5 -45L-7 -43L-14 -39M81 11L77 13L63 12L49 14L35 17L32 19M-2 328L-4 322L-6 317L-9 315M192 373L209 370L212 369L217 368L221 367M553 160L561 156L596 140M489 282L546 252L561 244L583 232L593 227M516 343L493 329M520 351L524 358L525 362L557 430M630 206L697 169L756 133L765 127M624 282L632 278L771 198L778 194M601 148L650 121L752 56L764 55M483 -44L483 -42L494 -26L532 18L536 23L537 31L537 37L536 44M512 177L507 172L477 117L476 113L475 109L476 105L479 101L499 84L503 79M517 345L514 347L491 349L454 352L435 353M282 219L305 227L310 227L315 224M315 224L318 221L321 215L327 201L328 198L330 195L332 190L333 187L334 184L348 144M391 112L399 100L404 88L422 36L426 24M617 180L579 203M635 500L640 486L649 462L670 409L672 398L673 390L671 379L666 368L664 365L661 357L656 347L624 282L621 275L609 255L598 237L593 227M695 489L674 497L647 498L635 500M334 24L336 8L337 2L341 -18M308 123L309 120L311 114L321 84L328 57L333 34L334 24M512 177L470 194L449 203L448 204L443 206M443 206L440 206L437 207L428 210M17 490L-10 476L-25 471L-46 464M-46 464L-28 409L-24 400L-2 328M188 275L199 274L210 271L263 250L266 248L269 244L271 238L276 220L277 218M493 329L491 325L488 317L476 289M41 77L46 78L50 78M426 24L416 20M426 24L431 12L441 -16L446 -22L460 -31L477 -43L483 -44M15 28L13 31L4 48M277 218L280 208L289 183L294 166L305 132L307 126L308 123M286 -77L288 -72L288 -70L288 -67L287 -62L281 -29L267 47L266 53L267 59L269 64L271 67M4 48L-3 66M175 33L179 34M77 13L65 76M277 218L282 219M516 343L529 336M474 282L446 213L445 208L443 206M476 289L489 282M516 343L517 345L520 351M430 218L439 215L446 213M593 227L589 221L581 206L579 203L560 172L558 169L553 160M36 178L82 157L85 156L89 156L93 157M2 82L-0 74L-1 71M-3 66L-10 66L-12 66M341 -18L344 -36M-1 71L-3 66M221 367L224 366L227 366L231 364L234 362M182 276L188 275M348 144L349 140L350 137M85 -25L80 5L80 8L81 11" fill="none" stroke="#f6f3ee" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M366 500L358 522L352 535L346 545L340 554L331 565L291 602L273 620L253 643L234 672M355 -105L358 -98L362 -93L426 -45L429 -43L433 -39L434 -34M434 -34L452 -43L455 -46L470 -70M416 20L405 16L399 15L389 13L379 12L368 13M50 78L54 85L85 143L88 147L93 157M271 67L253 80L242 89L239 91L236 94L233 96M192 373L192 378L191 384L189 391M146 253L164 286L166 289M93 157L139 241L140 244L146 253M182 276L179 251L178 243L177 238L177 234L175 216L170 148L168 116L168 108L168 101L168 99M434 -34L433 -28L431 -21L422 5L421 8L416 20M414 366L408 382L407 386L405 393M416 20L412 33L409 38L396 77L393 86L392 95L391 102L391 109L391 112M168 99L168 96L169 85L175 55L177 43L179 34L180 23L181 18L193 -47L194 -53L196 -62M368 13L357 14L345 19L334 24L323 31L291 54L279 62L271 67M163 464L158 477L157 480L155 486L149 501M67 81L68 81L154 97L160 98L163 99M-14 -39L-9 -30L16 17L18 20L20 24L41 62L47 73L50 78M391 112L393 123M-51 -107L-46 -98L-21 -51L-14 -39M-166 370L-160 368L-113 352L-91 344L-86 342L-83 340L-79 339L-39 325L-30 319L-15 314L-9 315M188 335L189 343L192 364L192 373M189 391L188 394L187 395M168 449L167 452L166 455L163 464M149 501L144 517L140 532M166 289L180 315L184 325L188 335M163 99L168 99M405 393L397 413M397 413L394 423M187 395L168 449M394 423L366 500M188 335L187 321L187 318L187 314L185 303L183 288L183 284L182 279L182 276M50 78L54 79L55 79L59 80L65 81L67 81" fill="none" stroke="#f6f3ee" stroke-opacity=".46" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M414 366L423 370L426 372L428 373L433 377L437 383M168 99L176 98M393 123L398 138L422 197L423 199L424 201L428 210M437 383L436 370L435 353L434 328M393 123L383 127L375 131L366 134L357 137L352 137L350 137M308 123L302 120L296 118L253 102L247 100L239 97L233 96M449 438L452 452L454 463L456 474L460 487L472 538L477 548M350 137L319 126L308 123M176 98L188 98L217 97L233 96M428 210L430 218L431 227L432 240L433 285L432 296L432 300L429 317M429 317L428 320L426 329L423 339L418 351L417 354L414 366M437 383L449 438M159 101L163 101L168 101L176 101L215 100L217 97" fill="none" stroke="#f6f3ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(250 416)"><circle r="7" fill="#0d0c0b" stroke="#f6f3ee" stroke-width="2.5"/><text class="plan-t" x="16" y="1" data-i18n="map_gare">Gare</text></g><text class="plan-t" x="448" y="286">Rue de</text><text class="plan-t" x="448" y="312">Bonnevoie</text><g transform="translate(338 123)"><circle r="27" fill="#e8622a"/><circle r="24.5" fill="none" stroke="#0d0c0b" stroke-opacity=".3" stroke-width="1"/><text class="plan-29" y="1">29</text></g></svg>
+    </a>
+    <p class="osm t-text"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-i18n="osm">Plan : données © OpenStreetMap</a></p>
+    <p class="find-days t-text" data-i18n="days">Du lundi au samedi</p>
+    <p class="go t-cond">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bistrot%20de%20Bonnevoie%2C%2029%20rue%20de%20Bonnevoie%2C%20Luxembourg&amp;destination_place_id=ChIJqylWs89IlUcRLWj70k_rClQ" target="_blank" rel="noopener" data-i18n="dir">Itinéraire ↗</a>
+      <a href="tel:+352661465501" data-i18n="call">Appeler</a>
+      <a href="https://wolt.com/en/lux/luxembourg/restaurant/bistrot-de-bonnevoie-luxembourg" rel="noopener" data-i18n="order_wolt">Commander sur Wolt ↗</a>
+    </p>
+  </div>
 </section>
 
 <footer>
@@ -245,6 +275,7 @@ footer a:hover{color:var(--black)}
   <div>
     <p class="t-text" data-i18n="foot_addr">29, rue de Bonnevoie, Luxembourg-Gare</p>
     <p class="ways t-text">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bistrot%20de%20Bonnevoie%2C%2029%20rue%20de%20Bonnevoie%2C%20Luxembourg&amp;destination_place_id=ChIJqylWs89IlUcRLWj70k_rClQ" target="_blank" rel="noopener" data-i18n="dir_f">Itinéraire</a>
       <a href="tel:+352661465501" data-i18n="call">Appeler</a>
       <a href="https://wolt.com/en/lux/luxembourg/restaurant/bistrot-de-bonnevoie-luxembourg" rel="noopener" data-i18n="order">Commander</a>
       <a href="https://www.instagram.com/bistrotbonnevoielux/" rel="noopener">Instagram</a>
@@ -272,6 +303,9 @@ const I18N = {
   stage_aria: "L'assiette devient un disque : Luxembourg Afrosound, 29 rue de Bonnevoie, Face B",
   label: "LUXEMBOURG AFROSOUND · 29 RUE DE BONNEVOIE · FACE B · ",
   bar: "Au bar : bières, vins, softs.",
+  map_aria: "Plan dessiné : le Bistrot de Bonnevoie au 29, rue de Bonnevoie, près de la gare. Ouvrir dans Google Maps",
+  map_gare: "Gare", osm: "Plan : données © OpenStreetMap", days: "Du lundi au samedi",
+  dir: "Itinéraire ↗", dir_f: "Itinéraire", order_wolt: "Commander sur Wolt ↗",
   facade_aria: "La façade et l'enseigne du Bistrot de Bonnevoie, en trame de points",
   foot_addr: "29, rue de Bonnevoie, Luxembourg-Gare",
   disc: "Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, avec une illustration du plat, sans lien avec l'établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."
@@ -290,6 +324,9 @@ const I18N = {
   stage_aria: "Der Teller wird zur Schallplatte: Luxembourg Afrosound, 29 rue de Bonnevoie, Seite B",
   label: "LUXEMBOURG AFROSOUND · 29 RUE DE BONNEVOIE · SEITE B · ",
   bar: "An der Bar: Bier, Wein, Softdrinks.",
+  map_aria: "Gezeichneter Plan: das Bistrot de Bonnevoie in der Rue de Bonnevoie 29, nahe dem Bahnhof. In Google Maps öffnen",
+  map_gare: "Bahnhof", osm: "Karte: Daten © OpenStreetMap", days: "Montag bis Samstag",
+  dir: "Route ↗", dir_f: "Route", order_wolt: "Bei Wolt bestellen ↗",
   facade_aria: "Die Fassade mit dem Schild des Bistrot de Bonnevoie, als Punktraster",
   foot_addr: "29, rue de Bonnevoie, Luxemburg-Gare",
   disc: "Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, mit einer Illustration des Gerichts, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten."
@@ -308,6 +345,9 @@ const I18N = {
   stage_aria: "The plate becomes a record: Luxembourg Afrosound, 29 rue de Bonnevoie, Side B",
   label: "LUXEMBOURG AFROSOUND · 29 RUE DE BONNEVOIE · SIDE B · ",
   bar: "At the bar: beers, wines, soft drinks.",
+  map_aria: "Drawn map: Bistrot de Bonnevoie at 29, rue de Bonnevoie, near the station. Open in Google Maps",
+  map_gare: "Station", osm: "Map data © OpenStreetMap", days: "Monday to Saturday",
+  dir: "Directions ↗", dir_f: "Directions", order_wolt: "Order on Wolt ↗",
   facade_aria: "The façade and sign of Bistrot de Bonnevoie, in halftone dots",
   foot_addr: "29, rue de Bonnevoie, Luxembourg-Gare",
   disc: "An unofficial website proposal by Webwerk, built from public information and photos, with an illustration of the dish, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data."
