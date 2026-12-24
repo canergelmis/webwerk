@@ -80,11 +80,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .addr{margin-top:var(--s3);font-size:14px;color:var(--dim)}
 @media (max-width:899px){
   /* the whole board, uncropped, across the top; logo and links on the slate below */
-  .hero{justify-content:flex-start;padding-top:0}
+  .hero{justify-content:flex-start;padding-top:0;min-height:0}
   .hero .board{position:relative;inset:auto;z-index:0;width:100%;aspect-ratio:6/5;flex-shrink:0;-webkit-mask-image:linear-gradient(180deg,#000 64%,transparent 82%);mask-image:linear-gradient(180deg,#000 64%,transparent 82%)}
   .hero .board img{width:100%;height:100%;object-fit:cover}
   .hero .board::after{display:none}
-  .hero .wrap{margin:auto 0}
+  .hero .wrap{margin:-12vw 0 0}
   .hero .logo{width:68vw}
 }
 @media (max-width:899px) and (max-height:720px){
@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* the board story: their slate in a honey frame on the ochre wall; chalk written by scroll */
-.story{position:relative;height:960vh;--hh:60px;--pad:20px}
+.story{position:relative;height:1180vh;--hh:60px;--pad:20px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#211e1c}
 .stage .ground{position:absolute;inset:-3%;background:url(assets/board-blank.jpg) center/cover;filter:grayscale(1) sepia(.16) brightness(.66) contrast(1.16);z-index:-3}
 /* a hint of green, a deeper slate */
@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     radial-gradient(17% 8% at 57% 79%,rgba(230,230,220,.026),transparent)}
 .rub.r2{transform:rotate(-11deg) scale(1.15) translate(4%,-3%)}
 .rub.r3{transform:rotate(7deg) scale(1.1) translate(-5%,4%)}
+.rub.r4{transform:rotate(-6deg) scale(1.12) translate(3%,2%)}
 .scene{position:absolute;inset:0;--e:-20%;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.025) var(--e),#000 calc(var(--e) + 20%));mask-image:linear-gradient(100deg,rgba(0,0,0,.025) var(--e),#000 calc(var(--e) + 20%))}
 .scene.gone{filter:blur(1.4px)}
 .scene .in{position:relative;height:100%;padding:calc(var(--hh) + var(--pad)) var(--pad) var(--pad);display:flex;flex-direction:column;align-items:center}
@@ -189,7 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s1 .cols{margin-top:22px;display:grid;grid-template-columns:auto;justify-content:center}
 .s1 .col{display:flex;flex-direction:column;align-items:flex-start}
 .s1 .cols{position:relative}
-.s1 .glass{position:absolute;right:-30px;top:39%;width:29vw;aspect-ratio:2/3;--rot:3deg}
+.s1 .glass{position:absolute;right:-50px;top:50%;width:29vw;aspect-ratio:2/3;--rot:3deg}
 .s1 .sub{font-size:21px;line-height:1.4;margin-top:28px;color:#f2efe6;--op:.98!important}
 .s1 .vins{display:flex;flex-direction:column-reverse;align-items:center;gap:0}
 .s1 .vins .sub{flex:0 1 auto}
@@ -210,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* scene 3: la carte */
 .s2 .in{justify-content:center}
 .s1 .in{justify-content:center}
-@media (max-width:899px){.s1 .in{padding-bottom:calc(var(--pad) + 64px)}}
+@media (max-width:899px){.s1 .in,.s4 .in{padding-bottom:calc(var(--pad) + 64px)}}
 .s2 .cols{width:100%}
 .s2 .col{display:flex;flex-direction:column;align-items:center}
 .s2 .col + .col{margin-top:16px}
@@ -219,7 +220,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s2 .list .ln{transform-origin:50% 50%}
 .dd-chilli{width:30px}
 .dd-basil{width:26px}
-.plates{display:grid;grid-template-columns:36vw 36vw;justify-content:center;align-items:center;gap:0 10px;margin-top:14px}
+.plates{display:grid;grid-template-columns:repeat(3,27vw);justify-content:center;align-items:center;gap:0 8px;margin-top:14px}
+@media (max-width:899px){.plates .dish.wide{grid-column:span 2;width:86%}}
 
 
 /* scene 4: quand, ou */
@@ -239,6 +241,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s3 .wolt{font-size:22px;line-height:1.4;margin-top:12px}
 .s3 .order{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
 .s3 a.ln{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:rgba(242,239,230,.5)}
+
+/* scene 5: nous trouver. The map is drawn street by street (OpenStreetMap geometry) */
+.s4 .find{display:flex;flex-direction:column;align-items:center}
+.dr.map{display:block;width:min(74vw,300px);-webkit-mask-image:none;mask-image:none;filter:url(#chalk);opacity:.92;--rot:-1deg}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map path{fill:none;stroke:var(--ch);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.map path.main{stroke-width:5.5}
+.map text{font-family:var(--hand);font-size:20px;fill:var(--ch);opacity:var(--lb,0)}
+.map .here{opacity:var(--lb,0)}
+.map .here circle{fill:var(--butter)}
+.map .here .ring{fill:none;stroke:var(--butter);stroke-width:2.5}
+.map image{filter:url(#tint-gold)}
+.s4 .big{margin-top:14px}
 
 /* static: reduced motion or embed: each board drawn, stacked in one frame */
 .static .story{height:auto}
@@ -358,13 +373,10 @@ body.open{overflow:hidden}
   /* with the terrace drawing: drawing on top, hours | address side by side under it */
   .has-terrace .terrace{width:min(760px,calc((100vh - 440px) * 1.93));height:auto}
   .has-terrace .dd-festoon{width:min(600px,64%);margin-bottom:-40px}
-  .has-terrace .txt{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:7vw;margin-top:18px}
-  .has-terrace .txt .list{font-size:28px;line-height:40px;margin-top:0;grid-row:1 / span 4}
-  .has-terrace .txt > :not(.list){grid-column:2}
-  .has-terrace .big{font-size:46px;margin-top:0}
-  .has-terrace .ul{width:320px}
-  .has-terrace .tel{font-size:38px}
-  .has-terrace .wolt{font-size:26px}
+  .has-terrace .txt .list{font-size:30px;line-height:42px;margin-top:18px}
+  .s4 .find{flex-direction:row;justify-content:center;column-gap:6vw}
+  .dr.map{width:min(440px,calc(100vh - 260px))}
+  .s4 .big{margin-top:0}
   .drawer .in{padding:var(--s3) var(--s5) var(--s6)}
   .drawer h2{font-size:76px}
   .drawer .cols{grid-template-columns:repeat(3,1fr)}
@@ -563,7 +575,7 @@ body.open{overflow:hidden}
           </div>
 
           <div class="rub r3" aria-hidden="true"></div>
-          <div class="scene s3" id="trouver">
+          <div class="scene s3">
             <div class="in chalk">
               <div class="dr paint terrace key-hi" data-w="im" data-weight="40"><img src="assets/terrace-18.webp" alt="Dessin à la craie de la terrasse couverte : le mur orange, la guirlande et la lanterne sous la véranda, les chaises pliantes et le yucca" data-ialt="a_terrace" width="1456" height="756" onload="this.closest('.scene').classList.add('has-terrace')" onerror="this.parentNode.remove()"></div>
               <div class="txt">
@@ -575,11 +587,35 @@ body.open{overflow:hidden}
                 <span class="ln" data-w data-i="h5">Terrasse couverte,</span>
                 <span class="ln" data-w data-i="h6">sur l’avenue du Bois</span>
               </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rub r4" aria-hidden="true"></div>
+          <div class="scene s3 s4" id="trouver">
+            <div class="in chalk">
+              <div class="find">
+                <a class="dr map" data-w="mp" data-weight="70" href="https://www.google.com/maps/search/?api=1&amp;query=Mont-Saint-Lambert&amp;query_place_id=ChIJ9-N_NthOlUcRSvy-qbz3m-M" target="_blank" rel="noopener" aria-label="Plan dessiné à la craie : le Mont St-Lambert à l’angle de l’avenue du Bois et de la rue Ermesinde. Ouvrir dans Google Maps" data-ia="a_map"><svg viewBox="0 0 400 400" aria-hidden="true">
+                  <path class="main" d="M164 0 L190 116 L294 400"/>
+                  <path d="M0 337 L35 294 L62 266 L89 250 L176 210 L273 172 L400 137"/>
+                  <path d="M0 156 L59 279 L92 332 L116 360 L154 400"/>
+                  <path d="M58 47 L130 230"/>
+                  <path d="M284 169 L382 400"/>
+                  <path d="M182 87 L306 60 L400 42"/>
+                  <path d="M338 153 L319 61 L300 11 L297 0"/>
+                  <g class="here"><circle cx="205" cy="185" r="7"/><circle class="ring" cx="205" cy="185" r="14"/><image href="assets/logo-script-white.png" x="106" y="108" width="80" height="39"/></g>
+                  <text transform="translate(256 262) rotate(70)">av. du Bois</text>
+                  <text transform="translate(98 274) rotate(-25)" font-size="18">rue Ermesinde</text>
+                  <text transform="translate(8 136) rotate(64)" font-size="17">av. Victor Hugo</text>
+                  <text x="218" y="152" font-size="17">bus Bois</text>
+                </svg></a>
+                <div class="txt">
               <a class="ln big ctr" data-w href="https://www.google.com/maps/search/?api=1&amp;query=Mont-Saint-Lambert&amp;query_place_id=ChIJ9-N_NthOlUcRSvy-qbz3m-M" target="_blank" rel="noopener">97, avenue du Bois</a>
               <svg class="ul fl fl-apricot" data-w="fl" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 60 4, 120 13, 180 8 S 270 6, 296 10"/></svg>
               <a class="ln tel ctr" data-w href="tel:+352224950">22 49 50</a>
               <a class="ln wolt ctr itin" data-w href="https://www.google.com/maps/dir/?api=1&amp;destination=Mont-Saint-Lambert&amp;destination_place_id=ChIJ9-N_NthOlUcRSvy-qbz3m-M" target="_blank" rel="noopener" data-i="itin">Itinéraire</a>
               <div class="order"><a class="ln wolt" data-w href="https://wolt.com/en/lux/luxembourg/restaurant/mont-saint-lambert" rel="noopener" data-i="wolt">Commander sur Wolt</a><a class="ln wolt" data-w href="https://www.wedely.com/restaurant/20856-montsaintlambert" rel="noopener" data-i="wedely">Commander sur Wedely</a></div>
+                </div>
               </div>
             </div>
           </div>
@@ -626,7 +662,7 @@ body.open{overflow:hidden}
   const smear = story.querySelector('.smear');
   const nib = story.querySelector('.nib');
   const reduce = /[?&]embed=1/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const UNITS = 4.3;                 // four boards + a hold on the last one
+  const UNITS = 5.3;                 // five boards + a hold on the last one
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const rubs = [...story.querySelectorAll('.rub')];
   // a hand is never even: small per-line wobble and pressure, fixed per line
@@ -664,6 +700,7 @@ body.open{overflow:hidden}
       const a = acc / total; acc += weight(it);
       const kind = it.dataset.w || 'ln';
       if (kind === 'fl') { const p = it.querySelector('path'); it._len = p.getTotalLength(); p.style.strokeDasharray = it._len; }
+      if (kind === 'mp') { it._paths = [...it.querySelectorAll('path')]; it._tot = 0; it._paths.forEach(p => { p._len = p.getTotalLength(); p.style.strokeDasharray = p._len; it._tot += p._len; }); }
       let glyphs = null;
       if (kind === 'ln') {
         glyphs = splitGlyphs(it);
@@ -679,6 +716,11 @@ body.open{overflow:hidden}
     if (it.kind === 'fl') it.el.querySelector('path').style.strokeDashoffset = it.el._len * (1 - r);
     else if (it.kind === 'cn') s.setProperty('--d', (r * 388 - 28) + 'deg');
     else if (it.kind === 'cv') drawCv(it, r);
+    else if (it.kind === 'mp') {       // the map: one street after another, then the names
+      let left = clamp(r / .8) * it.el._tot;
+      it.el._paths.forEach(p => { const d = Math.min(p._len, Math.max(0, left)); left -= p._len; p.style.strokeDashoffset = p._len - d; });
+      s.setProperty('--lb', clamp((r - .8) / .2).toFixed(3));
+    }
     else if (it.kind === 'im') s.setProperty('--p', ((1.5 - (r * 2 - .5)) / 2 * 100).toFixed(2) + '%');
     else if (it.kind === 'ln' && it.glyphs) {
       const n = it.glyphs.length, pos = r * n;
@@ -779,11 +821,13 @@ body.open{overflow:hidden}
     const top = story.getBoundingClientRect().top;
     const span = story.offsetHeight - innerHeight;
     const g = clamp(-top / span) * UNITS;
+    // the first board starts while it is still rising into view, so no one lands on an empty slate
+    const unit = span / UNITS, lead = innerHeight * .55;
     let wipe = -1;
     for (const sc of scenes) {
       const local = clamp(g - sc.k);
       const start = sc.k === 0 ? .03 : .16, end = sc.k === LAST ? .82 : .9;
-      const t = clamp((local - start) / (end - start));
+      const t = sc.k === 0 ? clamp((lead - top) / (unit * end + lead)) : clamp((local - start) / (end - start));
       for (const it of sc.items) {
         const r = clamp((t - it.a) / (it.b - it.a));
         // scroll only TRIGGERS a line; it then writes itself to the end (tick below)
@@ -906,7 +950,7 @@ body.open{overflow:hidden}
     // « Nous trouver »: land on the finished last board
     document.querySelectorAll('a[href="#trouver"]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
-      const y = story.getBoundingClientRect().top + scrollY + (story.offsetHeight - innerHeight) * (4.0 / UNITS);
+      const y = story.getBoundingClientRect().top + scrollY + (story.offsetHeight - innerHeight) * (5.0 / UNITS);
       scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
   }
@@ -944,7 +988,7 @@ body.open{overflow:hidden}
   });
 
   // FR / DE / EN: every visible string, aria-label, alt, title and meta
-  const I = {"fr": {"carte": "La carte", "trouver": "Nous trouver", "l_bar": "Un bar-restaurant", "l_coeur": "au cœur du Limpertsberg.", "bieres": "Bières", "vins": "Et des vins, des rhums, des whiskies.", "thai": "Thaï", "chine": "Chine et canard", "h1": "Menus du midi très accessibles,", "h2": "du lundi au vendredi", "h3": "Le soir, jusqu’à minuit", "h4": "Fermé le dimanche", "h5": "Terrasse couverte,", "h6": "sur l’avenue du Bois", "itin": "Itinéraire", "wolt": "Commander sur Wolt", "wedely": "Commander sur Wedely", "sub": "Sur place ou à emporter", "g_start": "Pour commencer", "g_soup": "Soupes", "g_duck": "Canard", "g_veg": "Végétarien", "g_wok": "Au wok", "g_noodles": "Nouilles et riz", "g_dessert": "Desserts", "pour2": "(pour deux)", "close": "Fermer", "a_hero": "Le tableau des bières du Mont St-Lambert, écrit à la craie", "a_room": "Dessin à la craie de la salle : le disque en bois, la banquette, les chaises bistrot et les caisses à vin", "a_glass": "Dessin à la craie : deux verres tulipe de bière blonde", "a_wine": "Dessin à la craie : un verre de vin rouge", "a_basil": "Dessin à la craie : bœuf au basilic thaï", "a_padthai": "Dessin à la craie : un bol de pad thaï aux scampis", "a_canard": "Dessin à la craie : canard laqué sur riz", "a_curry": "Dessin à la craie : un bol de curry", "a_gyoza": "Dessin à la craie : des raviolis grillés et leur sauce", "a_terrace": "Dessin à la craie de la terrasse couverte : le mur orange, la guirlande et la lanterne sous la véranda, les chaises pliantes et le yucca", "ar_board": "Le tableau", "lang": "Langue", "cue_next": "Défiler vers la suite", "cue_up": "Revenir en haut", "title": "Mont St-Lambert, bar-restaurant au Limpertsberg", "desc": "Mont St-Lambert, bar-restaurant au cœur du Limpertsberg : bières belges, vins et cuisine thaïe et chinoise. 97, avenue du Bois, Luxembourg.", "disc": "Proposition non officielle de Webwerk, réalisée à partir de sources publiques. Statistiques de visite anonymes, sans cookie."}, "de": {"carte": "Die Karte", "trouver": "Anfahrt", "close": "Schließen", "l_bar": "Bar und Restaurant", "l_coeur": "mitten im Limpertsberg.", "bieres": "Biere", "vins": "Dazu Weine, Rum und Whisky.", "thai": "Thai", "chine": "Chinesisch und Ente", "h1": "Sehr günstige Mittagsmenüs,", "h2": "montags bis freitags", "h3": "Abends bis Mitternacht", "h4": "Sonntags geschlossen", "h5": "Überdachte Terrasse", "h6": "an der Avenue du Bois", "itin": "Route", "wolt": "Bei Wolt bestellen", "wedely": "Bei Wedely bestellen", "sub": "Vor Ort essen oder mitnehmen", "g_start": "Vorspeisen", "g_soup": "Suppen", "g_duck": "Ente", "g_veg": "Vegetarisch", "g_wok": "Aus dem Wok", "g_noodles": "Nudeln und Reis", "g_dessert": "Desserts", "pour2": "(für zwei)", "a_hero": "Die Biertafel des Mont St-Lambert, mit Kreide geschrieben", "a_room": "Kreidezeichnung des Gastraums: die runde Holzscheibe, die Sitzbank, Bistrostühle und Weinkisten", "a_glass": "Kreidezeichnung: zwei Tulpengläser mit hellem Bier", "a_wine": "Kreidezeichnung: ein Glas Rotwein", "a_basil": "Kreidezeichnung: Rindfleisch mit Thai-Basilikum", "a_padthai": "Kreidezeichnung: eine Schale Pad Thai mit Scampi", "a_canard": "Kreidezeichnung: glasierte Ente auf Reis", "a_curry": "Kreidezeichnung: eine Schale Curry", "a_gyoza": "Kreidezeichnung: gebratene Teigtaschen mit Dip", "a_terrace": "Kreidezeichnung der überdachten Terrasse: die orange Wand, Lichterkette und Lampion unter der Veranda, Klappstühle und die Yucca", "ar_board": "Die Tafel", "lang": "Sprache", "cue_next": "Weiter zum nächsten Teil", "cue_up": "Zurück nach oben", "title": "Mont St-Lambert, Bar und Restaurant im Limpertsberg", "desc": "Mont St-Lambert, Bar und Restaurant mitten im Limpertsberg: belgische Biere, Weine und thailändische und chinesische Küche. 97, avenue du Bois, Luxemburg.", "disc": "Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies."}, "en": {"carte": "The menu", "trouver": "Find us", "close": "Close", "l_bar": "A bar and restaurant", "l_coeur": "in the heart of Limpertsberg.", "bieres": "Beers", "vins": "And wines, rums and whiskies.", "thai": "Thai", "chine": "Chinese and duck", "h1": "Very affordable lunch menus,", "h2": "Monday to Friday", "h3": "Evenings until midnight", "h4": "Closed on Sundays", "h5": "A covered terrace", "h6": "on Avenue du Bois", "itin": "Directions", "wolt": "Order on Wolt", "wedely": "Order on Wedely", "sub": "Eat in or take away", "g_start": "Starters", "g_soup": "Soups", "g_duck": "Duck", "g_veg": "Vegetarian", "g_wok": "From the wok", "g_noodles": "Noodles and rice", "g_dessert": "Desserts", "pour2": "(for two)", "a_hero": "The Mont St-Lambert beer board, written in chalk", "a_room": "Chalk drawing of the room: the round wooden sign, the bench, bistro chairs and wine crates", "a_glass": "Chalk drawing: two tulip glasses of blond beer", "a_wine": "Chalk drawing: a glass of red wine", "a_basil": "Chalk drawing: beef with Thai basil", "a_padthai": "Chalk drawing: a bowl of pad thai with scampi", "a_canard": "Chalk drawing: glazed duck on rice", "a_curry": "Chalk drawing: a bowl of curry", "a_gyoza": "Chalk drawing: pan-fried dumplings with their dipping sauce", "a_terrace": "Chalk drawing of the covered terrace: the orange wall, the string lights and paper lantern under the veranda, folding chairs and the yucca", "ar_board": "The board", "lang": "Language", "cue_next": "Scroll to the next part", "cue_up": "Back to the top", "title": "Mont St-Lambert, bar and restaurant in Limpertsberg", "desc": "Mont St-Lambert, a bar and restaurant in the heart of Limpertsberg: Belgian beers, wines and Thai and Chinese cooking. 97, avenue du Bois, Luxembourg.", "disc": "An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies."}};
+  const I = {"fr": {"carte": "La carte", "trouver": "Nous trouver", "l_bar": "Un bar-restaurant", "l_coeur": "au cœur du Limpertsberg.", "bieres": "Bières", "vins": "Et des vins, des rhums, des whiskies.", "thai": "Thaï", "chine": "Chine et canard", "h1": "Menus du midi très accessibles,", "h2": "du lundi au vendredi", "h3": "Le soir, jusqu’à minuit", "h4": "Fermé le dimanche", "h5": "Terrasse couverte,", "h6": "sur l’avenue du Bois", "itin": "Itinéraire", "wolt": "Commander sur Wolt", "wedely": "Commander sur Wedely", "sub": "Sur place ou à emporter", "g_start": "Pour commencer", "g_soup": "Soupes", "g_duck": "Canard", "g_veg": "Végétarien", "g_wok": "Au wok", "g_noodles": "Nouilles et riz", "g_dessert": "Desserts", "pour2": "(pour deux)", "close": "Fermer", "a_hero": "Le tableau des bières du Mont St-Lambert, écrit à la craie", "a_room": "Dessin à la craie de la salle : le disque en bois, la banquette, les chaises bistrot et les caisses à vin", "a_glass": "Dessin à la craie : deux verres tulipe de bière blonde", "a_wine": "Dessin à la craie : un verre de vin rouge", "a_basil": "Dessin à la craie : bœuf au basilic thaï", "a_padthai": "Dessin à la craie : un bol de pad thaï aux scampis", "a_canard": "Dessin à la craie : canard laqué sur riz", "a_curry": "Dessin à la craie : un bol de curry", "a_gyoza": "Dessin à la craie : des raviolis grillés et leur sauce", "a_terrace": "Dessin à la craie de la terrasse couverte : le mur orange, la guirlande et la lanterne sous la véranda, les chaises pliantes et le yucca", "ar_board": "Le tableau", "lang": "Langue", "cue_next": "Défiler vers la suite", "cue_up": "Revenir en haut", "title": "Mont St-Lambert, bar-restaurant au Limpertsberg", "desc": "Mont St-Lambert, bar-restaurant au cœur du Limpertsberg : bières belges, vins et cuisine thaïe et chinoise. 97, avenue du Bois, Luxembourg.", "disc": "Proposition non officielle de Webwerk, réalisée à partir de sources publiques. Statistiques de visite anonymes, sans cookie.", "a_map": "Plan dessiné à la craie : le Mont St-Lambert à l’angle de l’avenue du Bois et de la rue Ermesinde. Ouvrir dans Google Maps"}, "de": {"carte": "Die Karte", "trouver": "Anfahrt", "close": "Schließen", "l_bar": "Bar und Restaurant", "l_coeur": "mitten im Limpertsberg.", "bieres": "Biere", "vins": "Dazu Weine, Rum und Whisky.", "thai": "Thai", "chine": "Chinesisch und Ente", "h1": "Sehr günstige Mittagsmenüs,", "h2": "montags bis freitags", "h3": "Abends bis Mitternacht", "h4": "Sonntags geschlossen", "h5": "Überdachte Terrasse", "h6": "an der Avenue du Bois", "itin": "Route", "wolt": "Bei Wolt bestellen", "wedely": "Bei Wedely bestellen", "sub": "Vor Ort essen oder mitnehmen", "g_start": "Vorspeisen", "g_soup": "Suppen", "g_duck": "Ente", "g_veg": "Vegetarisch", "g_wok": "Aus dem Wok", "g_noodles": "Nudeln und Reis", "g_dessert": "Desserts", "pour2": "(für zwei)", "a_hero": "Die Biertafel des Mont St-Lambert, mit Kreide geschrieben", "a_room": "Kreidezeichnung des Gastraums: die runde Holzscheibe, die Sitzbank, Bistrostühle und Weinkisten", "a_glass": "Kreidezeichnung: zwei Tulpengläser mit hellem Bier", "a_wine": "Kreidezeichnung: ein Glas Rotwein", "a_basil": "Kreidezeichnung: Rindfleisch mit Thai-Basilikum", "a_padthai": "Kreidezeichnung: eine Schale Pad Thai mit Scampi", "a_canard": "Kreidezeichnung: glasierte Ente auf Reis", "a_curry": "Kreidezeichnung: eine Schale Curry", "a_gyoza": "Kreidezeichnung: gebratene Teigtaschen mit Dip", "a_terrace": "Kreidezeichnung der überdachten Terrasse: die orange Wand, Lichterkette und Lampion unter der Veranda, Klappstühle und die Yucca", "ar_board": "Die Tafel", "lang": "Sprache", "cue_next": "Weiter zum nächsten Teil", "cue_up": "Zurück nach oben", "title": "Mont St-Lambert, Bar und Restaurant im Limpertsberg", "desc": "Mont St-Lambert, Bar und Restaurant mitten im Limpertsberg: belgische Biere, Weine und thailändische und chinesische Küche. 97, avenue du Bois, Luxemburg.", "disc": "Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies.", "a_map": "Kreideskizze der Lage: das Mont St-Lambert an der Ecke Avenue du Bois und Rue Ermesinde. In Google Maps öffnen"}, "en": {"carte": "The menu", "trouver": "Find us", "close": "Close", "l_bar": "A bar and restaurant", "l_coeur": "in the heart of Limpertsberg.", "bieres": "Beers", "vins": "And wines, rums and whiskies.", "thai": "Thai", "chine": "Chinese and duck", "h1": "Very affordable lunch menus,", "h2": "Monday to Friday", "h3": "Evenings until midnight", "h4": "Closed on Sundays", "h5": "A covered terrace", "h6": "on Avenue du Bois", "itin": "Directions", "wolt": "Order on Wolt", "wedely": "Order on Wedely", "sub": "Eat in or take away", "g_start": "Starters", "g_soup": "Soups", "g_duck": "Duck", "g_veg": "Vegetarian", "g_wok": "From the wok", "g_noodles": "Noodles and rice", "g_dessert": "Desserts", "pour2": "(for two)", "a_hero": "The Mont St-Lambert beer board, written in chalk", "a_room": "Chalk drawing of the room: the round wooden sign, the bench, bistro chairs and wine crates", "a_glass": "Chalk drawing: two tulip glasses of blond beer", "a_wine": "Chalk drawing: a glass of red wine", "a_basil": "Chalk drawing: beef with Thai basil", "a_padthai": "Chalk drawing: a bowl of pad thai with scampi", "a_canard": "Chalk drawing: glazed duck on rice", "a_curry": "Chalk drawing: a bowl of curry", "a_gyoza": "Chalk drawing: pan-fried dumplings with their dipping sauce", "a_terrace": "Chalk drawing of the covered terrace: the orange wall, the string lights and paper lantern under the veranda, folding chairs and the yucca", "ar_board": "The board", "lang": "Language", "cue_next": "Scroll to the next part", "cue_up": "Back to the top", "title": "Mont St-Lambert, bar and restaurant in Limpertsberg", "desc": "Mont St-Lambert, a bar and restaurant in the heart of Limpertsberg: Belgian beers, wines and Thai and Chinese cooking. 97, avenue du Bois, Luxembourg.", "disc": "An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies.", "a_map": "Chalk map: Mont St-Lambert on the corner of Avenue du Bois and Rue Ermesinde. Open in Google Maps"}};
   let curLang = 'fr';
   const T = k => I[curLang][k] ?? I.fr[k];
   const allItems = () => scenes.flatMap(sc => sc.items);
@@ -977,7 +1021,7 @@ body.open{overflow:hidden}
     if (document.documentElement.classList.contains('static'))
       return [...story.querySelectorAll('.scene')].map(el => el.getBoundingClientRect().top + scrollY - 60);
     const sp = story.offsetHeight - innerHeight;
-    return [0.9, 1.9, 2.9, 4.0].map(g => st + sp * g / UNITS);
+    return [0.9, 1.9, 2.9, 3.9, 5.0].map(g => st + sp * g / UNITS);
   };
   const nextStop = () => stops().find(y => y > scrollY + 12);
   const setCue = () => {
