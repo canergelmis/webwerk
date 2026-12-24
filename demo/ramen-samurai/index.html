@@ -90,6 +90,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .art{transform-origin:0 0;opacity:0}
 .cloth{position:absolute;inset:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .cloth img{width:100%;height:100%}
+.cloth video.lp{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s;pointer-events:none}
+.cloth video.lp.on{opacity:1}
+.cloth video.lp.on ~ .shim{opacity:0}
 .cloth .ripple{position:absolute;inset:-2% -40%;mix-blend-mode:soft-light;opacity:.55;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.35) 6%,rgba(0,0,0,.4) 13%,rgba(255,255,255,0) 20%);
   animation:ripple 9s linear infinite}
@@ -270,11 +273,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="blackout L" id="blackout"></div>
   <div class="pool L" id="pool"></div>
 
-  <div class="art L" id="a0"><div class="cloth"><img data-src="gen-shrine" data-g="0" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
-  <div class="art L" id="a1"><div class="cloth"><img data-src="gen-oni" data-g="1" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async">
+  <div class="art L" id="a0"><div class="cloth"><img data-src="gen-shrine" data-g="0" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-shrine" data-g="0" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
+  <div class="art L" id="a1"><div class="cloth"><img data-src="gen-oni" data-g="1" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-oni" data-g="1" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <i class="lgl" style="left:89%;top:21%;width:16%;height:13%"></i><i class="lgl" style="left:96%;top:20%;width:12%;height:13%"></i><i class="lgl" style="left:50%;top:2%;width:22%;height:10%"></i>
     <i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
-  <div class="art L" id="a2"><div class="cloth"><img data-src="gen-carp" data-g="2" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async">
+  <div class="art L" id="a2"><div class="cloth"><img data-src="gen-carp" data-g="2" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-carp" data-g="2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="shim" style="clip-path:polygon(34% 30%,50% 31%,47% 36%,40% 42%,36% 52%,30% 56%,25% 50%,27% 40%)"><i></i><i></i></div>
     <i class="lgl" style="left:24%;top:14%;width:34%;height:20%;animation-duration:6s"></i>
     <i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
@@ -432,6 +435,11 @@ function loadImg(i){
 function loadGroup(g){
   if (loaded.has(g)) return; loaded.add(g); if (g === 0) G0 = true;
   document.querySelectorAll(`img[data-src][data-g="${g}"]`).forEach(loadImg);
+  // moving murals: the drawn figures loop while their cloth is open; the still stays underneath as the fallback
+  if (!(navigator.connection && navigator.connection.saveData)) document.querySelectorAll(`video.lp[data-v][data-g="${g}"]`).forEach(v => {
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    v.preload = 'auto'; v.src = `img/${v.dataset.v}.mp4`; v.removeAttribute('data-v');
+  });
   if (g === 1) prepCurtain();
 }
 // the curtain image is decoded during the oni and carp beats and set on both panels at once
@@ -640,6 +648,8 @@ function frame(now){
     anyOpen = Math.max(anyOpen, ex);
     if (ex > .5) liveIdx = i;
   }
+  for (let i = 0; i < 3; i++) { const a = ARTS[i], v = a.v || (a.v = a.el.querySelector('video.lp')), on = artVis[i] > .3;
+    if (v && v.src && on !== a.von) { a.von = on; if (on) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); } }
 
   /* --- the ramen-cat noren: it hangs, sways, parts; you walk through to the ramen --- */
   const nor = $('noren'), rm = ARTS[3];
