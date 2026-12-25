@@ -90,6 +90,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .art{transform-origin:0 0;opacity:0}
 .cloth{position:absolute;inset:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .cloth img{width:100%;height:100%}
+.cloth video.lp{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s;pointer-events:none}
+.cloth video.lp.on{opacity:1}
+.cloth video.lp.on ~ .shim{opacity:0}
 .cloth .ripple{position:absolute;inset:-2% -40%;mix-blend-mode:soft-light;opacity:.55;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.35) 6%,rgba(0,0,0,.4) 13%,rgba(255,255,255,0) 20%);
   animation:ripple 9s linear infinite}
@@ -231,6 +234,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cue .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:899px){.cue{width:48px;height:48px}}
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
+/* quick actions, bottom left: call, Wolt, directions from the first screen on */
+.qa{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:stretch;height:56px;border-radius:999px;border:1.5px solid rgba(246,233,200,.6);background:rgba(20,8,12,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden;transition:opacity .35s,visibility .35s}
+.qa.gone{opacity:0;visibility:hidden}
+.qa a{display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:14px;letter-spacing:.03em;text-decoration:none;color:#F6E9C8;white-space:nowrap;transition:background-color .2s,color .2s}
+.qa a:first-child{padding-left:20px}.qa a:last-child{padding-right:20px}
+.qa a + a{border-left:1px solid rgba(246,233,200,.28)}
+.qa a:hover,.qa a:focus-visible{background:#C83C37;color:#fff;outline:none}
+@media (max-width:899px){.qa{height:48px}.qa a{font-size:13px;padding:0 13px}.qa a:first-child{padding-left:17px}.qa a:last-child{padding-right:17px}}
 </style>
 </head>
 <body>
@@ -262,11 +273,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="blackout L" id="blackout"></div>
   <div class="pool L" id="pool"></div>
 
-  <div class="art L" id="a0"><div class="cloth"><img data-src="gen-shrine" data-g="0" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
-  <div class="art L" id="a1"><div class="cloth"><img data-src="gen-oni" data-g="1" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async">
+  <div class="art L" id="a0"><div class="cloth"><img data-src="gen-shrine" data-g="0" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-shrine" data-g="0" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
+  <div class="art L" id="a1"><div class="cloth"><img data-src="gen-oni" data-g="1" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-oni" data-g="1" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <i class="lgl" style="left:89%;top:21%;width:16%;height:13%"></i><i class="lgl" style="left:96%;top:20%;width:12%;height:13%"></i><i class="lgl" style="left:50%;top:2%;width:22%;height:10%"></i>
     <i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
-  <div class="art L" id="a2"><div class="cloth"><img data-src="gen-carp" data-g="2" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async">
+  <div class="art L" id="a2"><div class="cloth"><img data-src="gen-carp" data-g="2" data-sizes="(max-width: 700px) 380px, 75vh" alt="" decoding="async"><video class="lp" data-v="loop-carp" data-g="2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="shim" style="clip-path:polygon(34% 30%,50% 31%,47% 36%,40% 42%,36% 52%,30% 56%,25% 50%,27% 40%)"><i></i><i></i></div>
     <i class="lgl" style="left:24%;top:14%;width:34%;height:20%;animation-duration:6s"></i>
     <i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>
@@ -314,6 +325,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="proof" id="proof">
   <p class="cred"><span data-t="c1">Photos: Ramen Samurai</span><br><span data-t="c2">Illustrations: generated for this proposal</span></p>
 </section>
+<nav class="qa" aria-label="Quick actions" data-ta="aria-label:qa_h"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria" data-t="call">Call</a><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria" data-t="dir">Directions</a></nav>
 <button class="cue" type="button"><span class="sr">Scroll down</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <footer class="foot">
 <div class="info">
@@ -336,6 +348,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const TX = {
   en:{
     menu:'Menu', lang:'Language', addr:'17 Avenue Monterey, Luxembourg', addr_aria:'17 Avenue Monterey, Luxembourg, on Google Maps',
+    qa_h:'Quick actions', dir:'Directions', dir_aria:'Directions to 17 Avenue Monterey, on Google Maps',
     c1:'Photos: Ramen Samurai', c2:'Illustrations: generated for this proposal',
     hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
@@ -350,6 +363,7 @@ const TX = {
   },
   fr:{
     menu:'Carte', lang:'Langue', addr:'17, avenue Monterey, Luxembourg', addr_aria:'17, avenue Monterey, Luxembourg, sur Google Maps',
+    qa_h:'Actions rapides', dir:'Itinéraire', dir_aria:'Itinéraire vers le 17, avenue Monterey, sur Google Maps',
     c1:'Photos : Ramen Samurai', c2:'Illustrations : générées pour cette proposition',
     hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.',
@@ -364,6 +378,7 @@ const TX = {
   },
   de:{
     menu:'Speisekarte', lang:'Sprache', addr:'17, Avenue Monterey, Luxemburg', addr_aria:'17, Avenue Monterey, Luxemburg, auf Google Maps',
+    qa_h:'Schnellzugriff', dir:'Route', dir_aria:'Route zur 17, Avenue Monterey, auf Google Maps',
     c1:'Fotos: Ramen Samurai', c2:'Illustrationen: für diesen Vorschlag generiert',
     hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.',
@@ -420,6 +435,11 @@ function loadImg(i){
 function loadGroup(g){
   if (loaded.has(g)) return; loaded.add(g); if (g === 0) G0 = true;
   document.querySelectorAll(`img[data-src][data-g="${g}"]`).forEach(loadImg);
+  // moving murals: the drawn figures loop while their cloth is open; the still stays underneath as the fallback
+  if (!(navigator.connection && navigator.connection.saveData)) document.querySelectorAll(`video.lp[data-v][data-g="${g}"]`).forEach(v => {
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    v.preload = 'auto'; v.src = `img/${v.dataset.v}.mp4`; v.removeAttribute('data-v');
+  });
   if (g === 1) prepCurtain();
 }
 // the curtain image is decoded during the oni and carp beats and set on both panels at once
@@ -628,6 +648,8 @@ function frame(now){
     anyOpen = Math.max(anyOpen, ex);
     if (ex > .5) liveIdx = i;
   }
+  for (let i = 0; i < 3; i++) { const a = ARTS[i], v = a.v || (a.v = a.el.querySelector('video.lp')), on = artVis[i] > .3;
+    if (v && v.src && on !== a.von) { a.von = on; if (on) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); } }
 
   /* --- the ramen-cat noren: it hangs, sways, parts; you walk through to the ramen --- */
   const nor = $('noren'), rm = ARTS[3];
@@ -824,7 +846,7 @@ requestAnimationFrame(frame);
   label(); new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function maxY(){ return Math.max(document.documentElement.scrollHeight-innerHeight,0); }
   /* stops in screen-heights, from the page timeline: each banner fully alive, the curtain, the ramen, the finale, the end */
-  function stops(){ var H=window.__rsH||innerHeight, T=window.__rsT, live=T.SP+T.UN+.15;   // from the page timeline: each banner alive, the curtain, the open ramen, the finale
+  function stops(){ var H=window.__rsH||innerHeight, T=window.__rsT; if(!T) return [maxY()]; var live=T.SP+T.UN+.15;   // from the page timeline: each banner alive, the curtain, the open ramen, the finale
     return [T.chStart(0)+live, T.chStart(1)+live, T.chStart(2)+live, T.CATS+.35, T.CATS+1.85, T.FIN+2.08].map(function(k){return Math.round(k*H);}).concat([maxY()]); }
   function next(){ var s=stops(); for(var i=0;i<s.length;i++){ if(s[i]>scrollY+24) return Math.min(s[i],maxY()); } return null; }
   var anim=null;
@@ -839,6 +861,13 @@ requestAnimationFrame(frame);
   ['wheel','touchstart','mousedown','keydown'].forEach(function(n){ addEventListener(n,function(e){ if(e.target!==cue && !cue.contains(e.target)) anim=null; },{passive:true}); });
   function state(){ cue.classList.toggle('gone', next()==null); }
   addEventListener('scroll',state,{passive:true}); addEventListener('resize',state); addEventListener('load',state); state();
+  /* quick actions leave where the finale brings its own Menu, address, call and Wolt */
+  var qa=document.querySelector('.qa');
+  function qaState(){ if(!qa) return; var T=window.__rsT, gone;
+    if(T) gone=scrollY>(T.FIN+1.4)*(window.__rsH||innerHeight);
+    else { var f=document.querySelector('.st.fin'); gone=!!f && f.getBoundingClientRect().top<innerHeight*.6; }
+    qa.classList.toggle('gone',gone); }
+  addEventListener('scroll',qaState,{passive:true}); addEventListener('resize',qaState); addEventListener('load',qaState); qaState();
 })();
 </script>
 <script>
