@@ -296,6 +296,12 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
 .lei-print .panel{box-shadow:none}
 .casa{grid-template-columns:44% 1fr;gap:18px;align-items:end}
 .casa-name{font-size:44px}
+/* ---------- polish 2026-12-24: napkin lockup on the plaque, PT board line under Picanha ---------- */
+.plaque .top{justify-content:space-between}
+@media (max-width:899px){.plaque .napkin{width:4.7em;margin-top:-.15em}}
+.pt-sub{font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--terra);margin-top:14px;padding:0 4px}
+.pic .pt-sub + .fr{margin-top:4px}
+@media (min-width:900px){.pt-sub{font-size:26px}}
 @media (min-width:900px){
   .hero-pre{margin-top:0;font-size:1.25em}
   .hero-line{font-size:1.15em}
@@ -350,6 +356,7 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
     <div class="wall" aria-hidden="true"></div>
     <div class="plaque">
       <header class="top">
+        <span class="napkin" aria-hidden="true"><svg viewBox="0 0 200 150" focusable="false"><use href="#lockup"/></svg></span>
         <nav class="lang caps" data-i18n-aria="lang_aria" aria-label="Langue">
           <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="pt" lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
         </nav>
@@ -380,7 +387,8 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
     </figure>
     <div class="pic-text">
       <h2 class="pic-name" id="pic-t" lang="pt" data-fit><span>Picanha</span></h2>
-      <p class="fr" data-i18n="pic_fr">Picanha garnie au plat</p>
+      <p class="pt-sub" lang="pt">fatiada guarnecida</p>
+      <p class="fr sec" data-i18n="pic_fr">Picanha garnie au plat</p>
     </div>
   </section>
 
