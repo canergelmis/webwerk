@@ -347,7 +347,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
       <ul class="facts">
         <li class="fact" data-i18n="food1">Une Diekirch en terrasse.</li>
         <li class="fact" data-i18n="food2">Une pizza&nbsp;: la&nbsp;Pastor, ou l’une des vingt autres.</li>
-        <li class="fact" data-i18n="food3">Ou le Bacalhau&nbsp;à&nbsp;Brás de la saison.</li>
+        <li class="fact" data-i18n="food3">Ou le Burger&nbsp;Pastor du moment.</li>
         <li class="fact" data-i18n="food4">Et pour finir, le Dessert&nbsp;Pastor.</li>
       </ul>
       <div class="door-wrap">
@@ -423,7 +423,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         <svg viewBox="0 0 200 200">
           <defs><path id="ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
           <g class="spin" style="transform-origin:100px 100px">
-            <text><textPath id="ring-text" href="#ring" textLength="562" lengthAdjust="spacing">Suggestions · automne · Suggestions · automne · </textPath></text>
+            <text><textPath id="ring-text" href="#ring" textLength="562" lengthAdjust="spacing">Suggestions · du moment · Suggestions · du moment · </textPath></text>
           </g>
         </svg>
         <div class="stamp-mid">
@@ -509,33 +509,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
    Each pair is [left, right]; on desktop they mirror around a dot.
    "also" is the "Et aussi" line: a name, or [name, note in brackets].
    ===================================================================== */
-// NOTE: the trail stop "food3" names a board dish (Bacalhau à Brás); change it when the board changes.
+// NOTE: the trail stop "food3" names a board dish (Burger Pastor); change it when the board changes.
+// Board below: their Facebook post of 27 Nov 2026.
 const BOARD = {
-  season: { fr: 'automne', nl: 'herfst', de: 'Herbst', en: 'autumn', pt: 'outono' },
+  season: { fr: 'du moment', nl: 'van nu', de: 'aktuell', en: 'of the moment', pt: 'do momento' },
   pairs: [
-    [
-      { name: 'Bacalhau à Brás', ing: {
-        fr: 'morue, frites allumettes, oignons, oeufs et olives',
-        nl: 'kabeljauw, lucifersfrietjes, uien, eieren en olijven',
-        de: 'Kabeljau, Streichholzkartoffeln, Zwiebeln, Eier und Oliven',
-        en: 'salt cod, matchstick fries, onions, eggs and olives',
-        pt: 'bacalhau, batata palha, cebola, ovos e azeitonas' } },
-      { name: 'Choucroute', ing: {
-        fr: 'choucroute, lard, judd, mettwurst, saucisse de Francfort et pommes de terre',
-        nl: 'zuurkool, spek, judd, mettwurst, frankfurter en aardappelen',
-        de: 'Sauerkraut, Speck, Judd, Mettwurst, Frankfurter Würstchen und Kartoffeln',
-        en: 'sauerkraut, bacon, judd, mettwurst, frankfurter and potatoes',
-        pt: 'chucrute, toucinho, judd, mettwurst, salsicha de Frankfurt e batatas' } }
-    ],
-    [
-      { name: 'Chanfana' },
-      { name: 'Jarret de porc', ing: {
-        fr: 'purée de pomme de terre et choucroute',
-        nl: 'aardappelpuree en zuurkool',
-        de: 'Kartoffelpüree und Sauerkraut',
-        en: 'mashed potatoes and sauerkraut',
-        pt: 'puré de batata e chucrute' } }
-    ],
     [
       { name: 'Bitoque', ing: {
         fr: "de porc ou de boeuf, sauce brune à l'ail, riz, frites et pickles",
@@ -543,18 +521,45 @@ const BOARD = {
         de: 'vom Schwein oder Rind, braune Knoblauchsauce, Reis, Pommes frites und Pickles',
         en: 'pork or beef, brown garlic sauce, rice, fries and pickles',
         pt: 'de porco ou de vaca, molho escuro de alho, arroz, batatas fritas e pickles' } },
-      { name: 'Boudin noir', ing: {
-        fr: 'purée de pomme de terre, compote de pomme et chou rouge',
-        nl: 'aardappelpuree, appelmoes en rode kool',
-        de: 'Kartoffelpüree, Apfelkompott und Rotkohl',
-        en: 'mashed potatoes, apple compote and red cabbage',
-        pt: 'puré de batata, compota de maçã e couve roxa' } }
+      { name: 'Bouchées maison', ing: {
+        fr: 'bouchée, viande hachée mixte, champignons, sauce brune à la crème, frites et salade',
+        nl: 'pasteitje, gemengd gehakt, champignons, bruine roomsaus, frietjes en salade',
+        de: 'Pastetchen, gemischtes Hackfleisch, Champignons, braune Rahmsauce, Pommes frites und Salat',
+        en: 'puff-pastry case, mixed minced meat, mushrooms, brown cream sauce, fries and salad',
+        pt: 'vol-au-vent, carne picada mista, cogumelos, molho escuro com natas, batatas fritas e salada' } }
+    ],
+    [
+      { name: 'Burger Pastor', ing: {
+        fr: 'viande hachée mixte panée, salade, cornichons, tomate, oignons et frites',
+        nl: 'gepaneerd gemengd gehakt, sla, augurken, tomaat, uien en frietjes',
+        de: 'paniertes gemischtes Hackfleisch, Salat, Gewürzgurken, Tomate, Zwiebeln und Pommes frites',
+        en: 'breaded mixed minced meat, lettuce, gherkins, tomato, onions and fries',
+        pt: 'carne picada mista panada, alface, pepinos em conserva, tomate, cebola e batatas fritas' } },
+      { name: 'Tagliata de boeuf', ing: {
+        fr: 'faux-filet de boeuf, tomates, roquette, parmesan et frites',
+        nl: 'entrecote, tomaten, rucola, parmezaan en frietjes',
+        de: 'Rumpsteak, Tomaten, Rucola, Parmesan und Pommes frites',
+        en: 'beef sirloin, tomatoes, rocket, parmesan and fries',
+        pt: 'vazia de vaca, tomate, rúcula, parmesão e batatas fritas' } }
+    ],
+    [
+      { name: 'Köfte', ing: {
+        fr: 'viande hachée mixte, sauce yaourt, piments, sauce mayonnaise, ail, frites et riz',
+        nl: 'gemengd gehakt, yoghurtsaus, pepers, mayonaisesaus, knoflook, frietjes en rijst',
+        de: 'gemischtes Hackfleisch, Joghurtsauce, Chilis, Mayonnaisesauce, Knoblauch, Pommes frites und Reis',
+        en: 'mixed minced meat, yoghurt sauce, chillies, mayonnaise sauce, garlic, fries and rice',
+        pt: 'carne picada mista, molho de iogurte, malaguetas, molho de maionese, alho, batatas fritas e arroz' } },
+      { name: 'Pad Kra Pao', ing: {
+        fr: 'sauté thaï : viande hachée mixte, riz, piments et oeuf',
+        nl: 'Thaise wokschotel: gemengd gehakt, rijst, pepers en ei',
+        de: 'thailändisches Pfannengericht: gemischtes Hackfleisch, Reis, Chilis und Ei',
+        en: 'Thai stir-fry: mixed minced meat, rice, chillies and egg',
+        pt: 'salteado tailandês: carne picada mista, arroz, malaguetas e ovo' } }
     ]
   ],
   also: [
-    'Pizza aux Sardines', 'Escalope de porc panée', 'T‑bone steak', 'Hachis parmentier',
-    ['Burger Gourmet', 'foie gras'], ['Burger Inferno', 'ndjua'],
-    'Spaghettis bolognese', 'Dessert du jour'
+    'Escalope de porc panée', 'Faux-filet', 'Chili con carne', 'Burritos',
+    'Spaghettis à la bolognaise', 'Dessert du jour'
   ]
 };
 </script>
@@ -573,7 +578,7 @@ const BOARD = {
       trail_label: 'Na de wandeling',
       food1: 'Een Diekirch op het terras.',
       food2: 'Een pizza: de Pastor, of een van de twintig andere.',
-      food3: 'Of de Bacalhau à Brás van dit seizoen.',
+      food3: 'Of de Burger Pastor van het moment.',
       food4: 'En tot slot: het Dessert Pastor.',
       team: 'Het hele team kijkt ernaar uit u te verwelkomen!',
       pz_title: '21 pizza’s, van de Margherita tot de Pastor.',
@@ -613,7 +618,7 @@ const BOARD = {
       trail_label: 'Nach der Wanderung',
       food1: 'Ein Diekirch auf der Terrasse.',
       food2: 'Eine Pizza: die Pastor oder eine der zwanzig anderen.',
-      food3: 'Oder der Bacalhau à Brás dieser Saison.',
+      food3: 'Oder der aktuelle Burger Pastor.',
       food4: 'Und zum Schluss: das Dessert Pastor.',
       team: 'Das ganze Team freut sich auf Sie!',
       pz_title: '21 Pizzas, von der Margherita bis zur Pastor.',
@@ -653,7 +658,7 @@ const BOARD = {
       trail_label: 'After the walk',
       food1: 'A Diekirch on the terrace.',
       food2: 'A pizza: the Pastor, or one of the twenty others.',
-      food3: 'Or the season’s Bacalhau à Brás.',
+      food3: 'Or the Burger Pastor of the moment.',
       food4: 'And to finish, the Dessert Pastor.',
       team: 'The whole team looks forward to welcoming you!',
       pz_title: '21 pizzas, from the Margherita to the Pastor.',
@@ -693,7 +698,7 @@ const BOARD = {
       trail_label: 'Depois da caminhada',
       food1: 'Uma Diekirch na esplanada.',
       food2: 'Uma pizza: a Pastor, ou uma das outras vinte.',
-      food3: 'Ou o Bacalhau à Brás desta época.',
+      food3: 'Ou o Burger Pastor do momento.',
       food4: 'E para terminar, o Dessert Pastor.',
       team: 'Toda a equipa espera por si!',
       pz_title: '21 pizzas, da Margherita à Pastor.',
