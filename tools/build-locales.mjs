@@ -26,6 +26,7 @@ export const CASES = {
   '/work/pasharo/': 'assets/work/pasharo/i18n.js',
   '/work/lux-lucis-consulting/': 'assets/work/luxlucis/i18n.js',
   '/contact/': 'assets/contact/i18n.js',
+  '/web-design-luxembourg/': 'assets/web-design/i18n.js',
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -120,7 +121,7 @@ function localizeLd(html, lang, path, url, tr) {
 export function renderCase(lang, html, dict, path) {
   const L = LOCALES[lang], T = dict[lang], url = SITE + L.path.slice(0, -1) + path;
   const title = need(T, 'meta_title', lang), desc = need(T, 'meta_desc', lang), ogDesc = need(T, 'og_desc', lang);
-  html = localizeLd(html, lang, path, url, { title, desc, ogDesc, names: { Work: T.nav_work, 'About us': T.nav_about, Contact: T.nav_contact } });
+  html = localizeLd(html, lang, path, url, { title, desc, ogDesc, names: { 'Web design': T.crumb, Work: T.nav_work, 'About us': T.nav_about, Contact: T.nav_contact } });
   html = once(html, /<html lang="en">/, () => `<html lang="${lang}">`, 'html lang');
   html = once(html, new RegExp(`<link rel="canonical" href="${SITE}${path}">`), () => `<link rel="canonical" href="${url}">`, 'canonical');
   html = once(html, /<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`, 'title');
