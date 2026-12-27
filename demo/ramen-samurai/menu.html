@@ -111,6 +111,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mural{position:absolute;top:0;left:50%;height:100%;aspect-ratio:var(--ar);transform:translateX(-50%);will-change:transform}
 .cloth{position:absolute;inset:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .cloth > img{width:100%;height:100%}
+.cloth video.lp{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s;pointer-events:none}
+.cloth video.lp.on{opacity:1}
 .ripple{position:absolute;inset:-2% -40%;mix-blend-mode:soft-light;opacity:.5;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.35) 6%,rgba(0,0,0,.4) 13%,rgba(255,255,255,0) 20%);
   animation:ripple 9s linear infinite}
@@ -348,7 +350,7 @@ const DECO = {
   bubbletea: '<i class="glw" style="left:5%;top:38%;width:12%;height:10%"></i><i class="glw" style="left:93%;top:40%;width:12%;height:10%"></i><i class="glw" style="left:55%;top:65%;width:60%;height:40%;animation-duration:4.4s;opacity:.35"></i>'
 };
 document.getElementById('rooms').innerHTML = MENU.map((c, ci) => {
-  const stage = `<div class="mural" style="--ar:${c.ar}"><div class="cloth"><img data-lazy="${c.mural}" alt="" decoding="async" width="${Math.round(c.ar * 1800)}" height="1800">${DECO[c.id] || ''}<i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>`;
+  const stage = `<div class="mural" style="--ar:${c.ar}"><div class="cloth"><img data-lazy="${c.mural}" alt="" decoding="async" width="${Math.round(c.ar * 1800)}" height="1800"><video class="lp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>${DECO[c.id] || ''}<i class="ripple"></i><i class="edge"></i></div><i class="rod t"></i><i class="rod b"></i></div>`;
   return `<section class="room" id="c-${c.id}" data-c="${c.id}">
     <div class="stage" aria-hidden="true">${stage}</div>
     <div class="content"><div class="air"></div>
@@ -390,6 +392,11 @@ const lazyIO = new IntersectionObserver(es => es.forEach(e => {
   i.sizes = '(max-width: 700px) 380px, (min-width: 900px) 64vh, 76vh';
   i.srcset = `img/${n}-800.webp 800w, img/${n}-1600.webp 1600w`;
   i.src = `img/${n}-800.webp`;
+  const v = i.nextElementSibling;   // the moving version of the same mural
+  if (v && v.tagName === 'VIDEO' && document.documentElement.classList.contains('mo') && !(navigator.connection && navigator.connection.saveData)) {
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    v.preload = 'auto'; v.src = `img/${n.replace('mural-', 'loop-menu-')}.mp4`;
+  }
 }), { rootMargin: '120% 0px' });
 document.querySelectorAll('img[data-lazy]').forEach(i => lazyIO.observe(i));
 
@@ -503,6 +510,8 @@ function frame(now){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (drewLast) ctx.clearRect(0, 0, W, H);
   const rects = R.map(r => r.vis ? r.el.getBoundingClientRect() : null);   // read all, then write
   for (const r of R) {
+    const v = r.v || (r.v = r.cloth && r.cloth.querySelector('video.lp'));
+    if (v && v.src && r.vis !== r.von) { r.von = r.vis; if (r.vis) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }
     if (!r.vis) continue;
     const b = rects[R.indexOf(r)];
     const enter = clamp((H - b.top) / (H * .85), 0, 1);           // unroll as the room arrives
