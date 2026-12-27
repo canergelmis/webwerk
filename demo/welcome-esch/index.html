@@ -298,7 +298,7 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
 .casa-name{font-size:44px}
 /* ---------- polish 2026-12-24: napkin lockup on the plaque, PT board line under Picanha ---------- */
 .plaque .top{justify-content:space-between}
-@media (max-width:899px){.plaque .napkin{width:4.7em;margin-top:-.15em}}
+@media (max-width:899px){.plaque{padding-top:.6em}.plaque .napkin{width:4.1em;margin-top:0}}
 .pt-sub{font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--terra);margin-top:14px;padding:0 4px}
 .pic .pt-sub + .fr{margin-top:4px}
 @media (min-width:900px){.pt-sub{font-size:26px}}
@@ -692,7 +692,7 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
   /* hero wall: whole tiles fill the hero edge to edge; the plaque and the panel sit on the tile grid */
   var hero = document.querySelector('.hero'), wall = hero.querySelector('.wall'), plaque = hero.querySelector('.plaque'),
       art = hero.querySelector('.hero-art'), pieces = hero.querySelector('.pieces');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, laidOnce = false, lastW = 0, lastH = 0, cells = [], TW = 1, TH = 1;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, laidOnce = false, lastW = 0, lastH = 0, cells = [], TW = 1, TH = 1, baseS = 1;
   function layWall(){
     var W = hero.clientWidth, H = hero.clientHeight, desk = W >= 900;
     if (laidOnce && W === lastW && (!desk || H === lastH)) return;
@@ -719,7 +719,8 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
     var sw = A.w * tw, sh = A.h * th, pw = Math.min(sw, sh * 0.8), phh = pw * 1.25;
     art.style.left = A.c * tw + (sw - pw) / 2 + 'px'; art.style.top = A.r * th + (sh - phh) / 2 + 'px';
     art.style.width = pw + 'px'; art.style.height = phh + 'px';
-    plaque.style.setProperty('--s', (desk ? tw / 72 : tw / 39).toFixed(3));
+    baseS = desk ? tw / 72 : tw / 39;
+    plaque.style.setProperty('--s', baseS.toFixed(3));
     var ac = A.c + A.w / 2, ar = A.r + A.h / 2, html = '';
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
       if (c >= P.c && c < P.c + P.w && r >= P.r && r < P.r + P.h) continue;
@@ -751,14 +752,23 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
   var past = function(){ document.body.classList.toggle('past', hero.getBoundingClientRect().bottom < 80); };
   window.addEventListener('scroll', past, {passive: true}); past();
 
+  function fitEl(el){
+    var span = el.firstElementChild;
+    el.style.fontSize = '100px';
+    var avail = el.clientWidth;
+    var w = span.getBoundingClientRect().width;
+    if (w > 0 && avail > 0) el.style.fontSize = (100 * avail / w * 0.995).toFixed(2) + 'px';
+  }
   function fit(){
-    document.querySelectorAll('[data-fit]').forEach(function(el){
-      var span = el.firstElementChild;
-      el.style.fontSize = '100px';
-      var avail = el.clientWidth;
-      var w = span.getBoundingClientRect().width;
-      if (w > 0 && avail > 0) el.style.fontSize = (100 * avail / w * 0.995).toFixed(2) + 'px';
-    });
+    var s = baseS, mark = plaque.querySelector('[data-fit]'), type = plaque.querySelector('.hero-type');
+    plaque.style.setProperty('--s', s.toFixed(3));
+    document.querySelectorAll('[data-fit]').forEach(fitEl);
+    /* the plaque keeps its tile size: when a language runs long, its type steps down (15% at most) until it clears the bottom edge */
+    var tight = function(){ return type.getBoundingClientRect().bottom > plaque.getBoundingClientRect().bottom - 0.6 * parseFloat(getComputedStyle(plaque).paddingBottom) + 0.5; };
+    for (var i = 0; i < 8 && tight(); i++) {
+      s *= 0.98; plaque.style.setProperty('--s', s.toFixed(3));
+      if (mark) fitEl(mark);
+    }
   }
 
 
