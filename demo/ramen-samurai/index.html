@@ -51,7 +51,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hd > *{pointer-events:auto}
 .hd-logo img{height:44px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
 .hd-r{display:flex;align-items:center;gap:14px}
-.langs{display:flex;align-items:center;gap:2px;font-weight:700;font-size:13px;letter-spacing:.06em;color:rgba(246,233,200,.55)}
+.langs{display:flex;align-items:center;gap:2px;font-weight:700;font-size:13px;letter-spacing:.06em;color:rgba(246,233,200,.78);position:relative}
+/* a soft dark ground: the murals pass right behind the header */
+.langs::before{content:"";position:absolute;inset:2px -9px;z-index:-1;border-radius:999px;background:rgba(18,10,16,.62)}
 .langs button{padding:8px 3px;color:inherit}
 .langs button[aria-pressed="true"]{color:var(--cream)}
 .langs span{opacity:.6}
@@ -249,6 +251,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .qa a + a{border-left:1px solid rgba(246,233,200,.28)}
 .qa a:hover,.qa a:focus-visible{background:#C83C37;color:#fff;outline:none}
 @media (max-width:899px){.qa{height:48px}.qa a{font-size:13px;padding:0 13px}.qa a:first-child{padding-left:17px}.qa a:last-child{padding-right:17px}}
+/* smallest phones: the header fits in every language */
+@media (max-width:349px){.hd-logo img{height:38px}.hd-r{gap:9px}.hd-menu{font-size:14px;padding:9px 11px}.langs::before{inset:2px -5px}.qa a{padding:0 10px}.qa a:first-child{padding-left:14px}.qa a:last-child{padding-right:14px}}
 </style>
 </head>
 <body>
