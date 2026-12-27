@@ -179,6 +179,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- proof ---------- */
 .proof{position:relative;z-index:5;padding:40px 16px 26px;background:linear-gradient(180deg,rgba(18,10,16,0),rgba(18,10,16,.92) 90px,var(--ink) 180px)}
 .mo .proof{margin-top:-1px}
+.bowls{max-width:720px;margin:56px auto 0}
+.bowls h2{margin:0;text-align:center;font-weight:800;font-size:22px;letter-spacing:.02em;color:var(--cream)}
+.bowls ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;padding:0;margin:22px 0 0}
+.bowls a{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;text-align:center;font-weight:700;font-size:13px;line-height:1.25;color:var(--cream)}
+.bowls img{width:min(100%,104px);height:auto;aspect-ratio:1;border-radius:50%;border:2px solid rgba(232,176,74,.75);background:#e6e4de;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.bowls a:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:8px}
+@media (min-width:700px){.bowls ul{grid-template-columns:repeat(6,1fr)}}
 .cred{max-width:980px;margin:22px auto 0;font-size:11px;line-height:1.6;color:rgba(246,233,200,.55);text-align:center}
 .foot{position:relative;z-index:5;background:var(--ink);padding:14px 16px max(22px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:rgba(246,233,200,.78)}
 .info{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 40px;max-width:980px;margin:4px auto 20px}
@@ -323,7 +330,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </div>
 
 <section class="proof" id="proof">
-  <p class="cred"><span data-t="c1">Photos: Ramen Samurai</span><br><span data-t="c2">Illustrations: generated for this proposal</span></p>
+  <div class="bowls"><h2 data-t="bowls_h">The real bowls</h2><ul><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shoyu-ramen-160.webp" srcset="img/dish-shoyu-ramen-160.webp 160w, img/dish-shoyu-ramen-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Shoyu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shio-ramen-160.webp" srcset="img/dish-shio-ramen-160.webp 160w, img/dish-shio-ramen-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Shio Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-red-miso-ramen-160.webp" srcset="img/dish-red-miso-ramen-160.webp 160w, img/dish-red-miso-ramen-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Red Miso Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-mayu-ramen-160.webp" srcset="img/dish-mayu-ramen-160.webp 160w, img/dish-mayu-ramen-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Mayu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-ramen-meat-lovers-160.webp" srcset="img/dish-ramen-meat-lovers-160.webp 160w, img/dish-ramen-meat-lovers-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Ramen Meat Lovers</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-tofu-minced-beef-160.webp" srcset="img/dish-tofu-minced-beef-160.webp 160w, img/dish-tofu-minced-beef-720.webp 720w" sizes="104px" alt="" loading="lazy" decoding="async" width="160" height="160"><span>Tofu and Minced Beef</span></a></li></ul></div>
+  <p class="cred"><span data-t="c1">Photos: Ramen Samurai</span><br><span data-t="c2">Illustrations: generated for this proposal</span><br><span data-t="c3">Dish photos: the restaurant’s menu on Wolt</span></p>
 </section>
 <nav class="qa" aria-label="Quick actions" data-ta="aria-label:qa_h"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria" data-t="call">Call</a><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria" data-t="dir">Directions</a></nav>
 <button class="cue" type="button"><span class="sr">Scroll down</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -349,7 +357,7 @@ const TX = {
   en:{
     menu:'Menu', lang:'Language', addr:'17 Avenue Monterey, Luxembourg', addr_aria:'17 Avenue Monterey, Luxembourg, on Google Maps',
     qa_h:'Quick actions', dir:'Directions', dir_aria:'Directions to 17 Avenue Monterey, on Google Maps',
-    c1:'Photos: Ramen Samurai', c2:'Illustrations: generated for this proposal',
+    c1:'Photos: Ramen Samurai', c2:'Illustrations: generated for this proposal', c3:'Dish photos: the restaurant’s menu on Wolt', bowls_h:'The real bowls',
     hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
     title:'Ramen Samurai', desc:'Ramen Samurai, ramen restaurant at 17 Avenue Monterey, Luxembourg.', locale:'en_GB',
@@ -364,7 +372,7 @@ const TX = {
   fr:{
     menu:'Carte', lang:'Langue', addr:'17, avenue Monterey, Luxembourg', addr_aria:'17, avenue Monterey, Luxembourg, sur Google Maps',
     qa_h:'Actions rapides', dir:'Itinéraire', dir_aria:'Itinéraire vers le 17, avenue Monterey, sur Google Maps',
-    c1:'Photos : Ramen Samurai', c2:'Illustrations : générées pour cette proposition',
+    c1:'Photos : Ramen Samurai', c2:'Illustrations : générées pour cette proposition', c3:'Photos des plats : carte du restaurant sur Wolt', bowls_h:'Les bols, en vrai',
     hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.',
     title:'Ramen Samurai', desc:'Ramen Samurai, restaurant de ramen au 17, avenue Monterey, à Luxembourg.', locale:'fr_LU',
@@ -379,7 +387,7 @@ const TX = {
   de:{
     menu:'Speisekarte', lang:'Sprache', addr:'17, Avenue Monterey, Luxemburg', addr_aria:'17, Avenue Monterey, Luxemburg, auf Google Maps',
     qa_h:'Schnellzugriff', dir:'Route', dir_aria:'Route zur 17, Avenue Monterey, auf Google Maps',
-    c1:'Fotos: Ramen Samurai', c2:'Illustrationen: für diesen Vorschlag generiert',
+    c1:'Fotos: Ramen Samurai', c2:'Illustrationen: für diesen Vorschlag generiert', c3:'Fotos der Gerichte: Speisekarte des Restaurants auf Wolt', bowls_h:'Die Schüsseln in echt',
     hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux',
     foot:'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.',
     title:'Ramen Samurai', desc:'Ramen Samurai, Ramen-Restaurant in der 17, Avenue Monterey in Luxemburg.', locale:'de_DE',
