@@ -48,25 +48,21 @@
 .head p{font-size:var(--t3);max-width:30ch}
 
 /* ---------- 2 · la carte: one long board ----------
-   Each course keeps a solid band of its own sampled ground around its picture (so the plates still land on it).
-   Between two courses the ground runs from one colour to the next over 2 x --jh (about 28vh), half in each band;
-   the first band comes in from the hero pink and the last runs out to the table pink, each over a full 2 x --jh.
-   The paddings keep every plate (picture + its 20% ease) inside the solid part.
-   site.js reads the same variables to tint the header in the gradient zones. */
-@property --jt{syntax:'<length>';inherits:false;initial-value:0px}
-@property --jb{syntax:'<length>';inherits:false;initial-value:0px}
-.carte{background:var(--g-hero);--jh:max(110px,14vh)}
+   Each course is a flat slab of its own sampled ground (so the plates still land on it). Where two courses
+   meet, the upper slab ends in a hand-cut edge laid over the next one, with its darker side showing under it:
+   a hard seam, no blend. --jt / --jb are the clear space under and over a seam; the paddings below add to them. */
+.carte{background:var(--g-hero)}
 .scenes{list-style:none}
 .scene{position:relative;display:flex;flex-direction:column;overflow:hidden;
-  --jt:var(--jh);--jb:var(--jh);--pa:50%;--pz:50%;
+  --jt:calc(var(--seam) + var(--s4));--jb:var(--s4);
   padding:calc(var(--jt) + var(--s4)) var(--s4) calc(var(--jb) + var(--s4));
-  background:var(--bg) linear-gradient(to bottom,color-mix(in srgb,var(--up) var(--pa),var(--bg)) 0,var(--bg) var(--jt),var(--bg) calc(100% - var(--jb)),color-mix(in srgb,var(--dn) var(--pz),var(--bg)) 100%)}
-.s-platter{--bg:var(--g-platter);--up:var(--g-hero);--dn:var(--g-wok);--pa:100%;--jt:calc(2 * var(--jh))}
-.s-wok{--bg:var(--g-wok);--up:var(--g-platter);--dn:var(--g-poke)}
-.s-poke{--bg:var(--g-poke);--up:var(--g-wok);--dn:var(--g-dessert)}
-.s-dessert{--bg:var(--g-dessert);--up:var(--g-poke);--dn:var(--g-table);--pz:100%;--jb:calc(2 * var(--jh))}
+  background:var(--bg)}
+.s-platter{--bg:var(--g-platter);--up:var(--g-hero)}
+.s-wok{--bg:var(--g-wok);--up:var(--g-platter)}
+.s-poke{--bg:var(--g-poke);--up:var(--g-wok)}
+.s-dessert{--bg:var(--g-dessert);--up:var(--g-poke)}
 .scene .lab{position:relative;z-index:4;display:flex;flex-direction:column;gap:var(--s2)}
-/* the course word is the display line; the carte's own line reads as body copy under « Sushi » */
+/* the course word is the display line, always smaller than the « iwo » mark above; the carte's own line reads as body copy under « Sushi » */
 .scene h3{order:-1;font-weight:600;line-height:.86;letter-spacing:-.04em}
 .scene h3 a{text-decoration:none}
 .scene h3 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -76,27 +72,27 @@
 .scene .pic{position:relative;z-index:1;margin:0 calc(var(--s4) * -1)}
 .scene .pic img,.scene .pic video{display:block;width:100%;object-fit:cover;aspect-ratio:4/5;-webkit-mask-image:var(--fade-v);mask-image:var(--fade-v)}
 /* sushi: the word large on the left, the platter's empty top slides under the lines */
-.s-platter h3{font-size:clamp(4.5rem,24vw,7rem)}
+.s-platter h3{font-size:clamp(3.5rem,17vw,4.5rem)}
 .s-platter .pic{margin-top:calc(-.16 * 125vw)}
 .s-platter{padding-top:calc(var(--jt) + max(var(--s4),45vw - 160px));padding-bottom:calc(var(--jb) + 27vw)}
 /* wok: the biggest word, set right; the chopsticks come in below it */
 .s-wok .lab{align-items:flex-end;text-align:right}
-.s-wok h3{font-size:clamp(6rem,38vw,9.5rem)}
+.s-wok h3{font-size:clamp(3.75rem,19vw,5rem)}
 .s-wok .pic{margin-top:var(--s2)}
 /* bowls: a close square crop first, a mid-size word under it */
 .s-poke{padding-top:calc(var(--jt) + 22vw)}
 .s-poke .pic{order:1}
 .s-poke .lab{order:2;margin-top:var(--s2);padding-left:12vw}
-.s-poke h3{font-size:clamp(4rem,21vw,5.75rem)}
+.s-poke h3{font-size:clamp(3.25rem,16vw,4.25rem)}
 .s-poke .pic img,.s-poke .pic video{aspect-ratio:1;object-position:50% 85%}
 /* desserts: the word smaller, then the cake, then the way to the whole menu */
 .s-dessert{padding-top:calc(var(--jt) + max(var(--s4),37.5vw - 70px));padding-bottom:calc(var(--jb) + max(var(--s4),25vw - 100px))}
-.s-dessert h3{font-size:clamp(3.25rem,15vw,4.75rem)}
+.s-dessert h3{font-size:clamp(2.75rem,13vw,3.75rem)}
 .s-dessert .pic{margin-top:calc(-.1 * 125vw)}
 .s-dessert .more{position:relative;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin-top:var(--s3)}
 
 /* ---------- 3 · à volonté ---------- */
-.ayce{background:var(--g-table);padding:var(--s5) var(--s4) var(--s6);overflow:hidden}
+.ayce{position:relative;--up:var(--g-dessert);background:var(--g-table);padding:calc(var(--seam) + var(--s5)) var(--s4) var(--s6);overflow:hidden}
 .ayce-grid{display:grid;gap:var(--s4)}
 .ayce .table{margin:0 calc(var(--s4) * -1)}
 .ayce .table img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:var(--fade-v);mask-image:var(--fade-v)}
@@ -104,12 +100,14 @@
 .ayce .copy p.big{font-size:var(--t3);max-width:30ch}
 .acts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
 
-/* ---------- 4 · chez iwo: their photos, as they are ---------- */
-.chez{background:#F6CFDA;padding:var(--s6) var(--s4) var(--s5)}
-.chez .head{margin-bottom:var(--s4)}
-.chez .room{margin:0 calc(var(--s4) * -1)}
-.chez .room img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:70% 55%}
-.chez figcaption{font-size:var(--t1);margin-top:var(--s2);padding:0 var(--s4)}
+/* ---------- 4 · chez iwo: their one photo, kept as a small print pinned into the clay world ---------- */
+.chez{background:#F6CFDA;padding:var(--s6) var(--s4) var(--s6);overflow:hidden}
+.chez-grid{display:grid;gap:var(--s5);justify-items:center}
+.chez .head{justify-self:start}
+.chez .room{position:relative;width:min(100%,440px);padding:12px 12px 0;background:#FFF9F2;border-radius:28px;rotate:-2deg;box-shadow:0 3px 0 #E7B4C5,0 26px 32px -22px rgba(140,50,90,.55)}
+.chez .room img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.chez .pin{position:absolute;left:50%;top:-24px;width:48px;height:48px;margin-left:-24px;color:var(--hot);filter:drop-shadow(0 3px 0 rgba(140,30,80,.3))}
+.chez figcaption{font-family:"Kaushan Script",cursive;font-size:var(--t3);line-height:1.25;text-align:center;text-wrap:balance;padding:var(--s3) var(--s2)}
 
 /* ---------- 5 · infos: one mint ground, the clay car park and the clay box as its objects ---------- */
 .infos{background:var(--g-mint);padding:var(--s6) var(--s4);scroll-margin-top:var(--bar);overflow:hidden}
@@ -166,6 +164,7 @@
   .hero-cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s5)}
 
   .carte{--side:max(var(--s6),calc((100vw - 1200px) / 2))}
+  .scene{--jt:calc(var(--seam) + var(--s5));--jb:var(--s5)}
   /* full-width bands, content held to 1200px; each course its own composition and word size */
   .scene{display:grid;align-items:center;column-gap:var(--s6);padding-left:var(--side);padding-right:var(--side)}
   .scene .pic{margin:0;width:100%}
@@ -177,11 +176,11 @@
   .s-platter .pic img,.s-platter .pic video{aspect-ratio:1;object-position:50% 70%;-webkit-mask-image:linear-gradient(to right,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent)}
   .s-platter .pl-platter{--plate:url(plates/platter-sq.png)} /* resolved against assets/site.css, where the var is used */
   .s-platter .lab{grid-column:2;grid-row:1}
-  .s-platter h3{font-size:clamp(7rem,11vw,10.5rem)}
+  .s-platter h3{font-size:clamp(6rem,9vw,8rem)}
   /* wok: the biggest word top left; the bowl runs out to the right edge of the screen, chopsticks coming in from it */
   .s-wok{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;padding-top:calc(var(--jt) + 5vw);padding-bottom:calc(var(--jb) + 5vw)}
   .s-wok .lab{align-items:flex-start;text-align:left;padding-top:var(--s4)}
-  .s-wok h3{font-size:clamp(8rem,15vw,14rem)}
+  .s-wok h3{font-size:clamp(6.5rem,10.5vw,9.5rem)}
   .s-wok .pic{margin:0 calc(var(--side) * -1) 0 0;width:calc(100% + var(--side));max-width:calc(560px + var(--side));justify-self:end}
   /* the scallion pot (left edge) and the cloth (bottom left) touch the frame, and a plate smears them into strips.
      So no plate here: a narrower crop drops the pot, and a long bottom fade takes the cloth into the ground. */
@@ -191,7 +190,7 @@
   .s-poke{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end;padding-top:calc(var(--jt) + 9.5vw);padding-bottom:calc(var(--jb) + 9.5vw)}
   .s-poke .pic{order:0;grid-column:1;grid-row:1;width:min(100%,580px);justify-self:end}
   .s-poke .lab{order:0;grid-column:2;grid-row:1;margin:0 0 var(--s5);padding:0}
-  .s-poke h3{font-size:clamp(6rem,9.5vw,9rem)}
+  .s-poke h3{font-size:clamp(5.5rem,8vw,7.5rem)}
   /* desserts: the word at the top left with the way to the menu under it; the cake to the right, smaller */
   .s-dessert{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto 1fr;align-items:start;padding-top:calc(var(--jt) + max(10.5vw,124px));padding-bottom:calc(var(--jb) + max(10.5vw,124px))}
   .s-dessert .lab{grid-column:1;grid-row:1;padding-top:var(--s6)}
@@ -199,16 +198,16 @@
   .s-dessert .pic{grid-column:2;grid-row:1 / 3;margin:0;width:min(100%,540px)}
   .s-dessert .more{grid-column:1;grid-row:2;margin:var(--s5) 0 0;flex-direction:row;align-items:center;gap:var(--s4)}
 
-  .ayce{padding:var(--s7) var(--s6)}
+  .ayce{padding:calc(var(--seam) + var(--s7)) var(--s6) var(--s7)}
   .ayce-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s6);align-items:center;max-width:1200px;margin:0 auto}
   .ayce .table{margin:0}
   .ayce .table img{-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
 
-  .chez{padding:var(--s7) 0 var(--s6)}
-  .chez .head{max-width:1200px;margin:0 auto var(--s5);padding:0 var(--s6)}
-  .chez .room{margin:0}
-  .chez .room img{aspect-ratio:16/8;object-position:50% 60%}
-  .chez figcaption{max-width:1200px;margin:var(--s2) auto 0;padding:0 var(--s6)}
+  .chez{padding:var(--s7) var(--s6)}
+  .chez-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:center;max-width:1200px;margin:0 auto}
+  .chez .head{justify-self:end;width:min(100%,440px)}
+  .chez .head h2{font-size:clamp(4rem,7vw,6.5rem)}
+  .chez .room{justify-self:start;width:min(100%,500px);rotate:2deg}
 
   .infos{padding:var(--s7) var(--s6)}
   .infos-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "map order";gap:var(--s5) var(--s7);max-width:1200px;margin:0 auto;align-items:center}
@@ -271,22 +270,22 @@
 <!-- 2 · LA CARTE -->
 <section class="carte" id="carte" aria-labelledby="carte-t">
   <ol class="scenes">
-    <li class="scene s-platter pop">
+    <li class="scene s-platter cut pop">
       <a class="cover" href="menu.html#sushi" data-keep tabindex="-1" aria-hidden="true"></a>
       <div class="lab"><h2 class="lead" id="carte-t" data-t="carte_h">Près de 200 plats, sushi et wok.</h2><h3><a href="menu.html#sushi" data-keep>Sushi</a></h3><p data-t="sc1">Maki, nigiri, tulipes et gunkan.</p></div>
       <div class="pic plated pl-platter"><img src="assets/clay-platter.webp" data-loop="assets/clay-platter-loop" width="1200" height="1500" loading="lazy" alt="Des maki et des sushis tulipe en pâte à modeler, avec de petites fleurs roses, sur un plateau rond en bois (illustration)" data-ta="alt:alt_platter"></div>
     </li>
-    <li class="scene s-wok pop">
+    <li class="scene s-wok cut pop">
       <a class="cover" href="menu.html#wok" data-keep tabindex="-1" aria-hidden="true"></a>
       <div class="lab"><h3><a href="menu.html#wok" data-keep>Wok</a></h3><p data-t="sc2">Nouilles sautées, riz sauté, spécialités maison.</p></div>
       <div class="pic plated pl-wok"><img src="assets/clay-wok.webp" data-loop="assets/clay-wok-loop" width="1200" height="1500" loading="lazy" alt="Des nouilles sautées en pâte à modeler soulevées par des baguettes, avec un peu de vapeur, dans un bol sur un plateau rond (illustration)" data-ta="alt:alt_wok"></div>
     </li>
-    <li class="scene s-poke pop">
+    <li class="scene s-poke cut pop">
       <a class="cover" href="menu.html#bowls" data-keep tabindex="-1" aria-hidden="true"></a>
       <div class="lab"><h3><a href="menu.html#bowls" data-keep>Bowls</a></h3><p data-t="sc3">Poke bowls, et des choix végétariens aussi.</p></div>
       <div class="pic plated pl-poke-sq"><img src="assets/clay-poke.webp" data-loop="assets/clay-poke-loop" width="1200" height="1500" loading="lazy" alt="Un poke bowl en pâte à modeler, saumon, avocat et edamame, sur un plateau rond en bois (illustration)" data-ta="alt:alt_poke"></div>
     </li>
-    <li class="scene s-dessert pop">
+    <li class="scene s-dessert cut pop">
       <a class="cover" href="menu.html#desserts" data-keep tabindex="-1" aria-hidden="true"></a>
       <div class="lab"><h3><a href="menu.html#desserts" data-keep>Desserts</a></h3><p data-t="sc4">Et un petit dessert pour finir.</p></div>
       <div class="pic plated pl-dessert"><img src="assets/clay-dessert.webp" data-once="assets/clay-lava" data-poster="assets/clay-lava-poster.webp" width="1200" height="1500" loading="lazy" alt="Des mochis et un fondant au chocolat en pâte à modeler, avec des pensées, sur un petit plateau rond (illustration)" data-ta="alt:alt_dessert"></div>
@@ -299,7 +298,7 @@
 </section>
 
 <!-- 3 · À VOLONTÉ -->
-<section class="ayce" aria-labelledby="ayce-t">
+<section class="ayce cut" aria-labelledby="ayce-t">
   <div class="ayce-grid">
     <figure class="table pop plated pl-table"><img src="assets/clay-table.webp" width="1200" height="1500" loading="lazy" alt="Vue du dessus : une table ronde couverte de petites assiettes de sushis, nouilles et bols en pâte à modeler (illustration)" data-ta="alt:alt_table"></figure>
     <div class="copy pop">
@@ -322,7 +321,8 @@
       <h2 id="chez-t" data-t="chez_h">Chez iwo</h2>
     </div>
     <figure class="room pop">
-      <img src="assets/salle-wide.webp" width="1600" height="1205" loading="lazy" alt="Photo : la salle d’iwo, avec son mur de fleurs de cerisier et les ronds du plafond en bois" data-ta="alt:alt_room">
+      <svg class="pin" aria-hidden="true"><use href="#mark"/></svg>
+      <img src="assets/salle.webp" width="900" height="900" loading="lazy" alt="Photo : la salle d’iwo, avec son mur de fleurs de cerisier et les ronds du plafond en bois" data-ta="alt:alt_room">
       <figcaption data-t="cap_room">La salle, avec son mur de fleurs de cerisier.</figcaption>
     </figure>
   </div>
@@ -472,7 +472,9 @@ window.I18N = {
 </script>
 <script>
 /* hero: the stop-motion build (empty stage -> rice -> salmon -> blossom), plays once and rests on
-   its last frame. The still (finished nigiri) is the default and the fallback. */
+   its last frame. The still (finished nigiri) is the default and the fallback.
+   When the clip ends, a picture of its own last frame is laid over it: a decoder that stalls on an earlier
+   frame (seen once on a phone: a bare rice ball) can then never be what the page rests on. */
 (() => {
   const stage = document.querySelector('.hero-stage');
   if (!stage || !document.documentElement.classList.contains('motion')) return;
@@ -489,7 +491,13 @@ window.I18N = {
   stage.append(v);
   const p = v.play();
   if (p && p.catch) p.catch(fallback);
-  v.addEventListener('playing', () => { done = true; }, { once: true });
+  const end = new Image();
+  end.alt = ''; end.width = 1440; end.height = 1792; end.setAttribute('aria-hidden', 'true');
+  v.addEventListener('playing', () => { done = true; end.src = 'assets/clay-build-end.webp'; }, { once: true });
+  v.addEventListener('ended', () => {
+    const rest = () => { stage.append(end); v.remove(); };
+    if (end.complete && end.naturalWidth) rest(); else end.addEventListener('load', rest, { once: true });
+  }, { once: true });
   setTimeout(() => { if (!done && v.readyState < 2) fallback(); }, 4000);
 })();
 </script>
