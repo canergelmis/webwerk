@@ -490,7 +490,7 @@ const END = FIN + 2.1;                            // 13.5
 window.__rsT = { SP, UN, chStart, CATS, FIN };   // shared with the next-scene arrow
 
 /* ---------------- layout ---------------- */
-let W, H, k, rw, rh, ry, portrait, Th, Ty, DPR;
+let W, H, k, rw, rh, ry, portrait, Th, Ty, DPR, nOff = 0;
 const track = $('top'), fx = $('fx'), ctx = fx.getContext('2d');
 const bunt = $('bunt'), buntsvg = $('buntsvg');
 let flags = [];
@@ -505,12 +505,14 @@ function layout(){
   const sky = $('sky'); sky.style.height = H + 'px'; sky.w = H * 2600 / 1103;
   if (sky.w < W * 1.25) { sky.style.height = (W * 1.25 * 1103 / 2600) + 'px'; sky.w = W * 1.25; }
   // two panels split at x=0.47, clear of the cats' faces
-  const nw = Th * 1469 / 2000, nor = $('noren'), SEAM = .47, OV = 1;
-  nor.style.width = nw + 'px'; nor.style.height = Th + 'px'; nor.nw = nw;
+  // on phones the cloth hangs below the header, so the logo does not sit on the dog's face
+  nOff = portrait ? document.querySelector('.hd').offsetHeight + 8 : 0;
+  const nTh = Th - nOff, nw = nTh * 1469 / 2000, nor = $('noren'), SEAM = .47, OV = 1;
+  nor.style.width = nw + 'px'; nor.style.height = nTh + 'px'; nor.nw = nw;
   for (const [el, a, b] of [[$('nl'), 0, SEAM], [$('nr'), SEAM, 1]]) {
     const l = a * nw - (a ? OV : 0), r = b * nw + (b < 1 ? OV : 0);
     el.style.left = l + 'px'; el.style.width = (r - l) + 'px';
-    el.style.backgroundSize = nw + 'px ' + Th + 'px';
+    el.style.backgroundSize = nw + 'px ' + nTh + 'px';
     el.style.backgroundPosition = (-l) + 'px 0';
   }
   $('slit').style.left = SEAM * nw + 'px';
@@ -673,7 +675,7 @@ function frame(now){
     const shown = uDrop > 0 && p < .99 && curtainSet;
     norVis = shown ? 1 - p : 0;
     nor.style.transformOrigin = '50% 0';
-    setT(nor, `translate3d(${nx}px,${Ty + (d - 1) * (Th + 60)}px,0) rotate(${(1 - uDrop) * 4}deg)`, shown ? 1 : 0);
+    setT(nor, `translate3d(${nx}px,${Ty + nOff + (d - 1) * (Th + 60)}px,0) rotate(${(1 - uDrop) * 4}deg)`, shown ? 1 : 0);
     nor.style.visibility = shown ? 'visible' : 'hidden';
     // cloth sway while it hangs; then the two panels swing away into the room and lift
     const sw1 = Math.sin(time * 1.15) * .45 * (1 - p), sw2 = Math.sin(time * 1.05 + 1.3) * .45 * (1 - p);
@@ -691,6 +693,8 @@ function frame(now){
     rm.el.style.visibility = vis > 0 ? 'visible' : 'hidden';
     rm.el.style.opacity = vis;
     rm.el.style.transform = `translate3d(${rx_}px,${ry_}px,0) scale(${sc})`;
+    const rclip = nOff ? Math.max(0, (Ty + nOff - ry_) / sc) * (1 - sst(seg(p, .6, 1))) : 0;   // not above the phone curtain's rod while it still hangs
+    rm.el.style.clipPath = rclip > .5 ? `inset(${rclip}px 0 0 0)` : '';
     $('rdim').style.opacity = .6 * (1 - f);
     $('bloom').style.opacity = .3 + .7 * f;
     $('rwarm').style.opacity = .25 + .6 * f;
