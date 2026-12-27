@@ -100,6 +100,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .langs button{font:inherit;font-weight:600;font-size:var(--t-cap);letter-spacing:.16em;color:var(--peach-3);background:none;border:0;padding:8px 7px;cursor:pointer;font-variant-numeric:lining-nums}
 .langs button[aria-pressed="true"]{color:var(--peach);box-shadow:inset 0 -1px 0 var(--brass)}
 
+/* the same three in the top bar, within reach from the first screen */
+.langs--top{flex:none;margin:0 -7px 0 0}
+.langs--top button{padding:7px;color:var(--peach-2)}
+/* small links keep their size and get a finger-sized target */
+.top__nav a,.langs button,.visit__links .ul,.foot__credit .ul{position:relative}
+.top__nav a::after,.langs button::after,.visit__links .ul::after,.foot__credit .ul::after{content:"";position:absolute;inset:-6px 0}
+.visit__links .ul::after,.foot__credit .ul::after{inset:-13px -10px}
+
 /* ---------- hero: the logo over a Martini flooded in the night's blue ---------- */
 .hero{position:relative;background:var(--navy);overflow:clip;padding-bottom:60px}
 .cover{position:relative;margin:0;height:clamp(360px, 58svh, 560px);overflow:hidden;background:var(--navy)}
@@ -273,6 +281,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 
 @media (max-width:374px){
   .langs button{padding:8px 5px}
+  .top{gap:10px}
+  .top__mark img{height:17px}
+  .top__nav{letter-spacing:.12em}
+  .langs--top{margin-right:-4px;gap:0}
+  .langs--top button{padding:7px 4px;letter-spacing:.1em}
 }
 
 /* ---------- desktop ---------- */
@@ -425,7 +438,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   transition:opacity .4s ease,visibility .4s,background-color .2s,color .2s}
 .cue:focus-visible{background:var(--peach);color:var(--navy)}
 @media (hover:hover){.cue:hover{background:var(--peach);color:var(--navy)}}
-.cue.gone{opacity:0;visibility:hidden}
+.cue.gone,.cue.over:not(:focus-visible){opacity:0;visibility:hidden}
+/* it steps aside quickly when words pass behind it */
+.cue.over{transition-duration:.15s}
 @media (min-width:960px){.cue{width:52px;height:52px}}
 </style>
 </head>
@@ -468,6 +483,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
     <a href="#carte" data-i18n="nav_carte">La carte</a>
     <a href="#venir" data-i18n="nav_visit">Nous trouver</a>
   </nav>
+  <div class="langs langs--top" role="group" aria-label="Langue" data-i18n-aria="lang_label">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
 </header>
 
 <main>
@@ -951,6 +971,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
     const last = stops[stops.length - 1];
     const tick = () => cue.classList.toggle('gone', last.getBoundingClientRect().top < window.innerHeight * 0.6);
     window.addEventListener('scroll', tick, { passive: true }); tick();
+    // it never covers words: hidden while a line of text is behind it, back once the spot has been clear for a moment
+    const words = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,dt,dd,figcaption), footer p')];
+    const line = document.createRange();
+    let queued = false, back = 0;
+    const covers = () => {
+      const c = cue.getBoundingClientRect(), hit = q => q.right > c.left - 6 && q.left < c.right + 6 && q.bottom > c.top - 8 && q.top < c.bottom + 8;
+      return words.some(el => {
+        if (!hit(el.getBoundingClientRect())) return false;
+        line.selectNodeContents(el);
+        return [...line.getClientRects()].some(hit);
+      });
+    };
+    const aside = () => {
+      queued = false;
+      if (covers()) { clearTimeout(back); back = 0; cue.classList.add('over'); }
+      else if (!back && cue.classList.contains('over')) back = setTimeout(() => { back = 0; if (!covers()) cue.classList.remove('over'); }, 180);
+    };
+    const look = () => { if (!queued) { queued = true; requestAnimationFrame(aside); } };
+    window.addEventListener('scroll', look, { passive: true });
+    window.addEventListener('resize', look);
+    document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', look));
+    if (document.fonts) document.fonts.ready.then(look);
+    look();
   })();
 </script>
 </body>
