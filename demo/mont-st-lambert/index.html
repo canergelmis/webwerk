@@ -88,10 +88,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero .logo{width:68vw}
 }
 @media (max-width:899px) and (max-height:720px){
-  .hero{padding-bottom:20px}
-  .hero .logo{width:50vw}
-  .hero .links{margin-top:14px}
-  .hero .addr{margin-top:10px}
+  /* short phones: the hero fills the first screen, so no empty slate shows under the address */
+  .hero{padding-bottom:20px;min-height:calc(100svh - 61px)}
+  .hero .logo{width:78vw}
+  .hero .links{margin-top:28px}
+  .hero .addr{margin-top:16px}
 }
 
 /* the board story: their slate in a honey frame on the ochre wall; chalk written by scroll */
@@ -194,7 +195,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s1 .sub{font-size:21px;line-height:1.4;margin-top:28px;color:#f2efe6;--op:.98!important}
 .s1 .vins{display:flex;flex-direction:column-reverse;align-items:center;gap:0}
 .s1 .vins .sub{flex:0 1 auto}
-.s1 .wine{width:48px;aspect-ratio:2/3;flex:none;margin-top:6px;--rot:-3deg}
+.s1 .wine{width:66px;aspect-ratio:2/3;flex:none;margin-top:6px;--rot:-3deg}
 .s1 .vins .sub{margin-top:4px}
 .logos.marks{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 22px;margin-top:22px;width:100%}
 .logos.marks .mk{font-size:26px;line-height:1.2;--rot:-2deg}
@@ -285,12 +286,13 @@ body.open .cue{display:none}
 
 /* drawer: la carte */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(10,14,12,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.drawer{position:fixed;inset:0;z-index:41;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;background:url(assets/board-blank.jpg) center/cover fixed,#1f1c1a;transition:opacity .35s ease,visibility .35s}
+.drawer{position:fixed;inset:0;z-index:41;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;background:url(assets/board-blank.jpg) center/cover fixed,#1f1c1a;transition:opacity .35s ease,visibility .35s}
 .drawer::before{content:"";position:fixed;inset:0;background:rgba(18,16,14,.55);box-shadow:inset 0 0 18vmax rgba(10,9,8,.55);pointer-events:none}
 .open .drawer{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s}
-.drawer .in{position:relative;max-width:1180px;margin:0 auto;padding:var(--s3) var(--gut) var(--s6);font-family:var(--hand);color:var(--ch)}
-.drawer .bar{position:fixed;top:14px;right:var(--gut);z-index:3}
-.drawer .close{font-family:var(--hand);font-size:22px;color:var(--ch);display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:rgba(22,20,18,.82);box-shadow:0 0 0 1px rgba(242,239,230,.18);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:rgba(242,239,230,.5)}
+.drawer .in{position:relative;max-width:1180px;margin:0 auto;padding:0 var(--gut) var(--s6);font-family:var(--hand);color:var(--ch)}
+.drawer .bar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:12px 0 16px}
+.drawer .bar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-50vw;right:-50vw;background:linear-gradient(180deg,#191715 0,#191715 70%,rgba(25,23,21,0) 100%);pointer-events:none}
+.drawer .close{font-family:var(--hand);font-size:22px;color:var(--ch);display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:#161412;box-shadow:0 0 0 1px rgba(242,239,230,.18);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:rgba(242,239,230,.5)}
 .drawer .close svg{width:22px;height:22px}
 .drawer .ttl{text-align:center;margin-top:var(--s5);position:relative}
 .drawer .ttl .covers{display:block;width:150px;height:auto;margin:0 auto -6px;filter:url(#unblack-mid);-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent);transform:rotate(-3deg)}
@@ -377,10 +379,16 @@ body.open{overflow:hidden}
   .s4 .find{flex-direction:row;justify-content:center;column-gap:6vw}
   .dr.map{width:min(440px,calc(100vh - 260px))}
   .s4 .big{margin-top:0}
-  .drawer .in{padding:var(--s3) var(--s5) var(--s6)}
+  .drawer .in{padding:0 var(--s5) var(--s6)}
+  .drawer .bar{padding:14px 0 18px}
   .drawer h2{font-size:76px}
   .drawer .cols{grid-template-columns:repeat(3,1fr)}
   .drawer li{font-size:22px}
+}
+/* short laptop screens: logo, links and address stay on the first screen */
+@media (min-width:900px) and (max-height:800px){
+  .hero{min-height:max(520px,calc(100svh - 72px));padding-bottom:var(--s4)}
+  .hero .logo{width:min(500px,calc((100svh - 330px) * 2.03))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -406,7 +414,7 @@ body.open{overflow:hidden}
 
 <main>
   <section class="hero" aria-label="Mont St-Lambert">
-    <div class="board"><img src="assets/beer-board-hero.jpg" alt="Le tableau des bières du Mont St-Lambert, écrit à la craie" data-ialt="a_hero" width="1200" height="1000" fetchpriority="high"></div>
+    <div class="board"><img src="assets/beer-board-hero.jpg" srcset="assets/beer-board-hero-1200.jpg 1200w, assets/beer-board-hero.jpg 2400w" sizes="(max-width:899px) 100vw, 70vw" alt="Le tableau des bières du Mont St-Lambert, écrit à la craie" data-ialt="a_hero" width="1200" height="1000" fetchpriority="high"></div>
     <div class="wrap">
       <h1><img class="logo script" src="assets/logo-script-white.png" alt="Mont St-Lambert" width="560" height="276"></h1>
       <div class="links">
@@ -781,14 +789,14 @@ body.open{overflow:hidden}
       ctx.stroke();
       ctx.globalCompositeOperation = 'source-in';
     }
-    ctx.drawImage(c.lines, 0, 0);
+    ctx.drawImage(c.lines, 0, 0, data.w, data.h);
     if (v > 0) {
       ctx.globalCompositeOperation = 'destination-over';
-      if (v >= .999) { ctx.setTransform(s, 0, 0, s, ox, oy); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(-ox / s, -oy / s, cw / s, ch / s); ctx.drawImage(c.full, 0, 0); return; }
+      if (v >= .999) { ctx.setTransform(s, 0, 0, s, ox, oy); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(-ox / s, -oy / s, cw / s, ch / s); ctx.drawImage(c.full, 0, 0, data.w, data.h); return; }
       const h = c.hctx, n = Math.floor(v * c.bands.length);
       h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = 'source-over'; h.clearRect(0, 0, cw, ch); h.fillStyle = '#fff';
       for (let i = 0; i < n; i++) { const b = c.bands[i]; h.setTransform(Math.cos(b.a), Math.sin(b.a), -Math.sin(b.a), Math.cos(b.a), cw / 2, ch / 2); h.fillRect(b.x, -c.D / 2, b.w, c.D); }
-      h.setTransform(s, 0, 0, s, ox, oy); h.globalCompositeOperation = 'source-in'; h.drawImage(c.full, 0, 0);
+      h.setTransform(s, 0, 0, s, ox, oy); h.globalCompositeOperation = 'source-in'; h.drawImage(c.full, 0, 0, data.w, data.h);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c.hc, 0, 0);
     }
   }
@@ -922,6 +930,13 @@ body.open{overflow:hidden}
       }
       fit.style.transform = 'none';
       const cs = getComputedStyle(inEl);
+      // a written line never runs wider than the board (long lines in other languages)
+      const availW = inEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      fit.querySelectorAll('.ln').forEach(ln => {
+        ln.style.fontSize = '';
+        const w = ln.offsetWidth;
+        if (w > availW) ln.style.fontSize = (parseFloat(getComputedStyle(ln).fontSize) * availW / w).toFixed(2) + 'px';
+      });
       const avail = inEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
       const need = fit.scrollHeight;
       const k = Math.min(1, avail / need);
