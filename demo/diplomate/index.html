@@ -103,7 +103,7 @@ main{overflow-x:clip}
 .name{margin:-4px -30px 0;padding:12px 30px 4px;--r:-2deg;z-index:6}
 .stand{position:absolute;z-index:0;right:10px;bottom:0;width:128px;height:calc(128px * 2.5442 - 22px);clip-path:inset(-100vh -100vw 0 -100vw)}
 .stand .cut{position:absolute;left:0;bottom:-22px;width:100%;max-width:none}
-.name h1{position:relative;z-index:1;font-size:var(--gx);line-height:.8;white-space:nowrap;padding-left:4px;color:var(--paper)}
+.name h1,.name .h1{position:relative;z-index:1;font-size:var(--gx);line-height:.8;white-space:nowrap;padding-left:4px;color:var(--paper)}
 .gl-hero{margin-top:14px;max-width:34ch}
 .hero-info{margin-top:24px;padding:16px 16px 20px;z-index:3}
 .hero-info .g{font-size:var(--gm);color:var(--paper);margin-bottom:6px}
@@ -124,25 +124,55 @@ main{overflow-x:clip}
 /* the paste: a diagonal brush wipe, armed by JS only */
 .paste{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
 .paste.go{clip-path:polygon(0 0,130% 0,100% 100%,0 100%);transition:clip-path .7s cubic-bezier(.65,0,.35,1)}
-@media (prefers-reduced-motion:reduce){.b-five .belt,.b-soir .spin{animation:none}.paste{clip-path:none}}
+@media (prefers-reduced-motion:reduce){.b-soir .spin{animation:none}.paste{clip-path:none}}
 
-/* 1. rodízio: the carved skewer stands the full band, the words at its foot */
-.b-rod{min-height:150vw;display:flex;flex-direction:column;justify-content:flex-end}
-.b-rod .sk{position:absolute;top:-2%;right:-4%;height:74%;width:auto;max-width:none;pointer-events:none}
-.b-rod .txt{position:relative;z-index:1}
-.b-rod .pes{margin-top:24px}
-.b-rod .pes b{font-weight:400;color:var(--red)}
+/* scenes: the resting state is the page. JS arms a scene only while it is still below the fold,
+   then plays it when it scrolls in (rect checks, no observer). */
+.drop{animation:drop .78s cubic-bezier(.3,.7,.3,1) var(--d,0ms) backwards}
+@keyframes drop{0%{transform:translateY(-115vh) rotate(-9deg)}68%{transform:translateY(16px) rotate(2deg)}84%{transform:translateY(-7px) rotate(-1deg)}100%{transform:translateY(0) rotate(0deg)}}
+
+/* 1. rodízio: their line lands at the top, the carved skewer comes down beside it, the title at its foot */
+.b-rod{min-height:150vw;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.b-rod .sk{position:absolute;top:-2%;right:-5%;height:80%;width:auto;max-width:none;pointer-events:none}
+.b-rod .txt,.b-rod .pes-blk{position:relative;z-index:1}
+.b-rod .pes-blk{max-width:62%}
+.b-rod .pes b{display:block;width:max-content;font-weight:400;color:var(--red);font-size:var(--gx);line-height:.86;margin:6px 0 0 4px;--r:-3deg;rotate:var(--r);transform-origin:0 0}
 /* 2. their line, as a strip */
 .b-justo{--bp:18px}
 .b-justo .xl{color:var(--paper);max-width:18ch}
 .b-justo .gloss{margin-top:10px}
 /* 3. the five skewers (generated illustration), full bleed */
-.b-five{--bp:0;aspect-ratio:4/5}
-.b-five .belt{position:absolute;inset:0;display:flex;gap:6px;width:max-content;height:100%;animation:belt 48s linear infinite;animation-play-state:paused}
-.b-five .belt img{height:100%;width:auto;max-width:none;flex:none}
-.b-five.run .belt{animation-play-state:running}
-@keyframes belt{to{transform:translateX(calc(-50% - 3px))}}
-.b-five .note{position:absolute;left:var(--gutter);bottom:var(--gutter);right:var(--gutter);max-width:420px;background:var(--paper);color:var(--ink);padding:12px 14px 14px;rotate:-1.5deg}
+.b-film{display:none}
+.b-film.live{display:block;height:235vh;height:235svh;background:var(--red)}
+.filmed .top{position:relative;z-index:5}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
+.film-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.film-cue{position:absolute;left:var(--gutter);bottom:8%;display:grid;justify-items:start;gap:6px;rotate:-3deg;transform-origin:0 100%}
+.film-cue .fc-n{margin:0;padding:8px 12px 2px;background:var(--red);color:var(--paper);font-size:var(--gb);line-height:.84;white-space:nowrap;box-shadow:var(--lift)}
+.film-cue .fc-b{margin:0 0 0 8px;padding:7px 10px 3px;background:var(--paper);color:var(--ink);font-size:var(--gm);line-height:.9;box-shadow:var(--lift)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.b-br{background:var(--ink);color:var(--paper);padding:28px var(--gutter)}
+.br-stage{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end}
+.br{margin:0;min-width:0}
+.br img{width:100%;height:auto}
+.br figcaption{font-size:18px;line-height:1;margin-top:8px;overflow-wrap:anywhere}
+.b-br .note{grid-column:1 / -1;max-width:420px;margin-top:22px;background:var(--paper);color:var(--ink);padding:12px 14px 14px;rotate:-1.5deg}
+.b-br.live{padding:0;height:400vh;height:400svh;overflow:clip}
+.live .br-stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:layout paint}
+.live .br{position:absolute;left:50%;bottom:7%;height:86%;aspect-ratio:var(--ar);transform-origin:50% 100%;will-change:transform,opacity;mix-blend-mode:lighten}
+.live .br img{display:none}
+.live .br .rod{position:absolute;left:calc(50% - 2px);top:1%;bottom:0;width:4px;background:#6d6d6d;opacity:0}
+.live .br .sl{position:absolute;left:0;right:0;will-change:transform}
+.live .br .sl i{position:absolute;inset:0;background-repeat:no-repeat}
+.live .br figcaption{position:absolute;left:50%;bottom:26%;z-index:3;width:max-content;max-width:86vw;margin:0 0 0 -43vw;padding:8px 12px 4px;background:var(--paper);color:var(--ink);font-size:var(--gb);line-height:.84;rotate:-4deg;box-shadow:var(--lift);overflow-wrap:normal;opacity:0;scale:2.6;transition:scale .22s cubic-bezier(.2,1.5,.4,1),opacity .12s linear;mix-blend-mode:normal}
+.live .br.named figcaption{opacity:1;scale:1}
+.live .br:nth-of-type(odd) figcaption{background:var(--red);color:var(--paper);rotate:3deg}
+.live .br:first-of-type figcaption{bottom:40%}
+.live .note{position:absolute;left:var(--gutter);right:var(--gutter);bottom:7%;margin:0;z-index:4;will-change:transform}
+.b-justo .pass{display:none}
+.b-justo.thread{padding-bottom:calc(var(--rw) * 1.3)}
+.b-justo.thread .pass{display:block;position:absolute;left:50%;bottom:calc(var(--rw) * -.95);width:var(--rw);height:auto;max-width:none;margin-left:calc(var(--rw) / -2);rotate:90deg;will-change:translate}
+.b-justo{--rw:min(30vw,190px)}
 /* 4. la carte: their placemat, black with red bands, dishes in circles around the badge */
 .b-carte{--bp:40px;text-align:center}
 .b-carte::before,.b-carte::after{content:"";position:absolute;left:0;right:0;height:16%;background:var(--red)}
@@ -172,13 +202,18 @@ main{overflow-x:clip}
 .b-soir .txt{position:relative;z-index:1}
 .b-soir .txt .t3{margin-top:14px}
 .b-soir svg{position:absolute;width:118%;height:auto;right:-38%;bottom:-30%}
+.b-soir .scr{transform-box:view-box;transform-origin:100px 100px}
 .b-soir .spin{transform-box:view-box;transform-origin:100px 100px;animation:spin 5.4s linear infinite;animation-play-state:paused}
+.ig,.b-info .order a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .b-soir.run .spin{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 8. infos */
-.b-info{padding-top:46vw}
-.b-info .seal{position:absolute;top:16px;right:var(--gutter);width:42%;height:auto;border-radius:50%}
 .b-info .txt{position:relative;z-index:1}
+/* the street plan: drawn from OpenStreetMap geometry, one link to their Maps place */
+.plan{display:block;position:relative;margin:24px 6px 28px 0;border:3px solid var(--ink);rotate:-1deg;box-shadow:6px 6px 0 var(--red);overflow:hidden}
+.plan svg{display:block;width:100%;height:auto}
+.plan-go{position:absolute;left:0;bottom:0;margin:0;padding:7px 12px 8px;background:var(--ink);color:var(--paper);font-family:'Public Sans',sans-serif;font-weight:700;font-size:16px;line-height:1.3}
+.plan .osm{position:absolute;right:6px;top:3px;font-size:11px;line-height:1.4;color:#444;background:var(--paper);padding:0 3px}
 .b-info .calls{margin:16px 0}
 .b-info .addr2{margin-top:12px}
 .b-info .info-h{margin-top:28px}
@@ -230,14 +265,20 @@ main{overflow-x:clip}
   .hero-info .calls{flex-direction:column}
 
   .gl-hero{grid-column:2 / span 7;grid-row:20;margin-top:calc(var(--u) * .5)}
-  .bands{margin-top:calc(var(--u) * 6)}
+  .b-br{margin-top:calc(var(--u) * 6)}
   /* bands, desktop: same posters, wider wall */
   .band{--bp:calc(var(--u) * 1.6);padding-left:calc(var(--u) * 1.6);padding-right:calc(var(--u) * 1.6)}
   .b-rod{min-height:0;height:calc(var(--u) * 30);justify-content:center}
-  .b-rod .txt{max-width:46%}
+  .b-rod .txt{max-width:46%;order:-1}
+  .b-rod .pes-blk{max-width:46%}
+  .b-rod .pes br{display:none}
+  .b-rod .pes b{font-size:var(--gb)}
   .b-rod .sk{height:112%;top:-6%;right:8%}
-  .b-five{aspect-ratio:auto;height:calc(var(--u) * 26)}
-  .b-five .note{left:calc(var(--u) * 1.6);bottom:calc(var(--u) * 1.6)}
+  .b-br{padding-left:calc(var(--u) * 1.6);padding-right:calc(var(--u) * 1.6)}
+  .br-stage{max-width:1100px;margin:0 auto}
+  .live .br-stage{max-width:none}
+  .live .br figcaption{margin-left:calc(var(--u) * -14);max-width:none}
+  .live .note{left:auto;right:calc(var(--u) * 3);bottom:12%;max-width:420px}
   .b-carte{--bp:calc(var(--u) * 1.6)}
   .b-carte::before{top:30%;height:15%}.b-carte::after{top:54%;height:15%}
   .plate{grid-template-columns:repeat(4,1fr);gap:calc(var(--u) * 1.2)}
@@ -254,8 +295,9 @@ main{overflow-x:clip}
   .b-acai .ac{position:absolute;margin:0;width:calc(var(--u) * 13);right:calc(var(--u) * 5);top:calc(var(--u) * 2.4)}
   .b-soir{min-height:calc(var(--u) * 22)}
   .b-soir svg{width:58%;right:-6%;bottom:-36%}
-  .b-info{padding-top:calc(var(--u) * 1.6);padding-bottom:calc(var(--u) * 2.4)}
-  .b-info .seal{width:calc(var(--u) * 13);top:calc(var(--u) * 1.6);right:calc(var(--u) * 2)}
+  .b-info{padding-top:calc(var(--u) * 1.6);padding-bottom:calc(var(--u) * 2.4);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--u) * 2);align-items:start}
+  .b-info .plan{grid-column:2;grid-row:1 / span 2;margin:0 12px 0 0}
+  .b-info .order{grid-column:1}
   .b-info .calls{flex-direction:column}
 
   .foot{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:36px;align-items:center;max-width:1600px;margin:0 auto;text-align:left;padding:40px var(--gutter) 48px;border-top:2px solid var(--red)}
@@ -286,6 +328,14 @@ main{overflow-x:clip}
 
 <main>
   <!-- 1. hero wall -->
+  <!-- the opening (generated film, scrubbed by scroll): the knife comes down, the slice fills the screen in red -->
+  <div class="b-film">
+    <div class="film-stage">
+      <canvas width="464" height="832" aria-hidden="true"></canvas>
+      <div class="film-cue"><p class="g up fc-b"><span data-i18n="h_brand">PICANHA HOUSE</span> <span aria-hidden="true">↓</span></p></div>
+    </div>
+  </div>
+
   <section class="wall hero" aria-labelledby="nom">
     <p class="p s1 white g fit" lang="pt" data-i18n="h_s1">O BRASIL TEM<br> MORADA EM</p>
     <p class="p s2 white g fit" lang="pt" data-i18n="h_s2">DUDELANGE…</p>
@@ -294,7 +344,7 @@ main{overflow-x:clip}
     <p class="p s3 white g fit" lang="pt" data-i18n="h_s3">E O NOME É</p>
 
     <div class="p name red-w">
-      <span class="stand"><img class="cut" data-depth src="assets/cut-picanha-hero.webp" width="657" height="1344" data-i18n-alt="alt_hero" alt="Illustration : picanha sur la broche" decoding="async" fetchpriority="high"></span>
+      <span class="stand"><img class="cut" data-depth="60" src="assets/cut-picanha-hero.webp" width="657" height="1344" data-i18n-alt="alt_hero" alt="Illustration : picanha sur la broche" decoding="async" fetchpriority="high"></span>
       <h1 class="g up" id="nom">Le Diplomate</h1>
     </div>
     <p class="gloss gl-hero" data-i18n="gl_hero">Le Brésil a une adresse à Dudelange, et elle s'appelle Le Diplomate.</p>
@@ -312,16 +362,34 @@ main{overflow-x:clip}
     </div>
   </section>
 
+  <!-- the five skewers (generated illustration): one pinned scene, each skewer comes to the table in turn -->
+  <section class="b-br" aria-labelledby="mix-titre">
+    <div class="br-stage">
+      <p class="vh" data-i18n="alt_five">Illustration : cinq broches de churrasco dressées en rang</p>
+      <figure class="br" data-k="picanha" data-w="477" data-h="1352"><img src="assets/br-picanha-c.webp" width="477" height="1352" alt="" decoding="async"><figcaption class="g up" data-i18n="br_1">Picanha</figcaption></figure>
+      <figure class="br" data-k="ananas" data-w="554" data-h="1377"><img src="assets/br-ananas-c.webp" width="554" height="1377" alt="" decoding="async"><figcaption class="g up" data-i18n="br_2">Ananas grillé</figcaption></figure>
+      <figure class="br" data-k="poulet" data-w="376" data-h="1375"><img src="assets/br-poulet-c.webp" width="376" height="1375" alt="" decoding="async"><figcaption class="g up" data-i18n="br_3">Poulet</figcaption></figure>
+      <figure class="br" data-k="saucisse" data-w="441" data-h="1368"><img src="assets/br-saucisse-c.webp" width="441" height="1368" alt="" decoding="async"><figcaption class="g up" data-i18n="br_4">Saucisse</figcaption></figure>
+      <figure class="br" data-k="costela" data-w="551" data-h="1426"><img src="assets/br-costela-c.webp" width="551" height="1426" alt="" decoding="async"><figcaption class="g up" data-i18n="br_5">Costela</figcaption></figure>
+      <div class="note">
+        <h2 class="t3" id="mix-titre" data-i18n="mix_h">Viandes mix grillées</h2>
+        <p class="t4" data-i18n="mix_p">Avec frites, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- below the hero: one poster per band, pasted edge to edge -->
   <div class="bands">
 
   <!-- 1. le rodízio -->
   <section class="band on-paper b-rod" aria-labelledby="rodizio-titre">
-    <img class="sk" src="assets/v2-carving.webp" width="444" height="1100" data-i18n-alt="alt_carving" alt="Une pièce de viande découpée à la broche, imprimée comme une affiche" decoding="async">
+    <img class="sk" data-depth="80" src="assets/v2-carving.webp" width="444" height="1100" data-i18n-alt="alt_carving" alt="Une pièce de viande découpée à la broche, imprimée comme une affiche" decoding="async">
+    <div class="pes-blk">
+      <p class="g up l pes" lang="pt"><span data-i18n="pes_a">Aqui o<br> rodízio é</span> <b data-i18n="pes_b">PESADO</b></p>
+      <p class="gloss" data-i18n="gl_pesado">Ici, le rodízio est généreux.</p>
+    </div>
     <div class="txt">
       <h2 class="g up xl" id="rodizio-titre" data-i18n="rod_h">Rodízio de viande<br> à volonté</h2>
-      <p class="g up l pes" lang="pt"><span data-i18n="pes_a">Aqui o rodízio é</span> <b data-i18n="pes_b">PESADO</b></p>
-      <p class="gloss" data-i18n="gl_pesado">Ici, le rodízio est généreux.</p>
     </div>
   </section>
 
@@ -329,27 +397,16 @@ main{overflow-x:clip}
   <section class="band on-red b-justo" aria-label="A melhor picanha com um preço justo">
     <p class="g up xl" lang="pt">A melhor picanha com um preço justo</p>
     <p class="gloss" data-i18n="gl_justo">Picanha à prix juste.</p>
-  </section>
-
-  <!-- 3. the five skewers (generated illustration) -->
-  <section class="band on-ink b-five" aria-labelledby="mix-titre">
-    <div class="belt">
-      <img src="assets/v2-skewers-d.webp" width="1800" height="1009" data-i18n-alt="alt_five" alt="Illustration : cinq broches de churrasco dressées en rang" decoding="async">
-      <img src="assets/v2-skewers-d.webp" width="1800" height="1009" alt="" aria-hidden="true" decoding="async">
-    </div>
-    <div class="note">
-      <h2 class="t3" id="mix-titre" data-i18n="mix_h">Viandes mix grillées</h2>
-      <p class="t4" data-i18n="mix_p">Avec frites, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
-    </div>
+    <img class="pass" src="assets/br-saucisse-a.webp" width="322" height="1000" alt="" aria-hidden="true" decoding="async">
   </section>
 
   <!-- 4. la carte: their placemat -->
   <section class="band on-ink b-carte" aria-labelledby="carte-lien">
     <div class="plate">
-      <span class="c"><img src="assets/v2-skewer.webp" width="408" height="600" data-i18n-alt="alt_skewer" alt="Picanha sur la broche, imprimée comme une affiche" loading="lazy" decoding="async"></span>
-      <span class="c k"><img src="assets/v2-carving3.webp" width="390" height="600" data-i18n-alt="alt_carving3" alt="Une pièce de viande découpée à table, imprimée en rouge sur noir" loading="lazy" decoding="async"></span>
-      <img class="badge-c" src="assets/logo-badge.webp" width="656" height="575" data-i18n-alt="alt_badge" alt="Le Diplomate, Picanha House, café, restaurant, bar" loading="lazy" decoding="async">
-      <span class="c"><img src="assets/v2-costela.webp" width="554" height="600" data-i18n-alt="alt_costela" alt="Des côtes de bœuf sur la broche, imprimées comme une affiche" loading="lazy" decoding="async"></span>
+      <span class="c"><img src="assets/v2-skewer.webp" width="408" height="600" data-i18n-alt="alt_skewer" alt="Picanha sur la broche, imprimée comme une affiche" decoding="async"></span>
+      <span class="c k"><img src="assets/v2-carving3.webp" width="390" height="600" data-i18n-alt="alt_carving3" alt="Une pièce de viande découpée à table, imprimée en rouge sur noir" decoding="async"></span>
+      <img class="badge-c" src="assets/logo-badge.webp" width="656" height="575" data-i18n-alt="alt_badge" alt="Le Diplomate, Picanha House, café, restaurant, bar" decoding="async">
+      <span class="c"><img src="assets/v2-costela.webp" width="554" height="600" data-i18n-alt="alt_costela" alt="Des côtes de bœuf sur la broche, imprimées comme une affiche" decoding="async"></span>
     </div>
     <a class="g up l go" id="carte-lien" href="carte.html" data-i18n="carte_cta">Voir la carte →</a>
   </section>
@@ -381,7 +438,7 @@ main{overflow-x:clip}
       <p class="t3 vegan" lang="pt">O nosso açaí é 100% vegano.</p>
       <p class="t4 jus"><b data-i18n="jus_t">Jus de fruits, plus de 20 saveurs.</b> <span data-i18n="jus_p">Mangue, corossol, fraise, cupuaçu, maracujá, ananas, acérola, goyave, orange, cajá.</span></p>
     </div>
-    <img class="ac" src="assets/v2-acai.webp" width="584" height="800" data-i18n-alt="alt_acai" alt="Un açaí en coupe, imprimé comme une affiche" loading="lazy" decoding="async">
+    <img class="ac" src="assets/v2-acai.webp" width="584" height="800" data-i18n-alt="alt_acai" alt="Un açaí en coupe, imprimé comme une affiche" decoding="async">
   </section>
 
   <!-- 7. soirées -->
@@ -389,27 +446,26 @@ main{overflow-x:clip}
     <div class="txt">
       <h2 class="g up xl" id="soirees-titre" data-copy="ours" data-i18n="soir_h">Soirées</h2>
       <p class="t3" data-copy="ours" data-i18n="soir_l">Soirées brésiliennes. Les dates sont sur Instagram.</p>
-      <p class="t4">@diplomatelux</p>
+      <p class="t4"><a class="ig" href="https://www.instagram.com/diplomatelux/" target="_blank" rel="noopener">@diplomatelux</a></p>
     </div>
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="99" fill="#000000"/>
       <g fill="none" stroke="#f20a08" stroke-width="1.4">
         <circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="46"/>
       </g>
-      <g class="spin">
+      <g class="scr"><g class="spin">
         <path d="M100 12 A88 88 0 0 1 176 56" fill="none" stroke="#fbfbfb" stroke-opacity=".35" stroke-width="5"/>
         <path d="M100 188 A88 88 0 0 1 24 144" fill="none" stroke="#fbfbfb" stroke-opacity=".18" stroke-width="5"/>
         <circle cx="100" cy="100" r="34" fill="#f20a08"/>
         <defs><path id="lbl" d="M100 100 m-25 0 a25 25 0 1 1 50 0 a25 25 0 1 1 -50 0"/></defs>
         <text font-family="League Gothic, sans-serif" font-size="9.5" letter-spacing="1.6" fill="#000000"><textPath href="#lbl">LE DIPLOMATE • PICANHA HOUSE •</textPath></text>
-      </g>
+      </g></g>
       <circle cx="100" cy="100" r="4" fill="#fbfbfb"/>
     </svg>
   </section>
 
   <!-- 8. infos -->
   <section class="band on-paper b-info" aria-labelledby="infos">
-    <img class="seal" src="assets/logo-badge-black.webp" width="360" height="316" alt="" loading="lazy" decoding="async">
     <div class="txt">
       <p class="t3" lang="pt">Reúne os amigos, a família ou aquela pessoa especial.</p>
       <p class="gloss" data-i18n="gl_reune">Venez entre amis, en famille ou à deux.</p>
@@ -417,8 +473,13 @@ main{overflow-x:clip}
       <p class="t3 addr2" data-i18n="addr">9, route de Kayl, Dudelange</p>
       <p class="t4" data-i18n="hours">Tous les jours, du matin à 1h</p>
       <p class="calls"><a class="call" href="tel:+35228261194">28 26 11 94</a> <a class="call" href="tel:+352691103489">+352 691 103 489</a></p>
-      <p class="t4 order" data-i18n="order">Commander : Wolt, Uber Eats, Wedely</p>
     </div>
+    <a class="plan" href="https://maps.google.com/?cid=14437344271265188422" target="_blank" rel="noopener" data-i18n-label="aria_map" aria-label="Le Diplomate sur Google Maps, 9, route de Kayl">
+      <svg viewBox="0 0 340 230" aria-hidden="true"><rect width="340" height="230" fill="#fbfbfb"/><path d="M-11.5 -50.9 L7.8 -45.5 L30.0 -39.1 L45.1 -36.0 L50.6 -34.6 L76.6 -30.2 L83.7 -27.6 L89.4 -24.9 L97.7 -19.5 L105.5 -12.6 L112.4 -8.3 M91.1 148.9 L88.9 148.2 L82.2 146.0 L56.5 137.7 L-5.4 117.5 L-11.0 115.1 L-12.0 113.0 L-11.9 110.9 L-12.4 107.5 L-13.9 105.0 L-17.9 101.6 L-29.0 95.4 L-40.0 89.3 L-66.1 74.8 L-79.4 67.4 L-105.1 52.0 M224.8 135.7 L226.9 133.3 L230.7 128.7 L232.8 122.6 L236.6 107.9 L238.7 87.2 L239.3 72.8 L240.4 62.9 L242.1 53.5 L245.3 41.9 L253.5 21.6 L254.8 18.3 L275.5 -31.9 L278.1 -38.2 L282.5 -51.1 L287.7 -76.2 L295.8 -118.8 L297.9 -129.9 L300.4 -139.9 L309.5 -184.6 L318.3 -230.2 L319.2 -234.7 L327.3 -259.4 L329.5 -266.1 L335.2 -280.7 L334.8 -284.3 M176.5 291.3 L177.9 272.9 L179.8 265.8 L185.8 189.2 L185.9 188.8 L186.0 187.1 L185.1 181.7 L187.3 163.7 L189.0 152.7 L190.7 147.8 L196.1 116.2 L196.5 113.7 M203.5 133.3 L200.5 140.2 L197.8 161.3 L195.6 169.0 L192.0 212.8 M80.8 229.1 L77.5 229.4 L73.6 228.8 L67.0 225.9 L52.1 217.5 L47.1 213.1 L29.1 203.7 L23.4 202.3 L-1.2 191.8 L-30.6 182.1 L-35.4 181.4 L-86.4 165.4 L-93.4 164.7 L-115.0 167.1 L-118.8 167.1 L-122.2 165.5 L-131.9 153.4 L-135.2 150.6 L-138.9 149.1 L-143.3 148.4 L-147.3 148.5 L-167.8 131.5 L-173.4 125.3 L-180.8 120.7 L-191.7 114.7 L-198.3 112.5 L-219.3 111.8 L-233.9 111.2 L-237.6 109.3 L-240.6 105.1 L-239.3 94.3 L-239.7 50.0 M-1.2 191.8 L-11.7 218.2 L-12.8 220.4 L-14.5 221.7 L-16.9 222.0 L-19.8 221.5 L-68.4 206.3 L-75.5 202.5 L-88.8 198.3 L-92.0 196.6 L-94.7 194.4 L-110.9 177.1 L-113.1 174.6 L-114.5 171.8 L-115.0 167.1 M-11.9 110.9 L7.7 55.7 L8.4 53.6 M273.0 151.0 L272.8 149.4 L269.9 130.5 L269.9 127.2 L270.6 124.4 L273.0 119.0 L273.8 117.3 L275.8 111.1 L288.3 83.6 M309.3 149.3 L310.1 147.4 L311.7 143.3 L324.7 110.1 L345.9 58.5 M273.3 215.7 L254.6 221.8 L244.8 223.6 M341.6 -108.1 L327.9 -67.1 L316.1 -38.9 L289.1 23.4 L288.3 26.5 L286.3 33.7 L268.2 76.2 L270.6 77.1 L286.1 82.8 L288.3 83.6 M364.4 -104.6 L347.4 -55.5 L346.6 -50.5 L344.7 -46.1 L342.6 -43.1 L335.7 -26.6 L334.4 -23.8 L334.4 -20.2 L333.8 -16.4 L332.4 -12.9 L330.2 -9.5 L327.5 -7.2 L319.6 10.6 L318.1 16.3 L314.1 25.4 L308.5 37.7 M335.4 249.2 L336.1 238.0 L335.8 226.7 L333.8 212.7 L333.5 207.2 L332.7 205.4 M227.4 73.9 L225.7 81.8 L225.3 83.7 L224.9 85.5 L222.4 94.1 L214.4 115.9 L213.4 118.2 L211.6 122.0 M385.5 -96.1 L382.2 -87.1 L381.5 -85.0 L363.6 -34.8 L352.8 -10.1 L351.2 -5.1 L348.4 -1.0 L344.1 8.9 L328.3 46.2 M304.6 46.5 L296.9 66.0 L293.3 72.0 L292.1 74.9 L288.3 83.6 M303.0 40.4 L302.6 42.5 L303.2 44.9 L304.6 46.5 L324.6 54.9 L327.0 54.8 L328.7 53.7 L330.0 51.9 M253.5 21.6 L255.0 22.2 L278.3 30.6 L280.0 31.3 L286.3 33.7 L303.0 40.4 M330.0 51.9 L345.9 58.5 M324.6 54.9 L287.7 141.9 L288.6 150.0 M345.9 58.5 L355.0 62.4 L385.4 75.2 M395.2 -56.6 L388.4 -41.1 L380.0 -22.0 L378.4 -14.1 L364.8 17.7 L360.8 23.4 L345.9 58.5 M192.0 212.8 L197.4 213.2 L201.6 214.4 L226.4 224.6 L233.3 225.6 L240.5 225.1 L244.8 223.6 L247.2 220.7 L247.8 216.6 L242.6 191.4 L240.3 183.9 L239.8 182.4 L238.9 177.8 L238.8 174.3 L238.9 171.4 L240.3 159.9 L241.3 152.5 M273.3 215.7 L274.2 219.0 L280.8 234.5 L285.4 245.3 L288.7 251.6 M80.3 245.8 L74.3 235.7 L73.6 232.4 L73.6 228.8 M78.1 247.2 L70.6 236.1 M80.3 245.8 L78.1 247.2 L85.5 258.2 M91.7 255.1 L88.6 256.3 L86.9 255.6 L80.3 245.8 M253.0 154.6 L253.3 156.5 L254.5 164.7 L255.1 168.1 L256.4 173.7 L258.2 179.1 L272.5 213.0 L273.3 215.7 M211.6 122.0 L207.9 127.3 L203.5 133.3 M385.4 75.2 L382.4 81.5 L370.1 103.9 L351.6 137.9 L349.2 143.4 L348.5 146.1 L348.0 148.3 M330.0 51.9 L330.4 50.0 L329.7 47.7 L328.3 46.2 L308.5 37.7 L306.4 37.7 L304.3 38.8 L303.0 40.4 M224.9 256.6 L219.7 253.2 L217.6 251.9 L215.7 250.6 L194.4 236.7 L190.2 236.3 M190.2 236.3 L185.7 296.3 L185.5 297.8 L185.3 300.4 M192.0 212.8 L190.2 236.3" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M316.1 -288.3 L233.9 -4.4 L232.6 0.1 L223.9 30.3 L219.7 44.9 L217.9 51.1 L213.6 66.2 L211.6 73.2 L210.6 76.6 L208.6 83.9 L206.6 91.2 L204.7 99.1 L204.5 99.6 L204.4 100.1 L203.8 102.4 L203.0 105.9 L201.6 112.2 L200.9 115.3 L199.3 122.9 L199.2 123.4 L197.7 131.2 L195.6 142.3 L194.8 147.1 L194.2 150.9 L193.1 158.4 L191.4 172.7 L190.0 187.0 L189.4 194.6 L187.6 217.1 L181.6 298.4 L177.8 350.8 L176.7 365.4 L175.4 380.0 L174.6 387.4 L173.7 394.6 L172.9 399.5 L172.1 404.4 L170.6 412.6 L170.1 415.4 L167.7 425.0 L164.8 435.5 L161.8 446.1 L128.6 555.5 L111.9 610.9 L83.0 706.1" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M67.0 68.6 L61.5 65.7 L49.9 61.2 L33.1 57.6 L8.4 53.6 M199.2 114.7 L196.5 113.7 M189.1 112.2 L188.0 103.1 L185.5 82.0 L184.9 77.5 M111.8 290.7 L91.7 255.1 L89.8 251.9 L84.8 242.1 L82.3 235.8 L80.8 229.1 L80.5 222.7 L80.8 215.8 L85.6 185.4 L86.5 179.2 L87.1 175.8 L88.3 167.3 L90.2 155.4 M392.1 152.7 L374.9 150.8 L370.4 150.3 L357.6 148.9 M146.4 -85.4 L132.9 -56.1 L128.4 -46.4 L116.5 -18.2 L112.4 -8.3 M224.8 135.7 L218.7 129.6 M189.1 112.2 L183.4 111.2 M253.0 154.6 L249.0 154.9 L245.5 154.3 L241.3 152.5 M297.6 149.7 L288.6 150.0 L273.0 151.0 L253.0 154.6 M348.0 148.3 L344.6 148.2 M241.3 152.5 L237.6 149.8 L224.8 135.7 M8.4 53.6 L-4.3 50.5 L-16.4 46.8 L-28.0 42.0 L-53.9 30.6 L-132.4 -9.4 L-141.1 -13.9 M146.3 105.5 L136.5 102.6 L126.2 98.6 L119.2 95.3 M112.4 -8.3 L110.3 -3.3 L108.0 3.0 L106.3 11.0 L103.3 38.2 L99.6 78.8 L99.5 79.7 L98.9 85.0 M94.4 123.7 L96.3 107.5 L97.7 95.6 L98.9 85.0 M218.7 129.6 L211.6 122.0 M344.6 148.2 L329.4 148.7 L313.7 149.2 L309.3 149.3 M357.6 148.9 L352.8 148.6 L348.0 148.3 M98.9 85.0 L90.3 80.6 L67.0 68.6 M119.2 95.3 L108.1 89.7 L98.9 85.0 M211.6 122.0 L207.5 118.7 L203.5 116.4 L200.9 115.3 L199.2 114.7 M196.5 113.7 L193.0 112.9 L189.1 112.2 M183.4 111.2 L158.1 108.1 L146.3 105.5 M184.9 77.5 L182.7 57.8 L179.3 30.4 L176.0 4.0 L173.0 -10.0 L170.7 -19.0 L166.7 -35.2 L164.9 -43.3 M305.6 149.5 L301.9 149.6 L297.6 149.7 M309.3 149.3 L305.6 149.5 M91.1 148.9 L93.2 136.0 L94.4 123.7 M90.2 155.4 L91.1 148.9" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170.0" cy="115.0" r="13" fill="#f20a08" stroke="#000" stroke-width="3"/><circle cx="170.0" cy="115.0" r="3.5" fill="#fbfbfb"/><text x="22" y="92" font-family="League Gothic, sans-serif" font-size="17" letter-spacing=".6" fill="#000" stroke="#fbfbfb" stroke-width="5" paint-order="stroke" transform="rotate(17 22 92)">ROUTE DE KAYL</text></svg>
+      <span class="osm" aria-hidden="true">© OpenStreetMap</span>
+      <span class="plan-go" data-i18n="map_go">Ouvrir dans Google Maps →</span>
+    </a>
+    <p class="t4 order"><span data-i18n="order_l">Commander :</span> <a href="https://wolt.com/fr/lux/luxembourg-south/restaurant/le-diplomate-lux" target="_blank" rel="noopener">Wolt</a>, <a href="https://www.ubereats.com/lu/store/le-diplomate/KQLOSwXnVyK45LQlrNXRHw" target="_blank" rel="noopener">Uber Eats</a>, <a href="https://www.wedely.com/restaurant/272585-le-diplomate" target="_blank" rel="noopener">Wedely</a></p>
   </section>
 
   </div>
@@ -430,7 +491,7 @@ main{overflow-x:clip}
   <div class="fmeta">
     <p class="t3">Le Diplomate</p>
     <p class="t4" data-i18n="addr">9, route de Kayl, Dudelange</p>
-    <p class="t4">Instagram @diplomatelux</p>
+    <p class="t4">Instagram <a class="ig" href="https://www.instagram.com/diplomatelux/" target="_blank" rel="noopener">@diplomatelux</a></p>
   </div>
   <p class="disc" data-i18n="disclaimer">Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement ; la picanha en tête de page et les cinq broches sont des illustrations générées, et les photos des plats sont retravaillées en affiche. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</p>
 </footer>
@@ -450,13 +511,14 @@ var I18N = {
   h_ask:"Infos et réservations",
   alt_hero:"Illustration : picanha sur la broche",
   rod_h:"Rodízio de viande<br> à volonté",
-  pes_a:"Aqui o rodízio é", pes_b:"PESADO",
+  pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
   gl_hero:"Le Brésil a une adresse à Dudelange, et elle s'appelle Le Diplomate.", gl_justo:"Picanha à prix juste.", gl_pesado:"Ici, le rodízio est généreux.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Mangue, corossol, fraise, cupuaçu, maracujá, ananas, acérola, goyave, orange, cajá.",
   soir_h:"Soirées", info_h:"Infos et réservations", hours:"Tous les jours, du matin à 1h",
-  order:"Commander : Wolt, Uber Eats, Wedely",
+  order_l:"Commander :", map_go:"Ouvrir dans Google Maps →", aria_map:"Le Diplomate sur Google Maps, 9, route de Kayl",
   alt_carving:"Une pièce de viande découpée à la broche, imprimée comme une affiche",
   alt_five:"Illustration : cinq broches de churrasco dressées en rang",
+  br_1:"Picanha", br_2:"Ananas grillé", br_3:"Poulet", br_4:"Saucisse", br_5:"Costela",
   mix_h:"Viandes mix grillées",
   mix_p:"Avec frites, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.",
   alt_skewer:"Picanha sur la broche, imprimée comme une affiche",
@@ -481,13 +543,14 @@ var I18N = {
   h_ask:"Informações e reservas",
   alt_hero:"Ilustração: picanha no espeto",
   rod_h:"Rodízio de carnes<br> à vontade",
-  pes_a:"Aqui o rodízio é", pes_b:"PESADO",
+  pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
   gl_hero:"O Brasil tem morada em Dudelange… e o nome é Le Diplomate.", gl_justo:"A melhor picanha com um preço justo.", gl_pesado:"Aqui o rodízio é pesado.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Manga, graviola, morango, cupuaçu, maracujá, ananás, acerola, goiaba, laranja, cajá.",
   soir_h:"Noites", info_h:"Informações e reservas", hours:"Todos os dias, de manhã até à 1h",
-  order:"Encomendar: Wolt, Uber Eats, Wedely",
+  order_l:"Encomendar:", map_go:"Abrir no Google Maps →", aria_map:"Le Diplomate no Google Maps, 9, route de Kayl",
   alt_carving:"Uma peça de carne cortada no espeto, impressa como um cartaz",
   alt_five:"Ilustração: cinco espetos de churrasco em fila",
+  br_1:"Picanha", br_2:"Ananás grelhado", br_3:"Frango", br_4:"Salsicha", br_5:"Costela",
   mix_h:"Viandes mix grillées",
   mix_p:"Com batatas fritas, ananás grelhado, arroz, feijão preto, banana frita, vinagrete, farofa e couve.",
   alt_skewer:"Picanha no espeto, impressa como um cartaz",
@@ -512,13 +575,14 @@ var I18N = {
   h_ask:"Infos & Reservierung",
   alt_hero:"Illustration: Picanha am Spieß",
   rod_h:"Rodízio – Fleisch,<br> so viel Sie mögen",
-  pes_a:"Aqui o rodízio é", pes_b:"PESADO",
+  pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
   gl_hero:"Brasilien hat eine Adresse in Düdelingen, und sie heißt Le Diplomate.", gl_justo:"Picanha zu einem fairen Preis.", gl_pesado:"Hier ist das Rodízio großzügig.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Mango, Stachelannone, Erdbeere, Cupuaçu, Maracuja, Ananas, Acerola, Guave, Orange, Cajá.",
   soir_h:"Abende", info_h:"Infos & Reservierung", hours:"Täglich, vom Morgen bis 1 Uhr",
-  order:"Bestellen: Wolt, Uber Eats, Wedely",
+  order_l:"Bestellen:", map_go:"In Google Maps öffnen →", aria_map:"Le Diplomate auf Google Maps, 9, route de Kayl",
   alt_carving:"Ein am Spieß angeschnittenes Stück Fleisch, als Plakat gedruckt",
   alt_five:"Illustration: fünf Churrasco-Spieße in einer Reihe",
+  br_1:"Picanha", br_2:"Gegrillte Ananas", br_3:"Hähnchen", br_4:"Wurst", br_5:"Costela",
   mix_h:"Viandes mix grillées",
   mix_p:"Mit Pommes, gegrillter Ananas, Reis, schwarzen Bohnen, gebratener Banane, Vinaigrette, Farofa und Grünkohl.",
   alt_skewer:"Picanha am Spieß, als Plakat gedruckt",
@@ -543,13 +607,14 @@ var I18N = {
   h_ask:"Info & bookings",
   alt_hero:"Illustration: picanha on the skewer",
   rod_h:"Rodízio – all the<br> meat you want",
-  pes_a:"Aqui o rodízio é", pes_b:"PESADO",
+  pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
   gl_hero:"Brazil has an address in Dudelange, and it's called Le Diplomate.", gl_justo:"Picanha at a fair price.", gl_pesado:"Here, the rodízio is generous.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Mango, soursop, strawberry, cupuaçu, passion fruit, pineapple, acerola, guava, orange, cajá.",
   soir_h:"Nights", info_h:"Info & bookings", hours:"Every day, from morning until 1 a.m.",
-  order:"Order: Wolt, Uber Eats, Wedely",
+  order_l:"Order:", map_go:"Open in Google Maps →", aria_map:"Le Diplomate on Google Maps, 9, route de Kayl",
   alt_carving:"A cut of meat carved on the skewer, printed as a poster",
   alt_five:"Illustration: five churrasco skewers standing in a row",
+  br_1:"Picanha", br_2:"Grilled pineapple", br_3:"Chicken", br_4:"Sausage", br_5:"Costela",
   mix_h:"Viandes mix grillées",
   mix_p:"With fries, grilled pineapple, rice, black beans, fried banana, vinaigrette, farofa and collard greens.",
   alt_skewer:"Picanha on the skewer, printed as a poster",
@@ -639,7 +704,7 @@ document.querySelectorAll(".lang button").forEach(function(b){
       var r = el.getBoundingClientRect();
       var was = el._drift || 0;
       var p = Math.max(-1, Math.min(1, (r.top - was + r.height / 2 - h / 2) / h));
-      el._drift = Math.round(-p * 120) / 10;
+      el._drift = Math.round(-p * (parseFloat(el.dataset.depth) || 12) * 10) / 10;
       el.style.translate = '0 ' + el._drift + 'px';
     });
   };
@@ -654,40 +719,203 @@ document.querySelectorAll(".lang button").forEach(function(b){
 })();
 </script>
 <script>
-/* Motion, once and tied to the place: the hero sentence builds and ends on the name; two posters
-   are pasted on; the skewers pass and the record turns only while on screen. Off with reduced motion. */
+/* Motion, tied to the place. One big moment: the five skewers stand in a row, and the scroll
+   brings each one to the table in turn. It fills the screen, turns from poster print to full
+   colour, is named, and is carved slice by slice. A skewer is carried across the page once more
+   lower down. Around it the page stays calm: the hero sentence builds once, two posters are
+   pasted, the record turns with the thumb. Without JS or with reduced motion the scene rests as
+   a plain row of five. Rect checks on scroll plus a slow poll: no observer, no lazy images. */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ['.s1', '.s2', '.s3', '.name', '.gl-hero', '.hero-info'].forEach(function(sel, i){
-    var el = document.querySelector('.hero ' + sel);
-    if (!el) return;
-    el.style.setProperty('--d', (80 + i * 150) + 'ms');
-    el.style.animationDuration = '420ms';
-    el.classList.add('slap');
-    el.addEventListener('animationend', function(){ el.classList.remove('slap'); }, { once: true });
-  });
-  if (!('IntersectionObserver' in window)) return;
-  var posters = [].slice.call(document.querySelectorAll('.b-rod .sk, .b-acai .ac')).filter(function(el){ return el.getBoundingClientRect().top >= innerHeight; });
-  posters.forEach(function(el){ el.classList.add('paste'); });
-  var pio = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { pio.unobserve(e.target); e.target.classList.add('go'); } });
-  }, { rootMargin: '0px 0px -12% 0px' });
-  posters.forEach(function(el){ pio.observe(el); });
-  /* fail-safe: never leave a poster hidden if the observer doesn't fire (seen on a real phone) */
-  var reveal = function(all){
-    var atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    posters.forEach(function(el){
-      if (all || atEnd || el.getBoundingClientRect().top < innerHeight * .92) el.classList.add('go');
-    });
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function(v){ return v * v * (3 - 2 * v); };
+  var mix = function(a, b, t){ return a + (b - a) * t; };
+  var once = function(el, cls){
+    el.classList.add(cls);
+    var done = function(e){ if (e.target !== el) return; el.classList.remove(cls); el.removeEventListener('animationend', done); };
+    el.addEventListener('animationend', done);
   };
-  addEventListener('scroll', function(){ reveal(false); }, { passive: true });
-  addEventListener('resize', function(){ reveal(false); });
-  setTimeout(function(){ reveal(false); }, 2500);
-  setTimeout(function(){ reveal(true); }, 8000);
-  var lio = new IntersectionObserver(function(es){
-    es.forEach(function(e){ e.target.classList.toggle('run', e.isIntersecting); });
-  });
-  document.querySelectorAll('.b-five, .b-soir').forEach(function(el){ lio.observe(el); });
+
+  /* the opening film: 61 frames drawn on a canvas, tied to the scroll */
+  var film = $('.b-film'), cv = $('.film-stage canvas'), cue = $('.film-cue');
+  var FN = 61, fr = [], fcur = -1, fkey = '';
+  if (film && cv && cv.getContext) {
+    for (var fi = 0; fi < FN; fi++) (function(i){
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function(){ fr[i] = im; fkey = ''; ask(); };
+      im.src = 'seq/couteau/f' + ('00' + i).slice(-3) + '.webp';
+    })(fi);
+    film.classList.add('live');
+    document.body.classList.add('filmed');
+    var topBar = $('.top');
+    var lift = function(){ film.style.marginTop = topBar ? -topBar.offsetHeight + 'px' : ''; };
+    lift(); addEventListener('resize', lift);
+    var tiny = document.createElement('canvas'); tiny.width = 12; tiny.height = 20;
+    /* the name opens the page: the heading moves onto the film, the hero keeps it as a poster line */
+    var h1 = $('.hero h1');
+    if (h1 && cue) {
+      var top1 = document.createElement('h1'); top1.className = 'g up fc-n'; top1.textContent = h1.textContent; cue.insertBefore(top1, cue.firstChild);
+      var line = document.createElement('p'); line.className = h1.className + ' h1'; line.id = h1.id; line.textContent = h1.textContent; h1.parentNode.replaceChild(line, h1);
+    }
+  } else film = null;
+  var drawFilm = function(target){
+    fcur = fcur < 0 ? target : fcur + (target - fcur) * .25;
+    if (Math.abs(target - fcur) < .0005) fcur = target;
+    var p = cl(fcur / .93);                    /* a short hold on plain red at the end */
+    var x = p * (FN - 1), i = Math.round(x), im = null;
+    for (var d = 0; d < FN && !im; d++) im = fr[i - d] || fr[i + d];
+    var dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+    var red = cl((p - .9) / .1), key = i + ':' + W + ':' + H + ':' + red.toFixed(2) + ':' + !!im;
+    if (key !== fkey) {
+      fkey = key;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      var c = cv.getContext('2d');
+      c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+      if (im) {
+        var wide = W / H >= .75;               /* phone: cover. Wide screen: full height, on a soft blow-up of itself */
+        if (wide) {
+          tiny.getContext('2d').drawImage(im, 0, 0, 12, 20);
+          c.imageSmoothingEnabled = true; c.globalAlpha = .55;
+          c.drawImage(tiny, 1, 5, 10, 10, 0, 0, W, H); c.globalAlpha = 1;
+        }
+        var k = wide ? H / im.height : Math.max(W / im.width, H / im.height);
+        var w = im.width * k, h = im.height * k;
+        c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      }
+      if (red) { c.globalAlpha = red; c.fillStyle = '#f20a08'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    }
+    if (cue) cue.style.opacity = (1 - cl(fcur / .06)).toFixed(2);
+    return fcur !== target;
+  };
+
+  /* hero: the sentence builds and the skewer comes down onto the name, when the hero comes into view */
+  var heroDone = false;
+  var heroIn = function(){
+    heroDone = true;
+    ['.s1', '.s2', '.s3', '.name', '.gl-hero', '.hero-info'].forEach(function(sel, i){
+      var el = $('.hero ' + sel);
+      if (!el) return;
+      el.style.setProperty('--d', (80 + i * 150) + 'ms');
+      el.style.animationDuration = '420ms';
+      once(el, 'slap');
+    });
+    var spit = $('.hero .stand .cut');
+    if (spit) { spit.style.setProperty('--d', '620ms'); once(spit, 'drop'); }
+  };
+  var heroEl = $('.hero');
+  if (!film) heroIn();
+
+  /* the scene */
+  var N = 7, ORDER = [3, 2, 1, 4, 0];          /* saucisse, poulet, ananas, costela, picanha last */
+  var sec = $('.b-br'), stage = $('.br-stage'), note = $('.b-br .note');
+  var brs = $$('.b-br .br');
+  if (sec && brs.length === 5) {
+    brs.forEach(function(el){
+      var k = el.dataset.k, w = +el.dataset.w, h = +el.dataset.h;
+      el.style.setProperty('--ar', w + ' / ' + h);
+      var rod = document.createElement('span'); rod.className = 'rod'; el.insertBefore(rod, el.firstChild);
+      el._sl = [];
+      for (var i = 0; i < N; i++) {
+        var sl = document.createElement('span'); sl.className = 'sl';
+        sl.style.top = (i * 100 / N) + '%'; sl.style.height = (100 / N + .15) + '%';
+        ['p', 'c'].forEach(function(v){
+          var layer = document.createElement('i');
+          layer.style.backgroundImage = 'url(assets/br-' + k + '-' + v + '.webp)';
+          layer.style.backgroundSize = '100% ' + (N * 100) + '%';
+          layer.style.backgroundPosition = '0 ' + (i * 100 / (N - 1)) + '%';
+          sl.appendChild(layer);
+          if (v === 'c') sl._c = layer;
+        });
+        el.insertBefore(sl, el.lastElementChild);
+        el._sl.push(sl);
+      }
+      el._rod = rod;
+    });
+    sec.classList.add('live');
+  }
+  var cur = -1;
+  var draw = function(target){
+    cur = cur < 0 ? target : cur + (target - cur) * .22;
+    if (Math.abs(target - cur) < .0004) cur = target;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var eh = H * .86;
+    var gap = Math.min(W * .19, H * .21);
+    var beats = cur * 5.3 - .5;                /* a short opening on the row, then five turns that overlap */
+    brs.forEach(function(el, j){
+      var ew = eh * el.dataset.w / el.dataset.h;
+      var s0 = gap * 1.6 / ew;
+      var slot = (j - 2) * gap;
+      var rowY = (H * .5 + eh * s0 / 2) - H * .93;
+      var qS = s0 * .8, qY = (H + eh * qS - H * .17) - H * .93;
+      var turn = ORDER.indexOf(j), last = turn === 4;
+      var tau = beats - turn;                  /* this skewer's own clock: 0 = it is at the table */
+      var q = ease(cl((beats + .3) / .3));     /* the row steps back into a queue as the first one leaves it */
+      var g = ease(cl((tau + .3) / .38));      /* it comes forward while the one before is still being carved */
+      var X = mix(slot, 0, g), Y = mix(mix(rowY, qY, q), 0, g), S = mix(mix(s0, qS, q), 1, g);
+      var O = mix(mix(1, .5, q), 1, cl((tau + .3) / .15)) * (last ? 1 : 1 - cl((tau - .9) / .1));
+      var cook = cl((tau + .08) / .3);
+      el.style.transform = 'translate(calc(-50% + ' + X.toFixed(1) + 'px),' + Y.toFixed(1) + 'px) scale(' + S.toFixed(4) + ')';
+      el.style.opacity = O.toFixed(3);
+      el.style.zIndex = tau > -.3 && tau < 1 ? 2 : 1;
+      el.classList.toggle('named', tau > .1 && tau < (last ? 9 : .88));
+      el._rod.style.opacity = tau > .36 ? .9 : 0;
+      el._sl.forEach(function(sl, i){
+        sl._c.style.opacity = cook.toFixed(3);
+        var f = last && i > 2 ? 0 : cl((tau - .36 - i * .05) / .3);
+        if (!f) { sl.style.transform = ''; return; }
+        var dir = i % 2 ? 1 : -1, ff = f * f;
+        sl.style.transform = 'translate(' + (dir * f * W * .22).toFixed(1) + 'px,' + (ff * H * 1.15).toFixed(1) + 'px) rotate(' + (dir * f * 55).toFixed(1) + 'deg)';
+      });
+    });
+    var n = ease(cl((beats - 4.45) / .3));
+    note.style.transform = 'translateY(' + ((1 - n) * H * .5).toFixed(1) + 'px)';
+    note.style.opacity = n ? 1 : 0;
+    return cur !== target;
+  };
+
+  /* the two pasted posters */
+  var posters = $$('.b-rod .sk, .b-acai .ac').filter(function(el){ return el.getBoundingClientRect().top >= innerHeight; });
+  posters.forEach(function(el){ el.classList.add('paste'); });
+
+  /* the thread: one skewer is carried across the red band */
+  var justo = $('.b-justo'), pass = $('.b-justo .pass');
+  if (justo && pass) justo.classList.add('thread');
+
+  var scr = $('.b-soir .scr'), soir = $('.b-soir');
+  var raf = 0;
+  var frame = function(){
+    raf = 0;
+    var y = scrollY, h = innerHeight, again = false;
+    var atEnd = h + y >= document.documentElement.scrollHeight - 4;
+    if (film) {
+      var fr0 = film.getBoundingClientRect();
+      if (fr0.bottom > -h) { if (drawFilm(cl(-fr0.top / (fr0.height - h)))) again = true; }
+    }
+    if (!heroDone && heroEl && heroEl.getBoundingClientRect().top < h * .8) heroIn();
+    if (sec && sec.classList.contains('live')) {
+      var r = sec.getBoundingClientRect();
+      if (r.bottom > -h && r.top < h * 2) again = draw(cl(-r.top / (r.height - h)));
+    }
+    if (pass) {
+      var jr = justo.getBoundingClientRect();
+      if (jr.bottom > 0 && jr.top < h) {
+        var jp = cl((h - jr.top) / (h + jr.height));
+        pass.style.translate = ((jp * 2 - 1) * (jr.width * .5 + pass.offsetHeight * .6)).toFixed(1) + 'px 0';
+      }
+    }
+    posters.forEach(function(el){ if (atEnd || el.getBoundingClientRect().top < h * .92) el.classList.add('go'); });
+    if (scr) scr.style.transform = 'rotate(' + (y * .45).toFixed(1) + 'deg)';
+    if (soir) { var sr = soir.getBoundingClientRect(); soir.classList.toggle('run', sr.bottom > 0 && sr.top < h); }
+    if (again) raf = requestAnimationFrame(frame);
+  };
+  var ask = function(){ if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('load', ask);
+  setInterval(ask, 700);
+  ask();
 })();
 </script>
 <script>
