@@ -18,7 +18,7 @@
 @font-face{font-family:Caveat;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 :root{--blue:#28415a;--cream:#f6f1e7;--red:#c43a2e;--ink:#1d2733;--lime:#b8f04a;--c:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:#0b0b0b;color:var(--cream);font-family:Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+a{color:inherit}p{text-wrap:pretty}
 .film{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0b0b}
 canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -32,10 +32,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .tag{margin-top:14px;background:var(--cream);color:var(--blue);font:700 16px/1 var(--c);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .plaque{margin-top:18px;display:inline-block;background:var(--blue);color:var(--cream);font:700 22px/1 var(--c);letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:6px;border:1.5px solid var(--cream);text-decoration:none}
 .fade{opacity:0;transition:opacity .45s}.fade.on{opacity:1}
-.hint{position:absolute;bottom:14px;left:0;right:0;font:700 22px var(--c);opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center}
+.hint{position:absolute;bottom:18px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--blue);border:2px solid var(--cream);color:var(--cream);font:700 22px/40px var(--c);text-align:center}
 .call{position:fixed;right:14px;bottom:14px;z-index:9;width:54px;height:54px;border-radius:50%;background:var(--blue);border:2px solid var(--cream);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none}
 .call.on{opacity:1;pointer-events:auto}
-.lang{position:fixed;top:12px;right:12px;z-index:10;display:flex;gap:2px;background:rgba(11,11,11,.55);border-radius:99px;padding:3px;backdrop-filter:blur(6px)}
+.lang{position:fixed;top:12px;right:12px;z-index:10;display:flex;gap:2px;background:rgba(11,11,11,.72);border-radius:99px;padding:3px;backdrop-filter:blur(6px)}
 .lang button{all:unset;cursor:pointer;font:700 13px/1 var(--c);letter-spacing:.1em;color:var(--cream);padding:8px 10px;border-radius:99px}
 .lang button.on{background:var(--cream);color:var(--blue)}
 .lang button:focus-visible,.plaque:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -70,7 +70,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .plates img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px #f7f5f0,10px 14px 16px 8px rgba(70,8,0,.38);background:#ddd}
 .plates img:first-child{grid-column:1/-1;max-width:290px}
 .list{max-width:980px;margin:52px auto 0;padding:0 22px;display:grid;gap:28px;text-align:left}
-.list h4{font:700 13px var(--c);letter-spacing:.2em;color:var(--red);margin:0 0 8px;text-transform:uppercase}
+.list h3{font:700 13px var(--c);letter-spacing:.2em;color:var(--red);margin:0 0 8px;text-transform:uppercase}
 .list ul{list-style:none;margin:0;padding:0}
 .list li{font:500 18px/1.6 Barlow,sans-serif;color:var(--ink)}
 .list li::before{content:"× ";color:var(--red);font-weight:700}
@@ -152,9 +152,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   <img src="assets/v/burger.webp" width="720" height="720" loading="lazy" alt="Un burger avec des légumes" data-ia="p3">
  </div>
  <div class="list">
-  <div><h4 data-i="c_ent">Pour commencer</h4><ul><li lang="fr">la terrine du Chef</li><li lang="fr">la rillette du Chef</li><li lang="fr">les sardines de Bertrand</li><li lang="fr">l'os à moelle</li><li lang="fr">les escargots</li><li lang="fr">la soupe du jour</li><li lang="fr">le foie gras maison</li><li lang="fr">la salade de poulet croustillant</li><li lang="fr">la salade du fromager</li><li lang="fr">le camembert frit au jambon de Bigorre</li></ul></div>
-  <div><h4 data-i="c_pla">Et ensuite</h4><ul><li lang="fr">l'onglet de bœuf à l'échalote</li><li lang="fr">le cordon bleu crème champignon</li><li lang="fr">la belle entrecôte</li><li lang="fr">la choucroute du chef</li><li lang="fr">le gros cassoulet</li><li lang="fr">la pêche du jour</li><li lang="fr">le gros jarret de cochon</li><li lang="fr">le tartare de bœuf</li><li lang="fr">le bœuf bourguignon</li><li lang="fr">le burger Beaulieu♥</li><li lang="fr">le burger poulet</li><li lang="fr">le burger végétarien</li></ul></div>
-  <div class="wide"><h4 data-i="c_fin">Et pour finir</h4><p class="fin" data-i="c_tira">« Chez nous, il neige du chocolat sur les tiramisus ! »</p><p class="note" data-i="c_note">L'ardoise change avec les saisons.</p></div>
+  <div><h3 data-i="c_ent">Pour commencer</h3><ul><li lang="fr">la terrine du Chef</li><li lang="fr">la rillette du Chef</li><li lang="fr">les sardines de Bertrand</li><li lang="fr">l'os à moelle</li><li lang="fr">les escargots</li><li lang="fr">la soupe du jour</li><li lang="fr">le foie gras maison</li><li lang="fr">la salade de poulet croustillant</li><li lang="fr">la salade du fromager</li><li lang="fr">le camembert frit au jambon de Bigorre</li></ul></div>
+  <div><h3 data-i="c_pla">Et ensuite</h3><ul><li lang="fr">l'onglet de bœuf à l'échalote</li><li lang="fr">le cordon bleu crème champignon</li><li lang="fr">la belle entrecôte</li><li lang="fr">la choucroute du chef</li><li lang="fr">le gros cassoulet</li><li lang="fr">la pêche du jour</li><li lang="fr">le gros jarret de cochon</li><li lang="fr">le tartare de bœuf</li><li lang="fr">le bœuf bourguignon</li><li lang="fr">le burger Beaulieu♥</li><li lang="fr">le burger poulet</li><li lang="fr">le burger végétarien</li></ul></div>
+  <div class="wide"><h3 data-i="c_fin">Et pour finir</h3><p class="fin" data-i="c_tira">« Chez nous, il neige du chocolat sur les tiramisus ! »</p><p class="note" data-i="c_note">L'ardoise change avec les saisons.</p></div>
  </div>
 </section>
 
