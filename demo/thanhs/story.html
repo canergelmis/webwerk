@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Our story — Thanh's</title>
+<link rel="preload" as="image" href="img/j-saigon-street.webp">
 <meta name="description" id="m-desc" content="Thanh's: three generations of Vietnamese cuisine, from Saigon to Paris to Luxembourg.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thanh's">
@@ -625,6 +626,10 @@ header .disc{flex-shrink:0}
 footer .langs button{font:inherit;background:none;border:0;padding:0 0 3px;cursor:pointer;color:var(--soft);letter-spacing:.06em}
 footer .langs button[aria-pressed="true"]{color:var(--ink);background:linear-gradient(var(--green),var(--green)) 0 100%/100% 1px no-repeat}
 footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-top:1px solid rgba(47,52,49,.12);font-size:12px;line-height:1.6;color:var(--soft)}
+/* ---------- r38: the story opens with its title, first chapter and first print ---------- */
+.jk{margin:0 0 var(--s2);font-family:var(--body,inherit);font-size:15px;font-weight:500;line-height:1.3;letter-spacing:0;color:#2f6e40}
+@media (min-width:900px){ .jk{font-size:17px} }
+.js:not(.jgo) .jstops li,.js:not(.jgo) .jcard{transition:none}
 </style>
 </head>
 <body>
@@ -694,7 +699,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       </div>
       <figure class="jcard wide" data-at="inf" data-stop="3" data-dx="-1" data-dy="1" data-tilt="0"><img data-src="img/j-infinity.webp" alt="Thanh's Infinity at dusk, Kirchberg" data-ta="alt:a_jinf" width="800" height="500"><figcaption data-t="jc_inf">Thanh's Infinity, Kirchberg</figcaption></figure>
       <ol class="jstops">
-        <li><p class="jt" data-t="j1t">Saigon
+        <li><h1 class="jk" data-t="j_aria">From Saigon to Luxembourg</h1><p class="jt" data-t="j1t">Saigon
 1st district</p><p class="jl" data-t="j1">The foundation starts with Mrs Thanh's father and mother who opened “Thanh Thế” restaurants in the 1st district of Saigon.</p></li>
         <li><p class="jt" data-t="jft">1975</p><p class="jl" data-t="jf">The Thanh's family seeks refuge in France in 1975.</p></li>
         <li><p class="jt" data-t="j2t">France
@@ -1077,16 +1082,19 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     jcards.forEach(c => { const i = c.querySelector('img'); i.src = i.dataset.src; });
   }
   // a print sits beside its point, on the side given by data-dx/dy, kept inside the stage
-  function placeCard(c, x, y, W, H, at) {
+  function placeCard(c, x, y, W, H, at, textTop) {
     const w = c.offsetWidth, h = c.offsetHeight, g = 18, dx = +c.dataset.dx, dy = +c.dataset.dy;
     const lift = (W < 900 ? .1 : .04) * w;
     let left = dx < 0 ? x - w - g + (c.classList.contains('front') ? 0 : lift) : x + g - (c.classList.contains('front') ? lift : 0);
     const below = y + g + (c.dataset.at === 'inf' ? 22 : 0), above = y - h - g;
-    const bottomSafe = W < 900 ? H * .55 : H * .6;   // prints stay clear of the chapter text   // phones: stay above the stop text
+    const bottomSafe = W < 900 ? Math.min(H * .55, textTop - 16) : H * .6;   // prints stay clear of the chapter text   // phones: stay above the stop text
     // keep the print off its own point: if it does not fit on its side, flip to the other side
     let top = dy < 0 ? (above >= 76 ? above : below) : (below + h <= bottomSafe ? below : above);
     left = Math.max(12, Math.min(W - w - 12, left)); top = Math.max(76, Math.min(bottomSafe - h, top));
-    c.style.transform = `translate3d(${left.toFixed(1)}px,${top.toFixed(1)}px,0) rotate(${c.dataset.tilt}deg)`;
+    // r38: on a short phone a long chapter leaves less room than the print needs, so the print shrinks to fit
+    const sc = W < 900 ? Math.max(.6, Math.min(1, (bottomSafe - 76) / h)) : 1;
+    c.style.transformOrigin = sc < 1 ? '0 0' : '';
+    c.style.transform = `translate3d(${left.toFixed(1)}px,${top.toFixed(1)}px,0) rotate(${c.dataset.tilt}deg)` + (sc < 1 ? ` scale(${sc.toFixed(3)})` : '');
     c.classList.toggle('on', at);
   }
   function journey() {
@@ -1135,18 +1143,18 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     jcity.style.opacity = cityA.toFixed(3); jcity.classList.toggle('on', cityA > .9);
     J.querySelector('.jworld').style.opacity = (1 - smooth(.8, .88, t)).toFixed(3);
     const at = t < .2 ? 0 : t < .47 ? 1 : t < .62 ? 2 : t < .8 ? 3 : 4;   // r31: the flight has its own caption
-    jstops.forEach((li, i) => li.classList.toggle('on', i === at && t > .02));
+    jstops.forEach((li, i) => li.classList.toggle('on', i === at));   // r38: the first chapter is there on arrival
     // the relief is a 1:50m raster: let it go as the camera closes in on Luxembourg
     J.querySelector('.relief').style.opacity = (.9 * smooth(140, 520, w)).toFixed(3);
-    const sb = jst.getBoundingClientRect();
+    const sb = jst.getBoundingClientRect(), textTop = jstops[at].getBoundingClientRect().top - sb.top;   // r38: prints clear the chapter text, however long it runs
     jcards.forEach(c => {
       const stop = +c.dataset.stop;
       // each print shows while the line is at its place: Saigon before the flight, Paris once the line lands
-      const on = stop === 0 ? t > .02 && t < .2 : stop === 1 ? t > .5 && t < .62 : stop === 2 ? t > .65 && t < .78 : stop === 3 ? t > .86 : false;
+      const on = stop === 0 ? t < .2 : stop === 1 ? t > .5 && t < .62 : stop === 2 ? t > .65 && t < .78 : stop === 3 ? t > .86 : false;
       let x, y;
       if (c.dataset.at === 'inf') { const r = jinf.getBoundingClientRect(); x = r.left + r.width / 2 - sb.left; y = r.top + r.height / 2 - sb.top; }
       else { const [wx, wy] = WS[c.dataset.at]; x = (wx - vb[0]) / w * W; y = (wy - vb[1]) / h * H; }
-      placeCard(c, x, y, W, H, on);
+      placeCard(c, x, y, W, H, on, textTop);
     });
   }
   return journey;
@@ -1173,6 +1181,8 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   addEventListener('resize', () => { scenes.forEach(s => s.size()); kick(); });
   scenes.forEach(s => { s.cur = s.target = s.progress() * (s.n - 1); });
   kick();
+  // r38: captions and prints only start to fade once the first frame is placed
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('jgo')));
 })();
 </script>
 <script>
