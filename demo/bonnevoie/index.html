@@ -24,7 +24,7 @@
 @font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --black:#0d0c0b; --sign:#22221e; --white:#f6f3ee; --piment:#e8622a;
+  --black:#0d0c0b; --sign:#22221e; --white:#f6f3ee; --piment:#e8622a; --piment-ink:#b04010;
   --cream:#f2ebdf; --copper:#b5773e; --salmon:#d39a85;
   --gut:16px;
   --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
@@ -61,6 +61,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .acts{display:flex;gap:12px;font-size:var(--s)}
 .acts a{text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
 .acts a:hover{color:var(--piment)}
+/* taller tap areas, same look */
+.acts a,.lang button{position:relative}
+.acts a::after,.lang button::after{content:"";position:absolute;inset:-12px -4px}
+.lang button::after{inset:-6px -4px}
 .acts .ig{display:none}
 .lang{display:flex;gap:8px;align-items:center;font-weight:500;font-size:var(--xs)}
 .lang button{padding:6px 0;opacity:.6;font-weight:500;letter-spacing:.02em}
@@ -102,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tracks .rec text{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.04em;fill:#0d0c0b;text-anchor:middle;dominant-baseline:central}
 /* track number + title share a row: the number hangs on the title's cap line */
 .tracks .tx{grid-column:1 / 3;display:grid;grid-template-columns:40px 1fr;gap:0 10px;align-items:start}
-.tracks .t-num{color:var(--piment);font-size:var(--num);line-height:1;padding-top:var(--cap,1.5px)}
+.tracks .t-num{color:var(--piment-ink);font-size:var(--num);line-height:1;padding-top:var(--cap,1.5px)}
 .tracks h3{font-size:var(--dish);line-height:1.04}
 .tracks .t-text{font-size:var(--desc);line-height:1.4;opacity:.78;margin-top:4px}
 .tracks .thumb{grid-column:3;display:block;width:104px;height:104px;border-radius:50%;object-fit:cover}
@@ -154,6 +158,9 @@ footer a:hover{color:var(--black)}
 @media (min-width:900px){
   :root{--gut:56px;--xl:min(10.4vw,150px);--l:44px;--m:26px;--s:17px;--xs:13px;--dish:26px;--desc:17px;--num:15px;--cap:1px}
   .top{padding:20px var(--gut)}
+  /* the turning plate passes under the links on laptops: a soft shade keeps them readable */
+  .top::before{content:"";position:absolute;inset:0 0 -50px 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,12,11,.9) 45%,rgba(13,12,11,0));transition:opacity .3s ease}
+  .top.solid::before{opacity:0}
   .acts{font-size:15px;gap:16px}.acts .ig{display:inline}
   .hero{height:100svh;min-height:640px}
   .hero-copy{margin:auto 0;padding:0 var(--gut);max-width:46vw}
@@ -192,6 +199,8 @@ footer a:hover{color:var(--black)}
   .facade .ht img{display:block}.facade .ht canvas{display:none}
 }
 @media (max-width:699px){.right{gap:8px}.acts{font-size:var(--xs);gap:8px}.mark{gap:6px}.badge{width:28px;height:32px}.mark .t-cond{font-size:var(--xs);letter-spacing:0}.lang{gap:6px}.top{gap:8px}}
+/* smallest phones: the badge alone, so the language buttons fit */
+@media (max-width:349px){.mark .t-cond{display:none}}
 </style>
 </head>
 <body>
