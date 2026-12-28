@@ -150,6 +150,7 @@ form{grid-template-columns:1fr!important;gap:20px;background:rgba(13,19,33,.62);
 label{gap:2px;font-size:13px;font-weight:400}label span{opacity:.78}
 input,textarea{font-size:17px;padding:5px 0 9px;border:0;border-bottom:1px solid rgba(255,255,255,.42);background:transparent;border-radius:0;color:#fff;resize:none}
 input:focus,textarea:focus{outline:0;border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
+@media (min-width:821px) and (max-height:720px){form{gap:13px;padding:22px 28px 20px}textarea{height:58px}}
 button{justify-self:stretch;font-weight:600;margin-top:6px;padding:14px;background:#f3efe7;color:#14161c;border-radius:3px}button:hover{background:#fff}
 .mail{font-size:17px;font-weight:400;box-shadow:none;border-bottom:1px solid currentColor}
 @media (min-width:960px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end}}
@@ -189,6 +190,7 @@ html[lang=fr] .dlu i{-webkit-mask-image:url(/assets/member/design-luxembourg-fr.
         <label><span data-t="f_email">Email</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="full"><span data-t="f_business">Your business</span><input name="business" autocomplete="organization"></label>
         <label class="full"><span data-t="f_message">Message</span><textarea name="message" rows="4" required></textarea></label>
+        <label class="full"><span data-t="f_heard">How did you hear about us? (optional)</span><input name="heard_from" autocomplete="off" maxlength="200"></label>
         <button type="submit" data-t="f_send">Send</button>
         <p class="fstat" role="status" aria-live="polite"></p>
       </form>
@@ -216,7 +218,7 @@ html[lang=fr] .dlu i{-webkit-mask-image:url(/assets/member/design-luxembourg-fr.
   addEventListener('ww:lang', () => { if (!btn.disabled) label = btn.textContent; });
   const mailto = d => {
     const name = (d.get('name') || '').toString().trim();
-    const body = 'Name: ' + name + '\nEmail: ' + (d.get('email') || '') + '\nBusiness: ' + (d.get('business') || '') + '\n\n' + (d.get('message') || '') + '\n';
+    const body = 'Name: ' + name + '\nEmail: ' + (d.get('email') || '') + '\nBusiness: ' + (d.get('business') || '') + '\nHeard about us: ' + (d.get('heard_from') || '') + '\n\n' + (d.get('message') || '') + '\n';
     return 'mailto:hello@webwerk.lu?subject=' + encodeURIComponent('Webwerk: ' + (name || 'new enquiry')) + '&body=' + encodeURIComponent(body);
   };
   f.addEventListener('submit', async e => {

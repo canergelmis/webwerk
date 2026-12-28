@@ -279,6 +279,7 @@ img{display:block}
     <label><span data-t="f_email" data-en="Email">E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
     <label><span data-t="f_business" data-en="Your business">Ihr Unternehmen</span><input name="business" autocomplete="organization"></label>
     <label><span data-t="f_message" data-en="Message">Nachricht</span><textarea name="message" rows="3" required></textarea></label>
+    <label><span data-t="f_heard" data-en="How did you hear about us? (optional)">Wie haben Sie von uns erfahren? (optional)</span><input name="heard_from" autocomplete="off" maxlength="200"></label>
     <button type="submit" data-t="f_send" data-en="Send">Senden</button>
     <p class="fstat" role="status" aria-live="polite"></p>
   </form>
@@ -326,7 +327,7 @@ document.querySelector('.opencard').addEventListener('click', e => { document.ge
   addEventListener('ww:lang', () => { if (!btn.disabled) label = btn.textContent; });
   const mailto = d => {
     const name = (d.get('name') || '').toString().trim();
-    const body = 'Name: ' + name + '\nEmail: ' + (d.get('email') || '') + '\nBusiness: ' + (d.get('business') || '') + '\n\n' + (d.get('message') || '') + '\n';
+    const body = 'Name: ' + name + '\nEmail: ' + (d.get('email') || '') + '\nBusiness: ' + (d.get('business') || '') + '\nHeard about us: ' + (d.get('heard_from') || '') + '\n\n' + (d.get('message') || '') + '\n';
     return 'mailto:hello@webwerk.lu?subject=' + encodeURIComponent('Webwerk: ' + (name || 'new enquiry')) + '&body=' + encodeURIComponent(body);
   };
   f.addEventListener('submit', async e => {
