@@ -155,7 +155,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .langs button[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:calc(8px + .08em);bottom:10px;height:1px;background:currentColor}
 .top .btn{padding:0 var(--s2);transition:opacity .3s,visibility .3s,background-color .3s,color .3s}
 /* the hero carries its own Réserver; the header one appears once the bar turns solid */
-.top:not(.solid) .btn{opacity:0;visibility:hidden}
+.top:not(.solid) .btn{position:absolute;right:var(--s2);opacity:0;visibility:hidden;transition:none}
+/* the switch sits at the edge until the button joins it; it fades in at its new place instead of jumping */
+.top.solid .langs{animation:langs-in .35s ease-out}
+.top:not(.solid) .langs{animation:langs-in2 .35s ease-out}
+@keyframes langs-in{from{opacity:0}} @keyframes langs-in2{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.top .langs{animation:none!important}}
+/* the logo never gives way to a longer booking word */
+.top .mark{flex:none}
+@media (max-width:359px){ .top{gap:var(--s1)} .top-r{gap:6px} .top .btn{padding:0 10px} .top .langs button{padding-inline:6px} .top .langs button[aria-pressed="true"]::after{left:6px;right:calc(6px + .08em)} }
+a[href^="tel:"]{position:relative}
+a[href^="tel:"]::after{content:"";position:absolute;inset:-14px -8px}
 @media (min-width:900px){
   .top{padding-block:var(--s3)}
   .top .mark{width:110px}
@@ -176,7 +186,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .film video.tri{display:block}
 }
 .shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(18,12,9,0) 55%,rgba(18,12,9,.5) 76%,rgba(18,12,9,.9) 100%)}
+  /* top: holds the logo and the switch when the film passes a white wall; bottom: holds the name */
+  background:linear-gradient(to bottom,rgba(18,12,9,.74) 0,rgba(18,12,9,.64) 72px,rgba(18,12,9,0) 190px),linear-gradient(to bottom,rgba(18,12,9,0) 55%,rgba(18,12,9,.5) 76%,rgba(18,12,9,.9) 100%)}
+@media (min-width:900px){ .shade{background:linear-gradient(to bottom,rgba(18,12,9,.74) 0,rgba(18,12,9,.62) 110px,rgba(18,12,9,0) 260px),linear-gradient(to bottom,rgba(18,12,9,0) 55%,rgba(18,12,9,.5) 76%,rgba(18,12,9,.9) 100%)} }
 .hero-in{position:absolute;left:max(24px, var(--in));right:max(24px, var(--in));bottom:var(--s5)}
 .name{font-family:var(--serif);font-weight:300;font-size:var(--t-name);line-height:1.05;letter-spacing:-.01em;color:var(--cream);text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero .sub{margin-top:10px;color:var(--cream-dim);text-shadow:0 1px 14px rgba(18,12,9,.6)}
