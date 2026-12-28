@@ -79,6 +79,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bar-nav{gap:var(--s4)}
 }
 
+/* narrow phones: the German labels are longer, so the bar tightens and a long button label may take two lines */
+@media (max-width:374.98px){
+  .bar{gap:var(--s2);padding:0 10px}
+  .bar-nav{gap:10px}
+  .bar-nav a,.bar .langs{font-size:.8125rem}
+  .pill{height:auto;min-height:56px;padding-top:var(--s2);padding-bottom:var(--s2);white-space:normal;line-height:1.15}
+}
+
 /* ---------- footer ---------- */
 .foot{background:#F6CFDA;padding:var(--s5) var(--s4) var(--s5);font-size:var(--t1);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
 .foot-brand{display:inline-flex;align-items:center;gap:6px;font-family:"Kaushan Script",cursive;font-size:var(--t4);line-height:1}
@@ -119,6 +127,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pl-poke{--plate:url(plates/poke.png)}
 .pl-poke-sq{--plate:url(plates/poke-sq.png)}
 .pl-dessert{--plate:url(plates/dessert.png)}
+/* the lava clip gets lighter halfway through and its plate matches the last frame, so this picture fades out
+   further: 16% at the top, and 12% at the sides above the stand (the stand itself reaches to 5% of the sides) */
+.pl-dessert{--fade-v:linear-gradient(to bottom,transparent,#000 16%,#000 96%,transparent)}
+@media (min-width:960px){
+  .pic.plated.pl-dessert img,.pic.plated.pl-dessert video{
+    --fade:linear-gradient(to bottom,transparent,#000 16%,#000 90%,transparent),linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent 40%,#000 56%);
+    -webkit-mask-composite:source-in,source-in,source-over,source-over;mask-composite:intersect,intersect,add,add}
+}
 .pl-table{--plate:url(plates/table.png)}
 .pl-parking{--plate:url(plates/parking.png)}
 .pl-box{--plate:url(plates/box.png)}
