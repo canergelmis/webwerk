@@ -55,6 +55,8 @@ body{background:#fff}
 .f-entrees{--bg:var(--g-entrees);--tint:#F7E5E3}
 .f-entrees .fam-head .pic img{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);aspect-ratio:1;object-fit:cover}
 .f-desserts{--bg:var(--g-dessert);--tint:#EAE6F1}
+/* the picture and its glow run to the foot of the head: ease them into the flat ground before the cut edge */
+.f-wok .fam-head::after,.f-bowls .fam-head::after,.f-desserts .fam-head::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:52px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 94%)}
 .f-boissons{--bg:var(--g-mint);--tint:#E9F6ED}
 /* « accompagnements » is one long word: it shrinks with the screen so it stays inside the margins */
 .f-boissons .fam-head h2{font-size:min(var(--t5),9.2vw)}
