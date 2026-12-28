@@ -34,14 +34,14 @@ a{color:inherit}
 main,footer{position:relative;z-index:1}
 
 /* header */
-.top{position:fixed;z-index:5;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(7,10,20,.97),rgba(7,10,20,.86) 62%,rgba(7,10,20,0));padding-bottom:26px!important;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top))}
-.top .home{margin-right:auto;opacity:0;transition:opacity .4s;pointer-events:none}
-.top .home img{height:30px;width:auto}
+.top{position:fixed;z-index:5;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(7,10,20,.97),rgba(7,10,20,.86) 62%,rgba(7,10,20,0));padding-bottom:26px!important;display:flex;align-items:center;gap:6px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.top .home{display:flex;align-items:center;min-height:44px;margin-right:auto;opacity:0;transition:opacity .4s;pointer-events:none}
+.top .home img{height:30px;width:auto;object-fit:contain;object-position:left}
 body.walking .top .home{opacity:1;pointer-events:auto}
 #langs{display:flex}
-#langs button{font:inherit;font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--dim);background:none;border:0;padding:10px 6px;cursor:pointer}
+#langs button{font:inherit;font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--dim);background:none;border:0;padding:0;min-width:clamp(34px,10.6vw,44px);min-height:44px;cursor:pointer}
 #langs button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
-.pill{display:inline-block;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(243,239,230,.5);padding:9px 15px;border-radius:999px;background:rgba(11,16,32,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(243,239,230,.5);padding:0 15px;border-radius:999px;background:rgba(11,16,32,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) 7vh}
@@ -77,7 +77,7 @@ h2{font-weight:600;font-size:clamp(44px,12.4vw,84px);line-height:.92;letter-spac
 @keyframes flick{0%{opacity:.14}8%{opacity:1}14%{opacity:.2}22%{opacity:1}30%{opacity:.35}38%,100%{opacity:1}}
 .spirit{margin-top:22px;font-weight:600;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:var(--green)}
 .doors,.go{margin-top:16px}
-.doors a,.go a{font-weight:600;font-size:22px;letter-spacing:.04em;text-underline-offset:6px;display:inline-block;padding:6px 0}
+.doors a,.go a{font-weight:600;font-size:22px;letter-spacing:.04em;text-underline-offset:6px;display:inline-block;padding:9px 0}
 .acts{margin:5vh auto 0;display:flex;flex-direction:column;gap:12px;align-items:center}
 .btn{display:block;min-width:280px;color:var(--night);background:var(--ink);text-decoration:none;font-weight:600;font-size:26px;letter-spacing:.04em;text-transform:uppercase;padding:12px 26px;border-radius:999px}
 .btn.ghost{background:rgba(11,16,32,.5);color:var(--ink);border:1px solid rgba(243,239,230,.55)}
@@ -103,7 +103,9 @@ h2{font-weight:600;font-size:clamp(44px,12.4vw,84px);line-height:.92;letter-spac
 footer{margin-top:12vh;background:var(--deep);padding:44px var(--g) 40px;text-align:center}
 footer img{height:46px;width:auto;margin:0 auto 22px}
 footer p{font-size:17px;line-height:1.35;color:#c3c9d8;max-width:34em;margin:0 auto 10px}
+footer a{display:inline-block;padding:12px 10px}
 
+@media(max-width:899px){.mlab text{font-size:30px}.mpin text{font-size:38px}.mcred{font-size:22px}}
 @media(min-width:900px){
  :root{--g:6vw}
  .top{padding:20px 30px;gap:18px}.top .home img{height:38px}
@@ -118,6 +120,19 @@ footer p{font-size:17px;line-height:1.35;color:#c3c9d8;max-width:34em;margin:0 a
  .where{grid-template-columns:1.5fr 1fr;align-items:center}
  .side .hang{width:min(26vw,340px);position:relative}
 }
+/* low laptop screens: the whole card has to fit */
+@media(min-width:900px) and (max-height:820px){
+ .card{top:max(88px,14vh)}
+ h2{font-size:clamp(44px,min(7vw,10.5vh),112px)}
+ .card p,.menu span{font-size:23px}.menu b{font-size:28px}.menu li{padding:8px 0 9px}
+}
+/* a phone held sideways */
+@media(max-height:500px){
+ .hero{padding-bottom:16px}.hero h1{margin-bottom:8px}.hero h1 img{width:min(46vw,330px)}.lead{font-size:20px;max-width:24em}.doors{margin-top:4px}.hint{display:none}
+ h2{font-size:40px;margin-bottom:8px}.card p,.menu span{font-size:19px}.menu b{font-size:22px}.menu li{padding:5px 0 6px;max-width:none}
+ .card .hang{width:min(40vw,52vh)}
+}
+@media(max-height:500px) and (max-width:899px){.card::before{right:-100vw}}
 @media(prefers-reduced-motion:reduce){.hang,.hint::after{animation:none}#door.lit .neonwrap{animation:none}}
 </style>
 </head>
@@ -387,7 +402,7 @@ function draw(now){
   cx.restore(); }
  cx.globalAlpha = 1;
  /* shade so the words read: low on a phone, left on a wide screen */
- if (!wide){ const k = Math.min(1,p/.04), y0 = H*(.56-.14*k), sh = cx.createLinearGradient(0,y0,0,H); sh.addColorStop(0,'rgba(7,10,20,0)'); sh.addColorStop(.45,`rgba(7,10,20,${(.55+.2*k)*words})`); sh.addColorStop(1,`rgba(7,10,20,${.12+.78*words})`); cx.fillStyle = sh; cx.fillRect(0,y0,W,H-y0); }
+ if (!wide){ const k = Math.min(1,p/.04), y0 = H*(H < 500 ? .05 : .56-.14*k), sh = cx.createLinearGradient(0,y0,0,H); sh.addColorStop(0,'rgba(7,10,20,0)'); sh.addColorStop(.45,`rgba(7,10,20,${(.55+.2*k)*words})`); sh.addColorStop(1,`rgba(7,10,20,${.12+.78*words})`); cx.fillStyle = sh; cx.fillRect(0,y0,W,H-y0); }
  else { const sh = cx.createLinearGradient(0,0,W*.56,0); sh.addColorStop(0,`rgba(7,10,20,${.2+.74*words})`); sh.addColorStop(.6,`rgba(7,10,20,${.08+.62*words})`); sh.addColorStop(1,'rgba(7,10,20,0)'); cx.fillStyle = sh; cx.fillRect(0,0,W*.56,H); }
  /* the lane goes dark at the door */
  dim += (dark-dim)*(reduce ? 1 : .07); const dk = dim; if (dk > 0){ cx.fillStyle = `rgba(7,10,20,${Math.min(.84,dk*.84)})`; cx.fillRect(0,0,W,H); }
@@ -400,11 +415,11 @@ function onScroll(){
  const vh = innerHeight, end = door.offsetTop - vh*.2;
  p = end > 0 ? Math.min(1,Math.max(0,scrollY/end)) : 0; vel += scrollY-lastY; lastY = scrollY;
  document.body.classList.toggle('walking', scrollY > vh*(innerWidth > 900 ? .35 : .1));
- const wide = innerWidth > 900;
+ const wide = innerWidth > 900, rest = wide ? parseFloat(getComputedStyle(cards[0]).top) : 0; /* where a card rests, at full strength */
  if (scrollY < vh*1.5){
   for (const e of lines){ const line = Math.min(vh*(e === lines[0] ? .53 : .59), e.offsetTop-12), o = wide ? 1 : Math.max(0, Math.min(1, 1-(line-(e.offsetTop-scrollY))/(vh*.1))); e.style.opacity = o.toFixed(3); e.style.visibility = o < .02 ? 'hidden' : ''; } }
  for (const c of cards){ const r = c.getBoundingClientRect();
-  const gone = wide ? vh*.2 - r.top : vh*.94 - r.bottom, come = vh - r.top;
+  const gone = wide ? rest - r.top : vh*.94 - r.bottom, come = vh - r.top;
   c.style.opacity = Math.max(0, Math.min(1, come/(vh*.25), 1 - (gone-4)/(vh*.12))).toFixed(3); }
  const dr = door.getBoundingClientRect(); dark = reduce ? Math.max(0, Math.min(1, (vh - dr.top)/(vh*.6))) : dr.top > vh*.5 ? 0 : Math.min(1, .62 + (vh*.5-dr.top)/(vh*1.1));
  wordsTo = scrollY < vh*.3 ? 1 : Math.max(...cards.map(c => +c.style.opacity));
