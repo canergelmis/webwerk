@@ -41,7 +41,7 @@
 @font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-alternates-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-alternates-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --green:#4f9d61; --green-d:#3f8851; --white:#fefffd; --cream:#f6f0e2; --ink:#2f3431; --soft:#5d6561;
+  --green:#4f9d61; --green-d:#316d3c; --green-b:#3a7f4b; --white:#fefffd; --cream:#f6f0e2; --ink:#2f3431; --soft:#5d6561;
   --mist:#eef3f1; --bronze:#a8844f;
   --line:rgba(79,157,97,.45);
   --disp:"Montserrat Alternates", "Montserrat", sans-serif;
@@ -616,6 +616,31 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 
 /* r25: before the first frame paints, the poster rises with the frame */
 @media (max-width:899px){ .s-hero .stage .poster{transform:translateY(calc(-1 * var(--lift, 0px)))} }
+/* ---------- r40: readable greens, tighter header, larger tap areas ---------- */
+/* the brand green (--green) stays on the logo, the big name, the lines and the map.
+   --green-b sits behind white text (4.8:1); --green-d is the green for lettering on the pale grounds */
+.visit,.call:not(.white){background:var(--green-b)}
+.call:not(.white):hover{background:var(--green-d)}
+.top > a:first-child{flex:none}
+.top .links a{white-space:nowrap}
+@media (min-width:900px) and (max-width:979.98px){
+  .top .right,.top .links{gap:18px}
+  .top .links,.top .right > .langs{padding-right:6px}
+  .top .links a{font-size:14px}
+}
+@media (max-width:359.98px){
+  .top .right{gap:8px}
+  .top > .right > .wolt{padding:0 9px}
+  .top .call{padding:0 10px}
+  .drawer summary{width:36px;margin-right:-8px}
+}
+/* 44px to tap, same look: the tap area grows, the lettering does not move */
+.langs button,.drawer nav > a,.drawer nav > .btnlink,.addr .tel,.addr .dir,footer .lk,.top .call,.top > .right > .wolt{position:relative}
+:is(.langs button,.drawer nav > a,.drawer nav > .btnlink,.addr .tel,.addr .dir,footer .lk,.top .call,.top > .right > .wolt)::after{content:"";position:absolute;inset:var(--tap,-10px -6px)}
+.drawer nav > :is(a,.btnlink){--tap:-10px 0px}
+.addr :is(.tel,.dir){--tap:-8px}
+.top .call,.top > .right > .wolt{--tap:-4px 0px}
+@media (max-width:899.98px){ .drawer nav{gap:20px} .drawer nav .langs,footer .langs{gap:22px} :is(.drawer nav,footer) .langs button{--tap:-10px -11px} }
 </style>
 </head>
 <body>
