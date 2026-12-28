@@ -241,6 +241,22 @@ footer .made a{color:var(--ochre)}
      the photograph behind it. */
   .hero h1,.hero .eyebrow,.hero .kick,.hero .sub,.hero p{
     text-shadow:0 1px 2px rgba(0,0,0,.55), 0 2px 14px rgba(0,0,0,.40)}
+/* opening, phones and tablets: text on the page's left edge, on a dark ground that follows the text block */
+@media(max-width:900px){
+  .hero .inner{width:100%}
+  .hero .inner::before{content:"";position:absolute;z-index:-1;inset:-90px 0 -120px;background:linear-gradient(180deg,rgba(20,18,12,0) 0,rgba(20,18,12,.62) 125px,rgba(20,18,12,.66) 100%)}
+}
+/* small labels, readable on the cream */
+.ino .k{color:#6b6149}
+/* menu links stop with the section label clear of the bar */
+@media(max-width:760px){ #carte,#infos{scroll-margin-top:24px} }
+/* about 44px to tap, same look */
+.langs button,.callcard .ig,footer a{position:relative}
+.langs button::after,.callcard .ig::after,footer a::after{content:"";position:absolute;inset:-10px -1px}
+.callcard .ig::after,footer a::after{inset:-11px -10px}
+.callcard .ig::after{top:6px}
+@media(max-width:900px){ footer .in p a{display:inline-block;line-height:1.3;margin-top:20px} }
+@media(max-width:760px){ nav.links .langs{margin-top:10px} }
 </style>
 </head>
 <body>
@@ -390,7 +406,7 @@ footer .made a{color:var(--ochre)}
    </div>
    <div class="grid">
     <div class="addr">
-     <div class="ino"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.7 7-12a7 7 0 1 0-14 0c0 5.3 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><div class="k" data-i18n="ino_k1">Adresse</div><div class="v">7, Grand-Rue<br>L-1660 Luxembourg</div><a class="btn o2" href="https://www.google.com/maps/search/?api=1&query=Restaurant+T%C3%A9lio+7+Grand-Rue+Luxembourg" target="_blank" rel="noopener" data-i18n="map_btn">Itinéraire ↗</a></div></div>
+     <div class="ino"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.7 7-12a7 7 0 1 0-14 0c0 5.3 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><div class="k" data-i18n="ino_k1">Adresse</div><div class="v">7, Grand-Rue<br>L-1660 Luxembourg</div><a class="btn o2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+T%C3%A9lio&amp;destination_place_id=ChIJ05t7tZBPlUcR_b5VEtQSxlE" target="_blank" rel="noopener" data-i18n="map_btn">Itinéraire ↗</a></div></div>
      <div class="ino"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="grow"><div class="k" data-i18n="ino_k3">Horaires</div>
       <table class="hrs"><tr><td data-i18n="h_1">Du lundi au jeudi</td><td data-i18n="h_1v">11h – 22h40</td></tr><tr><td data-i18n="h_2">Vendredi et samedi</td><td data-i18n="h_2v">11h – 23h30</td></tr><tr><td data-i18n="h_3">Dimanche</td><td data-i18n="h_3v">12h – 21h30</td></tr></table></div></div>
     </div>
@@ -755,7 +771,7 @@ try{const sv=localStorage.getItem("te_lang");applyLang(sv&&I18N[sv]?sv:"fr");}ca
 <div class="wwbar" role="navigation" aria-label="Actions rapides">
   <a class="btn p" href="tel:+35227567787" data-i18n="wwb_call">Appeler</a>
   <a class="btn o" href="https://wolt.com/en/lux/luxembourg/restaurant/telio-luxembourg" target="_blank" rel="noopener" data-i18n="wwb_order">Wolt ↗</a>
-  <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Restaurant+T%C3%A9lio+7+Grand-Rue+Luxembourg" target="_blank" rel="noopener" data-i18n="wwb_dir">Itinéraire</a>
+  <a class="btn o" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+T%C3%A9lio&amp;destination_place_id=ChIJ05t7tZBPlUcR_b5VEtQSxlE" target="_blank" rel="noopener" data-i18n="wwb_dir">Itinéraire</a>
 </div>
 <script>
 /* Cookieless visit count (GoatCounter). Not loaded inside the preview frame, so our own
