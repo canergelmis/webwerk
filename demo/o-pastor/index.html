@@ -282,6 +282,20 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .list .n{ text-wrap:balance; }
 }
 
+/* short screens: the booking button stays on the first screen */
+@media (max-width:899.98px) and (max-height:700px), (min-width:600px) and (max-width:899.98px) and (max-height:820px){
+  .hero-mid{ padding:var(--s3) 0; }
+  .hello{ margin-top:var(--s3); }
+  .news{ margin-top:var(--s2); }
+}
+
+/* about 44px to tap, same look: only the tap area grows */
+.lang button, .hero-foot .num, .info .dir, .info .tel, .foot .legal a{ position:relative; }
+:is(.lang button, .hero-foot .num, .info .dir, .info .tel, .foot .legal a)::after{ content:""; position:absolute; inset:-13px -10px; }
+.lang button::after{ inset:-6px -9px; }
+.lang button:last-child::after{ right:-4px; }
+.info :is(.dir, .tel)::after{ inset:-5px -10px; }
+
 /* ---------- footer ---------- */
 .foot{
   border-top:1px solid var(--ink); margin:0 var(--gut);
@@ -462,7 +476,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
             <use href="#road" stroke="#f7f0e4" stroke-width="42"/>
           </g>
           <text font-family="Albert Sans, ui-sans-serif, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" font-size="17" letter-spacing="3.4" fill="#111" dy="6" text-anchor="middle">
-            <textPath href="#road" startOffset="64%">ROUTE DE LUXEMBOURG</textPath>
+            <textPath href="#road" startOffset="60.4%">ROUTE DE LUXEMBOURG</textPath>
           </text>
           <!-- the church -->
           <g fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round" transform="translate(452 214) rotate(-20)">
@@ -887,7 +901,7 @@ const BOARD = {
   }
 
   /* ---- anchors and the scroll timeline ---- */
-  let H0, R, P, S, D, riderD, T = {};
+  let H0, R, P, S, D, Z, riderD, T = {};
   const HEAD = 0.6;   // the trail's drawing tip sits at 60% of the viewport
 
   function measure() {
@@ -904,7 +918,17 @@ const BOARD = {
     const p = abs(plate); P = { ...p, bs: bw(door), bt: bw(door) };   // the plate stays printed; the O arrives as a ring around its rim
     const s = abs(stamp); S = { ...s, bs: bw(stamp), bt: bw(stamp) };
     const q = abs(dot); D = { ...q, bs: q.w / 2, bt: q.w / 2 };
-    riderD = R.w * 0.5;
+    // it has to pass between two lines of the trail
+    const room = Math.min(...facts.slice(1).map((f, i) => f.offsetTop - facts[i].offsetTop - facts[i].offsetHeight));
+    riderD = Math.min(R.w * 0.5, Math.max(24, room * 0.8));
+    // the opening's text, which the O passes beside: left of the phone number on wide screens, down the right margin on phones
+    const phone = innerWidth < 900, rng = document.createRange();
+    Z = { phone, l: Infinity, r: 0, t: Infinity, b: 0 };
+    document.querySelectorAll(phone ? '.news, .hero-foot > *' : '.hero-foot .num').forEach(el => {
+      rng.selectNodeContents(el);
+      const list = el.classList.contains('call') ? [el.getBoundingClientRect()] : [...rng.getClientRects()];
+      list.forEach(q => { Z.l = Math.min(Z.l, q.left); Z.r = Math.max(Z.r, q.right); Z.t = Math.min(Z.t, q.top + scrollY); Z.b = Math.max(Z.b, q.bottom + scrollY); });
+    });
 
     const vh = innerHeight;
     const maxS = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -956,6 +980,15 @@ const BOARD = {
     const p = pointAt(l);
     return { x: p.x - riderD / 2, y: p.y - riderD / 2, w: riderD, h: riderD, bs: riderD * 0.13, bt: riderD * 0.13 };
   }
+  // steer round the opening's text, easing in and out over the last 90px above and below it
+  function avoid(c) {
+    const gap = Math.max(Z.t - (c.y + c.h), c.y - Z.b, 0), k = ease(clamp(1 - (gap - 10) / 90));
+    if (!k) return c;
+    const vw = document.documentElement.clientWidth;
+    if (!Z.phone) return { ...c, x: mix(c.x, Math.min(c.x, Z.l - 24 - c.w), k) };
+    const w = mix(c.w, Math.min(c.w, Math.max(8, vw - 6 - (Z.r + 6))), k), f = w / c.w;
+    return { x: mix(c.x, vw - 6 - w, k), y: c.y + (c.h - c.h * f) / 2, w, h: c.h * f, bs: c.bs * f, bt: c.bt * f };
+  }
   function lerp(a, b, t) {
     const e = ease(clamp(t));
     return { x: mix(a.x, b.x, e), y: mix(a.y, b.y, e), w: mix(a.w, b.w, e), h: mix(a.h, b.h, e), bs: mix(a.bs, b.bs, e), bt: mix(a.bt, b.bt, e) };
@@ -973,8 +1006,9 @@ const BOARD = {
       c = lerp(H0, rider(l), y / T.join);
       const dx = (c.x + c.w / 2) - (H0.x + H0.w / 2), dy = (c.y + c.h / 2) - (H0.y + H0.h / 2);
       lift = clamp((Math.hypot(dx, dy) - H0.h * 0.6) / (H0.h * 1.2));
+      c = avoid(c);
     }
-    else if (y < T.ye) c = rider(l);
+    else if (y < T.ye) c = avoid(rider(l));
     else if (y < T.yd) {
       // grow into the door ring; its top moves onto the trail's end early, then stays tangent there
       const t = (y - T.ye) / (T.yd - T.ye);
