@@ -274,7 +274,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .foot .disc{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
 
 /* scroll cue: a chalk circle bottom-right, like webwerk.lu */
-.cue{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;padding:0;border-radius:50%;background:none;cursor:pointer;color:#f2efe6}
+.cue{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;padding:0;border-radius:50%;background:none;cursor:pointer;color:#f2efe6;transition:bottom .45s cubic-bezier(.3,.7,.2,1)}
 .cue svg{display:block;width:100%;height:100%;overflow:visible;animation:bob 2.4s ease-in-out infinite}
 .cue .ring{fill:rgba(30,28,26,.45);stroke:currentColor;stroke-width:1.6;filter:url(#chalk)}
 .cue .chev{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalk);transform-origin:24px 24px;transition:transform .3s}
@@ -829,17 +829,24 @@ body.open{overflow:hidden}
   let ticking = false;
   // tall phones: the first board already shows under the address. Its drawing is lifted into that space
   // and draws itself, so the first screen never ends on an empty slate; it settles as the board pins.
-  let peek = 0, rest = 1;
+  let peek = 0, rest = 1, cueLift = 0;
+  const cueEl = document.querySelector('.cue'), addrEl = document.querySelector('.hero .addr');
   const s0in = story.querySelector('.s0 .in');
   const roomIt = scenes[0] && scenes[0].items.find(it => it.el.classList.contains('room'));
   function setPeek() {
     const room = s0in && s0in.querySelector('.room');
-    peek = 0;
+    peek = 0; cueLift = 0;
     if (!room || reduce) return;
     s0in.style.transform = '';
     rest = Math.max(1, story.getBoundingClientRect().top + scrollY);
     if (matchMedia('(max-width:899px)').matches && innerHeight - rest > 120)
       peek = Math.max(0, room.getBoundingClientRect().top - stage.getBoundingClientRect().top - 28);
+    // the scroll cue would sit on the lifted drawing, so at rest it waits beside the address
+    if (peek && cueEl && addrEl) {
+      const rg = document.createRange(); rg.selectNodeContents(addrEl);
+      const a = rg.getBoundingClientRect(), size = cueEl.offsetWidth;
+      if (a.right < innerWidth - 20 - size - 12) cueLift = Math.round(innerHeight - (a.top + scrollY + a.height / 2) - size / 2);
+    }
   }
   function frame() {
     ticking = false;
@@ -848,6 +855,7 @@ body.open{overflow:hidden}
     const g = clamp(-top / span) * UNITS;
     // the first board starts while it is still rising into view, so no one lands on an empty slate
     const unit = span / UNITS, lead = innerHeight * .55;
+    if (cueEl) cueEl.style.bottom = cueLift && scrollY < 8 ? cueLift + 'px' : '';
     if (s0in) s0in.style.transform = peek ? `translateY(${(-peek * clamp(top / rest)).toFixed(1)}px)` : '';
     let wipe = -1;
     for (const sc of scenes) {
