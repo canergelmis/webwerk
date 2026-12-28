@@ -39,21 +39,25 @@ body{background:#fff}
 .fam a[aria-current="true"]{background:var(--ink);color:#fff}
 
 /* ---------- families ---------- */
-.family{scroll-margin-top:calc(var(--bar) + 60px)}
+/* each family is one colour: its clay ground on the head, a pale tint of it under the list, a cut edge between */
+.family{scroll-margin-top:calc(var(--bar) + 60px);background:var(--tint)}
 .fam-head{position:relative;background:var(--bg);padding:var(--s5) var(--s4) var(--s4);overflow:hidden}
 .fam-head .lab{position:relative;z-index:2;display:flex;flex-direction:column;gap:var(--s1)}
 .fam-head h2{font-size:var(--t5);font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 /* mobile: the picture runs edge to edge on a ground sampled from its own border; only top and bottom fade */
 .fam-head .pic{margin:calc(var(--s5) * -1) calc(var(--s4) * -1) 0}
 .fam-head .pic img,.fam-head .pic video{display:block;width:100%;object-fit:cover;aspect-ratio:4/5;-webkit-mask-image:var(--fade-v);mask-image:var(--fade-v)}
-.f-sushi .fam-head{--bg:var(--g-platter);padding-top:var(--s5)}
-.f-wok .fam-head{--bg:var(--g-wok)}
+.f-sushi{--bg:var(--g-platter);--tint:#FCF6E4}
+.f-sushi .fam-head{padding-top:var(--s5)}
+.f-wok{--bg:var(--g-wok);--tint:#FBE3D7}
 .f-wok .fam-head .pic{margin-top:var(--s2)}
-.f-bowls .fam-head{--bg:var(--g-poke)}
-.f-entrees .fam-head{--bg:var(--g-entrees)}
+.f-bowls{--bg:var(--g-poke);--tint:#E6F3EA}
+.f-entrees{--bg:var(--g-entrees);--tint:#F7E5E3}
 .f-entrees .fam-head .pic img{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);aspect-ratio:1;object-fit:cover}
-.f-desserts .fam-head{--bg:var(--g-dessert)}
-.f-boissons .fam-head{--bg:#fff;border-top:1px solid rgba(27,27,27,.08)}
+.f-desserts{--bg:var(--g-dessert);--tint:#EAE6F1}
+/* the picture and its glow run to the foot of the head: ease them into the flat ground before the cut edge */
+.f-wok .fam-head::after,.f-bowls .fam-head::after,.f-desserts .fam-head::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:52px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 94%)}
+.f-boissons{--bg:var(--g-mint);--tint:#E9F6ED}
 /* « accompagnements » is one long word: it shrinks with the screen so it stays inside the margins */
 .f-boissons .fam-head h2{font-size:min(var(--t5),9.2vw)}
 .bigstage{display:flex;flex-direction:column;align-items:center;margin:var(--s4) auto 0;width:max-content}
@@ -62,7 +66,7 @@ body{background:#fff}
 .bigstage .mini::after{height:44px}
 .bigstage .mini::before{top:20px}
 
-.cats{padding:var(--s5) var(--s4) var(--s6);display:grid;gap:var(--s5)}
+.cats{--up:var(--bg);padding:calc(var(--seam) + var(--s5)) var(--s4) var(--s6);display:grid;gap:var(--s5)}
 .cat h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--t4);font-weight:600;line-height:1.15;margin-bottom:var(--s2)}
 .items{list-style:none;display:grid;column-gap:var(--s5)}
 .items li{display:flex;flex-direction:column;gap:2px;padding:var(--s2) 0 var(--s2);border-top:1px solid rgba(27,27,27,.1)}
@@ -70,7 +74,7 @@ body{background:#fff}
 .items .d{font-size:var(--t1);color:rgba(27,27,27,.76);line-height:1.45}
 
 /* ---------- end: the à volonté table ---------- */
-.ayce{overflow:hidden;background:var(--g-table);padding:var(--s6) var(--s4) var(--s5)}
+.ayce{--up:#E9F6ED;overflow:hidden;background:var(--g-table);padding:calc(var(--seam) + var(--s6)) var(--s4) var(--s5)}
 .ayce-grid{display:grid;gap:var(--s4)}
 .ayce .table{margin:0 calc(var(--s4) * -1)}
 .ayce .table img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:var(--fade-v);mask-image:var(--fade-v)}
@@ -96,9 +100,9 @@ body{background:#fff}
   .f-sushi .fam-head .lab,.f-boissons .fam-head .lab{max-width:1280px;margin:0 auto;width:100%;padding:0 var(--s6)}
   .f-sushi .fam-head .lab{justify-self:auto}
   .bigstage{margin:0}
-  .cats{max-width:1280px;margin:0 auto;padding:var(--s6) var(--s6) var(--s7);gap:var(--s6)}
+  .cats{padding:calc(var(--seam) + var(--s6)) max(var(--s6),calc((100vw - 1152px) / 2)) var(--s7);gap:var(--s6)}
   .items{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ayce{padding:var(--s7) var(--s6)}
+  .ayce{padding:calc(var(--seam) + var(--s7)) var(--s6) var(--s7)}
   .ayce-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s6);align-items:center;max-width:1280px;margin:0 auto}
   .ayce .table{margin:0}
 }
@@ -144,7 +148,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-sushi" data-t="fam_sushi">Sushi</h2></div>
       
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_0">
         <h3 id="cat_0"><span class="mini" aria-hidden="true"></span><span data-t="cat_0">Plateaux</span></h3>
         <ul class="items">
@@ -371,7 +375,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-wok" data-t="fam_wok">Wok</h2></div>
       <div class="pic plated pl-wok"><img src="assets/clay-wok.webp" data-loop="assets/clay-wok-loop" width="1200" height="1500" loading="lazy" alt="Des nouilles sautées en pâte à modeler soulevées par des baguettes, avec un peu de vapeur, dans un bol sur un plateau rond (illustration)" data-ta="alt:alt_wok"></div>
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_17">
         <h3 id="cat_17"><span class="mini" aria-hidden="true"></span><span data-t="cat_17">Riz sauté</span></h3>
         <ul class="items">
@@ -443,7 +447,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-bowls" data-t="fam_bowls">Bowls</h2></div>
       <div class="pic plated pl-poke"><img src="assets/clay-poke.webp" data-loop="assets/clay-poke-loop" width="1200" height="1500" loading="lazy" alt="Un poke bowl en pâte à modeler, saumon, avocat et edamame, sur un plateau rond en bois (illustration)" data-ta="alt:alt_poke"></div>
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_23">
         <h3 id="cat_23"><span class="mini" aria-hidden="true"></span><span data-t="cat_23">Ramen bowls</span></h3>
         <ul class="items">
@@ -479,7 +483,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-entrees" data-t="fam_entrees">Entrées &amp; potages</h2></div>
       <div class="pic"><img src="assets/clay-entrees.webp" width="600" height="750" loading="lazy" alt="Des gyozas et des edamames en pâte à modeler sur de petites assiettes, posées sur un plateau rond en bois (illustration)" data-ta="alt:alt_entrees"></div>
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_26">
         <h3 id="cat_26"><span class="mini" aria-hidden="true"></span><span data-t="cat_26">Entrées</span></h3>
         <ul class="items">
@@ -511,7 +515,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-desserts" data-t="fam_desserts">Desserts</h2></div>
       <div class="pic plated pl-dessert"><img src="assets/clay-dessert.webp" data-once="assets/clay-lava" data-poster="assets/clay-lava-poster.webp" width="1200" height="1500" loading="lazy" alt="Des mochis et un fondant au chocolat en pâte à modeler, avec des pensées, sur un petit plateau rond (illustration)" data-ta="alt:alt_dessert"></div>
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_28">
         <h3 id="cat_28"><span class="mini" aria-hidden="true"></span><span data-t="cat_28">Desserts</span></h3>
         <ul class="items">
@@ -533,7 +537,7 @@ body{background:#fff}
       <div class="lab"><h2 id="fam-boissons" data-t="fam_boissons">Boissons &amp; accompagnements</h2></div>
       <div class="bigstage" aria-hidden="true"><svg><use href="#mark"/></svg><span class="mini"></span></div>
     </div>
-    <div class="cats">
+    <div class="cats cut">
       <section class="cat" aria-labelledby="cat_29">
         <h3 id="cat_29"><span class="mini" aria-hidden="true"></span><span data-t="cat_29">Boissons non alcoolisées</span></h3>
         <ul class="items">
@@ -581,7 +585,7 @@ body{background:#fff}
     </div>
   </section>
 
-  <section class="ayce" aria-labelledby="ayce-t">
+  <section class="ayce cut" aria-labelledby="ayce-t">
     <div class="ayce-grid">
       <figure class="table pop plated pl-table"><img src="assets/clay-table.webp" width="1200" height="1500" loading="lazy" alt="Vue du dessus : une table ronde couverte de petites assiettes de sushis, nouilles et bols en pâte à modeler (illustration)" data-ta="alt:alt_table"></figure>
       <div class="copy pop">
