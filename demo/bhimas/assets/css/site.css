@@ -767,3 +767,35 @@ a.bill:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .credits__who { color: var(--cream); }
 @media (max-width: 819px) { .credits__who { display: block; } }
 
+/* r25: small lettering on a painting carries a full ink keyline, so it holds on bright sky */
+.welcome__en, .block__sm, .pg-home .block__sm, .bill__sky, .food__head .accent {
+  text-shadow:
+    2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink),
+    1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px -1.5px 0 var(--ink),
+    3px 1px 0 var(--ink), 1px 3px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink);
+}
+
+/* r25: the Gada page fits a 320 px phone */
+@media (max-width: 400px) {
+  .gada--hero .disp { font-size: min(36px, 9.6vw); }
+  .gada--hero .epic { font-size: min(18px, 5vw); padding-inline: 12px; }
+  .proof { grid-template-columns: 46% minmax(0, 1fr); gap: 14px; }
+  .proof__line { font-size: min(24px, 5.6vw); padding-inline: 10px; }
+}
+/* r25: the Home strip may wrap on the narrowest phones */
+@media (max-width: 339px) { .credits--two .nw { white-space: normal; } .credits--two [data-t="time.lunch"] { white-space: nowrap; } }
+
+/* r25: thumb-sized targets, same look */
+.nav__lang button { min-height: 44px; padding: 0 6px; margin: 0 -4px; }
+.nav__links a:not(.nav__mark) { position: relative; }
+.nav__links a:not(.nav__mark)::after { content: ""; position: absolute; inset: -9px -4px; }
+.credits a { display: inline-block; padding: 10px 6px; margin: -5px -6px; }
+
+/* r25: the tickets stay inside the narrowest phones (long German words) */
+@media (max-width: 374px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket__h:not(.ticket__h--addr) { font-size: min(38px, 9.4vw); }
+  .ticket--r { --stub: 104px; }
+  .ticket--r .ticket__stub { flex-flow: column nowrap; }
+  .ticket--r .ticket__stub .nw { white-space: normal; }
+}

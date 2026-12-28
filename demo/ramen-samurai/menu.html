@@ -218,6 +218,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cue .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:899px){.cue{width:48px;height:48px}}
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
+/* smallest phones: the header fits in every language */
+@media (max-width:349px){.hd-logo img{height:38px}.hd-r{gap:9px}.hd-home{font-size:14px;padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -311,7 +313,7 @@ const MENU = [
   ['Samurai Chicken Salad', L3('(green salad, corn, carrot, snow peas, low-temperature cooked chicken, Japanese sauce)', '(salade verte, maïs, carotte, pois gourmands, poulet cuit à basse température, sauce japonaise)', '(grüner Salat, Mais, Karotte, Zuckerschoten, bei Niedertemperatur gegartes Hähnchen, japanische Sauce)')],
   ['Kimchi', null],
   ['Shio Kombu Cucumber', L3('Crispy cucumber with shio kombu seasoning', 'Concombre croquant assaisonné au shio kombu', 'Knackige Gurke mit Shio-Kombu-Würzung')]]},
- { id:'desserts', mural:'mural-desserts', ar:1375/1800, items:[
+ { id:'desserts', mural:'mural-desserts', ar:1312/1800, items:[
   ['Taiyaki', L3('(small fish-shaped sweet waffle, invented around 1900, with azuki red bean)', '(petite gaufre sucrée en forme de poisson, inventée vers 1900, aux haricots rouges azuki)', '(kleine süße Waffel in Fischform, um 1900 erfunden, mit roten Azukibohnen)')],
   ['Daifuku', L3('(soft ball of sticky rice dough with azuki red bean)', '(boule moelleuse de pâte de riz gluant aux haricots rouges azuki)', '(weiche Kugel aus Klebreisteig mit roten Azukibohnen)')],
   ['Dango', L3('(glutinous rice dumplings)', '(boulettes de riz gluant)', '(Klebreisbällchen)')]]},
@@ -357,8 +359,8 @@ const DECO = {
   udon: '<i class="fire" style="left:0;top:0;width:52%;height:100%;animation-duration:.9s"></i><i class="fire" style="left:0;top:40%;width:40%;height:60%;animation-duration:1.4s;animation-delay:-.5s"></i>',
   sides: '<i class="glw" style="left:76%;top:10%;width:12%;height:9%"></i><i class="glw" style="left:85%;top:12%;width:12%;height:9%"></i><i class="glw" style="left:95%;top:13%;width:12%;height:9%"></i><i class="glw" style="left:62%;top:17%;width:10%;height:8%"></i>',
   desserts: '<div class="shim" style="clip-path:polygon(70% 46%,90% 40%,100% 52%,100% 100%,80% 100%,74% 72%)"><i></i><i></i></div>' +
-    [[7,21],[20,17],[32,18],[45,22],[52,33],[67,27],[82,20]].map(([x, y], i) => `<i class="glw" style="left:${x}%;top:${y}%;width:9%;height:8%;animation-duration:${2.2 + i * .37}s"></i>`).join('') +
-    '<i class="glw" style="left:58%;top:22%;width:40%;height:28%;animation-duration:5s;opacity:.6"></i>',
+    [[7.3,21],[20.9,17],[33.4,18],[46.9,22],[54.2,33],[69.9,27],[85.5,20]].map(([x, y], i) => `<i class="glw" style="left:${x}%;top:${y}%;width:9.4%;height:8%;animation-duration:${2.2 + i * .37}s"></i>`).join('') +
+    '<i class="glw" style="left:60.5%;top:22%;width:41.7%;height:28%;animation-duration:5s;opacity:.6"></i>',
   drinks: [[4,27],[10,33],[18,36],[92,26],[96,36],[88,40],[8,48],[93,49],[25,55],[76,55]].map(([x, y], i) => `<i class="glw" style="left:${x}%;top:${y}%;width:9%;height:7%;animation-duration:${1.9 + i * .31}s"></i>`).join('') +
     '<i class="glw" style="left:30%;top:58%;width:30%;height:24%;opacity:.45;animation-duration:4s"></i>',
   bubbletea: '<i class="glw" style="left:5%;top:38%;width:12%;height:10%"></i><i class="glw" style="left:93%;top:40%;width:12%;height:10%"></i><i class="glw" style="left:55%;top:65%;width:60%;height:40%;animation-duration:4.4s;opacity:.35"></i>'
