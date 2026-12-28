@@ -26,6 +26,7 @@ window.WW_I18N = {
   "all_work": "Nos réalisations",
   "nav_work": "Projets",
   "legal": "Mentions légales",
+  "dlu": "Membre de Design Luxembourg",
   "foot_place": "Webwerk, Luxembourg",
  },
  "de": {
@@ -51,6 +52,7 @@ window.WW_I18N = {
   "all_work": "Unsere Arbeiten",
   "nav_work": "Arbeiten",
   "legal": "Impressum",
+  "dlu": "Mitglied von Design Luxembourg",
   "foot_place": "Webwerk, Luxemburg",
  }
 };

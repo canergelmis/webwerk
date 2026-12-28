@@ -16,7 +16,8 @@ window.WW_I18N = {
   "cap_luxlucis": "Logo, identité visuelle et site web d’un cabinet de conseil à Luxembourg.",
   "cta": "Construisons le vôtre.",
   "legal": "Mentions légales",
-  "foot_place": "Webwerk, Luxembourg"
+  "foot_place": "Webwerk, Luxembourg",
+  "dlu": "Membre de Design Luxembourg"
  },
  "de": {
   "meta_title": "Arbeiten: Websites, Logos, Drucksachen und Verpackungen · Webwerk",
@@ -34,6 +35,7 @@ window.WW_I18N = {
   "cap_luxlucis": "Logo, Erscheinungsbild und Website für eine Beratungsfirma in Luxemburg.",
   "cta": "Sprechen wir über Ihr Projekt.",
   "legal": "Impressum",
-  "foot_place": "Webwerk, Luxemburg"
+  "foot_place": "Webwerk, Luxemburg",
+  "dlu": "Mitglied von Design Luxembourg"
  }
 };

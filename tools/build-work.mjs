@@ -17,6 +17,7 @@ const COMMON = {
   nav_contact: ['Contact', 'Contact', 'Kontakt'],
   legal: ['Legal notice', 'Mentions légales', 'Impressum'],
   foot_place: ['Webwerk, Luxembourg', 'Webwerk, Luxembourg', 'Webwerk, Luxemburg'],
+  dlu: ['Member of Design Luxembourg', 'Membre de Design Luxembourg', 'Mitglied von Design Luxembourg'],
   cta: ["Let's build yours.", 'Construisons le vôtre.', 'Sprechen wir über Ihr Projekt.'],
 };
 const BY = ['By Webwerk, a web design agency in Luxembourg.', 'Par Webwerk, agence de web design à Luxembourg.', 'Von Webwerk, einer Webdesign-Agentur in Luxemburg.'];
@@ -109,7 +110,7 @@ const head = ({ path, title, desc, og, image, color, robots = '', ld = '' }) => 
 <meta name="theme-color" content="${color}">${ld}
 <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/archivo-var.css">
-<link rel="stylesheet" href="/assets/worlds.css?v=8">
+<link rel="stylesheet" href="/assets/worlds.css?v=9">
 </head>`;
 const links = here => `<a href="/work/" data-path="/work/"${here ? ' aria-current="page"' : ''}${t('nav_work', COMMON.nav_work)}</a>
     <a href="/about/" data-path="/about/"${t('nav_about', COMMON.nav_about)}</a>
@@ -130,6 +131,7 @@ const end = i18n => `
     <a href="/legal/"${t('legal', COMMON.legal)}</a>
     <span${t('foot_place', COMMON.foot_place)}</span>
   </nav>
+  <a class="dlu" href="https://www.designluxembourg.lu/" target="_blank" rel="noopener"><span${t('dlu', COMMON.dlu)}</span><i aria-hidden="true"></i></a>
 </div></footer>
 <script src="/${i18n}"></script>
 <script src="/assets/site.js"></script>
