@@ -155,6 +155,12 @@ button{justify-self:stretch;font-weight:600;margin-top:6px;padding:14px;backgrou
 .mail{font-size:17px;font-weight:400;box-shadow:none;border-bottom:1px solid currentColor}
 @media (min-width:960px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end}}
 @media (max-width:820px){.top{padding-block:9px}.top a{padding-block:13px}.top .lang{gap:0!important}.top .lang a{padding-inline:5px}}
+/* Member of Design Luxembourg: their logo as a mask, in the text colour of the footer; French artwork on French pages */
+.dlu{display:inline-block;color:inherit;border:0;opacity:.75;transition:opacity .2s}.dlu:hover,.dlu:focus-visible{opacity:1}
+.dlu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dlu i{display:block;width:192px;aspect-ratio:443/83;background:currentColor;-webkit-mask:url(/assets/member/design-luxembourg-en.svg) left center/contain no-repeat;mask:url(/assets/member/design-luxembourg-en.svg) left center/contain no-repeat}
+html[lang=fr] .dlu i{-webkit-mask-image:url(/assets/member/design-luxembourg-fr.svg);mask-image:url(/assets/member/design-luxembourg-fr.svg)}
+.foot .dlu{margin-top:28px}
 </style>
 </head>
 <body>
@@ -199,6 +205,7 @@ button{justify-self:stretch;font-weight:600;margin-top:6px;padding:14px;backgrou
     <a href="/legal/" data-t="legal" data-en="Legal notice">Mentions légales</a>
     <span class="place" data-t="foot_place" data-en="Webwerk, Luxembourg">Webwerk, Luxembourg</span>
   </nav>
+  <a class="dlu" href="https://www.designluxembourg.lu/" target="_blank" rel="noopener"><span data-t="dlu" data-en="Member of Design Luxembourg">Membre de Design Luxembourg</span><i aria-hidden="true"></i></a>
 </footer>
 <script src="/assets/contact/i18n.js"></script>
 <script src="/assets/site.js"></script>

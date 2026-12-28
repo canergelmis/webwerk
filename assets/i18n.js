@@ -44,6 +44,7 @@ window.WW_I18N = {
     f_failed: 'L’envoi n’a pas abouti : votre messagerie s’ouvre avec votre message prêt à partir.',
     legal: 'Mentions légales',
     c_open: 'Écrire un message',
+    dlu: 'Membre de Design Luxembourg',
     foot_place: 'Webwerk, Luxembourg'
   },
   de: {
@@ -87,6 +88,7 @@ window.WW_I18N = {
     f_failed: 'Das Senden hat nicht funktioniert. Ihr E-Mail-Programm öffnet sich mit Ihrer vorbereiteten Nachricht.',
     legal: 'Impressum',
     c_open: 'Nachricht schreiben',
+    dlu: 'Mitglied von Design Luxembourg',
     foot_place: 'Webwerk, Luxemburg'
   }
 };

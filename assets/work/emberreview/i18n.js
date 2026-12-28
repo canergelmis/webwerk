@@ -17,7 +17,8 @@ window.WW_I18N = {
   "next": "Projet suivant",
   "cta": "Construisons le vôtre.",
   "legal": "Mentions légales",
-  "foot_place": "Webwerk, Luxembourg"
+  "foot_place": "Webwerk, Luxembourg",
+  "dlu": "Membre de Design Luxembourg"
  },
  "de": {
   "meta_title": "Ember: Websites und Druckausgabe · Webwerk",
@@ -36,6 +37,7 @@ window.WW_I18N = {
   "next": "Nächstes Projekt",
   "cta": "Sprechen wir über Ihr Projekt.",
   "legal": "Impressum",
-  "foot_place": "Webwerk, Luxemburg"
+  "foot_place": "Webwerk, Luxemburg",
+  "dlu": "Mitglied von Design Luxembourg"
  }
 };
