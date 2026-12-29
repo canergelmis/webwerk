@@ -670,6 +670,18 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 .st-img img{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 @media (max-width:899px){ .st-img{margin:0} .s-bobun + .still{padding-top:0;padding-bottom:var(--s5)} }
 @media (min-width:900px){ .st-img{flex:0 0 56%;margin-left:calc(-1 * var(--g))} }
+/* r51: on laptops the same two actions stay in reach as small pills, top right, once the header has scrolled away */
+@media (min-width:900px){
+  .obar{display:flex;flex-direction:row-reverse;gap:12px;position:fixed;top:18px;right:var(--g);z-index:35;opacity:0;visibility:hidden;transform:translate3d(0,-8px,0);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+  .bar-on .obar{opacity:1;visibility:visible;transform:none}
+  .obar > *{height:36px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+  .obar > :first-child{border:0;background:var(--green);color:var(--white)}
+  .obar > [data-wolt]{border:1px solid var(--green);background:var(--mist);color:var(--green-d)}
+  .obar > a{display:none}
+  .obar > :focus-visible{outline:1px solid var(--green);outline-offset:3px}
+  .callpop.at-bar{position:fixed;top:64px;right:var(--g)}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){ .obar{transition:none} }
 </style>
 </head>
 <body>
@@ -891,8 +903,10 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 (() => {
   const bar = document.getElementById('obar'), visit = document.getElementById('visit'), hero = document.getElementById('hero'), root = document.documentElement;
   if (!bar) return;
-  document.getElementById('obar-call').addEventListener('click', e => { e.stopPropagation(); document.getElementById('callbtn').click(); });
-  const upd = () => { const on = innerWidth < 900 && scrollY > 96 && (!hero || hero.getBoundingClientRect().bottom < innerHeight * .5) && (!visit || visit.getBoundingClientRect().top > innerHeight * .6);
+  let viaBar = false; const cbtn = document.getElementById('callbtn'), cpop = document.getElementById('callpop');
+  cbtn.addEventListener('click', () => cpop.classList.toggle('at-bar', viaBar));   // r51: opened from the fixed pair, the popover sits under it
+  document.getElementById('obar-call').addEventListener('click', e => { e.stopPropagation(); viaBar = true; cbtn.click(); viaBar = false; });
+  const upd = () => { const on = scrollY > 96 && (innerWidth >= 900 || (!hero || hero.getBoundingClientRect().bottom < innerHeight * .5)) && (!visit || visit.getBoundingClientRect().top > innerHeight * .6);
     root.classList.toggle('bar-on', on); bar.inert = !on; };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 })();
@@ -903,7 +917,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   const set = open => { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) pop.querySelector('a').focus(); };
   btn.addEventListener('click', e => { e.stopPropagation(); set(pop.hidden); });
   document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) set(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); (pop.classList.contains('at-bar') && document.getElementById('obar-call') || btn).focus(); } });
   new MutationObserver(() => document.documentElement.classList.toggle('call-open', !pop.hidden)).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
 })();
 
