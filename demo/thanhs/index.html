@@ -308,7 +308,15 @@ footer .langs a[aria-current]{color:var(--ink);background:linear-gradient(var(--
 /* ---------- r16: dish anatomy ---------- */
 .anat{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:6px}
 .anat li{font-size:15px;font-weight:400;line-height:1.35;color:var(--ink);}
+.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.leads path{fill:none;stroke:var(--green);stroke-width:1;stroke-linecap:round}
+.leads path.halo{stroke:rgba(254,255,253,.9);stroke-width:3.5}
+.leads .num{font:600 10px var(--text);fill:var(--green);text-anchor:middle}
+.leads circle{fill:var(--white);stroke:var(--green);stroke-width:1.25}
+.stage .leads{opacity:var(--e,0)}
 .still{position:relative}
+.still .leads{opacity:0;transition:opacity .9s var(--ease) .5s}
+.still.in .leads{opacity:1}
 @media (max-width:899px){
   .stage .cap,.still .cap{display:flex;flex-direction:column;align-items:center}
   .cap .anat{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:10px 0 0}
@@ -318,6 +326,7 @@ footer .langs a[aria-current]{color:var(--ink);background:linear-gradient(var(--
   /* the Bò Bún lands at .38H with width 1.29W (frame ratio .571): sit just under the bowl */
   .s-bobun .cap{bottom:auto;top:calc(38vh + 36.8vw + 20px)}
 }
+@media (prefers-reduced-motion:reduce){ .leads{display:none} }
 
 /* ---------- r16: menu with rhythm ---------- */
 .list .gh{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding-bottom:10px;margin-bottom:var(--s1)}
@@ -636,9 +645,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 .top .call,.top > .right > .wolt{--tap:-4px 0px}
 @media (max-width:899.98px){ .drawer nav{gap:20px} .drawer nav .langs,footer .langs{gap:22px} :is(.drawer nav,footer) .langs button{--tap:-10px -11px} }
 /* r41: the order path stays in reach on phones; the first screen says when and where */
-.hero-copy .facts{margin-top:var(--s1);font-size:14px;line-height:22px;font-weight:400;color:var(--ink)}
-.hero-copy .facts span{display:block}
-@media (min-width:900px){ .hero-copy .facts{font-size:15px;line-height:24px;margin-top:12px} }
 .obar{display:none}
 @media (max-width:899px){
   .obar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--mist);border-top:1px solid var(--line);
@@ -653,7 +659,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 }
 @media (prefers-reduced-motion:reduce){ .obar{transition:none} }
 /* the two fact lines take 44px: the copy starts that much higher, so the name keeps its place */
-@media (max-width:899px){ .s-hero .hero-copy{padding-top:max(88px,25vh - 44px)} }
 /* r42: the Bánh Mì still and the Menu door are Thanh's own photographs, shown plain */
 .st-img img{-webkit-mask:none;mask:none}
 .door.d-menu img{filter:none}
@@ -665,31 +670,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 .st-img img{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 @media (max-width:899px){ .st-img{margin:0} .s-bobun + .still{padding-top:0;padding-bottom:var(--s5)} }
 @media (min-width:900px){ .st-img{flex:0 0 56%;margin-left:calc(-1 * var(--g))} }
-/* r46: each film ends on Thanh's own photograph: the generated bowl dissolves into the real dish on the slate ground, and the name arrives with it */
-.stage .real{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);background:var(--ink);opacity:var(--r,0);pointer-events:none}
-.stage.real-on .real{pointer-events:auto}
-.real img{display:block;width:100vw;height:min(100vw,46svh);object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-.real .rcap{text-align:center;padding:0 var(--g) 60px}
-.real .dish,.real .anat li{color:var(--mist)}
-.real .anat{display:grid;justify-items:center;gap:3px;margin:12px 0 0}
-@media (max-width:899px) and (max-height:700px){ .real .dish{font-size:36px} .real .anat li{font-size:14px} }
-@media (max-width:899px){ .s-bobun + .still{margin-top:0} }
-.real .dish{white-space:nowrap}
-@media (min-width:900px){
-  .stage .real{flex-direction:row;gap:var(--s4);padding:0 var(--g)}
-  .s-bobun .real{flex-direction:row-reverse}
-  .real img{width:min(46vw,76vh);height:min(46vw,76vh)}
-  .real .rcap{text-align:left;padding:0;width:min(34vw,460px)}
-  .real .dish{font-size:clamp(40px,5vw,72px)}
-  .real .anat{justify-items:start;gap:6px;margin-top:var(--s2)}
-}
-@media (prefers-reduced-motion:reduce){
-  .stage .real{position:relative;inset:auto;order:3;opacity:1;pointer-events:auto;padding:var(--s3) 0;margin-top:var(--s2)}
-  .stage{padding-bottom:0}
-}
-@media (prefers-reduced-motion:reduce) and (min-width:900px){
-  .stage{height:auto} .stage::before{content:"";display:block;height:100vh} .stage .real{min-height:100vh;margin:0}
-}
 </style>
 </head>
 <body>
@@ -743,6 +723,8 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   <section class="scene s-hero" id="hero" data-scene="hero">
     <div class="stage">
       <picture class="poster" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce) and (max-width: 899px)" srcset="seq/seq-hero-m9/f032.webp">
+        <source media="(prefers-reduced-motion: reduce)" srcset="seq/seq-hero-d/f053.webp">
         <source media="(max-width: 899px)" srcset="seq/seq-hero-m9/f000.webp" width="660" height="1155">
         <img src="seq/seq-hero-d/f000.webp" alt="" width="1280" height="731" fetchpriority="high">
       </picture>
@@ -752,19 +734,15 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       <div class="hero-copy">
         <h1 class="ht-h1"><span class="sr">Thanh's — Taste of Vietnam</span><img class="ht-tag" src="img/wm-tag.png" alt="" width="957" height="125"></h1>
         <p class="line" data-t="hero_line">Authentic homemade vietnamese cuisine: Bò Bún, Soup Phở, Bánh Mì &amp; more !</p>
-        <p class="facts"><span data-t="hf1">Lunch, Monday to Friday, since 2009</span><span data-t="hf2">Boulevard Royal and Kirchberg, Luxembourg</span></p>
       </div>
-      <div class="real">
-        <img src="img/ph-pho.webp" alt="" width="1000" height="1000" loading="lazy">
-        <div class="rcap">
-          <p class="dish">Soup Phở</p>
-          <ul class="anat">
-            <li data-t="an_noodles">Rice noodles</li>
-            <li data-t="an_herbs">Fresh herbs</li>
-            <li data-t="an_broth">Beef broth</li>
-            <li data-t="an_beef">Beef or chicken</li>
-          </ul>
-        </div>
+      <div class="cap">
+        <p class="dish">Soup Phở</p>
+        <ul class="anat">
+          <li data-t="an_noodles">Rice noodles</li>
+          <li data-t="an_herbs">Fresh herbs</li>
+          <li data-t="an_broth">Beef broth</li>
+          <li data-t="an_beef">Beef or chicken</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -775,24 +753,23 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   <section class="scene s-bobun" data-scene="bobun">
     <div class="stage">
       <picture class="poster" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce) and (max-width: 899px)" srcset="seq/seq-bobun-m/f040.webp">
+        <source media="(prefers-reduced-motion: reduce)" srcset="seq/seq-bobun-d/f053.webp">
         <source media="(max-width: 899px)" srcset="seq/seq-bobun-m/f000.webp" width="820" height="469">
         <img src="seq/seq-bobun-d/f000.webp" alt="" width="1280" height="731" loading="lazy">
       </picture>
       <canvas aria-hidden="true"></canvas>
-      <div class="real">
-        <img src="img/ph-bobun.webp" alt="" width="1000" height="1000" loading="lazy">
-        <div class="rcap">
-          <p class="dish">Bò Bún</p>
-          <ul class="anat">
-            <li data-t="an_skew">Beef, shrimps, chicken or tofu</li>
-            <li data-t="an_nems">2 nems, or 4 in Gourmand</li>
-            <li data-t="an_verm">Rice vermicelli</li>
-            <li data-t="an_pick">Pickles</li>
-            <li data-t="an_herbs">Fresh herbs</li>
-            <li data-t="an_pea">Peanuts</li>
-            <li data-t="an_nc">Nước chấm</li>
-          </ul>
-        </div>
+      <div class="cap">
+        <p class="dish">Bò Bún</p>
+        <ul class="anat">
+          <li data-t="an_skew">Beef, shrimps, chicken or tofu</li>
+          <li data-t="an_nems">2 nems, or 4 in Gourmand</li>
+          <li data-t="an_verm">Rice vermicelli</li>
+          <li data-t="an_pick">Pickles</li>
+          <li data-t="an_herbs">Fresh herbs</li>
+          <li data-t="an_pea">Peanuts</li>
+          <li data-t="an_nc">Nước chấm</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -961,7 +938,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     cue.tabIndex = n === undefined || open ? -1 : 0;
     const r = cue.getBoundingClientRect();
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(el => el !== cue && !cue.contains(el));
-    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.still,.real')));
+    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.still')));
   }
   // a slow, eased glide so the scroll-driven scenes play out on the way (0.9-2.4 s by distance)
   let glide = 0;
@@ -989,8 +966,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('js');
   const HOLD = .45;
-  // r49: the film plays only its landscape part (the first CUT of its frames) over RUN of the scroll, then the real photograph takes over
-  const CUT = .36, RUN = .8;
   const MOB = matchMedia('(max-width: 899px)').matches, SET = MOB ? '-m' : '-d', N = MOB ? 41 : 54, R = 731 / 1280,
     PORTRAIT = MOB ? { dir: 'seq-hero-m9', n: 33, r: 1155 / 660 } : null, MIST = 'rgb(238,243,241)', EASE = .09;
   const clamp = v => Math.min(1, Math.max(0, v));
@@ -1016,8 +991,8 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   // r43: full-resolution stills for the frames the film rests on (s = first frame, e = last).
   // Cut from the 2688px source stills and aligned to the film frames; desktop has no large source for the bay.
   const SHARP = {
-    hero: MOB ? { s: 'img/sharp-hero-m-start.webp', front: 'img/sharp-hero-m-front.webp' } : {},
-    bobun: { s: `img/sharp-bobun${SET}-start.webp` }
+    hero: MOB ? { s: 'img/sharp-hero-m-start.webp', e: 'img/sharp-hero-m-end.webp', front: 'img/sharp-hero-m-front.webp' } : { e: 'img/sharp-hero-d-end.webp' },
+    bobun: { s: `img/sharp-bobun${SET}-start.webp`, e: `img/sharp-bobun${SET}-end.webp` }
   };
 
   // a tiny canvas for averaging a frame's edge rows/columns before stretching them
@@ -1026,7 +1001,36 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 
   const JOURNEY = {"stops": {"saigon": [1217.0, 743.9], "paris": [173.7, 248.9], "lux": [211.3, 239.0]}};
   const SVGNS = 'http://www.w3.org/2000/svg';
+  function makeLeads(host, n) {
+    const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'leads'); svg.setAttribute('aria-hidden', 'true');
+    const items = [];
+    for (let i = 0; i < n; i++) {
+      const hp = document.createElementNS(SVGNS, 'path'), p = document.createElementNS(SVGNS, 'path'), c = document.createElementNS(SVGNS, 'circle');
+      const n = document.createElementNS(SVGNS, 'text');
+      hp.setAttribute('class', 'halo'); n.setAttribute('class', 'num'); svg.append(hp, p, c, n); items.push([p, c, hp, n]);
+    }
+    host.appendChild(svg); return { svg, items };
+  }
   // a hairline from the side of each caption word to its point in the frame
+  function drawLeads(L, host, lis, at, r) {
+    const hb = host.getBoundingClientRect();
+    lis.forEach((li, i) => {
+      const [ax, ay] = at(li), x = r.x + ax * r.w, y = r.y + ay * r.h, lb = li.getBoundingClientRect();
+      const lx0 = lb.left - hb.left, lx1 = lb.right - hb.left, ly0 = lb.top - hb.top, ly1 = lb.bottom - hb.top;
+      let sx, sy;
+      if (x < lx0 - 12) { sx = lx0 - 10; sy = (ly0 + ly1) / 2; }
+      else if (x > lx1 + 12) { sx = lx1 + 10; sy = (ly0 + ly1) / 2; }
+      else { sx = (lx0 + lx1) / 2; sy = y < ly0 ? ly0 - 6 : ly1 + 6; }
+      const [p, c, hp, n] = L.items[i], key = true;
+      // a numbered key on every screen: no lines between the dish and its name (Can, 2026-10-09)
+      const d = key ? '' : `M${sx.toFixed(1)} ${sy.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`;
+      p.setAttribute('d', d); hp.setAttribute('d', d);
+      const num = getComputedStyle(li).getPropertyValue('--om').trim() || String(i + 1);
+      li.dataset.n = num; c.setAttribute('r', key ? '9' : '3.5');
+      n.textContent = key ? num : ''; n.setAttribute('x', x.toFixed(1)); n.setAttribute('y', (y + 3.6).toFixed(1));
+      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
+    });
+  }
 
   class Scene {
     constructor(el) {
@@ -1036,15 +1040,16 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       this.copy = el.querySelector('.hero-copy');
       this.portrait = el.dataset.scene === 'hero' && PORTRAIT;
       this.n = this.portrait ? PORTRAIT.n : N; this.dir = this.portrait ? PORTRAIT.dir : this.c.dir;
-      this.frames = new Array(this.n); this.loaded = 0; this.started = false; this.last = Math.ceil(CUT * (this.n - 1));
+      this.frames = new Array(this.n); this.loaded = 0; this.started = false;
       this.cur = 0; this.target = 0; this.key = ''; this.size();
+      this.anat = [...el.querySelectorAll('.anat li')];
     }
     load() {
       if (this.started) return; this.started = true;
-      const order = [0]; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i <= this.last; i += s) if (!order.includes(i)) order.push(i);
+      const order = [0]; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < this.n; i += s) if (!order.includes(i)) order.push(i);
       for (const i of order) {
         const im = new Image(); im.decoding = 'async'; im.src = `seq/${this.dir}/f${String(i).padStart(3, '0')}.webp`;
-        im.onload = () => { this.frames[i] = im; this.loaded++; if (i === 0) this.stage.classList.add('ready'); if (this.loaded === this.last + 1) this.loadSharp(); this.key = ''; kick(); };
+        im.onload = () => { this.frames[i] = im; this.loaded++; if (i === 0) this.stage.classList.add('ready'); if (this.loaded === this.n) this.loadSharp(); this.key = ''; kick(); };
       }
     }
     // the stills load only after the whole film has, so they never compete with it
@@ -1066,7 +1071,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     // show the still for the frame the film rests on; hide it the moment the film moves
     rest() {
       if (!this.sharp) return;
-      const at = this.cur !== this.target || !this.visible() ? null : this.cur < .06 ? 's' : null;
+      const at = this.cur !== this.target || !this.visible() ? null : this.cur < .06 ? 's' : this.cur > this.n - 1.06 ? 'e' : null;
       const w = at && this.sharp[at] ? at : null;
       const r = w ? this.frameRect() : null, key = w ? w + [r.x, r.y, r.w].map(v => v.toFixed(1)).join() : null;
       if (key === this.sw) return; this.sw = key;
@@ -1098,7 +1103,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr); this.key = '';
     }
     // the scrub ends a 'hold' before the stage unsticks: the dish lands, its caption shows, then leaves
-    film() { return Math.min(1, this.progress() / RUN) * CUT * (this.n - 1); }
     progress() { const b = this.el.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - this.H - this.H * HOLD)); }
     remain() { const b = this.el.getBoundingClientRect(); return (b.bottom - this.H) / (this.H * HOLD); }
     visible() { const b = this.el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
@@ -1116,18 +1120,17 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       return { x: lerp(s.cx, e.cx, L) - w / 2, y: cy - w * R / 2, w, h: w * R };
     }
     step() {
-      this.target = this.film();
+      this.target = this.progress() * (this.n - 1);
       const d = this.target - this.cur;
       this.cur = Math.abs(d) < .02 ? this.target : this.cur + d * EASE;
       const p = this.cur / (this.n - 1);
       // caption: in only once the dish has settled, out fully before the stage leaves
       this.stage.style.setProperty('--e', (smooth(.72, .86, p) * smooth(0, .4, this.remain())).toFixed(3));
-      { const r = smooth(.2, CUT - .005, p); this.stage.style.setProperty('--r', r.toFixed(3)); this.stage.classList.toggle('real-on', r > .5); }   // r46
       if (this.copy) {
         this.stage.style.setProperty('--c', (1 - smooth(.01, .12, p)).toFixed(3));
         this.copy.style.pointerEvents = p > .08 ? 'none' : '';
       }
-      if (this.visible()) { this.draw(p); }
+      if (this.visible()) { this.draw(p); if (this.leads && p > .9) this.lead(); }
       this.rest();
       return this.cur !== this.target;
     }
@@ -1150,6 +1153,10 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       if (lv > 0) this.copy.style.paddingTop = (hb + 20) + 'px';
       this.stage.style.setProperty('--lift', lv + 'px');
       this.lk = k; this.lv = lv; return lv;
+    }
+    lead() {
+      const r = this.frameRect(), key = this.W >= 900 ? 'ad' : 'am';
+      drawLeads(this.leads, this.stage, this.anat, li => li.dataset[key].split(',').map(Number), r);
     }
     draw(p) {
       const L = smooth(.1, .9, p), i0 = Math.floor(this.cur), f = this.cur - i0;
@@ -1322,7 +1329,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   })();
 
   window.__frames = () => scenes.map(s => s.loaded);
-  const htName = document.querySelector('.ht-name'), htFront = document.querySelector('.ht-front'), htLine = document.querySelector('.s-hero .hero-copy .facts');
+  const htName = document.querySelector('.ht-name'), htFront = document.querySelector('.ht-front'), htLine = document.querySelector('.s-hero .hero-copy .line');
   function heroTest() {
     const s = scenes[0]; if (!s || !htName) return;
     const r = s.frameRect(), desk = s.W >= 900;
@@ -1357,7 +1364,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', () => { scenes.forEach(s => s.size()); kick(); });
-  scenes.forEach(s => { s.cur = s.target = s.film(); });
+  scenes.forEach(s => { s.cur = s.target = s.progress() * (s.n - 1); });
   kick();
 })();
 </script>
