@@ -109,6 +109,10 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .jus .more{margin:6px 0 10px}
 .caip{width:fit-content;margin:24px 0 0 auto;padding:14px 16px 6px;z-index:3}
 
+/* the passing skewers: one lies across each gap between the sections and travels with the scroll */
+.rz{--rw:min(30vw,170px);position:relative;height:calc(var(--rw) * 1.25);margin:6px 0 30px;overflow:clip}
+.rz img{position:absolute;left:50%;top:50%;width:var(--rw);height:auto;max-width:none;translate:-50% -50%;rotate:90deg;will-change:translate}
+.rz:nth-of-type(even) img{rotate:-90deg}
 /* 4. infos */
 .info{padding:18px 18px 20px;z-index:3}
 .info h2{font-size:var(--gm);margin-bottom:12px;padding-right:96px}
@@ -207,6 +211,9 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     <h2 class="p rodi white g up fit" id="rodizio-titre" data-i18n="rod_h">Rodízio de viande<br> à volonté</h2>
   </section>
 
+  <!-- the rodízio keeps passing: a skewer crosses between the sections as the page scrolls -->
+  <div class="rz" aria-hidden="true"><img src="assets/br-picanha-c.webp" width="477" height="1352" alt="" loading="lazy" decoding="async"></div>
+
   <!-- 2. plats et menu du jour (their category), then the snaks -->
   <section class="wall table" aria-labelledby="plats-titre">
     <h2 class="g up sec plats-h" id="plats-titre" data-i18n="plats_h">Plats et menu du jour</h2>
@@ -251,6 +258,9 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     </div>
   </section>
 
+  <!-- the rodízio keeps passing: a skewer crosses between the sections as the page scrolls -->
+  <div class="rz" aria-hidden="true"><img src="assets/br-ananas-c.webp" width="554" height="1377" alt="" loading="lazy" decoding="async"></div>
+
   <!-- 3. le sucré, les jus, les caipirinhas -->
   <section class="wall sucre" aria-labelledby="desserts-titre">
     <div class="p desserts white">
@@ -284,6 +294,9 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
       <h2 class="g up sec">Caipirinhas</h2>
     </div>
   </section>
+
+  <!-- the rodízio keeps passing: a skewer crosses between the sections as the page scrolls -->
+  <div class="rz" aria-hidden="true"><img src="assets/br-saucisse-c.webp" width="441" height="1368" alt="" loading="lazy" decoding="async"></div>
 
   <!-- 4. infos -->
   <section class="wall pratique" aria-labelledby="infos">
@@ -493,6 +506,26 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
   g.async = true; g.src = '//gc.zgo.at/count.js';
   g.setAttribute('data-goatcounter', 'https://webwerklu.goatcounter.com/count');
   document.body.appendChild(g);
+})();
+</script>
+<script>
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rows = [].slice.call(document.querySelectorAll('.rz')), raf = 0;
+  if (!rows.length) return;
+  var frame = function(){
+    raf = 0;
+    var h = innerHeight;
+    rows.forEach(function(el, i){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -40 || r.top > h + 40) return;
+      var im = el.firstElementChild, t = (h - r.top) / (h + r.height) * 2 - 1;      /* -1 as the row enters, 1 as it leaves */
+      var reach = r.width * .5 + im.offsetHeight * .5;
+      im.style.translate = 'calc(-50% + ' + ((i % 2 ? -t : t) * reach).toFixed(1) + 'px) -50%';
+    });
+  };
+  var ask = function(){ if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 })();
 </script>
 </body>

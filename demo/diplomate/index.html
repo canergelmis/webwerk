@@ -134,7 +134,7 @@ main{overflow-x:clip}
 
 /* 1. rodízio: their line lands at the top, the carved skewer comes down beside it, the title at its foot */
 .b-rod{min-height:150vw;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.b-rod .sk{position:absolute;top:-2%;right:-5%;height:80%;width:auto;max-width:none;pointer-events:none}
+.b-rod .sk{position:absolute;top:0;right:-16%;height:57%;width:auto;max-width:none;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .b-rod .txt,.b-rod .pes-blk{position:relative;z-index:1}
 .b-rod .pes-blk{max-width:62%}
 .b-rod .pes b{display:block;width:max-content;font-weight:400;color:var(--red);font-size:var(--gx);line-height:.86;margin:6px 0 0 4px;--r:-3deg;rotate:var(--r);transform-origin:0 0}
@@ -160,6 +160,7 @@ main{overflow-x:clip}
 .br figcaption{font-size:18px;line-height:1;margin-top:8px;overflow-wrap:anywhere}
 .b-br .note{grid-column:1 / -1;max-width:420px;margin-top:22px;background:var(--paper);color:var(--ink);padding:12px 14px 14px;rotate:-1.5deg}
 .b-br.live{padding:0;height:400vh;height:400svh;overflow:clip}
+@media (pointer:coarse){.b-br.live{height:760vh;height:760svh}}
 .live .br-stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:layout paint}
 .live .br{position:absolute;left:50%;bottom:7%;height:86%;aspect-ratio:var(--ar);transform-origin:50% 100%;will-change:transform,opacity;mix-blend-mode:lighten}
 .live .br img{display:none}
@@ -173,7 +174,7 @@ main{overflow-x:clip}
 .live .note{position:absolute;left:var(--gutter);right:var(--gutter);bottom:7%;margin:0;z-index:4;will-change:transform}
 .b-justo .pass{display:none}
 .b-justo.thread{padding-bottom:calc(var(--rw) * 1.3)}
-.b-justo.thread .pass{display:block;position:absolute;left:50%;bottom:calc(var(--rw) * -.95);width:var(--rw);height:auto;max-width:none;margin-left:calc(var(--rw) / -2);rotate:90deg;will-change:translate}
+.b-justo.thread .pass{display:block;position:absolute;left:50%;bottom:calc(var(--rw) * -.42);width:var(--rw);height:auto;max-width:none;margin-left:calc(var(--rw) / -2);rotate:90deg;will-change:translate}
 .b-justo{--rw:min(30vw,190px)}
 /* 4. la carte: their placemat, black with red bands, dishes in circles around the badge */
 .b-carte{--bp:40px;text-align:center}
@@ -278,7 +279,7 @@ main{overflow-x:clip}
   .b-rod .pes-blk{max-width:46%}
   .b-rod .pes br{display:none}
   .b-rod .pes b{font-size:var(--gb)}
-  .b-rod .sk{height:112%;top:-6%;right:8%}
+  .b-rod .sk{height:112%;top:-6%;right:8%;-webkit-mask-image:none;mask-image:none}
   .b-br{padding-left:calc(var(--u) * 1.6);padding-right:calc(var(--u) * 1.6)}
   .br-stage{max-width:1100px;margin:0 auto}
   .live .br-stage{max-width:none}
@@ -362,10 +363,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
         <p class="t4" data-i18n="h_kind">Café, restaurant, bar.</p>
         <p class="t4" data-i18n="addr">9, route de Kayl, Dudelange</p>
       </div>
-      <div class="hi-b">
-        <p class="t3 ask" data-i18n="h_ask">Infos et réservations</p>
-        <p class="calls"><a class="call" href="tel:+35228261194">28 26 11 94</a> <a class="call" href="tel:+352691103489">+352 691 103 489</a></p>
-      </div>
     </div>
   </section>
 
@@ -390,7 +387,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
 
   <!-- 1. le rodízio -->
   <section class="band on-paper b-rod" aria-labelledby="rodizio-titre">
-    <img class="sk" data-depth="80" src="assets/v2-carving.webp" width="444" height="1100" data-i18n-alt="alt_carving" alt="Une pièce de viande découpée à la broche, imprimée comme une affiche" loading="lazy" decoding="async">
+    <img class="sk" data-depth="80" src="assets/cut-picanha-macro.webp" srcset="assets/cut-picanha-macro-620.webp 620w, assets/cut-picanha-macro.webp 900w" sizes="(min-width:1024px) 40vw, 230px" width="900" height="1316" data-i18n-alt="alt_carving" alt="Picanha sur la broche, en gros plan" loading="lazy" decoding="async">
     <div class="pes-blk">
       <p class="g up l pes" lang="pt"><span data-i18n="pes_a">Aqui o<br> rodízio é</span> <b data-i18n="pes_b">PESADO</b></p>
       <p class="gloss" data-i18n="gl_pesado">Ici, le rodízio est généreux.</p>
@@ -404,7 +401,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
   <section class="band on-red b-justo" aria-label="A melhor picanha com um preço justo">
     <p class="g up xl" lang="pt">A melhor picanha com um preço justo</p>
     <p class="gloss" data-i18n="gl_justo">Picanha à prix juste.</p>
-    <img class="pass" src="assets/br-saucisse-a.webp" width="322" height="1000" alt="" aria-hidden="true" decoding="async">
+    <img class="pass" src="assets/cut-picanha-hero-400.webp" width="400" height="818" alt="" aria-hidden="true" decoding="async">
   </section>
 
   <!-- 4. la carte: their placemat -->
@@ -523,7 +520,7 @@ var I18N = {
   jus_p:"Mangue, corossol, fraise, cupuaçu, maracujá, ananas, acérola, goyave, orange, cajá.",
   soir_h:"Soirées", info_h:"Infos et réservations", hours:"Tous les jours, du matin à 1h",
   order_l:"Commander :", map_go:"Ouvrir dans Google Maps →", aria_map:"Le Diplomate sur Google Maps, 9, route de Kayl",
-  alt_carving:"Une pièce de viande découpée à la broche, imprimée comme une affiche",
+  alt_carving:"Picanha sur la broche, en gros plan",
   alt_five:"Illustration : cinq broches de churrasco dressées en rang",
   br_1:"Picanha", br_2:"Ananas grillé", br_3:"Poulet", br_4:"Saucisse", br_5:"Costela",
   mix_h:"Viandes mix grillées",
@@ -555,7 +552,7 @@ var I18N = {
   jus_p:"Manga, graviola, morango, cupuaçu, maracujá, ananás, acerola, goiaba, laranja, cajá.",
   soir_h:"Noites", info_h:"Informações e reservas", hours:"Todos os dias, de manhã até à 1h",
   order_l:"Encomendar:", map_go:"Abrir no Google Maps →", aria_map:"Le Diplomate no Google Maps, 9, route de Kayl",
-  alt_carving:"Uma peça de carne cortada no espeto, impressa como um cartaz",
+  alt_carving:"Picanha no espeto, em grande plano",
   alt_five:"Ilustração: cinco espetos de churrasco em fila",
   br_1:"Picanha", br_2:"Ananás grelhado", br_3:"Frango", br_4:"Linguiça", br_5:"Costela",
   mix_h:"Mix de carnes grelhadas",
@@ -587,7 +584,7 @@ var I18N = {
   jus_p:"Mango, Graviola, Erdbeere, Cupuaçu, Maracuja, Ananas, Acerola, Guave, Orange, Cajá.",
   soir_h:"Abende", info_h:"Infos & Reservierung", hours:"Täglich von morgens bis 1 Uhr",
   order_l:"Bestellen:", map_go:"In Google Maps öffnen →", aria_map:"Le Diplomate auf Google Maps, 9, route de Kayl",
-  alt_carving:"Ein am Spieß angeschnittenes Stück Fleisch, als Plakat gedruckt",
+  alt_carving:"Picanha am Spieß, Nahaufnahme",
   alt_five:"Illustration: fünf Churrasco-Spieße in einer Reihe",
   br_1:"Picanha", br_2:"Gegrillte Ananas", br_3:"Hähnchen", br_4:"Wurst", br_5:"Costela",
   mix_h:"Gemischte Grillplatte",
@@ -619,7 +616,7 @@ var I18N = {
   jus_p:"Mango, soursop, strawberry, cupuaçu, passion fruit, pineapple, acerola, guava, orange, cajá.",
   soir_h:"Nights", info_h:"Info & bookings", hours:"Every day, from morning until 1 a.m.",
   order_l:"Order:", map_go:"Open in Google Maps →", aria_map:"Le Diplomate on Google Maps, 9, route de Kayl",
-  alt_carving:"A cut of meat carved on the skewer, printed as a poster",
+  alt_carving:"Picanha on the skewer, close up",
   alt_five:"Illustration: five churrasco skewers standing in a row",
   br_1:"Picanha", br_2:"Grilled pineapple", br_3:"Chicken", br_4:"Sausage", br_5:"Costela",
   mix_h:"Mixed grilled meats",
@@ -750,7 +747,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
 
   /* the opening film: 61 frames drawn on a canvas, tied to the scroll */
   var film = $('.b-film'), cv = $('.film-stage canvas'), cue = $('.film-cue');
-  var FN = 61, fr = [], fcur = -1, fkey = '';
+  var FN = 31, fr = [], fcur = -1, fkey = '';
   if (film && cv && cv.getContext && document.documentElement.classList.contains('film-on')) {
     for (var fi = 0; fi < FN; fi++) (function(i){
       var im = new Image(); im.decoding = 'async';
@@ -771,10 +768,10 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     fcur = fcur < 0 ? target : fcur + (target - fcur) * .25;
     if (Math.abs(target - fcur) < .0005) fcur = target;
     var p = cl(fcur / .93);                    /* a short hold on plain red at the end */
-    var x = p * (FN - 1), i = Math.round(x), im = null;
+    var x = cl(p / .7) * (FN - 1), i = Math.round(x), im = null;   /* the knife and the cut, then a red curtain comes down like the blade did */
     for (var d = 0; d < FN && !im; d++) im = fr[i - d] || fr[i + d];
     var dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
-    var red = cl((p - .9) / .1), key = i + ':' + W + ':' + H + ':' + red.toFixed(2) + ':' + !!im;
+    var red = ease(cl((p - .7) / .3)), key = i + ':' + W + ':' + H + ':' + red.toFixed(3) + ':' + !!im;
     if (key !== fkey) {
       fkey = key;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -791,7 +788,11 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
         var w = im.width * k, h = im.height * k;
         c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
       }
-      if (red) { c.globalAlpha = red; c.fillStyle = '#f20a08'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+      if (red) {
+        var yb = Math.round(red * H);
+        c.fillStyle = '#f20a08'; c.fillRect(0, 0, W, yb);
+        if (red < 1) { c.fillStyle = '#fbfbfb'; c.fillRect(0, yb, W, Math.max(3, Math.round(H * .012))); }
+      }
     }
     if (cue) cue.style.opacity = (1 - cl(fcur / .06)).toFixed(2);
     return fcur !== target;
