@@ -102,7 +102,7 @@ main{overflow-x:clip}
 /* their own front, printed, behind the end of the sentence */
 .s3{font-size:var(--gm);padding:8px 14px 10px;margin:10px 0 0;--r:-2deg;z-index:7}
 .name{margin:-4px -30px 0;padding:12px 30px 4px;--r:-2deg;z-index:6}
-.stand{position:absolute;z-index:0;right:10px;bottom:0;width:128px;height:calc(128px * 2.5442 - 22px);clip-path:inset(-100vh -100vw 0 -100vw)}
+.stand{pointer-events:none;position:absolute;z-index:0;right:10px;bottom:0;width:128px;height:calc(128px * 2.5442 - 22px);clip-path:inset(-100vh -100vw 0 -100vw)}
 .stand .cut{position:absolute;left:0;bottom:-22px;width:100%;max-width:none}
 .name h1,.name .h1{position:relative;z-index:1;font-size:var(--gx);line-height:.8;white-space:nowrap;padding-left:4px;color:var(--paper)}
 .gl-hero{margin-top:14px;max-width:34ch}
@@ -206,6 +206,9 @@ main{overflow-x:clip}
 .b-soir .scr{transform-box:view-box;transform-origin:100px 100px}
 .b-soir .spin{transform-box:view-box;transform-origin:100px 100px;animation:spin 5.4s linear infinite;animation-play-state:paused}
 .ig,.b-info .order a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* tap areas: an unseen 44px-high target behind each small link, no change to the layout */
+.pages a,.hcall,.ig,.b-info .order a{position:relative}
+.pages a::after,.hcall::after,.b-carte .go::after,.ig::after,.b-info .order a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;translate:0 -50%}
 .b-soir.run .spin{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 8. infos */
