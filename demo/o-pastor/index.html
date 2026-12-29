@@ -330,7 +330,12 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .moving #dot{ visibility:hidden; }
 .plate-in, .stamp svg text{ transition:color .25s, fill .25s; }
 .moving .stamp.vacant svg text{ fill:var(--ink); }
-@media (prefers-reduced-motion:reduce){ .trav{ display:none; } }
+.way{ display:none; position:absolute; left:0; top:0; width:100%; height:0; overflow:hidden; pointer-events:none; z-index:1; }
+.moving .way{ display:block; }
+.way path{ fill:none; stroke:#111; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.way .w-paper{ stroke:#f7f0e4; }
+@media (min-width:900px){ .way path{ stroke-width:2.5; } }
+@media (prefers-reduced-motion:reduce){ .trav, .way{ display:none; } }
 </style>
 </head>
 <body>
@@ -527,6 +532,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 </footer>
 
 <div class="trav" aria-hidden="true"></div>
+<!-- the way on from the door: one line down the whole page, drawn as you scroll, the O at its head -->
+<svg class="way" aria-hidden="true"><defs><clipPath id="way-dark" clipPathUnits="userSpaceOnUse"><rect/><rect/></clipPath></defs><path class="w-ink" d=""/><path class="w-paper" d="" clip-path="url(#way-dark)"/></svg>
 
 <script>
 /* =====================================================================
@@ -826,6 +833,9 @@ const BOARD = {
   const spin = document.querySelector('.stamp .spin');
   const dot = document.getElementById('dot');
   const trav = document.querySelector('.trav');
+  const way = document.querySelector('.way');
+  const wayInk = way.querySelector('.w-ink'), wayPaper = way.querySelector('.w-paper');
+  const wayDark = [...way.querySelectorAll('#way-dark rect')];
   const ctx = document.createElement('canvas').getContext('2d');
   const FONT = '"Sorts Mill Goudy"';
 
@@ -917,6 +927,83 @@ const BOARD = {
     return samples[k];
   }
 
+  /* ---- the way on: door -> plate -> past the photos -> stamp -> their door on the map ---- */
+  let W = { L: 0, s: [], lP: 0, lS: 0 };
+  function buildWay() {
+    const vw = document.documentElement.clientWidth, desk = innerWidth >= 900;
+    way.style.height = '0px';
+    const docH = document.documentElement.scrollHeight;
+    way.style.height = docH + 'px';
+    way.setAttribute('viewBox', '0 0 ' + vw + ' ' + docH);
+    const box = sel => abs(document.querySelector(sel));
+    const xr = T.gx, xl = vw - T.gx, wig = desk ? 9 : 5;
+    const pts = [];
+    // down a margin, swaying a little; on phones the margin is narrow, so it only sways outwards
+    const run = (x, y0, y1) => {
+      const n = Math.max(1, Math.round((y1 - y0) / 260)), out = x > vw / 2 ? 1 : -1;
+      for (let k = 1; k < n; k++) pts.push([x + out * wig * (k % 2 ? 1 : desk ? -1 : 0), mix(y0, y1, k / n)]);
+    };
+    const cx = a => a.x + a.w / 2, cy = a => a.y + a.h / 2;
+    // leave the door ring at four o'clock and fall into the right margin
+    const r = R.w / 2;
+    pts.push([cx(R) + r * .866, cy(R) + r * .5], [xr, R.y + R.h]);
+    // the plate: touch its rim
+    const kiss = (a, lim) => {
+      const kx = Math.min(a.x + a.w, xr), reach = Math.max(a.h * .45, 80);
+      const last = pts[pts.length - 1];
+      const y0 = Math.max(last[1] + 40, cy(a) - reach);
+      run(xr, last[1], y0);
+      pts.push([xr, y0], [kx, cy(a)]);
+      const y1 = Math.min(cy(a) + reach, lim);
+      pts.push([xr, y1]);
+      return [kx, cy(a)];
+    };
+    const pz = box('.pz'), pa = box('.tb-pasta'), pl = box('.tb-plate'), bd = box('.board'), mp = box('.map');
+    const bT = pz.y + pz.h + 12, bB = Math.min(pa.y, pl.y) - 12;                       // the empty band between the pizzas and the photos
+    const cT = Math.max(pa.y + pa.h, pl.y + pl.h) + 12;
+    const cB = bd.y + (parseFloat(getComputedStyle(document.querySelector('.board')).paddingTop) || 0) - 12;   // and between the photos and the board
+    const kP = kiss(P, bT);
+    // cross to the left margin, pass the photos, cross back
+    const sweep = (xa, xb, y0, y1) => { pts.push([xa, y0], [xb, y1]); };
+    const crossed = bB - bT > 50 && cB - cT > 50;
+    if (crossed) { sweep(xr, xl, bT, bB); run(xl, bB, cT); sweep(xl, xr, cT, cB); }
+    const kS = kiss(S, Infinity);
+    // down to their door on the map, in from the right, below the road
+    const yin = cy(D) - mp.h * .12;
+    run(xr, pts[pts.length - 1][1], yin);
+    pts.push([xr, yin]);
+    // every bend leaves and arrives straight down, so the line never swings out of the page
+    const f = n => n.toFixed(1);
+    let d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], h = (b[1] - a[1]) / 2;
+      d += ' C' + f(a[0]) + ' ' + f(a[1] + h) + ' ' + f(b[0]) + ' ' + f(b[1] - h) + ' ' + f(b[0]) + ' ' + f(b[1]);
+    }
+    // the last steps: in through the map's edge, level with their door
+    const dy = cy(D) - yin;
+    d += ' C' + f(xr) + ' ' + f(yin + dy * .9) + ' ' + f(mix(xr, cx(D), .45)) + ' ' + f(cy(D)) + ' ' + f(cx(D)) + ' ' + f(cy(D));
+    wayInk.setAttribute('d', d); wayPaper.setAttribute('d', d);
+    [box('.tbl'), bd].forEach((b, i) => { const e = wayDark[i]; e.setAttribute('x', 0); e.setAttribute('y', b.y); e.setAttribute('width', vw); e.setAttribute('height', b.h); });
+    const Lw = wayInk.getTotalLength(), N = 1600;
+    let my = -Infinity; const sm = [];
+    for (let k = 0; k <= N; k++) { const l = Lw * k / N, q = wayInk.getPointAtLength(l); my = Math.max(my, q.y); sm.push({ l, x: q.x, y: q.y, my }); }
+    const near = pt => sm.reduce((b, q) => { const dd = Math.hypot(q.x - pt[0], q.y - pt[1]); return dd < b.dd ? { dd, l: q.l } : b; }, { dd: Infinity, l: 0 }).l;
+    W = { L: Lw, s: sm, lP: near(kP), lS: near(kS) };
+    wayInk.style.strokeDasharray = wayPaper.style.strokeDasharray = Lw + ' ' + Lw;
+  }
+  function wayLen(docY) {
+    const sm = W.s; let lo = 0, hi = sm.length - 1;
+    if (docY <= sm[0].my) return 0;
+    if (docY >= sm[hi].my) return W.L;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (sm[m].my >= docY) hi = m; else lo = m; }
+    const a = sm[lo], b = sm[hi];
+    return mix(a.l, b.l, clamp((docY - a.my) / Math.max(1e-6, b.my - a.my)));
+  }
+  function walker(l) {
+    const sm = W.s, q = sm[Math.min(sm.length - 1, Math.max(0, Math.round(l / W.L * (sm.length - 1))))], sz = T.gs;
+    return { x: q.x - sz / 2, y: q.y - sz / 2, w: sz, h: sz, bs: sz * 0.2, bt: sz * 0.2 };
+  }
+
   /* ---- anchors and the scroll timeline ---- */
   let H0, R, P, S, D, Z, riderD, T = {};
   const HEAD = 0.6;   // the trail's drawing tip sits at 60% of the viewport
@@ -960,37 +1047,34 @@ const BOARD = {
       if (end - st < 1) end = st + 1;
       return [st, end];
     };
-    // ring -> plate and stamp -> dot would cross text: the O shrinks, runs down the right margin, then grows into place
-    const route = (from, A, B) => {
+    // between two stops the O shrinks and walks the way, then grows into place
+    const route = (from, A, B, la, lb) => {
       const end = Math.min(K(B), maxS);
       const st = Math.max(from, K(A) + vh * 0.25);
-      if (end - st < vh * 0.5) return { r: seg(from, B), routed: false };
-      return { r: [st, end], routed: true, A, B };
+      if (end - st < vh * 0.5) return { r: seg(from, B), routed: false, A, B, la, lb };
+      return { r: [st, end], routed: true, A, B, la, lb };
     };
     const gut = parseFloat(getComputedStyle(root).getPropertyValue('--gut')) || 20;
     T.gs = Math.min(Math.max(gut * 0.8, 16), 24);
     T.gx = document.documentElement.clientWidth - Math.max(gut / 2, T.gs / 2 + 6);
-    T.RP = route(T.yd, R, P); T.rp = T.RP.r;
-    T.ps = seg(T.rp[1], S, innerWidth < 900 ? 0.4 : 0.7);   // short on mobile: plate, ring, stamp and quote share one screen
-    T.SD = route(T.ps[1], S, D); T.sd = T.SD.r;
+    buildWay();
+    T.RP = route(T.yd, R, P, 0, W.lP); T.rp = T.RP.r;
+    T.PS = route(T.rp[1], P, S, W.lP, W.lS); T.ps = T.PS.r;
+    T.SD = route(T.ps[1], S, D, W.lS, W.L); T.sd = T.SD.r;
   }
 
-  function gutter(A, B, y) {
-    const vh = innerHeight, sz = T.gs;
-    const a = A.y + A.h / 2, st = seg0(A);
-    const cy = Math.min(B.y + B.h / 2, Math.min(y + vh * 0.5, a + Math.max(0, y - st) * 2));
-    return { x: T.gx - sz / 2, y: cy - sz / 2, w: sz, h: sz, bs: sz * 0.2, bt: sz * 0.2 };
-  }
-  function seg0(A) { return (A === R ? T.RP.r[0] : T.SD.r[0]) + innerHeight * 0.2; }
-  function gutterAt(A, cy) { const sz = T.gs; return { x: T.gx - sz / 2, y: cy - sz / 2, w: sz, h: sz, bs: sz * 0.2, bt: sz * 0.2 }; }
-  function routed(seg, y) {
-    const [st, end] = seg.r, A = seg.A, B = seg.B;
-    if (!seg.routed) return lerp(A || R, B || P, (y - st) / (end - st));
+  // one leg of the way: returns the O's box and sets how much of the line is drawn
+  let drawn = 0;
+  function leg(g, y) {
+    const [st, end] = g.r, t = (y - st) / (end - st);
+    if (!g.routed) { drawn = mix(g.la, g.lb, ease(clamp(t))); return lerp(g.A, g.B, t); }
     const vh = innerHeight, ph = vh * 0.2;
-    const g = gutter(A, B, y);
-    if (y < st + ph) return lerp(A, gutterAt(A, A.y + A.h / 2), (y - st) / ph);
-    if (y < end - ph) return g;
-    return lerp(g, B, (y - (end - ph)) / ph);
+    const l = Math.min(g.lb, Math.max(g.la, wayLen(y + vh * 0.5)));
+    drawn = l;
+    const w = walker(l);
+    if (y < st + ph) return lerp(g.A, w, (y - st) / ph);
+    if (y < end - ph) return w;
+    return lerp(w, g.B, (y - (end - ph)) / ph);
   }
 
   function rider(l) {
@@ -1034,12 +1118,17 @@ const BOARD = {
       c = { ...c, x: pathEnd.x - c.w / 2, y: top };
     }
     else if (y < T.rp[0]) c = R;
-    else if (y < T.rp[1]) c = T.RP.routed ? routed(T.RP, y) : lerp(R, P, (y - T.rp[0]) / (T.rp[1] - T.rp[0]));
+    else if (y < T.rp[1]) c = leg(T.RP, y);
     else if (y < T.ps[0]) { c = P; docked = true; }
-    else if (y < T.ps[1]) c = lerp(P, S, (y - T.ps[0]) / (T.ps[1] - T.ps[0]));
+    else if (y < T.ps[1]) c = leg(T.PS, y);
     else if (y < T.sd[0]) c = S;
-    else if (y < T.sd[1]) c = T.SD.routed ? routed(T.SD, y) : lerp(S, D, (y - T.sd[0]) / (T.sd[1] - T.sd[0]));
+    else if (y < T.sd[1]) c = leg(T.SD, y);
     else c = D;
+    if (y < T.rp[0]) drawn = 0;
+    else if (y >= T.rp[1] && y < T.ps[0]) drawn = W.lP;
+    else if (y >= T.ps[1] && y < T.sd[0]) drawn = W.lS;
+    else if (y >= T.sd[1]) drawn = W.L;
+    wayInk.style.strokeDashoffset = wayPaper.style.strokeDashoffset = (W.L - drawn).toFixed(1);
 
     const f = 0.5;
     plate.classList.toggle('vacant', !(y >= T.rp[1] - f * (T.rp[1] - T.rp[0]) && y < T.ps[0] + f * (T.ps[1] - T.ps[0])));
