@@ -55,6 +55,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hd-home{font-weight:900;font-size:15px;letter-spacing:.04em;text-decoration:none;color:var(--cream);
   padding:9px 16px;border:1.5px solid rgba(246,233,200,.7);border-radius:999px;background:rgba(18,10,16,.25)}
 .hd-home:hover{background:var(--red);border-color:var(--red)}
+/* Order in the header: the call to action, top right. Phones: it takes the Home button's place (the logo leads home) */
+.hd-ord{font-weight:900;font-size:15px;letter-spacing:.04em;color:#fff;padding:9px 16px;border:1.5px solid var(--red);border-radius:999px;background:var(--red)}
+.hd-ord:hover,.hd-ord[aria-expanded="true"]{background:var(--red2);border-color:var(--red2)}
+@media (max-width:699px){.hd-home{display:none}}
 
 /* ---------- festival backdrop shared with index ---------- */
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -242,6 +246,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="langs" role="group" aria-label="Language" data-ta="aria-label:lang">
       <button data-l="en" aria-pressed="true">EN</button><span>·</span><button data-l="fr" aria-pressed="false">FR</button><span>·</span><button data-l="de" aria-pressed="false">DE</button>
     </div>
+    <div class="ordw hd-ordw"><button type="button" class="ord-b hd-ord" aria-expanded="false" aria-controls="ord" data-t="order">Order</button><div class="ord" id="ord" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a></div></div>
     <a class="hd-home" href="index.html" data-t="home">Home</a>
   </nav>
 </header>
@@ -675,12 +680,13 @@ requestAnimationFrame(frame);
   g.setAttribute('data-goatcounter', 'https://webwerklu.goatcounter.com/count');
   document.body.appendChild(g);
 })();
-/* bottom Order button */
-  (function(){ var b=document.querySelector('.ord-b'), m=document.getElementById('ord2'); if(!b||!m) return;
-    function set(o){ m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); }
-    b.addEventListener('click',function(e){ e.stopPropagation(); set(m.hidden); });
-    document.addEventListener('click',function(e){ if(!m.hidden && !m.contains(e.target)) set(false); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden){ set(false); b.focus(); } }); })();
+/* Order buttons (header and bottom): each opens its own list of the three delivery platforms */
+(function(){ var bs=[].slice.call(document.querySelectorAll('.ord-b')); if(!bs.length) return;
+  function menu(b){ return document.getElementById(b.getAttribute('aria-controls')); }
+  function set(b,o){ var m=menu(b); if(!m) return; m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); }
+  bs.forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var o=menu(b).hidden; bs.forEach(function(x){ set(x,false); }); set(b,o); }); });
+  document.addEventListener('click',function(e){ bs.forEach(function(b){ var m=menu(b); if(m && !m.hidden && !m.contains(e.target)) set(b,false); }); });
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; bs.forEach(function(b){ var m=menu(b); if(m && !m.hidden){ set(b,false); b.focus(); } }); }); })();
 </script>
 </body>
 </html>
