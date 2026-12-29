@@ -105,25 +105,25 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .kicker{ font-size:var(--t2); letter-spacing:.2em; margin-bottom:var(--s2); }
 .wm-hero{ font-size:22.5vw; line-height:.86; position:relative; display:inline-block; }
 .wm-hero .bl{ display:inline-block; width:0; height:0; vertical-align:baseline; }
-.hello{ margin-top:var(--s4); font-size:var(--t3); line-height:1.15; }
-.hello .lb{ display:block; font-style:italic; }
-.hello .sep{ display:none; }
-.news{ display:inline-block; margin-top:var(--s4); padding:6px 0; font-size:var(--t3); line-height:1.15; max-width:13em;
-  text-decoration:underline; text-decoration-thickness:.5px; text-underline-offset:.34em; text-decoration-skip-ink:none; text-decoration-color:rgba(17,17,17,.45); }
-.news:hover{ text-decoration-color:var(--ink); }
+.house{ margin:var(--s3) auto 0; width:100%; max-width:880px; text-align:center; }
+.house svg{ display:block; width:100%; aspect-ratio:4/3; overflow:hidden; }
+.house svg *{ fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.house .solid{ fill:var(--paper); }
+.house .thin{ stroke-width:1.1; opacity:.6; }
+.house .dot{ stroke-width:2.2; opacity:.45; }
+.house .red{ fill:var(--crim); stroke:none; }
+.house figcaption{ margin-top:var(--s2); font-size:var(--t1); letter-spacing:.14em; text-transform:uppercase; }
+.call{ flex-direction:column; gap:1px; }
+.call .n{ font-family:var(--sans); font-size:var(--t1); letter-spacing:.14em; opacity:.82; }
 #suggestions{ scroll-margin-top:var(--s2); }
 .hero-foot{ display:flex; flex-direction:column; align-items:center; gap:var(--s2); }
 @media (min-width:900px){
   .hero{ grid-template-rows:auto 1fr auto; padding-top:var(--s4); padding-bottom:var(--s5); }
   .hero-mid{ padding:0; }
   .kicker{ margin-bottom:var(--s4); }
-  .hello .lb{ display:inline; margin-left:.35em; }
-  .news{ margin-top:var(--s3); font-size:var(--t2); max-width:none; }
-  .hello .sep{ display:inline; }
-  .hero-foot{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
-  .hero-foot .where-d{ justify-self:start; }
-  .hero-foot .num{ justify-self:end; }
-  .hero-foot .where-d, .hero-foot .num{ font-size:var(--t2); letter-spacing:.12em; }
+  .house{ width:auto; margin-top:var(--s4); }
+  .house svg{ aspect-ratio:1200/470; height:34vh; width:auto; max-width:100%; margin:0 auto; }
+  .hero-foot{ margin-top:var(--s4); }
 }
 
 /* ---------- 2 · the trail ---------- */
@@ -259,11 +259,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .info .addr{ font-size:var(--t3); line-height:1.2; }
 .info .terr{ font-size:var(--t2); margin-top:var(--s2); text-wrap:balance; }
 .info .dir{ display:inline-block; margin-top:var(--s2); padding:var(--s1) 0; border-bottom:1px solid var(--ink); }
-.info .tel{ font-size:var(--t3); letter-spacing:.04em; }
 @media (min-width:900px){
   .find{ padding-top:var(--s7); padding-bottom:var(--s6); }
   .map{ aspect-ratio:1000/460; margin-top:var(--s6); }
-  .info{ display:grid; grid-template-columns:1fr auto auto; align-items:center; text-align:left; column-gap:var(--s5); }
+  .info{ display:grid; grid-template-columns:1fr auto; align-items:center; text-align:left; column-gap:var(--s5); }
 }
 
 /* ---------- mobile rhythm: one section gap, one item gap ---------- */
@@ -289,7 +288,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .map, .info{ margin-top:48px; }
   /* hero: no dead bands; the trail starts on the first screen */
   .hero{ min-height:auto; }
-  .hero-mid{ padding:var(--s6) 0 var(--s5); }
+  .hero-mid{ padding:var(--s5) 0 0; }
+  .hero-foot{ margin-top:var(--s3); }
   /* pizza list: two columns, half the length */
   .list{ display:grid; grid-template-columns:1fr 1fr; column-gap:var(--s2); }
   .list li{ padding:14px 0; }
@@ -299,23 +299,26 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 /* mouse screens cannot dial: there the hero button leads to the number, and beside the number the label is plain text */
 @media (hover:hover) and (pointer:fine){
-  .info .tel{ order:2; }
-  .info .call{ order:1; min-height:0; padding:0; background:none; color:var(--ink); font-family:var(--sans); font-weight:500; font-size:var(--t1); letter-spacing:.14em; text-transform:uppercase; }
+  .call:not(.dial){ flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:var(--s1) var(--s3); min-height:0; padding:0; background:none; color:var(--ink); font-family:var(--sans); font-weight:500; font-size:var(--t1); letter-spacing:.14em; text-transform:uppercase; cursor:default; }
+  .call:not(.dial) .n{ font-family:var(--serif); font-weight:400; font-size:var(--t3); letter-spacing:.04em; opacity:1; }
+}
+@media (hover:hover) and (pointer:fine) and (max-width:520px){
+  .call:not(.dial){ flex-direction:column; align-items:center; gap:var(--s1); }
 }
 
 /* short screens: the booking button stays on the first screen */
 @media (max-width:899.98px) and (max-height:700px), (min-width:600px) and (max-width:899.98px) and (max-height:820px){
   .hero-mid{ padding:var(--s3) 0; }
-  .hello{ margin-top:var(--s3); }
-  .news{ margin-top:var(--s2); }
+  .house{ margin-top:var(--s2); }
+  .house svg{ aspect-ratio:16/9; }
 }
 
 /* about 44px to tap, same look: only the tap area grows */
-.lang button, .hero-foot .num, .info .dir, .info .tel, .foot .legal a{ position:relative; }
-:is(.lang button, .hero-foot .num, .info .dir, .info .tel, .foot .legal a)::after{ content:""; position:absolute; inset:-13px -10px; }
+.lang button, .info .dir, .foot .legal a{ position:relative; }
+:is(.lang button, .info .dir, .foot .legal a)::after{ content:""; position:absolute; inset:-13px -10px; }
 .lang button::after{ inset:-6px -9px; }
 .lang button:last-child::after{ right:-4px; }
-.info :is(.dir, .tel)::after{ inset:-5px -10px; }
+.info .dir::after{ inset:-5px -10px; }
 
 /* ---------- footer ---------- */
 .foot{
@@ -363,14 +366,15 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   <div class="hero-mid">
     <p class="kicker">Café Restaurant Pizzeria</p>
     <h1 class="wm wm-hero" aria-label="O Pastor"><span class="o">O</span> Past<span class="o o2">o</span>r<span class="bl"></span></h1>
-    <p class="hello"><span data-i18n="hello">Bonjour à tous</span><span class="sep" aria-hidden="true"> · </span><span class="lb" lang="lb">Moien Alleguer</span></p>
-    <a class="news" href="#suggestions" data-i18n="news">Nos nouvelles suggestions sont arrivées&nbsp;!</a>
   </div>
 
+  <figure class="house">
+    <svg viewBox="0 0 1200 470" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Dessin d'O Pastor : les marches, la terrasse fleurie et ses voiles d'ombrage" data-i18n-aria="alt_house"><path class="thin" d="M500 84V232"/><path class="thin" d="M640 84V232"/><path class="thin" d="M780 84V232"/><path class="thin" d="M920 84V232"/><path class="thin" d="M1060 84V232"/><path class="thin" d="M236 150H1146"/><path class="thin" d="M470 250v-34q0-8 8-8h14q8 0 8 8v34"/><path class="thin" d="M560 250v-34q0-8 8-8h14q8 0 8 8v34"/><path class="thin" d="M820 250v-34q0-8 8-8h14q8 0 8 8v34"/><path class="thin" d="M910 250v-34q0-8 8-8h14q8 0 8 8v34"/><path class="thin" d="M505 250v-22M490 228h60M690 250v-26M668 224h96M750 250v-26"/><path d="M60 30V420M60 30H200"/><rect x="96" y="250" width="58" height="34" rx="2"/><path class="thin" d="M104 262h42M104 272h30"/><path class="solid" d="M200 30H1180V64H200Z"/><rect class="solid" x="200" y="64" width="34" height="356"/><rect class="solid" x="424" y="64" width="34" height="232"/><rect class="solid" x="1146" y="64" width="34" height="356"/><rect class="solid" x="234" y="252" width="912" height="30"/><path class="solid" d="M234 296H1146V282H234Z"/><path d="M246 252 q9.0 -28 18 0 q9.0 -20 18 0 q7.0 -20 14 0 q9.0 -20 18 0 q11.0 -28 22 0 q7.0 -20 14 0 q9.0 -44 18 0 q7.0 -28 14 0 q7.0 -44 14 0 q7.0 -20 14 0 q7.0 -20 14 0 q11.0 -44 22 0 q7.0 -28 14 0 q7.0 -28 14 0 q9.0 -44 18 0 q7.0 -20 14 0 q11.0 -36 22 0 q11.0 -28 22 0 q7.0 -28 14 0 q9.0 -20 18 0 q11.0 -20 22 0 q11.0 -20 22 0 q11.0 -28 22 0 q9.0 -44 18 0 q9.0 -44 18 0 q11.0 -44 22 0 q9.0 -36 18 0 q7.0 -28 14 0 q11.0 -28 22 0 q7.0 -36 14 0 q11.0 -44 22 0 q9.0 -44 18 0 q9.0 -20 18 0 q7.0 -44 14 0 q7.0 -36 14 0 q7.0 -44 14 0 q9.0 -20 18 0 q11.0 -20 22 0 q11.0 -36 22 0 q9.0 -36 18 0 q11.0 -44 22 0 q11.0 -44 22 0 q7.0 -20 14 0 q9.0 -44 18 0 q11.0 -20 22 0 q7.0 -36 14 0 q11.0 -44 22 0 q9.0 -44 18 0 q11.0 -36 22 0 q7.0 -44 14 0"/><circle class="red" cx="564" cy="241" r="3.2"/><circle class="red" cx="685" cy="235" r="3.2"/><circle class="red" cx="504" cy="242" r="3.2"/><circle class="red" cx="601" cy="245" r="3.2"/><circle class="red" cx="688" cy="234" r="3.2"/><circle class="red" cx="605" cy="236" r="3.2"/><circle class="red" cx="372" cy="238" r="3.2"/><circle class="red" cx="735" cy="242" r="3.2"/><circle class="red" cx="1118" cy="242" r="3.2"/><circle class="red" cx="586" cy="235" r="3.2"/><circle class="red" cx="325" cy="234" r="3.2"/><circle class="red" cx="830" cy="232" r="3.2"/><circle class="red" cx="982" cy="235" r="3.2"/><circle class="red" cx="500" cy="234" r="3.2"/><circle class="red" cx="721" cy="241" r="3.2"/><circle class="red" cx="532" cy="234" r="3.2"/><circle class="red" cx="1006" cy="245" r="3.2"/><circle class="red" cx="827" cy="242" r="3.2"/><circle class="red" cx="653" cy="244" r="3.2"/><circle class="red" cx="1088" cy="242" r="3.2"/><circle class="red" cx="743" cy="238" r="3.2"/><circle class="red" cx="598" cy="239" r="3.2"/><circle class="red" cx="604" cy="235" r="3.2"/><circle class="red" cx="1117" cy="238" r="3.2"/><circle class="red" cx="349" cy="240" r="3.2"/><circle class="red" cx="342" cy="240" r="3.2"/><path class="solid" d="M214 214Q430 150 632 44Q690 110 742 168Q480 172 214 214Z"/><path class="solid" d="M560 206Q760 130 930 40Q1040 104 1150 176Q850 170 560 206Z"/><path class="thin" d="M632 44L640 30M930 40L936 30M214 214L204 222M1150 176L1160 180"/><path d="M330 296V420M1180 64V420"/><path class="thin" d="M338 306v14M347 303v22M356 300v14M365 300v22M374 303v14M383 306v18M392 303v22M401 303v18M410 300v14M419 303v18M428 303v18M437 303v14M446 300v14M455 306v18M464 306v18M473 303v22M482 300v22M491 300v14M500 306v18M509 300v22M518 306v14M527 306v18M536 306v14M545 306v18M554 306v18M563 300v18M572 300v22M581 306v22M590 303v22M599 300v22M608 300v14M617 303v22M626 300v14M635 306v18M644 303v22M653 300v14M662 303v18M671 303v14M680 306v22M689 303v18M698 306v18M707 303v14M716 300v14M725 300v18M734 300v18M743 300v18M752 306v22M761 300v18M770 306v18M779 306v14M788 306v14M797 303v22M806 300v18M815 300v18M824 306v18M833 300v22M842 303v18M851 303v22M860 300v22M869 300v14M878 300v14M887 300v22M896 303v22M905 300v22M914 306v18M923 306v18M932 300v22M941 306v14M950 300v14M959 306v22M968 300v22M977 306v14M986 303v14M995 300v14M1004 303v14M1013 303v22M1022 300v22M1031 303v18M1040 306v18M1049 300v14M1058 306v18M1067 303v22M1076 306v22M1085 303v22M1094 300v22M1103 300v22M1112 306v14M1121 303v14M1130 306v14M1139 300v14"/><path d="M330 330H1146"/><rect x="500" y="348" width="66" height="50"/><path class="thin" d="M533 348v50"/><rect x="600" y="348" width="66" height="50"/><path class="thin" d="M633 348v50"/><path class="dot" d="M457 385h.1M440 343h.1M906 378h.1M740 397h.1M1073 342h.1M499 341h.1M421 372h.1M363 406h.1M393 363h.1M1148 384h.1M762 399h.1M761 357h.1M774 405h.1M1110 408h.1M1081 353h.1M711 370h.1M897 371h.1M442 397h.1M1120 387h.1M454 374h.1M960 345h.1M1074 350h.1M894 355h.1M926 414h.1M675 370h.1M721 391h.1M585 411h.1M434 408h.1M530 405h.1M410 359h.1M1092 352h.1M967 400h.1M1045 389h.1M1125 369h.1M785 377h.1M751 363h.1M492 406h.1M563 339h.1M414 358h.1M845 355h.1M350 414h.1M687 408h.1M856 341h.1M929 409h.1M1144 358h.1M490 409h.1M862 378h.1M898 359h.1M1007 414h.1M371 339h.1M760 412h.1M767 357h.1M711 388h.1M880 388h.1M793 406h.1M1145 361h.1M505 405h.1M945 349h.1M1161 413h.1M1035 339h.1M859 405h.1M698 342h.1M892 367h.1M760 412h.1M837 391h.1M378 352h.1M563 338h.1M1157 363h.1M369 405h.1M415 400h.1M459 383h.1M863 344h.1M1135 403h.1M469 406h.1M991 383h.1M974 393h.1M750 360h.1M854 349h.1M1025 392h.1M766 371h.1M922 376h.1M1095 395h.1M812 400h.1M353 390h.1M1002 392h.1M1134 387h.1M411 341h.1M869 411h.1M382 339h.1M781 357h.1M398 409h.1M1085 345h.1M777 395h.1M733 400h.1M1042 356h.1M968 356h.1M879 373h.1M1042 344h.1M1096 360h.1M379 386h.1M915 385h.1M451 375h.1M743 412h.1M423 355h.1M746 392h.1M977 413h.1M796 362h.1M411 374h.1M760 414h.1M1165 367h.1M1101 409h.1M402 345h.1M960 358h.1M864 359h.1M434 366h.1M753 405h.1M1128 390h.1M676 393h.1M685 367h.1M440 363h.1M671 409h.1M502 339h.1M954 357h.1M394 368h.1"/><path class="solid" d="M214 395H330 V420H214Z"/><path class="solid" d="M220 370H330 V395H220Z"/><path class="solid" d="M226 345H330 V370H226Z"/><path class="solid" d="M232 320H330 V345H232Z"/><path class="solid" d="M238 295H330 V320H238Z"/><path d="M244 296L214 420" class="thin"/><path d="M372 420V338"/><rect class="solid" x="346" y="300" width="52" height="40" rx="2" transform="rotate(-8 372 320)"/><path class="thin" d="M356 314l32-4M357 324l24-3"/><path d="M20 420H214M330 420H1190"/><path class="thin" d="M1004 436h26M1066 448h18M344 436h34M350 436h18M1118 448h34M383 448h26M1020 448h34M645 436h18M1075 448h26M719 436h34M1004 448h18M1051 436h18M559 448h26M364 448h26M765 448h26M654 448h18M217 436h18M263 448h34M276 448h26M509 436h18M132 448h34M132 436h26M319 436h18M870 448h26M494 436h26M333 436h26M341 448h18M799 436h18M334 436h26M478 448h26"/><path class="solid" d="M108.0 388H152.0L146.0 446H114.0Z"/><path class="solid" d="M106 388 q-7.199999999999999 -26.400000000000002 12.0 -28.799999999999997 q12.0 -16.799999999999997 24 0 q19.200000000000003 4.800000000000001 12.0 28.799999999999997Z"/><path class="solid" d="M734.0 368H786.0L780.0 452H740.0Z"/><path class="solid" d="M730 368 q-9.0 -33.0 15.0 -36.0 q15.0 -21.0 30 0 q24.0 6.0 15.0 36.0Z"/><rect class="solid" x="250" y="424" width="78" height="26"/><path class="solid" d="M256 424q6 -30 24 -22q10 -16 24 0q20 -4 18 22Z"/></svg>
+    <figcaption class="sans">3, route de Luxembourg · Consdorf</figcaption>
+  </figure>
+
   <div class="hero-foot">
-    <span class="where-d sans">Consdorf · <span data-i18n="days_short">mercredi – dimanche</span></span>
-    <a class="call" href="tel:+35226784370" data-i18n="call">Réserver une table</a>
-    <a class="num sans" href="tel:+35226784370">26 78 43 70</a>
+    <a class="call" href="tel:+35226784370"><span data-i18n="call">Réserver une table</span><span class="n">26 78 43 70</span></a>
   </div>
 </header>
 
@@ -392,7 +396,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
       </ul>
       <div class="door-wrap">
         <span class="door" aria-hidden="true"></span>
-        <p class="team"><span data-i18n="team">Toute l'équipe se réjouit de vous accueillir&nbsp;!</span><span class="lb" lang="lb">Déi ganz Ekipp freet sech op Iech!</span></p>
+        <p class="team"><span data-i18n="team">Nous avons hâte de vous accueillir&nbsp;!</span><span class="lb" lang="lb">Mir freeën eis op Iech!</span></p>
       </div>
     </div>
   </section>
@@ -418,8 +422,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
       </ul>
       <figure class="shot">
         <picture>
-          <source type="image/webp" srcset="assets/pizza-parma-800-duo.webp 800w, assets/pizza-parma-duo.webp 1200w" sizes="(min-width:900px) 46vw, 100vw">
-          <img src="assets/pizza-parma-800-duo.jpg" srcset="assets/pizza-parma-800-duo.jpg 800w, assets/pizza-parma-duo.jpg 1200w" sizes="(min-width:900px) 46vw, 100vw" width="1200" height="1200" alt="Pizza Parma d'O Pastor : jambon cru et roquette" data-i18n-alt="alt_parma" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/dish-parma-800.webp 800w, assets/dish-parma.webp 1200w" sizes="(min-width:900px) 46vw, 100vw">
+          <img src="assets/dish-parma-800.jpg" srcset="assets/dish-parma-800.jpg 800w, assets/dish-parma.jpg 1200w" sizes="(min-width:900px) 46vw, 100vw" width="1200" height="1200" alt="Pizza Parma d'O Pastor : jambon cru et roquette" data-i18n-alt="alt_parma" loading="lazy" decoding="async">
         </picture>
         <figcaption class="sans">Parma</figcaption>
       </figure>
@@ -529,11 +533,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
       <div class="info" id="reserver">
         <div class="addr-col">
-          <p class="addr">3, route de Luxembourg<br>L-6210 Consdorf</p><p class="terr" data-i18n="terrace">En haut des marches, la terrasse.</p><p class="terr" data-i18n="days">Ouvert du mercredi au dimanche. Fermé lundi et mardi.</p><p class="terr" data-i18n="take">Aussi à emporter.</p>
+          <p class="addr">3, route de Luxembourg<br>L-6210 Consdorf</p><p class="terr" data-i18n="days">Ouvert du mercredi au dimanche. Fermé lundi et mardi.</p><p class="terr" data-i18n="take">Aussi à emporter.</p>
           <a class="dir sans" href="https://www.google.com/maps/search/?api=1&amp;query=O%20Pastor%20Consdorf&amp;query_place_id=ChIJLQDg0JVelUcR23J6tiksCog" target="_blank" rel="noopener" data-i18n="directions">Itinéraire</a>
         </div>
-        <a class="tel" href="tel:+35226784370">26 78 43 70</a>
-        <a class="call" href="tel:+35226784370" data-i18n="call">Réserver une table</a>
+        <a class="call" href="tel:+35226784370"><span data-i18n="call">Réserver une table</span><span class="n">26 78 43 70</span></a>
       </div>
     </div>
   </section>
@@ -621,15 +624,14 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, café, restaurant en pizzeria aan de route de Luxembourg 3 in Consdorf. 21 pizza’s, suggesties van het seizoen en een terras. Reserveren kan telefonisch op 26 78 43 70.',
       skip: 'Naar de inhoud', lang_label: 'Taal',
-      hello: 'Hallo allemaal',
-      news: 'Onze nieuwe suggesties zijn er!',
       call: 'Reserveer een tafel',
       trail_label: 'Na de wandeling',
       food1: 'Een Diekirch op het terras.',
       food2: 'Een pizza: de Pastor, of een van de twintig andere.',
       food3: 'Of de Burger Pastor van het moment.',
       food4: 'En tot slot: het Dessert Pastor.',
-      team: 'Het hele team kijkt ernaar uit u te verwelkomen!',
+      team: 'We kijken ernaar uit u te verwelkomen!',
+      alt_house: 'Tekening van O Pastor: de trap, het terras met bloemen en schaduwdoeken',
       pz_title: '21 pizza’s, van de Margherita tot de Pastor.',
       pz_base: 'Met tomaat en mozzarella als basis, behalve de Biancaneve',
       alt_parma: 'Pizza Parma van O Pastor: rauwe ham en rucola',
@@ -649,8 +651,6 @@ const BOARD = {
       bye: 'Tot snel bij O&nbsp;Pastor!',
       map_aria: 'Open de kaart: O Pastor, 3 route de Luxembourg, Consdorf',
       map_church: 'Kerk', map_house: 'O Pastor, nr. 3',
-      terrace: 'Boven aan de trap: het terras.',
-      days_short: 'woensdag – zondag',
       days: 'Open van woensdag tot zondag. Maandag en dinsdag gesloten.',
       take: 'Ook om mee te nemen.',
       directions: 'Routebeschrijving',
@@ -662,15 +662,14 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, Café, Restaurant und Pizzeria in der Route de Luxembourg 3, Consdorf. 21 Pizzas, saisonale Vorschläge und eine Terrasse. Reservierung telefonisch unter 26 78 43 70.',
       skip: 'Zum Inhalt', lang_label: 'Sprache',
-      hello: 'Hallo zusammen',
-      news: 'Unsere neuen Vorschläge sind da!',
       call: 'Tisch reservieren',
       trail_label: 'Nach der Wanderung',
       food1: 'Ein Diekirch auf der Terrasse.',
       food2: 'Eine Pizza: die Pastor oder eine der zwanzig anderen.',
       food3: 'Oder der aktuelle Burger Pastor.',
       food4: 'Und zum Schluss: das Dessert Pastor.',
-      team: 'Das ganze Team freut sich auf Sie!',
+      team: 'Wir freuen uns auf Sie!',
+      alt_house: 'Zeichnung des O Pastor: die Stufen, die Terrasse mit Blumen und Sonnensegeln',
       pz_title: '21 Pizzas, von der Margherita bis zur Pastor.',
       pz_base: 'Alle mit Tomate und Mozzarella, außer der Biancaneve',
       alt_parma: 'Pizza Parma von O Pastor: Rohschinken und Rucola',
@@ -690,8 +689,6 @@ const BOARD = {
       bye: 'Bis bald bei O&nbsp;Pastor!',
       map_aria: 'Karte öffnen: O Pastor, 3 route de Luxembourg, Consdorf',
       map_church: 'Kirche', map_house: 'O Pastor, Nr. 3',
-      terrace: 'Oben an der Treppe: die Terrasse.',
-      days_short: 'Mittwoch – Sonntag',
       days: 'Mittwoch bis Sonntag geöffnet. Montag und Dienstag geschlossen.',
       take: 'Auch zum Mitnehmen.',
       directions: 'Route planen',
@@ -703,15 +700,14 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, café, restaurant and pizzeria at 3, route de Luxembourg in Consdorf. 21 pizzas, seasonal suggestions and a terrace. Book by phone on 26 78 43 70.',
       skip: 'Skip to content', lang_label: 'Language',
-      hello: 'Hello everyone',
-      news: 'Our new suggestions are here!',
       call: 'Book a table',
       trail_label: 'After the walk',
       food1: 'A Diekirch on the terrace.',
       food2: 'A pizza: the Pastor, or one of the twenty others.',
       food3: 'Or the Burger Pastor of the moment.',
       food4: 'And to finish, the Dessert Pastor.',
-      team: 'The whole team looks forward to welcoming you!',
+      team: 'We look forward to welcoming you!',
+      alt_house: 'Drawing of O Pastor: the steps, the terrace with flowers and its shade sails',
       pz_title: '21 pizzas, from the Margherita to the Pastor.',
       pz_base: 'On a tomato and mozzarella base, except the Biancaneve',
       alt_parma: 'O Pastor’s Parma pizza: cured ham and rocket',
@@ -731,8 +727,6 @@ const BOARD = {
       bye: 'See you soon at O&nbsp;Pastor!',
       map_aria: 'Open the map: O Pastor, 3 route de Luxembourg, Consdorf',
       map_church: 'Church', map_house: 'O Pastor, no. 3',
-      terrace: 'At the top of the steps: the terrace.',
-      days_short: 'Wednesday – Sunday',
       days: 'Open Wednesday to Sunday. Closed Monday and Tuesday.',
       take: 'Takeaway too.',
       directions: 'Directions',
@@ -744,15 +738,14 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, café, restaurante e pizzaria na route de Luxembourg, 3, em Consdorf. 21 pizzas, sugestões da época e uma esplanada. Reservas por telefone: 26 78 43 70.',
       skip: 'Ir para o conteúdo', lang_label: 'Idioma',
-      hello: 'Olá a todos',
-      news: 'As nossas novas sugestões chegaram!',
       call: 'Reservar mesa',
       trail_label: 'Depois da caminhada',
       food1: 'Uma Diekirch na esplanada.',
       food2: 'Uma pizza: a Pastor, ou uma das outras vinte.',
       food3: 'Ou o Burger Pastor do momento.',
       food4: 'E para terminar, o Dessert Pastor.',
-      team: 'Toda a equipa espera por si!',
+      team: 'Esperamos por si!',
+      alt_house: 'Desenho do O Pastor: os degraus, a esplanada com flores e os toldos',
       pz_title: '21 pizzas, da Margherita à Pastor.',
       pz_base: 'Base de tomate e mozzarella, exceto a Biancaneve',
       alt_parma: 'Pizza Parma do O Pastor: presunto e rúcula',
@@ -772,8 +765,6 @@ const BOARD = {
       bye: 'Até breve no O&nbsp;Pastor!',
       map_aria: 'Abrir o mapa: O Pastor, 3 route de Luxembourg, Consdorf',
       map_church: 'Igreja', map_house: 'O Pastor, n.º 3',
-      terrace: 'No cimo das escadas, a esplanada.',
-      days_short: 'quarta – domingo',
       days: 'Aberto de quarta a domingo. Fechado à segunda e à terça.',
       take: 'Também para levar.',
       directions: 'Como chegar',
@@ -866,7 +857,7 @@ const BOARD = {
     ctx.font = '100px ' + FONT;
     const w = ctx.measureText('O Pastor').width || 390;
     const target = vw < 900 ? vw * 0.92 : vw * 0.9;
-    const fs = Math.min(target / w * 100, vh * (vw < 900 ? 0.36 : 0.42));
+    const fs = Math.min(target / w * 100, vh * (vw < 900 ? 0.36 : 0.24));
     wm.style.fontSize = fs.toFixed(1) + 'px';
     return fs;
   }
@@ -1043,7 +1034,7 @@ const BOARD = {
     // the opening's text, which the O passes beside: left of the phone number on wide screens, down the right margin on phones
     const phone = innerWidth < 900, rng = document.createRange();
     Z = { phone, l: Infinity, r: 0, t: Infinity, b: 0 };
-    document.querySelectorAll(phone ? '.news, .hero-foot > *' : '.hero-foot .num').forEach(el => {
+    document.querySelectorAll(phone ? '.hero-foot > *' : '.none').forEach(el => {
       rng.selectNodeContents(el);
       const list = el.classList.contains('call') ? [el.getBoundingClientRect()] : [...rng.getClientRects()];
       list.forEach(q => { Z.l = Math.min(Z.l, q.left); Z.r = Math.max(Z.r, q.right); Z.t = Math.min(Z.t, q.top + scrollY); Z.b = Math.max(Z.b, q.bottom + scrollY); });
@@ -1205,8 +1196,7 @@ const BOARD = {
 
 // a mouse screen cannot dial: the hero button leads to the number instead, and the label beside the number stops being a link
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  document.querySelector('.hero-foot .call').setAttribute('href', '#reserver');
-  document.querySelector('.info .call').removeAttribute('href');
+  document.querySelectorAll('.call:not(.dial)').forEach(a => a.removeAttribute('href'));
 }
 
 // the phone call button: shown once the first screen has passed, hidden again where the address and its own button are on screen
