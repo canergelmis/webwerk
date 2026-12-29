@@ -27,7 +27,7 @@ ul{list-style:none}
 :focus-visible{outline:3px dashed currentColor;outline-offset:3px}
 
 .g{font-family:'League Gothic',sans-serif;font-weight:400;line-height:.88}
-.rodi,.info h2{line-height:1.04}
+.rodi{line-height:1.04}
 .up{text-transform:uppercase}
 .t3{font-family:'Public Sans',sans-serif;font-weight:700;font-size:18px;line-height:1.45}
 .t4{font-family:'Public Sans',sans-serif;font-weight:400;font-size:17px;line-height:1.5}
@@ -127,13 +127,12 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .js .pop.in{opacity:1;scale:1;transition:opacity .25s ease-out var(--d,0ms),scale .4s cubic-bezier(.2,1.4,.4,1) var(--d,0ms)}
 @media print{.pop{opacity:1;scale:1}}
 /* 4. infos */
-.info{padding:18px 18px 20px;z-index:3}
-.info h2{font-size:var(--gm);margin-bottom:12px;padding-right:96px}
-.info .seal{position:absolute;top:14px;right:14px;width:86px;height:86px;border-radius:50%;background:var(--ink);display:grid;place-items:center;overflow:hidden}
-.info .seal img{width:90%;height:auto}
-.info .calls{margin:14px 0 16px}
-.info .call{text-decoration-color:var(--red)}
-.info .order{border-top:2px solid var(--ink);padding-top:10px}
+.infos{padding-bottom:20px}
+.plate.seal{background:var(--ink);box-shadow:inset 0 0 0 4px var(--paper);cursor:default;display:grid;place-items:center}
+.plate.seal img{width:86%;height:auto;object-fit:contain;scale:1}
+.infos .calls{margin:14px 0 16px}
+.infos .call{text-decoration-color:var(--red)}
+.infos .order{border-top:2px solid var(--paper);padding-top:10px}
 
 .foot{padding:44px var(--gutter) 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .foot img{width:200px;height:auto}
@@ -177,10 +176,6 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   .saucers{grid-template-columns:repeat(4,1fr);gap:22px;max-width:900px}
   .mat .menu.two{columns:3}
 
-  .pratique{grid-template-rows:repeat(18,var(--u));padding-bottom:calc(var(--u) * 2)}
-  .info{grid-column:8;grid-row:1;width:calc(var(--u) * 17);padding:calc(var(--u) * .8)}
-  .info h2{padding-right:calc(var(--u) * 4.6)}
-  .info .seal{width:calc(var(--u) * 4);height:calc(var(--u) * 4);top:calc(var(--u) * .6);right:calc(var(--u) * .6)}
 
   .foot{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:36px;align-items:center;max-width:1600px;margin:0 auto;text-align:left;padding:40px var(--gutter) 48px;border-top:2px solid var(--red)}
   .foot img{width:170px}
@@ -219,7 +214,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 
   <!-- 2. plats et menu du jour (their category) -->
   <section class="mat" aria-labelledby="plats-titre">
-    <div class="bar"><h2 class="g up" id="plats-titre" data-i18n="plats_h">Plats et menu du jour</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:.8;--fit:contain"><img src="assets/sticker-pineapple.webp" width="520" height="689" data-i18n-alt="alt_p_ananas" alt="Ananas grillé sur la broche, photo du restaurant" loading="lazy" decoding="async"></button></span></div>
+    <div class="bar"><h2 class="g up" id="plats-titre" data-i18n="plats_h">Plats et menu du jour</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.04"><img src="assets/cut-cheese-skewer.webp" width="700" height="1120" data-i18n-alt="alt_p_viande" alt="Viande grillée au fromage sur la broche, photo du restaurant" loading="lazy" decoding="async"></button></span></div>
     <div class="duo">
       <div class="dish">
         <h3 class="g up">Picanha</h3>
@@ -299,15 +294,12 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   </section>
 
   <!-- 6. infos -->
-  <section class="wall pratique" aria-labelledby="infos">
-    <div class="p info white">
-      <span class="seal"><img src="assets/logo-badge-black.webp" width="360" height="316" alt=""></span>
-      <h2 class="g up" id="infos" data-i18n="info_h">Infos et réservations</h2>
-      <p class="t3" data-i18n="addr">9, route de Kayl, Dudelange</p>
-      <p class="t4" data-i18n="hours">Tous les jours, du matin à 1h</p>
-      <p class="calls"><a class="call" href="tel:+35228261194">28 26 11 94</a> <a class="call" href="tel:+352691103489">+352 691 103 489</a></p>
-      <p class="t4 order" data-i18n="order">Commander : Wolt, Uber Eats, Wedely</p>
-    </div>
+  <section class="mat infos" aria-labelledby="infos">
+    <div class="bar flip"><h2 class="g up" id="infos" data-i18n="info_h">Infos et réservations</h2><span class="plate-w"><span class="plate seal" data-turn><img src="assets/logo-badge.webp" width="656" height="575" alt="" loading="lazy" decoding="async"></span></span></div>
+    <p class="t3" data-i18n="addr">9, route de Kayl, Dudelange</p>
+    <p class="t4" data-i18n="hours">Tous les jours, du matin à 1h</p>
+    <p class="calls"><a class="call" href="tel:+35228261194">28 26 11 94</a> <a class="call" href="tel:+352691103489">+352 691 103 489</a></p>
+    <p class="t4 order" data-i18n="order">Commander : Wolt, Uber Eats, Wedely</p>
   </section>
 </main>
 
@@ -338,7 +330,7 @@ var I18N = {
   m_escalope:"Escalope de poulet", m_poitrine:"Poitrine de poulet", m_steak:"Steak de bœuf",
   m_poisson:"Filet de poisson", m_morue:"Morue à Brás", m_passarinho:"Poulet à passarinho",
   m_omelette:"Omelette",
-  alt_p_pic:"Picanha sur la broche, photo du restaurant", alt_p_ananas:"Ananas grillé sur la broche, photo du restaurant", alt_p_acai:"Açaí en coupe, photo du restaurant",
+  alt_p_pic:"Picanha sur la broche, photo du restaurant", alt_p_viande:"Viande grillée au fromage sur la broche, photo du restaurant", alt_p_acai:"Açaí en coupe, photo du restaurant",
   aria_sides:"Accompagnements", s_riz:"Riz", s_haricots:"Haricots noirs", s_vinaigrette:"Vinai&shy;grette", s_choux:"Choux verts", s_frites:"Frites",
   snaks_h:"Snaks divers", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Gâteau brigadeiro",
@@ -364,7 +356,7 @@ var I18N = {
   m_escalope:"Escalope de frango", m_poitrine:"Peito de frango", m_steak:"Bife de vaca",
   m_poisson:"Filete de peixe", m_morue:"Bacalhau à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelete",
-  alt_p_pic:"Picanha no espeto, fotografia do restaurante", alt_p_ananas:"Ananás grelhado no espeto, fotografia do restaurante", alt_p_acai:"Açaí na taça, fotografia do restaurante",
+  alt_p_pic:"Picanha no espeto, fotografia do restaurante", alt_p_viande:"Carne grelhada com queijo no espeto, fotografia do restaurante", alt_p_acai:"Açaí na taça, fotografia do restaurante",
   aria_sides:"Acompanhamentos", s_riz:"Arroz", s_haricots:"Feijão preto", s_vinaigrette:"Vina&shy;grete", s_choux:"Couve", s_frites:"Batatas fritas",
   snaks_h:"Snacks", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Sobremesas", m_brig:"Bolo de brigadeiro",
@@ -390,7 +382,7 @@ var I18N = {
   m_escalope:"Hähnchenschnitzel", m_poitrine:"Hähnchenbrust", m_steak:"Rindersteak",
   m_poisson:"Fischfilet", m_morue:"Bacalhau à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelett",
-  alt_p_pic:"Picanha am Spieß, Foto des Restaurants", alt_p_ananas:"Gegrillte Ananas am Spieß, Foto des Restaurants", alt_p_acai:"Açaí im Becher, Foto des Restaurants",
+  alt_p_pic:"Picanha am Spieß, Foto des Restaurants", alt_p_viande:"Gegrilltes Fleisch mit Käse am Spieß, Foto des Restaurants", alt_p_acai:"Açaí im Becher, Foto des Restaurants",
   aria_sides:"Beilagen", s_riz:"Reis", s_haricots:"Schwarze Bohnen", s_vinaigrette:"Vinai&shy;grette", s_choux:"Grün&shy;kohl", s_frites:"Pommes",
   snaks_h:"Snacks", m_sandu:"Picanha-Sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro-Kuchen",
@@ -416,7 +408,7 @@ var I18N = {
   m_escalope:"Chicken escalope", m_poitrine:"Chicken breast", m_steak:"Beef steak",
   m_poisson:"Fish fillet", m_morue:"Cod à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelette",
-  alt_p_pic:"Picanha on the skewer, the restaurant's photo", alt_p_ananas:"Grilled pineapple on the skewer, the restaurant's photo", alt_p_acai:"Açaí in a cup, the restaurant's photo",
+  alt_p_pic:"Picanha on the skewer, the restaurant's photo", alt_p_viande:"Grilled beef with cheese on the skewer, the restaurant's photo", alt_p_acai:"Açaí in a cup, the restaurant's photo",
   aria_sides:"Sides", s_riz:"Rice", s_haricots:"Black beans", s_vinaigrette:"Vinai&shy;grette", s_choux:"Collard greens", s_frites:"Fries",
   snaks_h:"Snacks", m_sandu:"Picanha sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro cake",
@@ -533,7 +525,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
       var mid = (r.top + r.height / 2) / h;                 /* 1.2 = below the screen, .5 = centre */
       var t = i ? ease(cl((1.12 - mid) / .5)) : 1;          /* the first plate is already on the table */
       var side = r.left + r.width / 2 > w / 2 ? 1 : -1;
-      box.style.transform = 'translateX(' + ((1 - t) * side * (w * .55)).toFixed(1) + 'px) rotate(' + ((1 - t) * side * 140 + (.5 - mid) * 26).toFixed(1) + 'deg)';
+      box.style.transform = 'translateX(' + ((1 - t) * side * (w * .55)).toFixed(1) + 'px) rotate(' + ((1 - t) * side * 140 + (el.classList.contains('seal') ? 0 : (.5 - mid) * 26)).toFixed(1) + 'deg)';
     });
     var k = 0;
     pops.forEach(function(el){
