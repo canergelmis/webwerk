@@ -38,7 +38,7 @@ main,footer{position:relative;z-index:3}
 
 /* the bar */
 .bar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding:6px var(--pad);font:700 12px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding:6px var(--pad);font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
   transition:color .25s,opacity .3s,transform .3s}
 .bar.on-red{color:var(--milk)}
 .bar.away{opacity:0;transform:translateY(-12px);pointer-events:none}
@@ -46,7 +46,7 @@ main,footer{position:relative;z-index:3}
 .langs{display:flex;align-items:center}
 
 .bar{justify-content:flex-end}
-.langs button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0 .55em;min-height:44px;min-width:36px;cursor:pointer;opacity:.78}
+.langs button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0 .55em;min-height:44px;min-width:44px;cursor:pointer;opacity:.78}
 .langs button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .langs button:last-child{padding-right:0}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -54,6 +54,8 @@ main,footer{position:relative;z-index:3}
 /* 0 first screen */
 .hero{height:100vh;height:100svh;position:relative;padding:0 var(--pad)}
 .hero h1{position:absolute;left:var(--pad);top:4.5svh;width:min(46vw,210px)}
+/* phones: the logo starts below the language bar, so the 44 px buttons never sit on it */
+@media (max-width:599px){.hero h1{top:max(4.5svh,52px)}}
 .hero h1 img{width:100%;height:auto;filter:brightness(.74) contrast(1.2) saturate(1.15)}
 .hero .lede{position:absolute;left:var(--pad);right:var(--pad);bottom:10svh}
 .lead{font:600 var(--f-lead)/1.04 "Brygada 1918",serif;letter-spacing:-.012em;color:var(--ink)}
@@ -73,7 +75,7 @@ main,footer{position:relative;z-index:3}
 .proof{margin-top:28px;width:56%;min-width:200px}
 .row.r .proof{margin-left:auto}
 .proof img{width:100%;height:auto}
-.proof figcaption{margin-top:8px;font-size:12px;line-height:1.4}
+.proof figcaption{margin-top:8px;font-size:13px;line-height:1.4}
 
 /* the seam */
 .seam{height:104vh;position:relative}
@@ -91,9 +93,9 @@ main,footer{position:relative;z-index:3}
 .big{font:400 var(--f-mid)/1.18 "Brygada 1918",serif;letter-spacing:-.01em;max-width:22em}
 .blk.r .big{margin-left:auto}
 .big+.big{margin-top:.5em}
-.big a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
-.lab{font:700 12px/1.4 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:700 12px/1.4 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:8px}
+.big a{display:inline-block;padding:9px 0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
+.lab{font:700 13px/1.4 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:700 13px/1.4 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:8px}
 .blk .proof{width:56%}
 .blk.r .proof{margin-left:auto}
 
@@ -107,16 +109,16 @@ main,footer{position:relative;z-index:3}
 .plan-w{display:block;text-decoration:none}
 .plan{display:block;width:100%;height:auto;overflow:hidden}
 .plan text{font:700 21px Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;fill:var(--milk)}
-.credit{margin-top:8px;font-size:12px;opacity:.7}
+.credit{margin-top:8px;font-size:13px;opacity:.7}
 .epi{margin-top:9vh}
 .bye{margin-top:9vh;font:400 var(--f-dish)/1.02 "Brygada 1918",serif;letter-spacing:-.018em}
 
 footer{padding:6vh var(--pad) 5vh}
 footer .logo{width:min(46vw,210px);height:auto}
-footer nav{margin-top:26px;display:flex;flex-wrap:wrap;gap:0 22px;font:700 12px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+footer nav{margin-top:26px;display:flex;flex-wrap:wrap;gap:0 22px;font:700 13px/1 Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 footer nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-footer .langs{margin-top:6px;margin-left:-.55em;font:700 12px/1 Lato,sans-serif;letter-spacing:.16em}
-.disc{margin-top:22px;max-width:40em;font-size:12px;line-height:1.6;opacity:.86}
+footer .langs{margin-top:6px;margin-left:-13px;font:700 13px/1 Lato,sans-serif;letter-spacing:.16em}
+.disc{margin-top:22px;max-width:40em;font-size:13px;line-height:1.6;opacity:.86}
 
 /* no last line with a single word (both colour twins wrap alike) */
 .row p,.dl p,.sub span,.bl li,.big,.disc{text-wrap:pretty}
