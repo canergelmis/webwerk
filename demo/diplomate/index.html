@@ -144,8 +144,8 @@ main{overflow-x:clip}
 .b-justo .gloss{margin-top:10px}
 /* 3. the five skewers (generated illustration), full bleed */
 .b-film{display:none}
-.b-film.live{display:block;height:235vh;height:235svh;background:var(--red)}
-.filmed .top{position:relative;z-index:5}
+.film-on .b-film{display:block;height:235vh;height:235svh;background:var(--red)}
+.film-on .top{position:absolute;left:0;right:0;top:0;z-index:5}
 .film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
 .film-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .film-cue{position:absolute;left:var(--gutter);bottom:8%;display:grid;justify-items:start;gap:6px;rotate:-3deg;transform-origin:0 100%}
@@ -306,6 +306,8 @@ main{overflow-x:clip}
   .disc{flex-basis:100%}
 }
 </style>
+<script>/* the film holds its place from the first paint: no jump when the page script starts */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext) document.documentElement.classList.add('film-on');</script>
 </head>
 <body>
 
@@ -742,7 +744,7 @@ document.querySelectorAll(".lang button").forEach(function(b){
   /* the opening film: 61 frames drawn on a canvas, tied to the scroll */
   var film = $('.b-film'), cv = $('.film-stage canvas'), cue = $('.film-cue');
   var FN = 61, fr = [], fcur = -1, fkey = '';
-  if (film && cv && cv.getContext) {
+  if (film && cv && cv.getContext && document.documentElement.classList.contains('film-on')) {
     for (var fi = 0; fi < FN; fi++) (function(i){
       var im = new Image(); im.decoding = 'async';
       im.onload = function(){ fr[i] = im; fkey = ''; ask(); };
@@ -750,9 +752,6 @@ document.querySelectorAll(".lang button").forEach(function(b){
     })(fi);
     film.classList.add('live');
     document.body.classList.add('filmed');
-    var topBar = $('.top');
-    var lift = function(){ film.style.marginTop = topBar ? -topBar.offsetHeight + 'px' : ''; };
-    lift(); addEventListener('resize', lift);
     var tiny = document.createElement('canvas'); tiny.width = 12; tiny.height = 20;
     /* the name opens the page: the heading moves onto the film, the hero keeps it as a poster line */
     var h1 = $('.hero h1');
