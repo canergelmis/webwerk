@@ -190,7 +190,8 @@ a[href^="tel:"]::after{content:"";position:absolute;inset:-14px -8px}
 @media (min-width:900px){ .shade{background:linear-gradient(to bottom,rgba(18,12,9,.74) 0,rgba(18,12,9,.62) 110px,rgba(18,12,9,0) 260px),linear-gradient(to bottom,rgba(18,12,9,0) 55%,rgba(18,12,9,.5) 76%,rgba(18,12,9,.9) 100%)} }
 .hero-in{position:absolute;left:max(24px, var(--in));right:max(24px, var(--in));bottom:var(--s5)}
 .name{font-family:var(--serif);font-weight:300;font-size:var(--t-name);line-height:1.05;letter-spacing:-.01em;color:var(--cream);text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero .sub{margin-top:10px;color:var(--cream-dim);text-shadow:0 1px 14px rgba(18,12,9,.6)}
+.hero .sub{margin-top:10px;color:var(--cream);text-shadow:0 1px 14px rgba(18,12,9,.6)}
+.hero .sub2{margin-top:6px;font-family:var(--sans);color:var(--cream-dim);text-shadow:0 1px 14px rgba(18,12,9,.7);text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
 .hero-cta p{color:var(--cream)}
 @media (min-width:900px){ .hero-in{bottom:var(--s7)} }
@@ -267,6 +268,7 @@ button.dish-row:hover .dn{color:var(--amber)}
 .verre .band{margin-top:0}
 .band{position:relative;margin-top:var(--gi);aspect-ratio:4/5;max-height:80vh;width:100%;overflow:hidden;background:var(--night-2)}
 .band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band-cap{position:absolute;z-index:1;left:max(24px, var(--in));bottom:var(--s3);color:var(--cream);text-shadow:0 1px 14px rgba(18,12,9,.8)}
 @media (min-width:900px){ .band{aspect-ratio:16/9;max-height:none} }
 
 /* ---------- face au palais ---------- */
@@ -349,6 +351,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   <div class="hero-in">
     <h1 class="name" id="h1">Bistrot de la Presse</h1>
     <p class="sub" lang="lb">Déi kleng Chamber</p>
+    <p class="sub2 small" data-i18n="hero_what">Spécialités luxembourgeoises, face au Palais grand-ducal</p>
     <div class="hero-cta">
       <a class="btn solid" href="https://bookings.zenchef.com/results?rid=375332" target="_blank" rel="noopener" data-i18n="cta_book">Réserver</a>
     </div>
@@ -382,7 +385,7 @@ button.dish-row:hover .dn{color:var(--amber)}
 </section>
 
 <div class="verre sec" id="verre">
-  <div class="band" aria-hidden="true"><video muted loop playsinline preload="none" data-m="assets/clips/pour.mp4" data-mp="assets/clips/pour-poster.jpg" data-d="assets/clips/pour-d.mp4" data-dp="assets/clips/pour-d-poster.jpg"></video></div>
+  <div class="band"><p class="band-cap label" data-i18n="s5_cap">Vins au verre</p><video aria-hidden="true" muted loop playsinline preload="none" data-m="assets/clips/pour.mp4" data-mp="assets/clips/pour-poster.jpg" data-d="assets/clips/pour-d.mp4" data-dp="assets/clips/pour-d-poster.jpg"></video></div>
 </div>
 
 <section class="palais sec wrap" id="contact" aria-labelledby="s6-h">
@@ -450,6 +453,8 @@ button.dish-row:hover .dn{color:var(--amber)}
     fr: {
       s2_kick: "Depuis 1998",
       s2_h: "La petite Chambre",
+      hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
+      s5_cap: "Vins au verre",
       s2_gloss: "Le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
       grp_viande: "Viande",
       v_close: "Fermer",
@@ -488,6 +493,8 @@ button.dish-row:hover .dn{color:var(--amber)}
     de: {
       s2_kick: "Seit 1998",
       s2_h: "Die kleine Kammer",
+      hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
+      s5_cap: "Offene Weine",
       s2_gloss: "So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
       grp_viande: "Fleisch",
       v_close: "Schließen",
@@ -526,6 +533,8 @@ button.dish-row:hover .dn{color:var(--amber)}
     en: {
       s2_kick: "Since 1998",
       s2_h: "The little Chamber",
+      hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
+      s5_cap: "Wine by the glass",
       s2_gloss: "The nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
       grp_viande: "Meat",
       v_close: "Close",
