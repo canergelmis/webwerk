@@ -58,11 +58,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill:active{transform:translateY(1px)}
 .quiet{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t2);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--hot)}
 .quiet:hover{text-decoration-thickness:3px}
-/* the other delivery services, one small line under the Wolt action */
-.also{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;font-size:var(--t1);font-weight:600}
-.also a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--hot)}
-.also a:hover{text-decoration-thickness:3px}
-.also a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* ordering: three delivery services as equals. One label, three identical buttons; no service leads. */
+.svc{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s2);width:100%}
+.svc p{font-size:var(--t2);font-weight:700}
+.svc ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);width:min(100%,372px)}
+.svc a{display:flex;align-items:center;justify-content:center;height:48px;padding:0 6px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 rgba(27,27,27,.14)}
+.svc a:hover{background:var(--hot);color:#fff}
+.svc a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .pill:focus-visible,.quiet:focus-visible,.bar a:focus-visible,.langs button:focus-visible,.fam a:focus-visible,.maplink:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* ---------- header bar ---------- */

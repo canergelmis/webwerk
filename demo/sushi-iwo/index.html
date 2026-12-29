@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iwo · Sushi &amp; wok à Ettelbruck</title>
-<meta name="description" content="iwo, sushi et wok à Ettelbruck : à volonté ou à la carte, sur place, à emporter ou livré par Wolt. 9, Place Marie-Adélaïde, sur le parking Cactus.">
+<meta name="description" content="iwo, sushi et wok à Ettelbruck : à volonté ou à la carte, sur place, à emporter ou en livraison. 9, Place Marie-Adélaïde, sur le parking Cactus.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="iwo · Sushi &amp; wok à Ettelbruck">
-<meta property="og:description" content="iwo, sushi et wok à Ettelbruck : à volonté ou à la carte, sur place, à emporter ou livré par Wolt. 9, Place Marie-Adélaïde, sur le parking Cactus.">
+<meta property="og:description" content="iwo, sushi et wok à Ettelbruck : à volonté ou à la carte, sur place, à emporter ou en livraison. 9, Place Marie-Adélaïde, sur le parking Cactus.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_LU">
 <meta property="og:image" content="https://webwerk.lu/demo/sushi-iwo/assets/og.jpg">
@@ -120,13 +120,14 @@
 .maplink img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:var(--fade-v);mask-image:var(--fade-v)}
 .maplink .plaque{display:block;width:max-content;margin:calc(var(--s5) * -1) auto 0;position:relative;padding:var(--s1) var(--s3);border-radius:999px;background:#fff;font-size:var(--t1);font-weight:600}
 .maplink:hover .plaque{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:4px}
-/* order: the takeaway box every delivery customer holds, with the Wolt action */
+/* order: the takeaway box every delivery customer holds, with the three delivery services as equals */
 .order{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
 /* the map's plate eases out 20% of its height below it and the box's 20% above it: keep the two apart */
 .order{margin-top:calc(25vw + 15vw)}
 .order .box{width:min(72vw,300px)}
 .order .box img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
-.order .pill{margin-top:calc(var(--s5) * -1);position:relative}
+.order .svc{margin-top:calc(var(--s3) * -1)}
+.order{scroll-margin-top:calc(var(--bar) + var(--s3))}
 
 /* ---------- 6 · horaires + contact: the Chez ground again, so the page closes on a colour change ---------- */
 .visit{background:#F6CFDA;padding:var(--s6) var(--s4)}
@@ -261,7 +262,7 @@
       <img class="still" src="assets/clay-hero.webp" width="1440" height="1800" alt="Un nigiri au saumon en pâte à modeler, posé sur un petit plateau rond en bois clair, avec une fleur rose à quatre pétales (illustration)" data-ta="alt:alt_hero" fetchpriority="high">
     </div>
     <div class="hero-cta">
-      <a class="pill" href="https://wolt.com/fr/lux/mersch/restaurant/restaurant-iwo-ettelbruck" data-wolt target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
+      <a class="pill" href="#commander"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
       <a class="quiet" href="tel:+352621783668" data-t="call">Réserver / Appeler</a>
     </div>
   </div>
@@ -291,7 +292,7 @@
       <div class="pic plated pl-dessert"><img src="assets/clay-dessert.webp" data-once="assets/clay-lava" data-poster="assets/clay-lava-poster.webp" width="1200" height="1500" loading="lazy" alt="Des mochis et un fondant au chocolat en pâte à modeler, avec des pensées, sur un petit plateau rond (illustration)" data-ta="alt:alt_dessert"></div>
       <div class="more">
         <a class="pill" href="menu.html" data-keep><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="see_menu">Voir toute la carte</span></a>
-        <a class="quiet" href="https://wolt.com/fr/lux/mersch/restaurant/restaurant-iwo-ettelbruck" data-wolt target="_blank" rel="noopener" data-t="order_wolt">Commander sur Wolt</a>
+        <a class="quiet" href="#commander" data-t="order">Commander</a>
       </div>
     </li>
   </ol>
@@ -342,10 +343,16 @@
       <span class="plaque" data-t="map_park">Parking Cactus</span>
     </a>
 
-    <div class="order">
+    <div class="order" id="commander">
       <figure class="box plated pl-box"><img src="assets/clay-box-mint.webp" width="1200" height="1500" loading="lazy" alt="La boîte à emporter noire d’iwo, avec sa bande orange et sa fleur, en pâte à modeler (illustration)" data-ta="alt:alt_box"></figure>
-      <a class="pill" href="https://wolt.com/fr/lux/mersch/restaurant/restaurant-iwo-ettelbruck" data-wolt target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order_wolt">Commander sur Wolt</span></a>
-      <p class="also"><span data-t="also_on">Aussi sur</span> <a href="https://www.wedely.com/restaurant/259516-restaurant-iwo" target="_blank" rel="noopener">Wedely</a><span aria-hidden="true">·</span><a href="https://www.ubereats.com/lu/store/iwo-sushi/UfhmDc-MXAyCYerDblrdTQ" target="_blank" rel="noopener">Uber Eats</a></p>
+      <div class="svc">
+        <p data-t="order_on">Commander sur</p>
+        <ul>
+          <li><a href="https://wolt.com/fr/lux/mersch/restaurant/restaurant-iwo-ettelbruck" data-wolt target="_blank" rel="noopener">Wolt</a></li>
+          <li><a href="https://www.wedely.com/restaurant/259516-restaurant-iwo" target="_blank" rel="noopener">Wedely</a></li>
+          <li><a href="https://www.ubereats.com/lu/store/iwo-sushi/UfhmDc-MXAyCYerDblrdTQ" target="_blank" rel="noopener">Uber Eats</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -395,7 +402,7 @@
 window.I18N = {
   de: {
     title: 'iwo · Sushi & Wok in Ettelbruck',
-    desc: 'iwo, Sushi und Wok in Ettelbruck: All you can eat oder à la carte, vor Ort, zum Mitnehmen oder von Wolt geliefert. 9, Place Marie-Adélaïde, auf dem Cactus-Parkplatz.',
+    desc: 'iwo, Sushi und Wok in Ettelbruck: All you can eat oder à la carte, vor Ort, zum Mitnehmen oder geliefert. 9, Place Marie-Adélaïde, auf dem Cactus-Parkplatz.',
     skip: 'Zum Inhalt springen',
     a_home: 'iwo, Startseite', a_nav: 'Hauptnavigation', a_lang: 'Sprache',
     nav_menu: 'Speisekarte', nav_infos: 'Infos',
@@ -412,7 +419,7 @@ window.I18N = {
     alt_wok: 'Gebratene Nudeln aus Knetmasse, mit Stäbchen hochgehoben, mit etwas Dampf, in einer Schale auf einer runden Platte (Illustration)',
     alt_poke: 'Eine Poke Bowl aus Knetmasse mit Lachs, Avocado und Edamame auf einer runden Holzplatte (Illustration)',
     alt_dessert: 'Mochis und ein Schokoladenküchlein aus Knetmasse mit Stiefmütterchen auf einer kleinen runden Platte (Illustration)',
-    see_menu: 'Ganze Speisekarte ansehen', order_wolt: 'Auf Wolt bestellen', also_on: 'Auch auf', hours_addr: 'Öffnungszeiten und Adresse',
+    see_menu: 'Ganze Speisekarte ansehen', order_on: 'Bestellen über', hours_addr: 'Öffnungszeiten und Adresse',
     alt_table: 'Von oben: ein runder Tisch voller kleiner Teller mit Sushi, Nudeln und Schalen aus Knetmasse (Illustration)', ayce_h: 'À volonté, vor Ort.',
     ayce_p: 'All you can eat, mit der Familie oder in der Gruppe. Sie bestellen auf dem Tablet, so viel Sie möchten.',
     alt_room: 'Foto: der Gastraum von iwo mit der Kirschblütenwand und den runden Deckenelementen aus Holz',
@@ -433,7 +440,7 @@ window.I18N = {
   },
   en: {
     title: 'iwo · Sushi & wok in Ettelbruck',
-    desc: 'iwo, sushi and wok in Ettelbruck: all you can eat or à la carte, eat in, take away or delivered by Wolt. 9, Place Marie-Adélaïde, in the Cactus car park.',
+    desc: 'iwo, sushi and wok in Ettelbruck: all you can eat or à la carte, eat in, take away or delivered. 9, Place Marie-Adélaïde, in the Cactus car park.',
     skip: 'Skip to content',
     a_home: 'iwo, home', a_nav: 'Main navigation', a_lang: 'Language',
     nav_menu: 'Menu', nav_infos: 'Info',
@@ -450,7 +457,7 @@ window.I18N = {
     alt_wok: 'Clay fried noodles lifted by chopsticks, with a little steam, in a bowl on a round board (illustration)',
     alt_poke: 'A clay poke bowl with salmon, avocado and edamame on a round wooden board (illustration)',
     alt_dessert: 'Clay mochis and a chocolate fondant with pansies on a small round board (illustration)',
-    see_menu: 'See the full menu', order_wolt: 'Order on Wolt', also_on: 'Also on', hours_addr: 'Opening hours and address',
+    see_menu: 'See the full menu', order_on: 'Order on', hours_addr: 'Opening hours and address',
     alt_table: 'Seen from above: a round table covered in small clay plates of sushi, noodles and bowls (illustration)', ayce_h: 'As much as you like, in the restaurant.',
     ayce_p: 'All you can eat, with family or as a group. You order on the tablet, as much as you like.',
     alt_room: 'Photo: iwo’s dining room, with its cherry-blossom wall and the round wooden ceiling panels',
