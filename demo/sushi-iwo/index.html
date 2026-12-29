@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#EEB1C7">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
+<script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion', 'film');</script>
 <style>
 /* Each clay picture sits on a ground sampled from its own border (median of the outer 3% band,
    stills and decoded video frames), so the picture has no visible box: its edges fade into the same colour. */
@@ -33,13 +33,23 @@
    The stage is pulled up so the object starts --gap under the tagline; its empty top runs behind the words
    (the text is above it), so the falling salmon comes in from behind the tagline, never across it. */
 .hero-stage{position:relative;z-index:1;flex:none;width:var(--w);aspect-ratio:4/5;margin-top:calc(var(--gap) - .36 * var(--w))}
-.hero-stage img,.hero-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+.hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent var(--clear0),#000 var(--clear1),#000 96%,transparent);
   mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent var(--clear0),#000 var(--clear1),#000 96%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 /* top 20% of the frame (behind the wordmark and tagline) stays clear: the salmon only shows once it is below the words */
-/* the build video sits over the still; the still stays in the a11y tree, and comes back if the video fails */
-.hero-stage.playing .still{opacity:0}
+/* the build is a scroll film: the hero stays pinned while the page scrolls through its poses (rice, salmon,
+   blossom), drawn on the canvas. html.film is set in the head, so the first paint is already the empty stand;
+   html.pin follows once every frame has arrived.
+   Without it (reduced motion, or a frame that fails) the finished nigiri still is all there is, and nothing is pinned.
+   The still stays in the a11y tree either way. */
+.hero-stage canvas,.hero-stage .rest{display:none}
+html.pin .hero-run::after{content:"";display:block;height:170vh}
+html.pin .hero{position:sticky;top:0}
+html.film .hero-stage .still{opacity:0}
+html.film .hero-stage canvas{display:block}
+html.film .hero-stage .rest{display:block;opacity:0}
+html.film .hero-stage .rest.on{opacity:1}
 .hero-cta{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin-top:calc(var(--gap) - .14 * var(--w))}
 
 /* ---------- section heads ---------- */
@@ -251,6 +261,7 @@
 
 <main>
 <!-- 1 · HERO -->
+<div class="hero-run">
 <section class="hero" aria-labelledby="hero-t">
   <div class="hero-col">
     <div class="brand">
@@ -259,6 +270,8 @@
     </div>
     <div class="hero-stage plated pl-hero">
       <img class="still" src="assets/clay-hero.webp" width="1440" height="1800" alt="Un nigiri au saumon en pâte à modeler, posé sur un petit plateau rond en bois clair, avec une fleur rose à quatre pétales (illustration)" data-ta="alt:alt_hero" fetchpriority="high">
+      <canvas aria-hidden="true"></canvas>
+      <img class="rest on" src="assets/clay-build-poster.webp" width="1440" height="1792" alt="" aria-hidden="true">
     </div>
     <div class="hero-cta">
       <a class="pill" href="https://wolt.com/fr/lux/mersch/restaurant/restaurant-iwo-ettelbruck" data-wolt target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
@@ -266,6 +279,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <!-- 2 · LA CARTE -->
 <section class="carte" id="carte" aria-labelledby="carte-t">
@@ -472,34 +486,59 @@ window.I18N = {
 };
 </script>
 <script>
-/* hero: the stop-motion build (empty stage -> rice -> salmon -> blossom), plays once and rests on
-   its last frame. The still (finished nigiri) is the default and the fallback.
-   When the clip ends, a picture of its own last frame is laid over it: a decoder that stalls on an earlier
-   frame (seen once on a phone: a bare rice ball) can then never be what the page rests on. */
+/* hero: the stop-motion build (empty stand -> rice -> salmon -> blossom) as a scroll film. The hero stays pinned
+   while the page scrolls through the 57 poses of the clip, drawn on a canvas: nothing plays by itself.
+   On the first and the last pose a full-size picture lies over the canvas (the frames are 1080px, the pictures 1440px).
+   The hero is pinned only once every frame is there. If a frame fails, or the visitor has already scrolled on by
+   then, the page falls back to the finished still, unpinned. */
 (() => {
-  const stage = document.querySelector('.hero-stage');
-  if (!stage || !document.documentElement.classList.contains('motion')) return;
-  const v = document.createElement('video');
-  Object.assign(v, { muted: true, defaultMuted: true, playsInline: true, autoplay: true, preload: 'auto' });
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-  v.width = 1440; v.height = 1792; v.poster = 'assets/clay-build-poster.webp';
-  v.innerHTML = '<source src="assets/clay-build.webm" type="video/webm"><source src="assets/clay-build.mp4" type="video/mp4">';
-  let done = false;
-  const fallback = () => { if (done) return; done = true; stage.classList.remove('playing'); v.remove(); };
-  v.lastElementChild.addEventListener('error', fallback);
-  v.addEventListener('error', fallback);
-  stage.classList.add('playing');
-  stage.append(v);
-  const p = v.play();
-  if (p && p.catch) p.catch(fallback);
+  const root = document.documentElement, run = document.querySelector('.hero-run'), stage = document.querySelector('.hero-stage');
+  if (!run || !stage || !root.classList.contains('film')) return;
+  const N = 57, FW = 1080, FH = 1344;
+  const hero = run.firstElementChild, cv = stage.querySelector('canvas'), ctx = cv.getContext('2d'), first = stage.querySelector('.rest');
   const end = new Image();
-  end.alt = ''; end.width = 1440; end.height = 1792; end.setAttribute('aria-hidden', 'true');
-  v.addEventListener('playing', () => { done = true; end.src = 'assets/clay-build-end.webp'; }, { once: true });
-  v.addEventListener('ended', () => {
-    const rest = () => { stage.append(end); v.remove(); };
-    if (end.complete && end.naturalWidth) rest(); else end.addEventListener('load', rest, { once: true });
-  }, { once: true });
-  setTimeout(() => { if (!done && v.readyState < 2) fallback(); }, 4000);
+  end.alt = ''; end.width = 1440; end.height = 1792; end.className = 'rest'; end.setAttribute('aria-hidden', 'true');
+  const frames = [];
+  let loaded = 0, ready = false, dead = false, cur = -1, drawn = -1;
+  const off = () => { if (ready || dead) return; dead = true; root.classList.remove('film', 'pin'); };
+  for (let i = 0; i < N; i++) {
+    const im = new Image();
+    im.onload = () => {
+      if (++loaded < N || dead) return;
+      if (scrollY > innerHeight * .5) return off(); /* pinning now would push the page under the reader */
+      ready = true; root.classList.add('pin'); stage.append(end); end.src = 'assets/clay-build-end.webp';
+    };
+    im.onerror = off;
+    im.src = `assets/build/${String(i).padStart(2, '0')}.webp`;
+    frames.push(im);
+  }
+  const size = () => {
+    const d = Math.min(window.devicePixelRatio || 1, 3), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; drawn = -1; }
+  };
+  /* 0..1 over the pinned stretch; the first and last few percent hold the empty stand and the finished nigiri */
+  const prog = () => {
+    const r = run.getBoundingClientRect(), d = r.height - hero.offsetHeight;
+    return d > 0 ? Math.max(0, Math.min(1, (-r.top / d - .03) / .87)) : 0;
+  };
+  const tick = () => {
+    if (dead) return;
+    requestAnimationFrame(tick);
+    if (!ready) return;
+    const target = prog() * (N - 1);
+    cur = cur < 0 || Math.abs(target - cur) < .05 ? target : cur + (target - cur) * .25;
+    const f = Math.round(cur);
+    if (f !== drawn) {
+      if (drawn < 0) size();
+      const k = Math.max(cv.width / FW, cv.height / FH), w = FW * k, h = FH * k;
+      ctx.drawImage(frames[f], (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      drawn = f;
+      first.classList.toggle('on', f === 0);
+      end.classList.toggle('on', f === N - 1);
+    }
+  };
+  addEventListener('resize', size);
+  requestAnimationFrame(tick);
 })();
 </script>
 <script src="assets/site.js"></script>
