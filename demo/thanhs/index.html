@@ -105,6 +105,9 @@ button.call{border:0;font-family:inherit;cursor:pointer}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--mist),#dceae8 22%,var(--mist))}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease)}
 .stage.ready canvas{opacity:1}
+/* r43: where the film rests (first and last frame) a full-resolution still fades in over the canvas */
+.stage .sharp{position:absolute;left:0;top:0;width:1px;height:1px;max-width:none;pointer-events:none;opacity:0}
+.stage .sharp.on{opacity:1;transition:opacity .5s var(--ease)}
 .stage.ready .poster{visibility:hidden}
 .poster{position:absolute;left:50%;max-width:none;transform:translate(-50%,-50%);top:40%;width:170vw;
   -webkit-mask:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
@@ -984,6 +987,13 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
         return [{ w: a, cx: W / 2, cy: .4 * H }, { w: b, cx: W / 2 - .09 * b, cy: .41 * H }]; } }
   };
 
+  // r43: full-resolution stills for the frames the film rests on (s = first frame, e = last).
+  // Cut from the 2688px source stills and aligned to the film frames; desktop has no large source for the bay.
+  const SHARP = {
+    hero: MOB ? { s: 'img/sharp-hero-m-start.webp', e: 'img/sharp-hero-m-end.webp', front: 'img/sharp-hero-m-front.webp' } : { e: 'img/sharp-hero-d-end.webp' },
+    bobun: { s: `img/sharp-bobun${SET}-start.webp`, e: `img/sharp-bobun${SET}-end.webp` }
+  };
+
   // a tiny canvas for averaging a frame's edge rows/columns before stretching them
   const row = document.createElement('canvas'); row.width = 16; row.height = 128;
   const rctx = row.getContext('2d');
@@ -1038,10 +1048,55 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       const order = [0]; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < this.n; i += s) if (!order.includes(i)) order.push(i);
       for (const i of order) {
         const im = new Image(); im.decoding = 'async'; im.src = `seq/${this.dir}/f${String(i).padStart(3, '0')}.webp`;
-        im.onload = () => { this.frames[i] = im; this.loaded++; if (i === 0) this.stage.classList.add('ready'); this.key = ''; kick(); };
+        im.onload = () => { this.frames[i] = im; this.loaded++; if (i === 0) this.stage.classList.add('ready'); if (this.loaded === this.n) this.loadSharp(); this.key = ''; kick(); };
       }
     }
+    // the stills load only after the whole film has, so they never compete with it
+    loadSharp() {
+      const cfg = SHARP[this.el.dataset.scene]; if (!cfg || this.sharp || /[?&]sharp=0/.test(location.search)) return;   // ?sharp=0: the film alone, to compare
+      this.sharp = {};
+      for (const k of ['s', 'e']) {
+        if (!cfg[k]) continue;
+        const im = new Image(); im.className = 'sharp'; im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
+        im.onload = () => { const go = () => { this.cv.after(im); this.sharp[k] = im; this.sw = undefined; kick(); }; im.decode ? im.decode().then(go, go) : go(); };
+        im.src = cfg[k];
+      }
+      if (cfg.front) {
+        const f = new Image();
+        f.onload = () => { const pic = this.stage.querySelector('.ht-front'); if (!pic) return; pic.querySelectorAll('source').forEach(x => x.srcset = cfg.front); };
+        f.src = cfg.front;
+      }
+    }
+    // show the still for the frame the film rests on; hide it the moment the film moves
+    rest() {
+      if (!this.sharp) return;
+      const at = this.cur !== this.target || !this.visible() ? null : this.cur < .06 ? 's' : this.cur > this.n - 1.06 ? 'e' : null;
+      const w = at && this.sharp[at] ? at : null;
+      const r = w ? this.frameRect() : null, key = w ? w + [r.x, r.y, r.w].map(v => v.toFixed(1)).join() : null;
+      if (key === this.sw) return; this.sw = key;
+      for (const k in this.sharp) if (k !== w) this.sharp[k].classList.remove('on');
+      if (!w) return;
+      const im = this.sharp[w], st = im.style, L = w === 's' ? 0 : 1;
+      st.left = r.x + 'px'; st.top = r.y + 'px'; st.width = r.w + 'px'; st.height = r.h + 'px';
+      let v, h = '';
+      if (this.portrait) {
+        // the canvas blends the frame into the stretched sky and table over 40px: keep those seams
+        const a = r.y > 0 ? 'transparent 0,#000 40px' : '#000 0', b = r.y + r.h < this.H ? '#000 calc(100% - 40px),transparent 100%' : '#000 100%';
+        v = `linear-gradient(${a},${b})`;
+      } else {
+        // the same feathered edges the canvas gives the frame
+        const top = lerp(this.c.top[0], this.c.top[1], L) * 100, bot = lerp(this.c.bot[0], this.c.bot[1], L) * 100;
+        v = `linear-gradient(transparent 0,#000 ${top}%,#000 ${100 - bot}%,transparent 100%)`;
+        const oL = r.x > 0, oR = r.x + r.w < this.W;
+        if (oL || oR) h = `linear-gradient(90deg,${oL ? 'transparent' : '#000'} 0,#000 6%,#000 94%,${oR ? 'transparent' : '#000'} 100%)`;
+      }
+      const m = h ? v + ',' + h : v;
+      st.webkitMaskImage = m; st.maskImage = m;
+      if (h) { st.webkitMaskComposite = 'source-in'; st.maskComposite = 'intersect'; }
+      void im.offsetWidth; im.classList.add('on');
+    }
     size() {
+      this.sw = undefined;
       this.W = this.stage.clientWidth; this.H = this.stage.clientHeight;
       this.dpr = Math.min(devicePixelRatio || 1, this.W >= 900 ? 1.5 : 2);
       this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr); this.key = '';
@@ -1075,6 +1130,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
         this.copy.style.pointerEvents = p > .08 ? 'none' : '';
       }
       if (this.visible()) { this.draw(p); if (this.leads && p > .9) this.lead(); }
+      this.rest();
       return this.cur !== this.target;
     }
     // where the frame sits now, in stage pixels (matches draw())
