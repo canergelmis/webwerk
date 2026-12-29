@@ -77,6 +77,19 @@
   addEventListener('scroll', solid, { passive: true });
   solid();
 
+  /* the order button that stays with the reader: on while the page's own order button (data-own), the chooser
+     (#commander) and the footer are all out of view */
+  if (document.querySelector('.go')) {
+    const zones = [...document.querySelectorAll('[data-own], #commander, .foot')];
+    const cta = () => {
+      const h = innerHeight;
+      root.classList.toggle('cta', !zones.some(z => { const r = z.getBoundingClientRect(); return r.bottom > 0 && r.top < h; }));
+    };
+    addEventListener('scroll', cta, { passive: true });
+    addEventListener('resize', cta);
+    cta();
+  }
+
   /* the header (and the menu's family bar) takes the ground colour of the band under it */
   const famBar = document.querySelector('.fam');
   let tintQueued = false, lastTint = '';

@@ -255,6 +255,7 @@ html.film .hero-stage .rest.on{opacity:1}
     <a href="menu.html" data-keep data-t="nav_menu">La carte</a>
     <a href="#infos" data-t="nav_infos">Infos</a>
   </nav>
+  <a class="bar-order" href="#commander"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
   <div class="langs" role="group" aria-label="Langue" data-ta="aria-label:a_lang">
     <button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button><span aria-hidden="true">·</span><button type="button" data-l="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button><span aria-hidden="true">·</span><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
   </div>
@@ -275,7 +276,7 @@ html.film .hero-stage .rest.on{opacity:1}
       <img class="rest on" src="assets/clay-build-poster.webp" width="1440" height="1792" alt="" aria-hidden="true">
     </div>
     <div class="hero-cta">
-      <a class="pill" href="#commander"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
+      <a class="pill" href="#commander" data-own><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
       <a class="quiet" href="tel:+352621783668" data-t="call">Réserver / Appeler</a>
     </div>
   </div>
@@ -402,6 +403,12 @@ html.film .hero-stage .rest.on{opacity:1}
 </main>
 
 <!-- 7 · FOOTER -->
+<!-- the order button that stays with the reader: a pill at the foot of the screen on phones (with a call button),
+     a small pill in the header on desktop. site.js shows it once the page's own order button is out of view. -->
+<div class="go">
+  <a class="pill" href="#commander"><svg aria-hidden="true"><use href="#mark"/></svg><span data-t="order">Commander</span></a>
+  <a class="go-call" href="tel:+352621783668" aria-label="Appeler le restaurant" data-ta="aria-label:a_call"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
 <footer class="foot">
   <p class="foot-brand"><svg aria-hidden="true"><use href="#mark"/></svg>iwo</p>
   <div class="langs" role="group" aria-label="Langue" data-ta="aria-label:a_lang">
@@ -418,7 +425,7 @@ window.I18N = {
     title: 'iwo · Sushi & Wok in Ettelbruck',
     desc: 'iwo, Sushi und Wok in Ettelbruck: All you can eat oder à la carte, vor Ort, zum Mitnehmen oder geliefert. 9, Place Marie-Adélaïde, auf dem Cactus-Parkplatz.',
     skip: 'Zum Inhalt springen',
-    a_home: 'iwo, Startseite', a_nav: 'Hauptnavigation', a_lang: 'Sprache',
+    a_home: 'iwo, Startseite', a_nav: 'Hauptnavigation', a_call: 'Restaurant anrufen', a_lang: 'Sprache',
     nav_menu: 'Speisekarte', nav_infos: 'Infos',
     h1_vh: ' · Sushi & Wok in Ettelbruck',
     tag: 'Sushi & Wok, all you can eat oder à la carte',
@@ -456,7 +463,7 @@ window.I18N = {
     title: 'iwo · Sushi & wok in Ettelbruck',
     desc: 'iwo, sushi and wok in Ettelbruck: all you can eat or à la carte, eat in, take away or delivered. 9, Place Marie-Adélaïde, in the Cactus car park.',
     skip: 'Skip to content',
-    a_home: 'iwo, home', a_nav: 'Main navigation', a_lang: 'Language',
+    a_home: 'iwo, home', a_nav: 'Main navigation', a_call: 'Call the restaurant', a_lang: 'Language',
     nav_menu: 'Menu', nav_infos: 'Info',
     h1_vh: ' · sushi & wok in Ettelbruck',
     tag: 'Sushi & wok, all you can eat or à la carte',
