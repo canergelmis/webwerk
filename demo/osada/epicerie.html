@@ -40,26 +40,32 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 .disp{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:.005em}
 .caps{font-family:var(--ui);font-weight:700;text-transform:uppercase;letter-spacing:.25em;font-variant-numeric:lining-nums}
 .hair{display:block;width:1px;height:64px;margin:0 auto;background:linear-gradient(to bottom, rgba(198,165,94,0), var(--gold))}
-.course{display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px;color:var(--gold)}
+.course{display:flex;align-items:center;justify-content:center;gap:16px;font-size:13px;color:var(--gold)}
 .course::before,.course::after{content:"";height:1px;width:40px;background:rgba(198,165,94,.55)}
 
 /* ---------- header (shared by the three pages): logo · la carte · l'épicerie · languages; on this page always solid ---------- */
 .hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 20px 10px;background:var(--sand);box-shadow:0 1px 0 rgba(42,29,18,.16)}
 .brand{display:block;margin-top:2px}
 .hd .logo{width:118px;height:auto;filter:brightness(.62) saturate(1.15)}
-.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;min-height:44px;margin-left:8px;font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#06831A;border-radius:999px}
+.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;min-height:44px;margin-left:8px;font-family:var(--ui);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#06831A;border-radius:999px}
 .call span{display:none}
 @media (min-width:900px){.call{width:auto;padding:0 16px}.call span{display:inline}}
 .hd-r{display:flex;flex-direction:column;align-items:flex-end}
 .row1{display:flex;align-items:center;gap:4px}
 .langs{display:flex;align-items:center;gap:2px;font-family:var(--ui);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--ink)}
-.langs button{padding:8px 3px}
+.langs button{padding:8px 3px;min-height:44px;min-width:min(44px,calc((100vw - 232px)/4))}
 .langs button[aria-pressed="true"]{color:#056a15}
 .langs span{opacity:.5}
-.tabs{display:flex;gap:14px;font-family:var(--ui);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.tabs{display:flex;gap:14px;font-family:var(--ui);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .tabs a{padding:5px 0 3px;color:var(--ink);border-bottom:1px solid transparent}
 .tabs a[aria-current]{color:#056a15;border-bottom-color:#06831A}
-@media (max-width:379px){.hd{padding-left:16px;padding-right:16px}.hd .logo{width:100px}.langs span{display:none}.langs button{padding:8px 4px}.tabs{gap:12px}}
+@media (max-width:599px){.langs span{display:none}}
+@media (max-width:379px){.hd{padding-left:16px;padding-right:16px}.hd .logo{width:100px}.langs button{padding:8px 4px;min-width:calc((100vw - 208px)/4)}.tabs{gap:12px}}
+/* touch: each link's tap area reaches 44 px without moving the layout */
+.brand,.tabs a,.addr a,.contact .tel,.link{position:relative}
+.brand::after,.tabs a::after,.addr a::after,.contact .tel::after,.link::after{content:"";position:absolute;left:0;right:0}
+.row1{position:relative;z-index:1}
+.brand::after{top:-8px;bottom:-8px}.tabs a::after{top:-4px;bottom:-16px}.addr a::after{top:-11px;bottom:-11px}.contact .tel::after{top:-6px;bottom:-6px}.link::after{top:-2px;bottom:-2px}
 @media (min-width:900px){
   .hd{align-items:center;padding:18px 40px 14px}
   .hd .logo{width:150px}
@@ -72,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
 .foot{display:flex;flex-direction:column;align-items:center;gap:24px;padding:64px var(--g) 40px;background:var(--sand);border-top:1px solid rgba(42,29,18,.16);text-align:center;--cream:var(--ink);--muted:var(--ink2);--gold:#7a5818;--line:rgba(42,29,18,.16)}
 .foot .logo{width:240px}
 .foot nav{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--cream)}
-.foot nav a{padding:6px 0}
+.foot nav a{padding:10px 0}
 .foot nav span{color:var(--gold)}
 .foot .fb{font-size:13px;color:var(--gold);padding:6px 0}
 .disc{max-width:62ch;font-size:15px;line-height:1.5;color:var(--muted);text-wrap:pretty}
@@ -106,7 +112,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--green)}
 
 /* 3 contact, straight after the counters */
 .contact{padding:56px var(--edge) 64px;background:var(--steam);border-top:1px solid var(--gline);border-bottom:1px solid var(--gline)}
-.contact .lbl{font-size:12px;color:#056a15}
+.contact .lbl{font-size:13px;color:#056a15}
 .contact .tels{display:grid;gap:12px;margin-top:20px}
 .contact .tel{display:block;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:min(46px,10vw);line-height:1.05;color:var(--ink);letter-spacing:.02em}
 .contact .tel small{display:block;font-family:var(--text);font-style:normal;font-weight:400;font-size:15px;letter-spacing:0;color:var(--ink2);margin-top:4px}
