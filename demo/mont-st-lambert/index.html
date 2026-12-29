@@ -82,6 +82,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a,.nav button{white-space:nowrap}
 .nav .near{display:inline-flex;align-items:center;justify-content:center;width:32px;height:44px}
 .top .mark{flex-shrink:0}
+/* comfortable tap areas: 44 px tall, without moving the layout */
+.top .mark,.nav a,.nav button,.lang button{display:inline-flex;align-items:center;min-height:44px}
+.lang button{position:relative}
+.lang button::before{content:"";position:absolute;inset:0 -4px}
+.hero .links a,.hero .links button{display:inline-flex;align-items:center;min-height:44px}
+.s3 a.big::before,.s3 a.tel::before{content:"";position:absolute;inset:-7px 0}
+.s3 .ul{pointer-events:none}
+.hero .addr a{position:relative}
+@media (max-width:899px){.s3 a.wolt{padding:6px 0;margin-top:2px}}
+.drawer .note a{display:inline-block;padding:5px 0}
 .hero .links .tel{display:none}
 .hero .addr a{display:block;width:max-content;margin:-6px 0 -12px;padding:10px 0 12px;font-size:16px;color:#f2efe6;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(242,239,230,.6)}
 @media (max-width:899px){.nav,.top .right{gap:var(--s2)}}
@@ -108,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* the board story: their slate in a honey frame on the ochre wall; chalk written by scroll */
-.story{position:relative;height:1180vh;--hh:60px;--pad:20px}
+.story{position:relative;height:980vh;--hh:60px;--pad:20px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#211e1c}
 .stage .ground{position:absolute;inset:-3%;background:url(assets/board-blank.jpg) center/cover;filter:grayscale(1) sepia(.16) brightness(.66) contrast(1.16);z-index:-3}
 /* a hint of green, a deeper slate */
@@ -682,12 +692,12 @@ body.open{overflow:hidden}
   <div class="in">
     <div class="bar"><button type="button" class="close" data-close><span data-i="close">Fermer</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="ttl">
-      <img class="covers" src="assets/menu-21.webp" alt="" aria-hidden="true" width="960" height="1200"><img class="covers-logo" src="assets/logo-script-white.png" alt="" aria-hidden="true" width="560" height="276">
+      <img class="covers" data-src="assets/menu-21.webp" decoding="async" alt="" aria-hidden="true" width="960" height="1200"><img class="covers-logo" src="assets/logo-script-white.png" alt="" aria-hidden="true" width="560" height="276">
       <h2 id="carte-h" data-i="carte">La carte</h2>
       <svg class="fl" viewBox="0 0 300 22" aria-hidden="true"><path d="M6 12 C70 4 150 20 236 9 C258 6 274 8 286 13 C292 16 288 20 282 17" fill="none" stroke="rgba(241,223,154,.8)" stroke-width="2.4" stroke-linecap="round"/></svg>
       <p class="sub" data-i="sub">Sur place ou à emporter</p>
     </div>
-    <div class="cols"><div class="col"><div class="grp"><div class="gh"><img class="wide" src="assets/dish-12-gyoza.webp" alt="" aria-hidden="true"><h3 class="c-apricot" data-i="g_start">Pour commencer</h3></div><ul><li>Gyoza</li><li>Raviolis vapeur aux crevettes</li><li>Variétés à la vapeur</li><li>Nems</li><li>Nems de scampis <i>(fait maison)</i></li><li>Wontons au porc, sauce maison</li><li>Brochettes de poulet frit</li><li>Triangles au curry</li><li>Assortiment dégustation maison <i data-i="pour2">(pour deux)</i></li></ul></div><div class="grp"><div class="gh"><img class="" src="assets/dish-11-curry.webp" alt="" aria-hidden="true"><h3 class="c-blue" data-i="g_soup">Soupes</h3></div><ul><li>Soupe pékinoise au canard</li><li>Soupe au tofu et légumes</li><li>Soupe piquante au poulet</li><li>Soupe aux raviolis chinois</li><li>Soupe thaïe au curry rouge et scampis</li></ul></div></div><div class="col"><div class="grp"><div class="gh"><img class="" src="assets/dish-10-canard.webp" alt="" aria-hidden="true"><h3 class="c-coral" data-i="g_duck">Canard</h3></div><ul><li class="star">Canard Spécial Maison</li><li>Canard à la Pékinoise</li><li>Canard façon thaï</li><li>Canard Sichuan</li><li>Canard sauce barbecue</li></ul></div><div class="grp"><div class="gh"><img class="" src="assets/dish-23-citronnelle.webp" alt="" aria-hidden="true"><h3 class="c-sage" data-i="thai">Thaï</h3></div><ul><li>Pad thaï aux scampis</li><li>Pad thaï aux fèves et tofu fumé</li><li>Poulet au curry vert</li><li>Salade de papaye verte aux scampis</li><li>Bœuf au basilic</li><li>Poulet à la citronnelle</li><li>Calamar au curry rouge</li></ul></div><div class="grp"><div class="gh"><h3 class="c-sage" data-i="g_veg">Végétarien</h3></div><ul><li>Tofu façon grand-mère</li><li>Aubergine Yuxiang</li><li>Tofu sauté aux légumes</li><li>Légumes au wok</li></ul></div></div><div class="col"><div class="grp"><div class="gh"><img class="" src="assets/dish-24-croustillant.webp" alt="" aria-hidden="true"><h3 class="c-butter" data-i="g_wok">Au wok</h3></div><ul><li>Poulet aux noix de cajou</li><li>Poulet sucré piquant</li><li>Poulet au gingembre</li><li>Gonbao, poulet aux cacahuètes</li><li>Bœuf au poivre noir</li><li>Bœuf au poivre de Sichuan</li><li>Bœuf croustillant, sauce sucrée piquante</li><li>Scampis à la sauce gochujang</li><li>Calamar sel et poivre</li></ul></div><div class="grp"><div class="gh"><h3 class="c-apricot" data-i="g_noodles">Nouilles et riz</h3></div><ul><li>Nouilles sautées <i>(légumes, poulet, bœuf, scampis)</i></li><li>Nouilles Singapour</li><li>Nouilles udon aux scampis</li><li>Riz sauté <i>(légumes, poulet, bœuf, scampis)</i></li></ul></div><div class="grp"><div class="gh"><h3 class="c-coral" data-i="g_dessert">Desserts</h3></div><ul><li>Mochi <i>(matcha, mangue, coco, sésame)</i></li><li>Moelleux au chocolat</li><li>Cheesecake</li></ul></div></div></div>
+    <div class="cols"><div class="col"><div class="grp"><div class="gh"><img decoding="async" class="wide" src="assets/dish-12-gyoza.webp" alt="" aria-hidden="true"><h3 class="c-apricot" data-i="g_start">Pour commencer</h3></div><ul><li>Gyoza</li><li>Raviolis vapeur aux crevettes</li><li>Variétés à la vapeur</li><li>Nems</li><li>Nems de scampis <i>(fait maison)</i></li><li>Wontons au porc, sauce maison</li><li>Brochettes de poulet frit</li><li>Triangles au curry</li><li>Assortiment dégustation maison <i data-i="pour2">(pour deux)</i></li></ul></div><div class="grp"><div class="gh"><img decoding="async" class="" src="assets/dish-11-curry.webp" alt="" aria-hidden="true"><h3 class="c-blue" data-i="g_soup">Soupes</h3></div><ul><li>Soupe pékinoise au canard</li><li>Soupe au tofu et légumes</li><li>Soupe piquante au poulet</li><li>Soupe aux raviolis chinois</li><li>Soupe thaïe au curry rouge et scampis</li></ul></div></div><div class="col"><div class="grp"><div class="gh"><img decoding="async" class="" src="assets/dish-10-canard.webp" alt="" aria-hidden="true"><h3 class="c-coral" data-i="g_duck">Canard</h3></div><ul><li class="star">Canard Spécial Maison</li><li>Canard à la Pékinoise</li><li>Canard façon thaï</li><li>Canard Sichuan</li><li>Canard sauce barbecue</li></ul></div><div class="grp"><div class="gh"><img decoding="async" class="" data-src="assets/dish-23-citronnelle.webp" alt="" aria-hidden="true"><h3 class="c-sage" data-i="thai">Thaï</h3></div><ul><li>Pad thaï aux scampis</li><li>Pad thaï aux fèves et tofu fumé</li><li>Poulet au curry vert</li><li>Salade de papaye verte aux scampis</li><li>Bœuf au basilic</li><li>Poulet à la citronnelle</li><li>Calamar au curry rouge</li></ul></div><div class="grp"><div class="gh"><h3 class="c-sage" data-i="g_veg">Végétarien</h3></div><ul><li>Tofu façon grand-mère</li><li>Aubergine Yuxiang</li><li>Tofu sauté aux légumes</li><li>Légumes au wok</li></ul></div></div><div class="col"><div class="grp"><div class="gh"><img decoding="async" class="" data-src="assets/dish-24-croustillant.webp" alt="" aria-hidden="true"><h3 class="c-butter" data-i="g_wok">Au wok</h3></div><ul><li>Poulet aux noix de cajou</li><li>Poulet sucré piquant</li><li>Poulet au gingembre</li><li>Gonbao, poulet aux cacahuètes</li><li>Bœuf au poivre noir</li><li>Bœuf au poivre de Sichuan</li><li>Bœuf croustillant, sauce sucrée piquante</li><li>Scampis à la sauce gochujang</li><li>Calamar sel et poivre</li></ul></div><div class="grp"><div class="gh"><h3 class="c-apricot" data-i="g_noodles">Nouilles et riz</h3></div><ul><li>Nouilles sautées <i>(légumes, poulet, bœuf, scampis)</i></li><li>Nouilles Singapour</li><li>Nouilles udon aux scampis</li><li>Riz sauté <i>(légumes, poulet, bœuf, scampis)</i></li></ul></div><div class="grp"><div class="gh"><h3 class="c-coral" data-i="g_dessert">Desserts</h3></div><ul><li>Mochi <i>(matcha, mangue, coco, sésame)</i></li><li>Moelleux au chocolat</li><li>Cheesecake</li></ul></div></div></div>
     <p class="note"><a href="https://wolt.com/en/lux/luxembourg/restaurant/mont-saint-lambert" rel="noopener" data-i="wolt">Commander sur Wolt</a><a href="https://www.wedely.com/restaurant/20856-montsaintlambert" rel="noopener" data-i="wedely">Commander sur Wedely</a><a href="tel:+352224950">22 49 50</a></p>
   </div>
 </aside>
@@ -1037,6 +1047,7 @@ body.open{overflow:hidden}
   const focusables = () => [...drawer.querySelectorAll('a[href],button')];
   function openCarte(e) {
     opener = e.currentTarget;
+    warmCarte();
     document.body.classList.add('open');
     main.inert = true; hdr.inert = true;
     void drawer.offsetWidth;
@@ -1051,6 +1062,9 @@ body.open{overflow:hidden}
     if (opener) opener.focus();
   }
   document.querySelectorAll('[data-carte]').forEach(b => b.addEventListener('click', openCarte));
+  // the drawer's own pictures load late; a finger or pointer heading for the menu fetches them early
+  const warmCarte = () => document.querySelectorAll('.drawer img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  document.querySelectorAll('[data-carte]').forEach(b => ['pointerenter', 'touchstart', 'focus'].forEach(ev => b.addEventListener(ev, warmCarte, { passive: true, once: true })));
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeCarte));
   addEventListener('keydown', e => {
     if (!document.body.classList.contains('open')) return;
