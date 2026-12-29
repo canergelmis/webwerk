@@ -138,7 +138,7 @@
       const v = document.createElement('video');
       Object.assign(v, { muted: true, defaultMuted: true, loop, playsInline: true, preload: 'none', poster: img.dataset.poster || img.getAttribute('src') });
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); if (loop) v.setAttribute('loop', '');
-      v.width = 720; v.height = 896;
+      v.width = 1080; v.height = 1344;
       v.className = img.className;
       v.setAttribute('role', 'img');
       if (img.dataset.ta) v.dataset.ta = img.dataset.ta.replace(/^alt:/, 'aria-label:');
