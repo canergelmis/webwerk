@@ -709,6 +709,13 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 /* r42: the three signature dishes are Thanh's own photographs, shown plain: no cut-out, no shadow */
 .sg img,.sg-pho img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:var(--s1) 0 0;filter:none}
 @media (max-width:899px){ .sg img,.sg-pho img{aspect-ratio:4 / 3} .sg-pho img{object-position:50% 78%} .sg-bobun img{object-position:50% 58%} }
+/* r45: the three photographs share one dark slate band */
+.sig{background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);padding:var(--s3) 0 var(--s2)}
+.menu.page .sig .sigh,.sg h3{color:var(--mist)}
+.sig .sigh{border-bottom-color:rgba(238,243,241,.25)}
+.sg p{color:rgba(238,243,241,.82)}
+.sg img,.sg-pho img{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media (min-width:900px){ .sig{padding:var(--s4) 0} }
 </style>
 </head>
 <body>
@@ -950,7 +957,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     cue.tabIndex = n === undefined || open ? -1 : 0;
     const r = cue.getBoundingClientRect();
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(el => el !== cue && !cue.contains(el));
-    cue.classList.toggle('on-green', !!(under && under.closest('.visit')));
+    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.sig')));
   }
   // a slow, eased glide so the scroll-driven scenes play out on the way (0.9-2.4 s by distance)
   let glide = 0;
