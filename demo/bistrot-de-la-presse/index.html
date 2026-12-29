@@ -10,6 +10,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23120c09'/%3E%3Cpath d='M14 30h36c0 12-8 18-18 18s-18-6-18-18zM48 33c6-2 9 1 8 5-1 3-5 4-9 3M10 50c8 4 36 4 44 0' fill='none' stroke='%23d9503f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/film/film-m.jpg" as="image" fetchpriority="high">
 <style>
+/* Gloock 400 latin-ext */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/gloock-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Gloock 400 latin */
+@font-face {
+  font-family: 'Gloock';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/gloock-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* Instrument Sans 500 normal latin-ext */
 @font-face {
   font-family: 'Instrument Sans';
@@ -371,6 +389,16 @@ button.dish-row:hover .dn{color:var(--amber)}
 @media (prefers-reduced-motion:reduce){
   .top,.top .mark,.top .btn,.viewer,.vw-stage{transition:none}
 }
+/* display face: Gloock on the name and the section titles; dishes and text stay in Newsreader. One size order: name > section titles > dishes */
+:root{--disp:'Gloock', Georgia, serif;--t-name:clamp(42px, calc(42px + 34 * (100vw - 390px) / 1050), 76px);--t-sec:clamp(32px, calc(32px + 22 * (100vw - 390px) / 1050), 54px)}
+.name,.h2,.carte-h,.soir .h2,.vw-text h2{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;line-height:1.04}
+.name{text-wrap:balance}
+.h2,.carte-h,.soir .h2{font-size:var(--t-sec)}
+.vw-text h2{font-size:var(--t-h2)}
+.hero .sub{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;font-size:calc(var(--t-dish) * 1.05)}
+.hero .gloss{margin-top:4px;font-style:italic;color:var(--cream);opacity:.86;text-shadow:0 1px 14px rgba(18,12,9,.7)}
+.soir-g + .soir-g{margin-top:var(--s2)}
+@media (max-width:359px){:root{--t-name:36px;--t-sec:28px}}
 </style>
 </head>
 <body>
@@ -394,6 +422,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   <div class="hero-in">
     <h1 class="name" id="h1">Bistrot de la Presse</h1>
     <p class="sub" lang="lb">Déi kleng Chamber</p>
+    <p class="gloss small" data-i18n="hero_gloss">« La petite Chambre », face à la vraie</p>
     <p class="sub2 small" data-i18n="hero_what">Spécialités luxembourgeoises, face au Palais grand-ducal</p>
     <div class="hero-cta">
       <a class="btn solid" href="https://bookings.zenchef.com/results?rid=375332" target="_blank" rel="noopener" data-i18n="cta_book">Réserver</a>
@@ -408,6 +437,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   <p class="label soir-k" data-i18n="s2_kick">Depuis 1998</p>
   <h2 class="h2" id="s2-h" lang="lb">Déi kleng Chamber</h2>
   <p class="soir-g" data-i18n="s2_gloss">« La petite Chambre » : le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.</p>
+  <p class="soir-g" data-i18n="s2_more">Lors du changement de trône, en octobre 2025, le bistrot était plein de journalistes étrangers.</p>
   </div>
 </section>
 
@@ -449,7 +479,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   <figure class="ph p-img"><img loading="lazy" src="assets/img/v3/palais.webp" width="820" height="1192" alt="Une table de la terrasse avec des fleurs, face au Palais grand-ducal." data-i18n-alt="alt_palais"></figure>
   <div class="grid">
     <div class="p-head">
-      <h2 class="h2" id="s6-h" data-i18n="s6_title">Face au Palais grand&#8209;ducal</h2>
+      <h2 class="h2" id="s6-h" data-i18n="s6_title">Face au Palais et à la Chambre des députés</h2>
       <p class="p-line dim" data-i18n="s6_quote">Un café-restaurant traditionnel qui incarne l'âme du vieux Luxembourg.</p>
     </div>
     <div class="p-info">
@@ -515,6 +545,8 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_cta: "Demander par téléphone",
       alt_unes: "Le mur de la salle, couvert de unes de journaux et de portraits encadrés.",
       hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
+      hero_gloss: "« La petite Chambre », face à la vraie",
+      s2_more: "Lors du changement de trône, en octobre 2025, le bistrot était plein de journalistes étrangers.",
       s2_gloss: "« La petite Chambre » : le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
       v_close: "Fermer",
       v_next: "Ensuite",
@@ -538,7 +570,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Commander sur Wolt",
       s3_title: "Spécialités de la maison",
       ev1: "Événements privés",
-      s6_title: "Face au Palais grand\u2011ducal",
+      s6_title: "Face au Palais et à la Chambre des députés",
       d_cordon: "Escalope de veau farcie au jambon et au fromage, sauce champignon, légumes, frites",
       close_call: "Votre table vous attend.",
       alt_palais: "Une table de la terrasse avec des fleurs, face au Palais grand-ducal.",
@@ -555,6 +587,8 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_cta: "Telefonisch anfragen",
       alt_unes: "Die Wand des Lokals, voller gerahmter Zeitungstitelseiten und Porträts.",
       hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
+      hero_gloss: "„Die kleine Kammer“, gegenüber der echten",
+      s2_more: "Beim Thronwechsel im Oktober 2025 war das Bistrot voll mit ausländischen Journalistinnen und Journalisten.",
       s2_gloss: "„Die kleine Kammer“: So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
       v_close: "Schließen",
       v_next: "Danach",
@@ -578,7 +612,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Auf Wolt bestellen",
       s3_title: "Spezialitäten des Hauses",
       ev1: "Private Feiern",
-      s6_title: "Gegenüber dem großherzoglichen Palast",
+      s6_title: "Gegenüber von Palast und Abgeordnetenkammer",
       d_cordon: "Kalbsschnitzel mit Schinken und Käse gefüllt, Pilzsauce, Gemüse, Pommes frites",
       close_call: "Ihr Tisch wartet auf Sie.",
       alt_palais: "Ein Terrassentisch mit Blumen, gegenüber dem großherzoglichen Palast.",
@@ -595,6 +629,8 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_cta: "Enquire by phone",
       alt_unes: "The wall of the room, covered in framed newspaper front pages and portraits.",
       hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
+      hero_gloss: "“The little Chamber”, across from the real one",
+      s2_more: "At the change of throne in October 2025, the bistrot was full of foreign journalists.",
       s2_gloss: "“The little Chamber”: the nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
       v_close: "Close",
       v_next: "Next",
@@ -618,7 +654,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Order on Wolt",
       s3_title: "House specialities",
       ev1: "Private events",
-      s6_title: "Opposite the Grand Ducal Palace",
+      s6_title: "Opposite the Palace and the Chamber of Deputies",
       d_cordon: "Veal escalope stuffed with ham and cheese, mushroom sauce, vegetables, fries",
       close_call: "Your table is waiting.",
       alt_palais: "A terrace table with flowers, opposite the Grand Ducal Palace.",
