@@ -76,6 +76,21 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   max-width:100%;
 }
 
+/* the same button, kept in reach on a phone: it appears once the first screen has passed and steps aside at the address */
+.dial{
+  display:none; position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:6;
+  min-height:52px; padding:8px var(--s3); max-width:calc(100% - 2 * var(--gut)); white-space:nowrap;
+  background:var(--crim); color:var(--paper); box-shadow:0 0 0 1px rgba(247,240,228,.55), 0 10px 26px rgba(17,17,17,.28);
+  transform:translate(-50%, calc(100% + 40px)); visibility:hidden;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s;
+}
+.dial:focus-visible{ outline-color:var(--paper); }
+@media not all and (hover:hover) and (pointer:fine){
+  .dial{ display:inline-flex; }
+  .dial-on .dial{ transform:translate(-50%, 0); visibility:visible; transition:transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+}
+@media (prefers-reduced-motion:reduce){ .dial{ transition:none !important; } }
+
 /* ---------- 1 · hero ---------- */
 .hero{
   min-height:100vh; min-height:100svh;
@@ -531,6 +546,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 </footer>
 
 <div class="trav" aria-hidden="true"></div>
+<a class="call dial" href="tel:+35226784370" data-i18n="call">Réserver une table</a>
 <!-- the way on from the door: one line down the whole page, drawn as you scroll, the O at its head -->
 <svg class="way" aria-hidden="true"><defs><clipPath id="way-dark" clipPathUnits="userSpaceOnUse"><rect/><rect/></clipPath></defs><path class="w-ink" d=""/><path class="w-paper" d="" clip-path="url(#way-dark)"/></svg>
 
@@ -1192,6 +1208,17 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.querySelector('.hero-foot .call').setAttribute('href', '#reserver');
   document.querySelector('.info .call').removeAttribute('href');
 }
+
+// the phone call button: shown once the first screen has passed, hidden again where the address and its own button are on screen
+(() => {
+  const dial = document.querySelector('.dial'), hero = document.querySelector('.hero'), info = document.querySelector('.info'), root = document.documentElement;
+  if (!dial || matchMedia('(hover:hover) and (pointer:fine)').matches) { if (dial) dial.inert = true; return; }
+  const upd = () => {
+    const on = hero.getBoundingClientRect().bottom < innerHeight * .35 && info.getBoundingClientRect().top > innerHeight * .8;
+    root.classList.toggle('dial-on', on); dial.inert = !on;
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();
 </script>
 </body>
 </html>
