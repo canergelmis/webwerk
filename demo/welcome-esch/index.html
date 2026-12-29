@@ -322,6 +322,15 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
 .lang button::after{content:"";position:absolute;inset:-8px -1px}
 :is(.sun-t,.info) a::after{content:"";position:absolute;inset:-12px -10px}
 @media (max-width:899.98px){.plaque .lang{gap:8px}.plaque .lang button::after{inset:-8px -4px}}
+/* ---------- r16: hours as an enamel plaque, plain labels ---------- */
+.con-hours{background:var(--ink);padding:24px 22px 26px;box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 6px rgba(248,244,234,.5)}
+.con .con-hours p{color:var(--paper)}
+.con .con-hours .con-k{color:var(--terra-l)}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin-top:10px;font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--paper)}
+.hrs dd{white-space:nowrap}
+.con .con-hours .con-note{margin-top:14px;opacity:.92}
+.con .btn.line{background:var(--ink);color:var(--paper);border:0}
+@media (max-width:339.98px){.con-hours{padding:20px 16px 22px}.hrs{font-size:19px;gap:2px 12px}}
 </style>
 </head>
 <body>
@@ -458,15 +467,17 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
       <div>
         <h2 class="con-h" id="con-t" data-i18n="con_h">Cuisine portugaise et française</h2>
         <div class="con-grid">
-          <div>
-            <span class="con-k" data-i18n="k_when">Quand</span>
+          <div class="con-hours">
+            <span class="con-k" data-i18n="k_when">Horaires</span>
             <p data-i18n="when_days">7 jours sur 7</p>
-            <p><span data-i18n="when_noon">Midi</span> 12:00–14:30</p>
-            <p><span data-i18n="when_eve">Soir</span> 18:30–22:00</p>
+            <dl class="hrs">
+              <dt data-i18n="when_noon">Midi</dt><dd>12:00–14:30</dd>
+              <dt data-i18n="when_eve">Soir</dt><dd>18:30–22:00</dd>
+            </dl>
             <p class="con-note" data-i18n="how_3">Plat du jour à midi. Ticket Restaurant et Chèque Repas acceptés.</p>
           </div>
           <div>
-            <span class="con-k" data-i18n="k_where">Où</span>
+            <span class="con-k" data-i18n="k_where">Adresse</span>
             <p>103, rue du Canal<br>L-4051 Esch-sur-Alzette</p>
             <div class="btns">
               <a class="btn line" href="https://maps.google.com/?cid=9784293187068887660" target="_blank" rel="noopener" data-i18n="btn_place">Voir sur Google Maps</a>
@@ -474,7 +485,7 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
             </div>
           </div>
           <div>
-            <span class="con-k" data-i18n="k_how">Comment</span>
+            <span class="con-k" data-i18n="k_how">Réservations</span>
             <p data-i18n="how_1">Sur place ou à emporter.</p>
             <p data-i18n="how_2">Réservations et plats à emporter par téléphone.</p>
             <p data-i18n="how_4">Familles et groupes sur réservation.</p>
@@ -538,14 +549,14 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
       proof_aria: "La maison",
       alt_pig: "Illustration façon azulejo peint à la main : le cochon en céramique de la maison, son panneau de bienvenue et une orchidée.",
       con_h: "Cuisine portugaise et française",
-      k_when: "Quand",
+      k_when: "Horaires",
       when_days: "7 jours sur 7",
       when_noon: "Midi",
       when_eve: "Soir",
-      k_where: "Où",
+      k_where: "Adresse",
       btn_place: "Voir sur Google Maps",
       btn_dir: "Itinéraire",
-      k_how: "Comment",
+      k_how: "Réservations",
       how_1: "Sur place ou à emporter.",
       casa_note: "Tout est cuisiné ici, jusqu’aux pommes de terre, épluchées à la main.",
       how_2: "Réservations et plats à emporter par téléphone.",
@@ -585,14 +596,14 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
       proof_aria: "A casa",
       alt_pig: "Ilustração ao estilo de azulejo pintado à mão: o porco de cerâmica da casa, a sua placa de boas-vindas e uma orquídea.",
       con_h: "Cozinha portuguesa e francesa",
-      k_when: "Quando",
+      k_when: "Horário",
       when_days: "Todos os dias",
       when_noon: "Almoço",
       when_eve: "Jantar",
-      k_where: "Onde",
+      k_where: "Morada",
       btn_place: "Ver no Google Maps",
       btn_dir: "Como chegar",
-      k_how: "Como",
+      k_how: "Reservas",
       how_1: "No local ou para levar.",
       casa_note: "Tudo é feito cá, até as batatas, descascadas à mão.",
       how_2: "Reservas e encomendas para levar por telefone.",
@@ -632,14 +643,14 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
       proof_aria: "Das Haus",
       alt_pig: "Illustration im Stil handbemalter Azulejos: das Keramikschwein des Hauses mit seinem Willkommensschild und einer Orchidee.",
       con_h: "Portugiesische und französische Küche",
-      k_when: "Wann",
+      k_when: "Öffnungszeiten",
       when_days: "Täglich geöffnet",
       when_noon: "Mittags",
       when_eve: "Abends",
-      k_where: "Wo",
+      k_where: "Adresse",
       btn_place: "Auf Google Maps ansehen",
       btn_dir: "Route planen",
-      k_how: "Wie",
+      k_how: "Reservierung",
       how_1: "Im Restaurant oder zum Mitnehmen.",
       casa_note: "Alles wird hier gekocht, bis zu den Kartoffeln, von Hand geschält.",
       how_2: "Reservierungen und Gerichte zum Mitnehmen telefonisch.",
@@ -679,14 +690,14 @@ html.lay .layfig:not(.laid) > .panel,html.lay .layfig:not(.laid) > .sign{opacity
       proof_aria: "The house",
       alt_pig: "Hand-painted azulejo-style illustration: the house ceramic pig, its welcome sign and an orchid.",
       con_h: "Portuguese and French cooking",
-      k_when: "When",
+      k_when: "Opening hours",
       when_days: "Open every day",
       when_noon: "Lunch",
       when_eve: "Dinner",
-      k_where: "Where",
+      k_where: "Address",
       btn_place: "View on Google Maps",
       btn_dir: "Directions",
-      k_how: "How",
+      k_how: "Bookings",
       how_1: "Eat in or take away.",
       casa_note: "Everything is cooked here, down to the potatoes, peeled by hand.",
       how_2: "Bookings and takeaway by phone.",
