@@ -143,6 +143,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scene.gone{filter:blur(1.4px)}
 .scene .in{position:relative;height:100%;padding:calc(var(--hh) + var(--pad)) var(--pad) var(--pad);display:flex;flex-direction:column;align-items:center}
 .chalk,.chalk a{font-family:var(--hand);color:var(--ch);font-weight:400}
+/* the house board is written in a heavier, tighter chalk than the face draws: thicken the stroke, close the word gaps */
+.chalk,.nav,.lang,.hero .links,.hero .say,.drawer .in{-webkit-text-stroke:.02em currentColor;word-spacing:-.12em}
+.map text{stroke:var(--ch);stroke-width:.4px}
 .ln,.dr{-webkit-mask-image:linear-gradient(var(--dir,90deg),#000 var(--a,-14%),transparent var(--b,0%));mask-image:linear-gradient(var(--dir,90deg),#000 var(--a,-14%),transparent var(--b,0%))}
 .ln{position:relative;display:block;width:max-content;max-width:100%;white-space:nowrap;filter:url(#chalk);opacity:var(--op,.92);transform:translateY(var(--dy,0px)) rotate(var(--rot,-.6deg));transform-origin:0 50%}
 /* dust haze under a freshly written line; it settles */
@@ -389,6 +392,7 @@ body.open{overflow:hidden}
   .lg-rochefort{width:120px}
   .s2 .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:4vw}
   .s2 .col + .col{margin-top:0}
+  .s2 .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.s2 .ln.hd{font-size:min(76px,5vw)}.s2 .cols .list{font-size:min(35px,2.6vw);line-height:1.5}
   .s2 .list{font-size:35px;line-height:52px;margin-top:14px}
   .dd-chilli{width:46px}
   .dd-basil{width:40px}
