@@ -132,7 +132,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
 @media (min-width:900px){ .grid{grid-template-columns:repeat(12,minmax(0,1fr))} }
 .sec{padding-top:var(--sec)}
-.palais.sec{padding-bottom:var(--sec)}
+.palais.sec{padding-bottom:var(--s5)}
+@media (min-width:900px){ .palais.sec{padding-bottom:var(--s6)} }
 
 /* photos: one frame style; inside the gutter, never a screen of one giant picture */
 .ph{position:relative;overflow:hidden;background:var(--night-2)}
@@ -194,6 +195,8 @@ a[href^="tel:"]::after{content:"";position:absolute;inset:-14px -8px}
 .hero .sub2{margin-top:6px;font-family:var(--sans);color:var(--cream-dim);text-shadow:0 1px 14px rgba(18,12,9,.7);text-wrap:balance}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
 .hero-cta p{color:var(--cream)}
+@media (min-width:900px){ .hero-in{right:auto;width:calc(100% / 3 - max(24px, var(--in)) - 28px)} .name{text-wrap:balance} }
+@media (min-width:900px) and (max-width:1199px){ .name{font-size:40px} }
 @media (min-width:900px){ .hero-in{bottom:var(--s7)} }
 
 /* ---------- their line, alone on the night ground ---------- */
@@ -225,14 +228,45 @@ button.dish-row:hover .win{transform:scale(1.04)}
 button.dish-row:active .win{transform:scale(.97)}
 button.dish-row:hover .dn{color:var(--amber)}
 .dn{transition:color .3s}
-.grp{margin-top:var(--s5);color:var(--brass)}
-.also{margin-top:var(--s4);color:var(--cream-dim);max-width:52ch}
-.also .runin{color:var(--cream);font-weight:400}
+.dish-row .win{background-image:var(--p)}
+/* a rule and air between the Chamber screen and the carte */
+.carte.sec{padding-top:var(--s5)}
+.carte-in{border-top:1px solid rgba(239,230,214,.14);padding-top:var(--s5)}
+.carte-films li:last-child{border-bottom:0}
+.carte-texts{margin-top:0}
+.carte-more{margin-top:var(--s4)}
+.carte-more .btn{width:100%;gap:12px}
+.carte-more .pl{position:relative;width:11px;height:11px}
+.carte-more .pl::before,.carte-more .pl::after{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:currentColor;transition:transform .3s}
+.carte-more .pl::after{transform:rotate(90deg)}
+.carte-more [aria-expanded="true"] .pl::after{transform:rotate(0)}
+/* the whole carte, names only, as the house lists them */
+.full{margin-top:var(--s4);display:grid;gap:var(--s4)}
+.full[hidden]{display:none}
+.full h3{color:var(--brass);margin-bottom:var(--s1)}
+.full ul{list-style:none}
+.full li{font-size:var(--t-body);line-height:1.7}
+@media (min-width:600px){ .carte-more .btn{width:auto} .full{grid-template-columns:1fr 1fr;column-gap:var(--gap)} }
 @media (min-width:900px){
-  .carte-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-  .carte-in > *{grid-column:3/-3}
-  .dish-row{padding:22px 0}
-  .dish-row .win{width:108px}
+  .carte.sec{padding-top:var(--s6)}
+  .carte-in{padding-top:var(--s6)}
+  /* first tier: the four dishes with footage, across the full frame */
+  .carte-films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);margin-top:var(--s5)}
+  .carte-films li,.carte-films li:last-child{border:0}
+  .carte-films .dish-row{display:flex;flex-direction:column;align-items:stretch;padding:0}
+  .carte-films .dish-row .win{order:-1;width:100%;margin-bottom:var(--s3);background-image:var(--pw, var(--p))}
+  .carte-films .dish-row .dn,.carte-films .dish-row .dd{align-self:auto}
+  .carte-films .dish-row .dn{font-size:30px}
+  .carte-films .dish-row .pm{right:12px;bottom:12px;width:34px;height:34px}
+  .carte-films .dish-row .pm svg{width:10px;height:11px;margin-left:2px}
+  button.dish-row:hover .win{transform:scale(1.02)}
+  /* second tier: the dishes without footage, two across */
+  .carte-texts{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);margin-top:var(--s6)}
+  .carte-texts li:last-child{border-bottom:0}
+  .carte-texts li:nth-last-child(-n+2){border-bottom:1px solid rgba(239,230,214,.12)}
+  .carte-texts .dish-row{padding:22px 0}
+  .carte-texts .dish-row .dn{font-size:30px}
+  .full{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--s5)}
 }
 
 /* ---------- the viewer: one dish, full screen ---------- */
@@ -271,7 +305,6 @@ button.dish-row:hover .dn{color:var(--amber)}
 .verre .band{margin-top:0}
 .band{position:relative;margin-top:var(--gi);aspect-ratio:4/5;max-height:80vh;width:100%;overflow:hidden;background:var(--night-2)}
 .band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band-cap{position:absolute;z-index:1;left:max(24px, var(--in));bottom:var(--s3);color:var(--cream);text-shadow:0 1px 14px rgba(18,12,9,.8)}
 @media (min-width:900px){ .band{aspect-ratio:16/9;max-height:none} }
 
 /* ---------- face au palais ---------- */
@@ -284,36 +317,40 @@ button.dish-row:hover .dn{color:var(--amber)}
 .info .label{display:block;color:var(--brass);margin-bottom:6px}
 .info a{border-bottom:1px solid rgba(217,80,63,.7);transition:border-color .3s}
 .info a:hover{border-color:var(--amber)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
-.events{margin-top:var(--s4);color:var(--cream-dim);font-style:italic}
-.events span{display:block}
+.ctas{display:grid;gap:12px;margin-top:var(--s4)}
+.ctas .btn{width:100%}
+@media (min-width:600px){ .ctas{display:flex;flex-wrap:wrap} .ctas .btn{width:auto} }
+.priv{grid-column:1/-1;margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid rgba(239,230,214,.14)}
+.priv p{margin-top:var(--s1);max-width:38ch}
+.priv .btn{margin-top:var(--s3)}
 @media (min-width:900px){
   .p-img{aspect-ratio:3/2;width:min(100%, 1060px)} /* the source is 820px wide: never more than 1.3x */
-  .p-head{grid-column:1/6}
-  .p-info{grid-column:7/-1;padding-top:var(--gi)}
+  .p-head{grid-column:1/6;grid-row:1}
+  .p-info{grid-column:7/-1;grid-row:1/3;padding-top:var(--gi)}
+  .priv{grid-column:1/6;grid-row:2;align-self:start;max-width:420px}
   .info{grid-template-columns:1fr 1fr;margin-top:0}
 }
 
 /* ---------- closing invitation ---------- */
-.closing{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;text-align:center}
-.close-img{position:absolute;inset:0;z-index:-2;max-height:none}
-.close-img img{object-position:50% 62%}
-.close-in{position:absolute;left:0;right:0;bottom:var(--s5)}
+.closing{position:relative;height:min(70svh, 133vw);overflow:hidden;isolation:isolate;text-align:center}
+.close-img{position:absolute;inset:auto 0 0 0;height:143%;z-index:-2;max-height:none}
+.close-img img{object-position:50% 100%}
+.close-in{position:absolute;left:0;right:0;bottom:var(--s3)}
 .close-in .btn{margin-top:var(--s3)}
 /* a soft scrim strictly behind the words, not a veil over the picture */
 .scrim{position:relative;display:inline-block;text-shadow:0 1px 16px rgba(18,12,9,.6)}
 .scrim::before{content:"";position:absolute;inset:-40px -48px -32px -48px;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(18,12,9,.72),rgba(18,12,9,.45) 60%,rgba(18,12,9,0))}
 @media (min-width:900px){
-  .close-img img{object-position:50% 54%}
+  .closing{height:100svh;min-height:600px}
+  .close-img{inset:0;height:auto}
+  .close-img img{object-position:50% 68%}
   .close-in{bottom:var(--s4)}
 }
 
 /* ---------- 7 footer ---------- */
 .foot{background:var(--night-2);padding-block:var(--s5) var(--s4)}
 .foot .grid{row-gap:var(--s4);align-items:start}
-.f-logo{grid-column:1/3;color:var(--brass);width:96px}
-.f-logo svg{display:block;width:100%;height:auto}
 .f-addr{grid-column:1/-1}
 .f-addr a{border-bottom:1px solid rgba(217,80,63,.7)}
 .f-lang{grid-column:1/-1}
@@ -322,8 +359,7 @@ button.dish-row:hover .dn{color:var(--amber)}
 .disc{grid-column:1/-1;color:var(--cream-dim);max-width:70ch}
 @media (min-width:900px){
   .foot{padding-block:var(--s6) var(--s5)}
-  .f-logo{grid-column:1/4;width:120px}
-  .f-addr{grid-column:5/9}
+  .f-addr{grid-column:1/7}
   .f-lang{grid-column:9/-1;justify-self:end}
   .f-lang .langs{margin:0 -8px 0 0}
 }
@@ -374,25 +410,33 @@ button.dish-row:hover .dn{color:var(--amber)}
 <section class="carte sec wrap" id="carte" aria-labelledby="s3-h">
   <div class="carte-in">
     <h2 class="carte-h" id="s3-h" data-i18n="s3_title">Spécialités luxembourgeoises</h2>
-    <ul class="carte-list">
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen-seq.mp4" data-poster="assets/clips/kniddelen-seq-poster.jpg"><span class="dn" lang="lb">Kniddelen mat Speck</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/kniddelen-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/kniddelen-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_knid">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
-      <li><div class="dish-row"><span class="dn" lang="lb">Vegetaresch Kniddelen</span><span class="dd" data-i18n="d_veg">Quenelles de farine à la luxembourgeoise, sauce tomate séchée, rucola et parmesan</span></div></li>
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/wainzoossiss-seq.mp4" data-poster="assets/clips/wainzoossiss-seq-poster.jpg"><span class="dn" lang="lb">Wäinzoossiss</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/wainzoossiss-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/wainzoossiss-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_wain">Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde</span></button></li>
+    <ul class="carte-list carte-films">
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen-seq.mp4" data-poster="assets/clips/kniddelen-seq-poster.jpg"><span class="dn" lang="lb">Kniddelen mat Speck</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/kniddelen-t-poster.jpg);--pw:url(assets/clips/kniddelen-w-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/kniddelen-t.mp4" data-src-d="assets/clips/kniddelen-w.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_knid">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/wainzoossiss-seq.mp4" data-poster="assets/clips/wainzoossiss-seq-poster.jpg"><span class="dn" lang="lb">Wäinzoossiss</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/wainzoossiss-t-poster.jpg);--pw:url(assets/clips/wainzoossiss-w-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/wainzoossiss-t.mp4" data-src-d="assets/clips/wainzoossiss-w.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_wain">Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde</span></button></li>
       <li><button type="button" class="dish-row" aria-haspopup="dialog" data-still="assets/img/paschteit.webp"><span class="dn" lang="lb">Paschtéit</span><span class="win" aria-hidden="true"><img loading="lazy" src="assets/img/paschteit.webp" alt=""></span><span class="dd" data-i18n="d_pasch">Bouchée à la reine avec frites et salade</span></button></li>
+      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/cordonbleu-seq.mp4" data-poster="assets/clips/cordonbleu-seq-poster.jpg"><span class="dn">Cordon Bleu de Veau</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/cordonbleu-t-poster.jpg);--pw:url(assets/clips/cordonbleu-w-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/cordonbleu-t.mp4" data-src-d="assets/clips/cordonbleu-w.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_cordon">Escalope de veau farcie au jambon et au fromage, sauce champignon, légumes, frites</span></button></li>
+    </ul>
+    <ul class="carte-list carte-texts">
+      <li><div class="dish-row"><span class="dn" lang="lb">Vegetaresch Kniddelen</span><span class="dd" data-i18n="d_veg">Quenelles de farine à la luxembourgeoise, sauce tomate séchée, rucola et parmesan</span></div></li>
       <li><div class="dish-row"><span class="dn" lang="lb">Judd mat Gaardebounen</span><span class="dd" data-i18n="d_judd">Collet de porc fumé, fèves et pommes de terre</span></div></li>
       <li><div class="dish-row"><span class="dn" lang="lb">Bouneschlupp</span><span class="dd" data-i18n="d_boune">Mettwurscht, haricots verts, pommes de terre, lard et oignons</span></div></li>
       <li><div class="dish-row"><span class="dn" lang="lb">Gromperenkichelscher</span><span class="dd" data-i18n="d_gromp">Galette de pommes de terre</span></div></li>
     </ul>
-    <p class="grp label" data-i18n="grp_viande">Viande</p>
-    <ul class="carte-list">
-      <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/cordonbleu-seq.mp4" data-poster="assets/clips/cordonbleu-seq-poster.jpg"><span class="dn">Cordon Bleu de Veau</span><span class="win" aria-hidden="true" style="background-image:url(assets/clips/cordonbleu-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/cordonbleu-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_cordon">Escalope de veau farcie au jambon et au fromage, sauce champignon, légumes, frites</span></button></li>
-    </ul>
-    <p class="also"><span class="runin" data-i18n="also_label">Et aussi :</span> <span data-i18n="also_text">viande, poissons, pinsa, burgers, salades et desserts faits maison.</span></p>
+    <p class="carte-more"><button type="button" class="btn" id="full-btn" aria-expanded="false" aria-controls="full"><span data-i18n="full_btn">Toute la carte</span><span class="pl" aria-hidden="true"></span></button></p>
+    <div class="full" id="full" hidden>
+      <div class="full-g"><h3 class="label" data-i18n="s3_title">Spécialités luxembourgeoises</h3><ul><li>Tartare de Boeuf</li><li>Wäinzoossiss</li><li>Judd mat Gaardebounen</li><li>Kniddelen mat Speck</li><li>Vegetaresch Kniddelen</li><li>Bouneschlupp</li><li>Charcuterie et Fromage</li><li>Paschtéit</li><li>Gromperenkichelscher</li><li>Ham, Fritten an Zalot</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="grp_viande">Viande</h3><ul><li>Filet Mignon</li><li>Cordon Bleu de Veau</li><li>Escalope de Veau Panée</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="c_fish">Poissons</h3><ul><li>Scampi Grillés</li><li>Salmon grillés</li><li>Fish &amp; Chips</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="c_burger">Burgers</h3><ul><li>Chicken Burger</li><li>Vegetarian Burger</li><li>Beef Burger</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="c_pinsa">Pinsa</h3><ul><li>4 Formaggi</li><li>Diavola</li><li>Prosciutto &amp; Funghi</li><li>Margherita</li><li>Bufala</li><li>San Daniele</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="c_salad">Salades</h3><ul><li>Cesar Salad</li><li>Grand Duke Salad</li></ul></div>
+      <div class="full-g"><h3 class="label" data-i18n="c_dessert">Desserts faits maison</h3><ul><li>Oatmeal Cookies</li><li>Gâteau au Fromage</li><li>Gâteau aux Carottes</li><li>Gâteau au Chocolat</li></ul></div>
+    </div>
   </div>
 </section>
 
 <div class="verre sec" id="verre">
-  <div class="band"><p class="band-cap label" data-i18n="s5_cap">Vins au verre</p><video aria-hidden="true" muted loop playsinline preload="none" data-m="assets/clips/pour.mp4" data-mp="assets/clips/pour-poster.jpg" data-d="assets/clips/pour-d.mp4" data-dp="assets/clips/pour-d-poster.jpg"></video></div>
+  <div class="band"><video aria-hidden="true" muted loop playsinline preload="none" data-m="assets/clips/pour.mp4" data-mp="assets/clips/pour-poster.jpg" data-d="assets/clips/pour-d.mp4" data-dp="assets/clips/pour-d-poster.jpg"></video></div>
 </div>
 
 <section class="palais sec wrap" id="contact" aria-labelledby="s6-h">
@@ -412,7 +456,11 @@ button.dish-row:hover .dn{color:var(--amber)}
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bistrot+de+la+Presse+24+Rue+du+March%C3%A9-aux-Herbes+Luxembourg&amp;query_place_id=ChIJMzvI09JIlUcRsm670b8SXqs" target="_blank" rel="noopener" data-i18n="cta_dir">Itinéraire</a>
         <a class="btn" href="https://wolt.com/fr/lux/luxembourg/restaurant/bistrot-de-la-presse-luxembourg" target="_blank" rel="noopener" data-i18n="cta_wolt">Commander sur Wolt</a>
       </div>
-      <p class="events small"><span data-i18n="ev1">Événements privés</span><span data-i18n="ev2">Football sur la terrasse</span></p>
+    </div>
+    <div class="priv">
+      <h3 class="h3" data-i18n="ev1">Événements privés</h3>
+      <p class="small dim" data-i18n="ev_p">Fêtez votre prochain événement privé ou une occasion spéciale chez nous.</p>
+      <a class="btn" href="tel:+35227743060" data-i18n="ev_cta">Demander par téléphone</a>
     </div>
   </div>
 </section>
@@ -440,7 +488,6 @@ button.dish-row:hover .dn{color:var(--amber)}
 
 <footer class="foot wrap">
   <div class="grid">
-    <div class="f-logo"><svg viewBox="0 20 400 330" role="img" aria-label="Bistrot de la Presse"><use href="#logo"/></svg></div>
     <div class="f-addr small dim"><p>24, rue du Marché-aux-Herbes, L-1728 Luxembourg</p><p><a href="tel:+35227743060">+352 27 74 30 60</a></p></div>
     <div class="f-lang">
       <div class="langs" role="group" aria-label="Langue" data-i18n-aria="aria_lang">
@@ -460,9 +507,16 @@ button.dish-row:hover .dn{color:var(--amber)}
     fr: {
       s2_kick: "Depuis 1998",
       cta_call: "Appeler",
+      full_btn: "Toute la carte",
+      c_fish: "Poissons",
+      c_burger: "Burgers",
+      c_pinsa: "Pinsa",
+      c_salad: "Salades",
+      c_dessert: "Desserts faits maison",
+      ev_p: "Fêtez votre prochain événement privé ou une occasion spéciale chez nous.",
+      ev_cta: "Demander par téléphone",
       alt_unes: "Le mur de la salle, couvert de unes de journaux et de portraits encadrés.",
       hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
-      s5_cap: "Vins au verre",
       s2_gloss: "« La petite Chambre » : le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
       grp_viande: "Viande",
       v_close: "Fermer",
@@ -488,10 +542,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Commander sur Wolt",
       s3_title: "Spécialités luxembourgeoises",
       ev1: "Événements privés",
-      ev2: "Football sur la terrasse",
       s6_title: "Face au Palais grand\u2011ducal",
-      also_label: "Et aussi :",
-      also_text: "viande, poissons, pinsa, burgers, salades et desserts faits maison.",
       d_cordon: "Escalope de veau farcie au jambon et au fromage, sauce champignon, légumes, frites",
       close_call: "Votre table vous attend.",
       alt_palais: "Une table de la terrasse avec des fleurs, face au Palais grand-ducal.",
@@ -501,9 +552,16 @@ button.dish-row:hover .dn{color:var(--amber)}
     de: {
       s2_kick: "Seit 1998",
       cta_call: "Anrufen",
+      full_btn: "Die ganze Karte",
+      c_fish: "Fisch",
+      c_burger: "Burger",
+      c_pinsa: "Pinsa",
+      c_salad: "Salate",
+      c_dessert: "Hausgemachte Desserts",
+      ev_p: "Feiern Sie Ihre nächste private Feier oder einen besonderen Anlass bei uns.",
+      ev_cta: "Telefonisch anfragen",
       alt_unes: "Die Wand des Lokals, voller gerahmter Zeitungstitelseiten und Porträts.",
       hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
-      s5_cap: "Offene Weine",
       s2_gloss: "„Die kleine Kammer“: So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
       grp_viande: "Fleisch",
       v_close: "Schließen",
@@ -529,10 +587,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Auf Wolt bestellen",
       s3_title: "Luxemburger Spezialitäten",
       ev1: "Private Feiern",
-      ev2: "Fußball auf der Terrasse",
       s6_title: "Gegenüber dem großherzoglichen Palast",
-      also_label: "Außerdem:",
-      also_text: "Fleisch, Fisch, Pinsa, Burger, Salate und hausgemachte Desserts.",
       d_cordon: "Kalbsschnitzel mit Schinken und Käse gefüllt, Pilzsauce, Gemüse, Pommes frites",
       close_call: "Ihr Tisch wartet auf Sie.",
       alt_palais: "Ein Terrassentisch mit Blumen, gegenüber dem großherzoglichen Palast.",
@@ -542,9 +597,16 @@ button.dish-row:hover .dn{color:var(--amber)}
     en: {
       s2_kick: "Since 1998",
       cta_call: "Call",
+      full_btn: "The full menu",
+      c_fish: "Fish",
+      c_burger: "Burgers",
+      c_pinsa: "Pinsa",
+      c_salad: "Salads",
+      c_dessert: "Homemade desserts",
+      ev_p: "Celebrate your next private event or special occasion with us.",
+      ev_cta: "Enquire by phone",
       alt_unes: "The wall of the room, covered in framed newspaper front pages and portraits.",
       hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
-      s5_cap: "Wine by the glass",
       s2_gloss: "“The little Chamber”: the nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
       grp_viande: "Meat",
       v_close: "Close",
@@ -570,10 +632,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       cta_wolt: "Order on Wolt",
       s3_title: "Luxembourgish specialities",
       ev1: "Private events",
-      ev2: "Football on the terrace",
       s6_title: "Opposite the Grand Ducal Palace",
-      also_label: "Also on the menu:",
-      also_text: "meat, fish, pinsa, burgers, salads and homemade desserts.",
       d_cordon: "Veal escalope stuffed with ham and cheese, mushroom sauce, vegetables, fries",
       close_call: "Your table is waiting.",
       alt_palais: "A terrace table with flowers, opposite the Grand Ducal Palace.",
@@ -656,7 +715,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   function syncWins() {
     wins.forEach(function (v) {
       var on = !reduce && v._seen && !viewerOpen && !document.hidden;
-      if (on) { if (!v.getAttribute("src")) v.src = v.getAttribute("data-src"); play(v); }
+      if (on) { if (!v.getAttribute("src")) v.src = (wide.matches && v.getAttribute("data-src-d")) || v.getAttribute("data-src"); play(v); }
       else if (!v.paused) v.pause();
     });
   }
@@ -736,6 +795,8 @@ button.dish-row:hover .dn{color:var(--amber)}
     if (opener) { opener.focus(); opener.scrollIntoView({ block: "nearest" }); }
   }
   each("button.dish-row", function (b) { b.addEventListener("click", function () { openDish(b); }); });
+  var fullBtn = document.getElementById("full-btn"), full = document.getElementById("full");
+  fullBtn.addEventListener("click", function () { var open = fullBtn.getAttribute("aria-expanded") !== "true"; fullBtn.setAttribute("aria-expanded", open ? "true" : "false"); full.hidden = !open; });
   vwClose.addEventListener("click", closeDish);
   vwNext.addEventListener("click", function (e) { e.stopPropagation(); step(1); });
   /* a tap on the picture: right half goes to the next dish, left half to the one before */
