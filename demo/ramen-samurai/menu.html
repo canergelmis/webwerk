@@ -330,7 +330,7 @@ const MENU = [
   ['Samurai Chicken Salad', L3('(green salad, corn, carrot, snow peas, low-temperature cooked chicken, Japanese sauce)', '(salade verte, maïs, carotte, pois gourmands, poulet cuit à basse température, sauce japonaise)', '(grüner Salat, Mais, Karotte, Zuckerschoten, bei Niedertemperatur gegartes Hähnchen, japanische Sauce)')],
   ['Kimchi', null],
   ['Shio Kombu Cucumber', L3('Crispy cucumber with shio kombu seasoning', 'Concombre croquant assaisonné au shio kombu', 'Knackige Gurke mit Shio-Kombu-Würzung')]]},
- { id:'desserts', mural:'mural-desserts', ar:1312/1800, items:[
+ { id:'desserts', mural:'mural-desserts', ar:1312/1800, px:[.38, -2.1], items:[
   ['Taiyaki', L3('(small fish-shaped sweet waffle, invented around 1900, with azuki red bean)', '(petite gaufre sucrée en forme de poisson, inventée vers 1900, aux haricots rouges azuki)', '(kleine süße Waffel in Fischform, um 1900 erfunden, mit roten Azukibohnen)')],
   ['Daifuku', L3('(soft ball of sticky rice dough with azuki red bean)', '(boule moelleuse de pâte de riz gluant aux haricots rouges azuki)', '(weiche Kugel aus Klebreisteig mit roten Azukibohnen)')],
   ['Dango', L3('(glutinous rice dumplings)', '(boulettes de riz gluant)', '(Klebreisbällchen)')]]},
@@ -564,7 +564,7 @@ function frame(now){
       setS(r.rod, 'transform', `translateY(${(reveal * r.mh - r.mh).toFixed(1)}px)`);
       const mw = r.mw, range = portrait ? Math.max(0, mw - W) : 0;
       const px = r.px || (r.px = (MENU.find(c => c.id === r.id) || {}).px || [.38, -.38]);   // phone pan, as shares of the overflow; a mural can set its own
-      const pan = range ? lerp(range * px[0], range * px[1], sst(p)) : 0;
+      const pan = range ? Math.max(-range / 2, Math.min(range / 2, lerp(range * px[0], range * px[1], sst(p)))) : 0;   // never past the mural's edge, so a mural can pan faster than the scroll
       const sway = Math.sin(time * .9 + r.id.length) * .22;
       r.mural.style.transform = `translateX(calc(-50% + ${pan.toFixed(1)}px)) rotate(${sway.toFixed(3)}deg)`;
       r.pan = pan;
