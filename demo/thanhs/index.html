@@ -674,6 +674,32 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 .st-img img{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 @media (max-width:899px){ .st-img{margin:0} .s-bobun + .still{padding-top:0;padding-bottom:var(--s5)} }
 @media (min-width:900px){ .st-img{flex:0 0 56%;margin-left:calc(-1 * var(--g))} }
+/* r46: each film ends on Thanh's own photograph: the generated bowl dissolves into the real dish on the slate ground, and the name arrives with it */
+.stage > .cap,.stage > .leads{visibility:hidden}
+.stage .real{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);background:var(--ink);opacity:var(--r,0);pointer-events:none}
+.stage.real-on .real{pointer-events:auto}
+.real img{display:block;width:100vw;height:min(100vw,46svh);object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.real .rcap{text-align:center;padding:0 var(--g) 60px}
+.real .dish,.real .anat li{color:var(--mist)}
+.real .anat{display:grid;justify-items:center;gap:3px;margin:12px 0 0}
+@media (max-width:899px) and (max-height:700px){ .real .dish{font-size:36px} .real .anat li{font-size:14px} }
+@media (max-width:899px){ .s-bobun + .still{margin-top:0} }
+.real .dish{white-space:nowrap}
+@media (min-width:900px){
+  .stage .real{flex-direction:row;gap:var(--s4);padding:0 var(--g)}
+  .s-bobun .real{flex-direction:row-reverse}
+  .real img{width:min(46vw,76vh);height:min(46vw,76vh)}
+  .real .rcap{text-align:left;padding:0;width:min(34vw,460px)}
+  .real .dish{font-size:clamp(40px,5vw,72px)}
+  .real .anat{justify-items:start;gap:6px;margin-top:var(--s2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage .real{position:relative;inset:auto;order:3;opacity:1;pointer-events:auto;padding:var(--s3) 0;margin-top:var(--s2)}
+  .stage{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce) and (min-width:900px){
+  .stage{height:auto} .stage::before{content:"";display:block;height:100vh} .stage .real{min-height:100vh;margin:0}
+}
 </style>
 </head>
 <body>
@@ -727,8 +753,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   <section class="scene s-hero" id="hero" data-scene="hero">
     <div class="stage">
       <picture class="poster" aria-hidden="true">
-        <source media="(prefers-reduced-motion: reduce) and (max-width: 899px)" srcset="seq/seq-hero-m9/f032.webp">
-        <source media="(prefers-reduced-motion: reduce)" srcset="seq/seq-hero-d/f053.webp">
         <source media="(max-width: 899px)" srcset="seq/seq-hero-m9/f000.webp" width="660" height="1155">
         <img src="seq/seq-hero-d/f000.webp" alt="" width="1280" height="731" fetchpriority="high">
       </picture>
@@ -749,6 +773,18 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
           <li data-t="an_beef">Beef or chicken</li>
         </ul>
       </div>
+      <div class="real">
+        <img src="img/ph-pho.webp" alt="" width="1000" height="1000" loading="lazy">
+        <div class="rcap">
+          <p class="dish">Soup Phở</p>
+          <ul class="anat">
+            <li data-t="an_noodles">Rice noodles</li>
+            <li data-t="an_herbs">Fresh herbs</li>
+            <li data-t="an_broth">Beef broth</li>
+            <li data-t="an_beef">Beef or chicken</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -758,8 +794,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   <section class="scene s-bobun" data-scene="bobun">
     <div class="stage">
       <picture class="poster" aria-hidden="true">
-        <source media="(prefers-reduced-motion: reduce) and (max-width: 899px)" srcset="seq/seq-bobun-m/f040.webp">
-        <source media="(prefers-reduced-motion: reduce)" srcset="seq/seq-bobun-d/f053.webp">
         <source media="(max-width: 899px)" srcset="seq/seq-bobun-m/f000.webp" width="820" height="469">
         <img src="seq/seq-bobun-d/f000.webp" alt="" width="1280" height="731" loading="lazy">
       </picture>
@@ -775,6 +809,21 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
           <li data-t="an_pea">Peanuts</li>
           <li data-t="an_nc">Nước chấm</li>
         </ul>
+      </div>
+      <div class="real">
+        <img src="img/ph-bobun.webp" alt="" width="1000" height="1000" loading="lazy">
+        <div class="rcap">
+          <p class="dish">Bò Bún</p>
+          <ul class="anat">
+            <li data-t="an_skew">Beef, shrimps, chicken or tofu</li>
+            <li data-t="an_nems">2 nems, or 4 in Gourmand</li>
+            <li data-t="an_verm">Rice vermicelli</li>
+            <li data-t="an_pick">Pickles</li>
+            <li data-t="an_herbs">Fresh herbs</li>
+            <li data-t="an_pea">Peanuts</li>
+            <li data-t="an_nc">Nước chấm</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -943,7 +992,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     cue.tabIndex = n === undefined || open ? -1 : 0;
     const r = cue.getBoundingClientRect();
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(el => el !== cue && !cue.contains(el));
-    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.still')));
+    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.still,.real')));
   }
   // a slow, eased glide so the scroll-driven scenes play out on the way (0.9-2.4 s by distance)
   let glide = 0;
@@ -1131,6 +1180,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       const p = this.cur / (this.n - 1);
       // caption: in only once the dish has settled, out fully before the stage leaves
       this.stage.style.setProperty('--e', (smooth(.72, .86, p) * smooth(0, .4, this.remain())).toFixed(3));
+      { const r = smooth(.74, .9, p); this.stage.style.setProperty('--r', r.toFixed(3)); this.stage.classList.toggle('real-on', r > .5); }   // r46
       if (this.copy) {
         this.stage.style.setProperty('--c', (1 - smooth(.01, .12, p)).toFixed(3));
         this.copy.style.pointerEvents = p > .08 ? 'none' : '';
