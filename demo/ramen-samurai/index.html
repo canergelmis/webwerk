@@ -195,14 +195,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .acts a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;text-decoration:none;color:var(--cream);border:1.5px solid rgba(246,233,200,.45)}
 .acts a.call{background:var(--red);border-color:var(--red)}
 .acts a:hover{background:var(--red2);border-color:var(--red2)}
-/* the bottom Order button opens the three delivery platforms, upwards */
+/* the bottom Order button opens the three delivery platforms as a row under the buttons: it covers nothing */
 .ordw{position:relative;display:inline-flex}
+.acts .ordw{display:contents}
 .acts .ord-b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--cream);border:1.5px solid rgba(246,233,200,.45)}
 .acts .ord-b:hover,.acts .ord-b[aria-expanded="true"]{background:var(--red2);border-color:var(--red2)}
-.acts .ord a{display:block;min-height:0;padding:13px 18px;border:0;border-radius:0;text-align:left}
-.acts .ord a + a{border-top:1px solid rgba(246,233,200,.2)}
-.acts .ord a:hover{background:#C83C37;border-color:rgba(246,233,200,.2)}
-.ord.up{top:auto;bottom:calc(100% + 6px);right:0}
+.acts .ord{position:static;flex:0 0 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.acts .ord a{min-height:42px;padding:0 20px;border:1.5px solid rgba(246,233,200,.45)}
+.acts .ord a + a{border-top:1.5px solid rgba(246,233,200,.45)}
+.acts .ord a:hover,.acts .ord a:focus-visible{background:var(--red2);border-color:var(--red2)}
 @media (max-width:640px){
   .proof{padding-left:0;padding-right:0}
 }
@@ -900,7 +901,7 @@ requestAnimationFrame(frame);
     document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !ord.hidden){ ordSet(false); ob.focus(); } }); }
   /* bottom Order button */
   (function(){ var b=document.querySelector('.ord-b'), m=document.getElementById('ord2'); if(!b||!m) return;
-    function set(o){ m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); }
+    function set(o){ m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); if(o && m.scrollIntoView) m.scrollIntoView({block:'nearest'}); }
     b.addEventListener('click',function(e){ e.stopPropagation(); set(m.hidden); });
     document.addEventListener('click',function(e){ if(!m.hidden && !m.contains(e.target)) set(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden){ set(false); b.focus(); } }); })();

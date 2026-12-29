@@ -201,14 +201,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ord a{padding:13px 18px;font-weight:700;font-size:14px;letter-spacing:.03em;text-decoration:none;color:#F6E9C8;white-space:nowrap}
 .ord a + a{border-top:1px solid rgba(246,233,200,.2)}
 .ord a:hover,.ord a:focus-visible{background:#C83C37;color:#fff;outline:none}
-/* the bottom Order button opens the three delivery platforms, upwards */
+/* the bottom Order button opens the three delivery platforms as a row under the buttons: it covers nothing */
 .ordw{position:relative;display:inline-flex}
+.acts .ordw{display:contents}
 .acts .ord-b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--cream);border:1.5px solid rgba(246,233,200,.45)}
 .acts .ord-b:hover,.acts .ord-b[aria-expanded="true"]{background:var(--red2);border-color:var(--red2)}
-.acts .ord a{display:block;min-height:0;padding:13px 18px;border:0;border-radius:0;text-align:left}
-.acts .ord a + a{border-top:1px solid rgba(246,233,200,.2)}
-.acts .ord a:hover{background:#C83C37;border-color:rgba(246,233,200,.2)}
-.ord.up{top:auto;bottom:calc(100% + 6px);right:0}
+.acts .ord{position:static;flex:0 0 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.acts .ord a{min-height:42px;padding:0 20px;border:1.5px solid rgba(246,233,200,.45)}
+.acts .ord a + a{border-top:1.5px solid rgba(246,233,200,.45)}
+.acts .ord a:hover,.acts .ord a:focus-visible{background:var(--red2);border-color:var(--red2)}
 
 @media (max-width:700px){
   .sky img{filter:brightness(.7)}
@@ -683,7 +684,7 @@ requestAnimationFrame(frame);
 /* Order buttons (header and bottom): each opens its own list of the three delivery platforms */
 (function(){ var bs=[].slice.call(document.querySelectorAll('.ord-b')); if(!bs.length) return;
   function menu(b){ return document.getElementById(b.getAttribute('aria-controls')); }
-  function set(b,o){ var m=menu(b); if(!m) return; m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); }
+  function set(b,o){ var m=menu(b); if(!m) return; m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); if(o && m.id==='ord2' && m.scrollIntoView) m.scrollIntoView({block:'nearest'}); }
   bs.forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var o=menu(b).hidden; bs.forEach(function(x){ set(x,false); }); set(b,o); }); });
   document.addEventListener('click',function(e){ bs.forEach(function(b){ var m=menu(b); if(m && !m.hidden && !m.contains(e.target)) set(b,false); }); });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; bs.forEach(function(b){ var m=menu(b); if(m && !m.hidden){ set(b,false); b.focus(); } }); }); })();
