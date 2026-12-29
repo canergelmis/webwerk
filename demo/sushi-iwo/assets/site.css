@@ -86,6 +86,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bar-nav{gap:var(--s4)}
 }
 
+/* ---------- the order button that stays with the reader ----------
+   Phones: a pill at the foot of the screen, with a round call button beside it. Desktop: a small pill in the header.
+   html.cta is set by site.js once the page's own order button, the chooser and the footer are all out of view,
+   so there is never a second order button on screen. */
+.go{position:fixed;z-index:19;left:0;right:0;bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:var(--s2);pointer-events:none;visibility:hidden;transform:translateY(calc(100% + 48px));transition:transform .2s steps(4),visibility 0s .2s}
+html.cta .go{visibility:visible;transform:none;transition:transform .2s steps(4)}
+.go a{pointer-events:auto;box-shadow:0 2px 0 rgba(27,27,27,.16),0 10px 24px rgba(27,27,27,.22)}
+.go .pill{height:52px;font-size:18px}
+.go-call{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink)}
+.go-call svg{width:22px;height:22px}
+.go-call:focus-visible,.bar-order:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.bar-order{display:none}
+@media (min-width:960px){
+  .go{display:none}
+  .bar-order{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:999px;background:var(--hot);color:#fff;font-size:var(--t1);font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .12s steps(2),visibility 0s .12s}
+  .bar-order svg{width:14px;height:14px;flex:none}
+  .bar-order:hover{background:#E42F84}
+  html.cta .bar-order{visibility:visible;opacity:1;transition:opacity .12s steps(2)}
+}
+@media (prefers-reduced-motion:reduce){.go,html.cta .go,.bar-order,html.cta .bar-order{transition:none}}
+
 /* narrow phones: the German labels are longer, so the bar tightens and a long button label may take two lines */
 @media (max-width:374.98px){
   .bar{gap:var(--s2);padding:0 10px}
