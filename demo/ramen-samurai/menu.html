@@ -192,6 +192,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .acts a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;text-decoration:none;color:var(--cream);border:1.5px solid rgba(246,233,200,.45)}
 .acts a.call{background:var(--red);border-color:var(--red)}
 .acts a:hover{background:var(--red2);border-color:var(--red2)}
+.ord{position:absolute;top:calc(100% + 6px);right:0;min-width:168px;display:flex;flex-direction:column;border-radius:14px;border:1.5px solid rgba(246,233,200,.6);background:rgba(20,8,12,.94);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.ord[hidden]{display:none}
+.ord a{padding:13px 18px;font-weight:700;font-size:14px;letter-spacing:.03em;text-decoration:none;color:#F6E9C8;white-space:nowrap}
+.ord a + a{border-top:1px solid rgba(246,233,200,.2)}
+.ord a:hover,.ord a:focus-visible{background:#C83C37;color:#fff;outline:none}
+/* the bottom Order button opens the three delivery platforms, upwards */
+.ordw{position:relative;display:inline-flex}
+.acts .ord-b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--cream);border:1.5px solid rgba(246,233,200,.45)}
+.acts .ord-b:hover,.acts .ord-b[aria-expanded="true"]{background:var(--red2);border-color:var(--red2)}
+.acts .ord a{display:block;min-height:0;padding:13px 18px;border:0;border-radius:0;text-align:left}
+.acts .ord a + a{border-top:1px solid rgba(246,233,200,.2)}
+.acts .ord a:hover{background:#C83C37;border-color:rgba(246,233,200,.2)}
+.ord.up{top:auto;bottom:calc(100% + 6px);right:0}
 
 @media (max-width:700px){
   .sky img{filter:brightness(.7)}
@@ -281,7 +294,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </dl>
   <div class="acts">
     <a class="call" href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria"><span data-t="call">Call</span>&nbsp;26&nbsp;10&nbsp;88&nbsp;66</a>
-    <a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" data-ta="href:wolt_url" data-t="wolt">Order on Wolt</a>
+    <div class="ordw"><button type="button" class="ord-b" aria-expanded="false" aria-controls="ord2" data-t="order">Order</button><div class="ord up" id="ord2" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a></div></div>
   </div>
 </div>
 <p data-t="foot" style="margin:0">An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.</p></footer>
@@ -330,21 +343,21 @@ const TX = {
   en:{ menu:'Menu', home:'Home', lang:'Language', cats:'Menu categories',
     cat_tonkotsu:'Tonkotsu Ramens', cat_udon:'Udon', cat_sides:'Side Dishes', cat_desserts:'Desserts', cat_bubbletea:'Bubble Tea', cat_drinks:'Drinks',
     addr:'17 Avenue Monterey, Luxembourg', addr_aria:'17 Avenue Monterey, Luxembourg, on Google Maps',
-    ph:'Photo', close:'Close', hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux',
+    ph:'Photo', close:'Close', hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Order', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/en/restaurant/210657-ramen-samurai',
     foot:'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
     title:'Ramen Samurai – Menu', desc:'The Ramen Samurai menu: tonkotsu ramens, udon, side dishes, desserts, bubble tea and drinks. 17 Avenue Monterey, Luxembourg.', locale:'en_GB',
     logo:'Ramen Samurai' },
   fr:{ menu:'Carte', home:'Accueil', lang:'Langue', cats:'Rubriques de la carte',
     cat_tonkotsu:'Ramens tonkotsu', cat_udon:'Udon', cat_sides:'Accompagne\u00ADments', cat_desserts:'Desserts', cat_bubbletea:'Bubble tea', cat_drinks:'Boissons',
     addr:'17, avenue Monterey, Luxembourg', addr_aria:'17, avenue Monterey, Luxembourg, sur Google Maps',
-    ph:'Photo', close:'Fermer', hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux',
+    ph:'Photo', close:'Fermer', hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Commander', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/fr/restaurant/210657-ramen-samurai',
     foot:'Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.',
     title:'Ramen Samurai – Carte', desc:'La carte de Ramen Samurai : ramens tonkotsu, udon, accompagnements, desserts, bubble tea et boissons. 17, avenue Monterey, Luxembourg.', locale:'fr_LU',
     logo:'Ramen Samurai' },
   de:{ menu:'Speisekarte', home:'Startseite', lang:'Sprache', cats:'Kategorien der Speisekarte',
     cat_tonkotsu:'Tonkotsu-Ramen', cat_udon:'Udon', cat_sides:'Beilagen', cat_desserts:'Desserts', cat_bubbletea:'Bubble Tea', cat_drinks:'Getränke',
     addr:'17, Avenue Monterey, Luxemburg', addr_aria:'17, Avenue Monterey, Luxemburg, auf Google Maps',
-    ph:'Foto', close:'Schließen', hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux',
+    ph:'Foto', close:'Schließen', hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Bestellen', uber_url:'https://www.ubereats.com/lu-de/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/de/restaurant/210657-ramen-samurai',
     foot:'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.',
     title:'Ramen Samurai – Speisekarte', desc:'Die Speisekarte von Ramen Samurai: Tonkotsu-Ramen, Udon, Beilagen, Desserts, Bubble Tea und Getränke. 17, Avenue Monterey, Luxemburg.', locale:'de_DE',
     logo:'Ramen Samurai' }
@@ -662,6 +675,12 @@ requestAnimationFrame(frame);
   g.setAttribute('data-goatcounter', 'https://webwerklu.goatcounter.com/count');
   document.body.appendChild(g);
 })();
+/* bottom Order button */
+  (function(){ var b=document.querySelector('.ord-b'), m=document.getElementById('ord2'); if(!b||!m) return;
+    function set(o){ m.hidden=!o; b.setAttribute('aria-expanded',o?'true':'false'); }
+    b.addEventListener('click',function(e){ e.stopPropagation(); set(m.hidden); });
+    document.addEventListener('click',function(e){ if(!m.hidden && !m.contains(e.target)) set(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden){ set(false); b.focus(); } }); })();
 </script>
 </body>
 </html>
