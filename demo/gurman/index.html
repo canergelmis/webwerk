@@ -67,6 +67,9 @@ html.scrub .walk{height:1040vh}
 html.scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark)}
 html.scrub .stage canvas,html.scrub .poster{display:block;position:absolute;inset:0;width:100%;height:100%}
 html.scrub .poster{object-fit:cover;object-position:50% 60%}
+/* where the walk rests (first and last frame) a larger still fades in over the canvas */
+html.scrub .stage .sharp{position:absolute;left:0;top:0;width:1px;height:1px;max-width:none;pointer-events:none;opacity:0}
+html.scrub .stage .sharp.on{opacity:1;transition:opacity .5s ease}
 html.scrub .scrim{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,10,6,.4) 0,rgba(18,10,6,0) 26%,rgba(18,10,6,0) 58%,rgba(18,10,6,.55) 100%)}
 html.scrub .cap{position:absolute;left:var(--m);right:var(--m);min-height:0;padding:0;background:none;display:grid;gap:1.1rem;justify-content:stretch;opacity:0;will-change:opacity;pointer-events:none}
 html.scrub .c0{inset:0;padding:0 var(--m);display:flex;justify-content:center;align-items:center;gap:6vh;background:radial-gradient(ellipse 70% 34% at 50% 38%,rgba(12,6,3,.93),rgba(12,6,3,.7) 60%,rgba(12,6,3,0)),radial-gradient(ellipse at 50% 46%,rgba(18,10,6,.7),rgba(18,10,6,.45) 55%,rgba(18,10,6,.25))}
@@ -394,6 +397,29 @@ var I18N = {
     cx.imageSmoothingQuality = 'high';
     cx.drawImage(im, (W - w) / 2, y, w, h);
   }
+  /* the first and last frame exist as 816px stills, aligned to the film frames: shown only while the walk rests there.
+     They load after the page has, and ?sharp=0 leaves them out, to compare. */
+  var sharp = {}, sharpKey = null;
+  function loadSharp() {
+    if (/[?&]sharp=0/.test(location.search)) return;
+    [['s', 'assets/sharp-start.webp'], ['e', 'assets/sharp-end.webp']].forEach(function (d) {
+      var im = new Image(); im.className = 'sharp'; im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
+      im.onload = function () { cv.parentNode.insertBefore(im, cv.nextSibling); sharp[d[0]] = im; sharpKey = null; };
+      im.src = d[1];
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(loadSharp, 1500); else window.addEventListener('load', function () { setTimeout(loadSharp, 1500); });
+  function restAt(target) {
+    var at = cur !== target || lastDrawn !== Math.round(cur) ? null : cur < 0.06 ? 's' : cur > N - 1.06 ? 'e' : null;
+    var w = at && sharp[at] ? at : null, cw = cv.clientWidth, ch = cv.clientHeight, key = w ? w + cw + 'x' + ch : null;
+    if (key === sharpKey) return; sharpKey = key;
+    for (var k in sharp) if (k !== w) sharp[k].classList.remove('on');
+    if (!w) return;
+    /* the same cover fit as draw() */
+    var im = sharp[w], sc = Math.max(cw / 464, ch / 832), iw = 464 * sc, ih = 832 * sc, y = Math.min(0, Math.max(ch - ih, ch * 0.5 - ih * 0.6));
+    im.style.left = (cw - iw) / 2 + 'px'; im.style.top = y + 'px'; im.style.width = iw + 'px'; im.style.height = ih + 'px';
+    void im.offsetWidth; im.classList.add('on');
+  }
   function film(p) {
     for (var k = 1; k < pts.length; k++) if (p <= pts[k][0]) { var a = pts[k - 1], b = pts[k]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); }
     return 1;
@@ -401,7 +427,7 @@ var I18N = {
   function tick() {
     var p = prog(), target = film(p) * (N - 1);
     cur += (target - cur) * 0.18; if (Math.abs(target - cur) < 0.05) cur = target;
-    draw(cur);
+    draw(cur); restAt(target);
     caps.forEach(function (c, k) {
       var a = S[k][0], b = S[k][1], e = 0.018;
       var o = p < a - e || p > b + e ? 0 : p < a ? (p - (a - e)) / e : p > b ? 1 - (p - b) / e : 1;
