@@ -334,7 +334,7 @@ const MENU = [
   ['Taiyaki', L3('(small fish-shaped sweet waffle, invented around 1900, with azuki red bean)', '(petite gaufre sucrée en forme de poisson, inventée vers 1900, aux haricots rouges azuki)', '(kleine süße Waffel in Fischform, um 1900 erfunden, mit roten Azukibohnen)')],
   ['Daifuku', L3('(soft ball of sticky rice dough with azuki red bean)', '(boule moelleuse de pâte de riz gluant aux haricots rouges azuki)', '(weiche Kugel aus Klebreisteig mit roten Azukibohnen)')],
   ['Dango', L3('(glutinous rice dumplings)', '(boulettes de riz gluant)', '(Klebreisbällchen)')]]},
- { id:'bubbletea', mural:'mural-bubbletea', ar:1348/1800, items:[
+ { id:'bubbletea', mural:'mural-bubbletea', ar:1348/1800, px:[-.5, .2], items:[
   ['Classic Brown Sugar Milk Tea', L3('Brown sugar tapioca pearls with milk tea', 'Perles de tapioca au sucre brun et thé au lait', 'Tapiokaperlen mit braunem Zucker und Milchtee')],
   ['Fruit Tea', FRUITS], ['Fruit Granita', FRUITS], ['Exotic Juice', FRUITS]]},
  { id:'drinks', mural:'mural-drinks', ar:1344/1800, items:[
@@ -563,7 +563,8 @@ function frame(now){
       setS(r.cloth, 'clipPath', reveal < .999 ? `inset(0 0 ${((1 - reveal) * 100).toFixed(2)}% 0)` : 'none');
       setS(r.rod, 'transform', `translateY(${(reveal * r.mh - r.mh).toFixed(1)}px)`);
       const mw = r.mw, range = portrait ? Math.max(0, mw - W) : 0;
-      const pan = range ? lerp(range * .38, -range * .38, sst(p)) : 0;
+      const px = r.px || (r.px = (MENU.find(c => c.id === r.id) || {}).px || [.38, -.38]);   // phone pan, as shares of the overflow; a mural can set its own
+      const pan = range ? lerp(range * px[0], range * px[1], sst(p)) : 0;
       const sway = Math.sin(time * .9 + r.id.length) * .22;
       r.mural.style.transform = `translateX(calc(-50% + ${pan.toFixed(1)}px)) rotate(${sway.toFixed(3)}deg)`;
       r.pan = pan;
