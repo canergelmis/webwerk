@@ -209,8 +209,10 @@ a[href^="tel:"]::after{content:"";position:absolute;inset:-14px -8px}
 .soir-g{max-width:36ch;margin:var(--s3) 0 0;font-family:var(--serif);font-style:italic;font-size:var(--t-body,1.0625rem);line-height:1.55;color:var(--cream-dim);text-wrap:pretty}
 
 /* ---------- la carte: a cinema menu; a dish with footage opens it full-screen ---------- */
+.kick{color:var(--brass);margin-bottom:var(--s2)}
 .carte-h{font-family:var(--serif);font-weight:300;font-size:var(--t-name);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-.carte-list{list-style:none;margin-top:var(--s4)}
+.carte-list{list-style:none;margin-top:var(--s5)}
+@media (max-width:899px){ .dish-row .dn{font-size:24px} }
 .carte-list li{border-top:1px solid rgba(239,230,214,.12)}
 .carte-list li:last-child{border-bottom:1px solid rgba(239,230,214,.12)}
 .dish-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s2);width:100%;padding:18px 0;text-align:left}
@@ -236,17 +238,8 @@ button.dish-row:hover .dn{color:var(--amber)}
 .carte-texts{margin-top:0}
 .carte-more{margin-top:var(--s4)}
 .carte-more .btn{width:100%;gap:12px}
-.carte-more .pl{position:relative;width:11px;height:11px}
-.carte-more .pl::before,.carte-more .pl::after{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:currentColor;transition:transform .3s}
-.carte-more .pl::after{transform:rotate(90deg)}
-.carte-more [aria-expanded="true"] .pl::after{transform:rotate(0)}
-/* the whole carte, names only, as the house lists them */
-.full{margin-top:var(--s4);display:grid;gap:var(--s4)}
-.full[hidden]{display:none}
-.full h3{color:var(--brass);margin-bottom:var(--s1)}
-.full ul{list-style:none}
-.full li{font-size:var(--t-body);line-height:1.7}
-@media (min-width:600px){ .carte-more .btn{width:auto} .full{grid-template-columns:1fr 1fr;column-gap:var(--gap)} }
+.carte-more .btn svg{width:18px;height:10px}
+@media (min-width:600px){ .carte-more .btn{width:auto} }
 @media (min-width:900px){
   .carte.sec{padding-top:var(--s6)}
   .carte-in{padding-top:var(--s6)}
@@ -266,7 +259,20 @@ button.dish-row:hover .dn{color:var(--amber)}
   .carte-texts li:nth-last-child(-n+2){border-bottom:1px solid rgba(239,230,214,.12)}
   .carte-texts .dish-row{padding:22px 0}
   .carte-texts .dish-row .dn{font-size:30px}
-  .full{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--s5)}
+}
+
+/* ---------- phones: the call, always one thumb away ---------- */
+.callbar{display:none}
+@media (max-width:899px){
+  a.callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:0 var(--s2) env(safe-area-inset-bottom);background:var(--brass);color:var(--night);
+    font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .callbar svg{width:18px;height:18px;flex:none}
+  .callbar .cb-n{letter-spacing:.06em;padding-left:10px;border-left:1px solid rgba(18,12,9,.35)}
+  a.callbar::after{display:none}
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .hero-in{bottom:calc(var(--s5) + 56px)}
+  .hero-cta .btn:not(.solid){display:none}
 }
 
 /* ---------- the viewer: one dish, full screen ---------- */
@@ -320,14 +326,16 @@ button.dish-row:hover .dn{color:var(--amber)}
 .ctas{display:grid;gap:12px;margin-top:var(--s4)}
 .ctas .btn{width:100%}
 @media (min-width:600px){ .ctas{display:flex;flex-wrap:wrap} .ctas .btn{width:auto} }
-.priv{grid-column:1/-1;margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid rgba(239,230,214,.14)}
-.priv p{margin-top:var(--s1);max-width:38ch}
-.priv .btn{margin-top:var(--s3)}
+.pv-head,.pv-body{grid-column:1/-1}
+.pv-body{margin-top:var(--s3)}
+.pv-body p{max-width:34ch;color:var(--cream-dim)}
+.pv-body .btn{margin-top:var(--s3)}
 @media (min-width:900px){
   .p-img{aspect-ratio:3/2;width:min(100%, 1060px)} /* the source is 820px wide: never more than 1.3x */
-  .p-head{grid-column:1/6;grid-row:1}
-  .p-info{grid-column:7/-1;grid-row:1/3;padding-top:var(--gi)}
-  .priv{grid-column:1/6;grid-row:2;align-self:start;max-width:420px}
+  .p-head{grid-column:1/6}
+  .p-info{grid-column:7/-1;padding-top:var(--gi)}
+  .pv-head{grid-column:1/7}
+  .pv-body{grid-column:7/-1;margin-top:0;align-self:end}
   .info{grid-template-columns:1fr 1fr;margin-top:0}
 }
 
@@ -351,17 +359,13 @@ button.dish-row:hover .dn{color:var(--amber)}
 /* ---------- 7 footer ---------- */
 .foot{background:var(--night-2);padding-block:var(--s5) var(--s4)}
 .foot .grid{row-gap:var(--s4);align-items:start}
-.f-addr{grid-column:1/-1}
-.f-addr a{border-bottom:1px solid rgba(217,80,63,.7)}
 .f-lang{grid-column:1/-1}
 .f-lang .langs{margin-left:-8px}
 .f-note{grid-column:1/-1}
 .disc{grid-column:1/-1;color:var(--cream-dim);max-width:70ch}
 @media (min-width:900px){
   .foot{padding-block:var(--s6) var(--s5)}
-  .f-addr{grid-column:1/7}
-  .f-lang{grid-column:9/-1;justify-self:end}
-  .f-lang .langs{margin:0 -8px 0 0}
+  .f-lang{grid-column:1/-1}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -409,6 +413,7 @@ button.dish-row:hover .dn{color:var(--amber)}
 
 <section class="carte sec wrap" id="carte" aria-labelledby="s3-h">
   <div class="carte-in">
+    <p class="label kick" data-i18n="s3_kick">La carte</p>
     <h2 class="carte-h" id="s3-h" data-i18n="s3_title">Spécialités luxembourgeoises</h2>
     <ul class="carte-list carte-films">
       <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen-seq.mp4" data-poster="assets/clips/kniddelen-seq-poster.jpg"><span class="dn" lang="lb">Kniddelen mat Speck</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/kniddelen-t-poster.jpg);--pw:url(assets/clips/kniddelen-w-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/kniddelen-t.mp4" data-src-d="assets/clips/kniddelen-w.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="d_knid">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
@@ -422,22 +427,23 @@ button.dish-row:hover .dn{color:var(--amber)}
       <li><div class="dish-row"><span class="dn" lang="lb">Bouneschlupp</span><span class="dd" data-i18n="d_boune">Mettwurscht, haricots verts, pommes de terre, lard et oignons</span></div></li>
       <li><div class="dish-row"><span class="dn" lang="lb">Gromperenkichelscher</span><span class="dd" data-i18n="d_gromp">Galette de pommes de terre</span></div></li>
     </ul>
-    <p class="carte-more"><button type="button" class="btn" id="full-btn" aria-expanded="false" aria-controls="full"><span data-i18n="full_btn">Toute la carte</span><span class="pl" aria-hidden="true"></span></button></p>
-    <div class="full" id="full" hidden>
-      <div class="full-g"><h3 class="label" data-i18n="s3_title">Spécialités luxembourgeoises</h3><ul><li>Tartare de Boeuf</li><li>Wäinzoossiss</li><li>Judd mat Gaardebounen</li><li>Kniddelen mat Speck</li><li>Vegetaresch Kniddelen</li><li>Bouneschlupp</li><li>Charcuterie et Fromage</li><li>Paschtéit</li><li>Gromperenkichelscher</li><li>Ham, Fritten an Zalot</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="grp_viande">Viande</h3><ul><li>Filet Mignon</li><li>Cordon Bleu de Veau</li><li>Escalope de Veau Panée</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="c_fish">Poissons</h3><ul><li>Scampi Grillés</li><li>Salmon grillés</li><li>Fish &amp; Chips</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="c_burger">Burgers</h3><ul><li>Chicken Burger</li><li>Vegetarian Burger</li><li>Beef Burger</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="c_pinsa">Pinsa</h3><ul><li>4 Formaggi</li><li>Diavola</li><li>Prosciutto &amp; Funghi</li><li>Margherita</li><li>Bufala</li><li>San Daniele</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="c_salad">Salades</h3><ul><li>Cesar Salad</li><li>Grand Duke Salad</li></ul></div>
-      <div class="full-g"><h3 class="label" data-i18n="c_dessert">Desserts faits maison</h3><ul><li>Oatmeal Cookies</li><li>Gâteau au Fromage</li><li>Gâteau aux Carottes</li><li>Gâteau au Chocolat</li></ul></div>
-    </div>
+    <p class="carte-more"><a class="btn" href="carte.html"><span data-i18n="full_btn">Toute la carte</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></p>
   </div>
 </section>
 
 <div class="verre sec" id="verre">
   <div class="band"><video aria-hidden="true" muted loop playsinline preload="none" data-m="assets/clips/pour.mp4" data-mp="assets/clips/pour-poster.jpg" data-d="assets/clips/pour-d.mp4" data-dp="assets/clips/pour-d-poster.jpg"></video></div>
 </div>
+
+<section class="priv sec wrap" id="evenements" aria-labelledby="ev-h">
+  <div class="grid">
+    <div class="pv-head"><p class="label kick" data-i18n="ev_kick">Fêtes et occasions</p><h2 class="carte-h" id="ev-h" data-i18n="ev1">Événements privés</h2></div>
+    <div class="pv-body">
+      <p data-i18n="ev_p">Fêtez votre prochain événement privé ou une occasion spéciale chez nous.</p>
+      <a class="btn" href="tel:+35227743060" data-i18n="ev_cta">Demander par téléphone</a>
+    </div>
+  </div>
+</section>
 
 <section class="palais sec wrap" id="contact" aria-labelledby="s6-h">
   <figure class="ph p-img"><img loading="lazy" src="assets/img/v3/palais.webp" width="820" height="1192" alt="Une table de la terrasse avec des fleurs, face au Palais grand-ducal." data-i18n-alt="alt_palais"></figure>
@@ -452,15 +458,9 @@ button.dish-row:hover .dn{color:var(--amber)}
         <div><span class="label" data-i18n="l_phone">Téléphone</span><p><a href="tel:+35227743060">+352 27 74 30 60</a></p></div>
       </div>
       <div class="ctas">
-        <a class="btn solid" href="https://bookings.zenchef.com/results?rid=375332" target="_blank" rel="noopener" data-i18n="cta_table">Réserver une table</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bistrot+de+la+Presse+24+Rue+du+March%C3%A9-aux-Herbes+Luxembourg&amp;query_place_id=ChIJMzvI09JIlUcRsm670b8SXqs" target="_blank" rel="noopener" data-i18n="cta_dir">Itinéraire</a>
         <a class="btn" href="https://wolt.com/fr/lux/luxembourg/restaurant/bistrot-de-la-presse-luxembourg" target="_blank" rel="noopener" data-i18n="cta_wolt">Commander sur Wolt</a>
       </div>
-    </div>
-    <div class="priv">
-      <h3 class="h3" data-i18n="ev1">Événements privés</h3>
-      <p class="small dim" data-i18n="ev_p">Fêtez votre prochain événement privé ou une occasion spéciale chez nous.</p>
-      <a class="btn" href="tel:+35227743060" data-i18n="ev_cta">Demander par téléphone</a>
     </div>
   </div>
 </section>
@@ -473,6 +473,8 @@ button.dish-row:hover .dn{color:var(--amber)}
   </div></div>
 </section>
 </main>
+
+<a class="callbar" href="tel:+35227743060"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-i18n="cta_call">Appeler</span><span class="cb-n">+352 27 74 30 60</span></a>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-name" hidden>
   <div class="vw-amb" aria-hidden="true"></div>
@@ -488,7 +490,6 @@ button.dish-row:hover .dn{color:var(--amber)}
 
 <footer class="foot wrap">
   <div class="grid">
-    <div class="f-addr small dim"><p>24, rue du Marché-aux-Herbes, L-1728 Luxembourg</p><p><a href="tel:+35227743060">+352 27 74 30 60</a></p></div>
     <div class="f-lang">
       <div class="langs" role="group" aria-label="Langue" data-i18n-aria="aria_lang">
         <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -507,18 +508,14 @@ button.dish-row:hover .dn{color:var(--amber)}
     fr: {
       s2_kick: "Depuis 1998",
       cta_call: "Appeler",
+      s3_kick: "La carte",
+      ev_kick: "Fêtes et occasions",
       full_btn: "Toute la carte",
-      c_fish: "Poissons",
-      c_burger: "Burgers",
-      c_pinsa: "Pinsa",
-      c_salad: "Salades",
-      c_dessert: "Desserts faits maison",
       ev_p: "Fêtez votre prochain événement privé ou une occasion spéciale chez nous.",
       ev_cta: "Demander par téléphone",
       alt_unes: "Le mur de la salle, couvert de unes de journaux et de portraits encadrés.",
       hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
       s2_gloss: "« La petite Chambre » : le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
-      grp_viande: "Viande",
       v_close: "Fermer",
       v_next: "Ensuite",
       meta_title: "Bistrot de la Presse, face au Palais grand-ducal, Luxembourg",
@@ -537,7 +534,6 @@ button.dish-row:hover .dn{color:var(--amber)}
       s6_quote: "Un café-restaurant traditionnel qui incarne l'âme du vieux Luxembourg.",
       l_addr: "Adresse",
       l_phone: "Téléphone",
-      cta_table: "Réserver une table",
       cta_dir: "Itinéraire",
       cta_wolt: "Commander sur Wolt",
       s3_title: "Spécialités luxembourgeoises",
@@ -552,18 +548,14 @@ button.dish-row:hover .dn{color:var(--amber)}
     de: {
       s2_kick: "Seit 1998",
       cta_call: "Anrufen",
+      s3_kick: "Die Karte",
+      ev_kick: "Feste und Anlässe",
       full_btn: "Die ganze Karte",
-      c_fish: "Fisch",
-      c_burger: "Burger",
-      c_pinsa: "Pinsa",
-      c_salad: "Salate",
-      c_dessert: "Hausgemachte Desserts",
       ev_p: "Feiern Sie Ihre nächste private Feier oder einen besonderen Anlass bei uns.",
       ev_cta: "Telefonisch anfragen",
       alt_unes: "Die Wand des Lokals, voller gerahmter Zeitungstitelseiten und Porträts.",
       hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
       s2_gloss: "„Die kleine Kammer“: So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
-      grp_viande: "Fleisch",
       v_close: "Schließen",
       v_next: "Danach",
       meta_title: "Bistrot de la Presse, gegenüber dem großherzoglichen Palast, Luxemburg",
@@ -582,7 +574,6 @@ button.dish-row:hover .dn{color:var(--amber)}
       s6_quote: "Ein traditionelles Café-Restaurant, das die Seele des alten Luxemburg verkörpert.",
       l_addr: "Adresse",
       l_phone: "Telefon",
-      cta_table: "Tisch reservieren",
       cta_dir: "Anfahrt",
       cta_wolt: "Auf Wolt bestellen",
       s3_title: "Luxemburger Spezialitäten",
@@ -597,18 +588,14 @@ button.dish-row:hover .dn{color:var(--amber)}
     en: {
       s2_kick: "Since 1998",
       cta_call: "Call",
+      s3_kick: "The menu",
+      ev_kick: "Parties and occasions",
       full_btn: "The full menu",
-      c_fish: "Fish",
-      c_burger: "Burgers",
-      c_pinsa: "Pinsa",
-      c_salad: "Salads",
-      c_dessert: "Homemade desserts",
       ev_p: "Celebrate your next private event or special occasion with us.",
       ev_cta: "Enquire by phone",
       alt_unes: "The wall of the room, covered in framed newspaper front pages and portraits.",
       hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
       s2_gloss: "“The little Chamber”: the nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
-      grp_viande: "Meat",
       v_close: "Close",
       v_next: "Next",
       meta_title: "Bistrot de la Presse, opposite the Grand Ducal Palace, Luxembourg",
@@ -627,7 +614,6 @@ button.dish-row:hover .dn{color:var(--amber)}
       s6_quote: "A traditional café-restaurant that embodies the soul of old Luxembourg.",
       l_addr: "Address",
       l_phone: "Phone",
-      cta_table: "Book a table",
       cta_dir: "Directions",
       cta_wolt: "Order on Wolt",
       s3_title: "Luxembourgish specialities",
@@ -795,8 +781,6 @@ button.dish-row:hover .dn{color:var(--amber)}
     if (opener) { opener.focus(); opener.scrollIntoView({ block: "nearest" }); }
   }
   each("button.dish-row", function (b) { b.addEventListener("click", function () { openDish(b); }); });
-  var fullBtn = document.getElementById("full-btn"), full = document.getElementById("full");
-  fullBtn.addEventListener("click", function () { var open = fullBtn.getAttribute("aria-expanded") !== "true"; fullBtn.setAttribute("aria-expanded", open ? "true" : "false"); full.hidden = !open; });
   vwClose.addEventListener("click", closeDish);
   vwNext.addEventListener("click", function (e) { e.stopPropagation(); step(1); });
   /* a tap on the picture: right half goes to the next dish, left half to the one before */
