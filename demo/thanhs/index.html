@@ -668,6 +668,12 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 .door.d-menu img{filter:none}
 @media (max-width:899px){ .st-img{margin:0 var(--g)} .s-bobun + .still{padding-top:var(--s3)} }
 @media (min-width:900px){ .st-img{flex:0 0 52%;margin-left:0;aspect-ratio:1.2} }
+/* r45: the real photograph sits on one dark slate ground: a deliberate band after the pale films */
+.still{background:var(--ink)}
+.still .dish,.still .cap p:not(.dish),.still .cap .anat li{color:var(--mist)}
+.st-img img{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+@media (max-width:899px){ .st-img{margin:0} .s-bobun + .still{padding-top:0;padding-bottom:var(--s5)} }
+@media (min-width:900px){ .st-img{flex:0 0 56%;margin-left:calc(-1 * var(--g))} }
 </style>
 </head>
 <body>
@@ -937,7 +943,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     cue.tabIndex = n === undefined || open ? -1 : 0;
     const r = cue.getBoundingClientRect();
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(el => el !== cue && !cue.contains(el));
-    cue.classList.toggle('on-green', !!(under && under.closest('.visit')));
+    cue.classList.toggle('on-green', !!(under && under.closest('.visit,.still')));
   }
   // a slow, eased glide so the scroll-driven scenes play out on the way (0.9-2.4 s by distance)
   let glide = 0;
