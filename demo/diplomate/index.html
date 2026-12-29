@@ -648,10 +648,13 @@ function applyLang(l){
   document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ var v = t(el.getAttribute("data-i18n-alt")); if (v != null) el.setAttribute("alt", v); });
   document.querySelectorAll("[data-i18n-label]").forEach(function(el){ var v = t(el.getAttribute("data-i18n-label")); if (v != null) el.setAttribute("aria-label", v); });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+  try { localStorage.setItem("diplomate_lang", l); } catch(e) {}
 }
 document.querySelectorAll(".lang button").forEach(function(b){
   b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
 });
+/* the language chosen on one page carries to the other */
+try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !== "fr" && I18N[saved]) applyLang(saved); } catch(e) {}
 </script>
 <script>
 /* "Slap": posters below the fold wait and land when they scroll in; die-cut food rides on its
