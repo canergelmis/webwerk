@@ -86,7 +86,7 @@
 }
 
 :root{
-  --night:#120c09; --night-2:#1a120d; --cream:#efe6d6; --cream-dim:#cfc3ae; --amber:#e3a35a; --brass:#b08d57;
+  --night:#120c09; --night-2:#1a120d; --cream:#efe6d6; --cream-dim:#cfc3ae; --amber:#e3a35a; --brass:#d9503f;
   --serif:"Newsreader", Georgia, "Times New Roman", serif;
   --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   /* type scale, 390 -> 1440: quiet, refined */
@@ -197,10 +197,13 @@ a[href^="tel:"]::after{content:"";position:absolute;inset:-14px -8px}
 @media (min-width:900px){ .hero-in{bottom:var(--s7)} }
 
 /* ---------- their line, alone on the night ground ---------- */
-.soir{text-align:center}
-.soir .h2{max-width:22ch;margin-inline:auto;color:var(--cream)}
-.soir-k{color:var(--brass);margin-bottom:var(--s3)}
-.soir-g{max-width:34ch;margin:var(--s3) auto 0;font-family:var(--serif);font-style:italic;font-size:var(--t-body,1.0625rem);line-height:1.55;color:var(--cream-dim);text-wrap:pretty}
+.soir{display:grid;gap:var(--s4);padding-top:0}
+.soir-fig{margin:0 calc(-1 * var(--in));aspect-ratio:820/880}
+.soir .h2{font-size:var(--t-name);line-height:1.05;color:var(--cream)}
+.soir-k{color:var(--brass);margin-bottom:var(--s2)}
+.soir-k::before{content:"";display:block;width:40px;height:1px;background:var(--brass);margin-bottom:var(--s3)}
+@media (min-width:900px){ .soir{grid-template-columns:5fr 6fr;align-items:center;gap:var(--s6);padding-top:var(--s7)} .soir-fig{margin:0} }
+.soir-g{max-width:36ch;margin:var(--s3) 0 0;font-family:var(--serif);font-style:italic;font-size:var(--t-body,1.0625rem);line-height:1.55;color:var(--cream-dim);text-wrap:pretty}
 
 /* ---------- la carte: a cinema menu; a dish with footage opens it full-screen ---------- */
 .carte-h{font-family:var(--serif);font-weight:300;font-size:var(--t-name);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
@@ -359,9 +362,12 @@ button.dish-row:hover .dn{color:var(--amber)}
 </section>
 
 <section class="soir sec wrap" id="soir" aria-labelledby="s2-h">
+  <figure class="ph soir-fig"><img loading="lazy" src="assets/img/unes-portrait.webp" width="820" height="880" alt="Le mur de la salle, couvert de unes de journaux et de portraits encadrés." data-i18n-alt="alt_unes"></figure>
+  <div class="soir-t">
   <p class="label soir-k" data-i18n="s2_kick">Depuis 1998</p>
   <h2 class="h2" id="s2-h" data-i18n="s2_h">La petite Chambre</h2>
   <p class="soir-g" data-i18n="s2_gloss">Le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.</p>
+  </div>
 </section>
 
 <section class="carte sec wrap" id="carte" aria-labelledby="s3-h">
@@ -453,6 +459,7 @@ button.dish-row:hover .dn{color:var(--amber)}
     fr: {
       s2_kick: "Depuis 1998",
       s2_h: "La petite Chambre",
+      alt_unes: "Le mur de la salle, couvert de unes de journaux et de portraits encadrés.",
       hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
       s5_cap: "Vins au verre",
       s2_gloss: "Le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
@@ -493,6 +500,7 @@ button.dish-row:hover .dn{color:var(--amber)}
     de: {
       s2_kick: "Seit 1998",
       s2_h: "Die kleine Kammer",
+      alt_unes: "Die Wand des Lokals, voller gerahmter Zeitungstitelseiten und Porträts.",
       hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
       s5_cap: "Offene Weine",
       s2_gloss: "So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
@@ -533,6 +541,7 @@ button.dish-row:hover .dn{color:var(--amber)}
     en: {
       s2_kick: "Since 1998",
       s2_h: "The little Chamber",
+      alt_unes: "The wall of the room, covered in framed newspaper front pages and portraits.",
       hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
       s5_cap: "Wine by the glass",
       s2_gloss: "The nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
