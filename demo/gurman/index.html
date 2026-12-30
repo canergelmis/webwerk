@@ -43,11 +43,16 @@ h1,h2{font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 /* ---------- the walk: default is the still version (no script, reduced motion) ---------- */
 .walk{position:relative}
 .stage{position:relative}
-.stage canvas,.poster,.scrim,.room{display:none}
+.stage canvas,.poster,.scrim,.room,.front{display:none}
+/* their own photos, large: full width in the still version, arch windows in the walk */
+.win{display:block;width:100%;max-width:none;height:72vh;object-fit:cover}
+.arrow{display:block;font-size:var(--t-l);line-height:1;color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.arrow{animation:bob 2.6s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(8px)}}
 .cap{position:relative;min-height:100vh;min-height:100svh;padding:14vh var(--m) 16vh;display:flex;flex-direction:column;justify-content:flex-end;gap:1.1rem;
   background:linear-gradient(180deg,rgba(18,10,6,.45),rgba(18,10,6,.1) 40%,rgba(18,10,6,.62)),var(--bg) center/cover no-repeat;
   text-shadow:0 1px 24px rgba(18,10,6,.6),0 0 2px rgba(18,10,6,.4)}
-.c0{justify-content:center;align-items:center;text-align:center;gap:6vh;background:radial-gradient(ellipse at 50% 46%,rgba(18,10,6,.82),rgba(18,10,6,.5) 55%,rgba(18,10,6,.25)),var(--bg) center/cover no-repeat}
+.c0{justify-content:center;align-items:center;text-align:center;gap:5vh;background:radial-gradient(ellipse at 50% 46%,rgba(18,10,6,.82),rgba(18,10,6,.5) 55%,rgba(18,10,6,.25)),var(--bg) center/cover no-repeat}
 .c0 img{width:min(74vw,420px);filter:drop-shadow(0 2px 28px rgba(18,10,6,.6))}
 .dishes{list-style:none;display:grid;gap:.7rem;margin-top:.3rem}
 .dishes b{display:block;font-weight:400;font-size:var(--t-m);line-height:1.1}
@@ -63,7 +68,7 @@ h1,h2{font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 .c6 .plate{margin-top:1.4rem}
 
 /* ---------- the walk, scrubbed by scroll ---------- */
-html.scrub .walk{height:1270vh}
+html.scrub .walk{height:1420vh}
 html.scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark)}
 html.scrub .stage canvas,html.scrub .poster{display:block;position:absolute;inset:0;width:100%;height:100%}
 html.scrub .poster{object-fit:cover;object-position:50% 60%}
@@ -78,29 +83,35 @@ html.scrub .stage .sharp.on{opacity:1;transition:opacity .5s ease}
 html.scrub .room{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;background:var(--dark)}
 html.scrub .room::before{content:"";position:absolute;inset:-8%;background:url(assets/salle.jpg) center/cover no-repeat;filter:blur(28px) brightness(.45)}
 html.scrub .room img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-45%);transform-origin:40% 56%;will-change:transform}
+/* the walk ends where it began, in the real place: their front door at dusk */
+html.scrub .front{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity;background:var(--dark)}
+html.scrub .front img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:31% 50%;will-change:transform}
+html.scrub .front::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.25),rgba(18,10,6,0) 30%,rgba(18,10,6,0) 50%,rgba(18,10,6,.7))}
+/* arch windows onto the real plates: they come out of the far end of the arcade */
+html.scrub .win{position:absolute;z-index:2;left:11vw;top:8svh;width:78vw;height:min(43svh,calc(100svh - 440px));border-radius:39vw 39vw 0 0;opacity:0;visibility:hidden;will-change:transform,opacity;box-shadow:0 0 0 2px var(--gold),0 26px 70px rgba(18,10,6,.65)}
 html.scrub .cr{bottom:calc(104px + env(safe-area-inset-bottom))}
 html.scrub .c1{top:11vh}
 html.scrub .c2{bottom:calc(112px + env(safe-area-inset-bottom))}
-html.scrub .c3{top:10vh}
+@media(max-width:899px){html.scrub .c2 h2{font-size:var(--t-l)}}
+html.scrub .c3{bottom:calc(112px + env(safe-area-inset-bottom));justify-items:end;text-align:right}
 html.scrub .c4{top:10vh;justify-items:end;text-align:right}
 html.scrub .c5{top:9vh}
 html.scrub .c6{top:23vh;display:grid;gap:.4rem;justify-items:center;background:none}
 html.scrub .c6 .plate{position:absolute;margin:0;max-width:none;will-change:transform}
+html.scrub .c7{bottom:calc(112px + env(safe-area-inset-bottom));justify-items:start}
+html.scrub .c7::before{display:none}
 
 /* the call, one tap away for the whole walk */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;transition:opacity .25s,visibility .25s}
 .dock.off{opacity:0;visibility:hidden}
-.call{display:block;text-align:center;background:var(--red);color:#fff;padding:.72rem 1.2rem;font-size:var(--t-m)}
+.call{display:block;text-align:center;background:var(--gold);color:var(--dark);padding:.72rem 1.2rem;font-size:var(--t-m)}
 .dock .call{padding:1rem var(--m) calc(1rem + env(safe-area-inset-bottom))}
 
 /* ---------- the shore: where it is ---------- */
 .shore{position:relative;background:var(--navy)}
-.shore-img{position:relative;height:62vw;max-height:70vh;overflow:hidden}
-.shore-img img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
-.shore-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.35),rgba(27,42,86,0) 35%,rgba(27,42,86,0) 55%,var(--navy))}
-.shore-in{position:relative;padding:2vw var(--m) 16vw;display:grid;gap:12vw}
+.shore-in{position:relative;padding:14vw var(--m) 16vw;display:grid;gap:10vw}
 .shore-text{display:grid;gap:1.1rem;justify-items:start}
-.go{display:inline-block;border:1.5px solid var(--cream);padding:.8rem 1.5rem}
+.go{display:inline-block;border:1.5px solid var(--cream);padding:.8rem 1.5rem;text-shadow:none;background:rgba(18,10,6,.35)}
 .maplink{display:block}
 .map svg{display:block;width:100%;height:auto}
 .mn{fill:none;stroke:var(--cream);stroke-opacity:.28;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
@@ -127,7 +138,10 @@ footer .call{display:inline-block}
   html.scrub .cr{bottom:12vh;right:auto;width:40vw}
   html.scrub .c1{top:16vh;right:auto;width:44vw}
   html.scrub .c2{bottom:12vh;right:auto;width:38vw}
-  html.scrub .c3{top:10vh;right:auto;width:46vw}
+  html.scrub .c3{top:10vh;bottom:auto;right:auto;width:44vw;justify-items:start;text-align:left}
+  html.scrub .win{left:auto;right:9vw;top:13vh;width:32vw;height:74vh;border-radius:16vw 16vw 0 0}
+  html.scrub .front img{object-position:50% 50%}
+  html.scrub .c7{bottom:12vh;right:auto;width:50vw}
   html.scrub .c4{top:10vh;right:auto;width:44vw;justify-items:start;text-align:left}
   html.scrub .c5{top:9vh;right:auto;width:40vw}
   html.scrub .c6{top:5vh}
@@ -137,8 +151,7 @@ footer .call{display:inline-block}
   .c6 .tel{font-size:clamp(4rem,7.5vw,9rem)}
   .dock{left:auto;right:var(--m);bottom:auto;top:22px;padding:0;background:none}
   .dock .call,footer .call{padding:.7rem 1.6rem;font-size:var(--t-s)}
-  .shore-img{height:46vw}
-  .shore-in{grid-template-columns:5fr 6fr;gap:7vw;padding:0 7vw 8vw;align-items:center}
+  .shore-in{grid-template-columns:5fr 6fr;gap:7vw;padding:7vw 7vw 8vw;align-items:center}
   .shore-text{gap:1.5rem}
   footer{padding:0 7vw 5vw}
 }
@@ -163,11 +176,13 @@ footer .call{display:inline-block}
     <img class="poster" src="assets/f/000.webp" width="464" height="832" alt="" aria-hidden="true">
     <canvas id="cv" role="img" aria-label="Illustration : une arcade de briques posée sur la mer, traversée au fil de la page" data-i18n-aria="cv_aria"></canvas>
     <div class="room" id="room"><img src="assets/salle.jpg" width="740" height="900" alt="La salle du restaurant : arches de brique, murs jaunes, serviettes jaunes pliées en pointe sur les tables" data-i18n-alt="room_alt"></div>
+    <div class="front" id="front"><img src="assets/facade.jpg" width="1600" height="1200" loading="lazy" alt="La façade du restaurant à la tombée du jour : lanternes allumées, enseigne « Restaurant Gurman »" data-i18n-alt="front_alt"></div>
     <div class="scrim"></div>
 
     <header class="cap c0" style="--bg:url(assets/f/000.webp)">
       <img src="assets/logo-cream.webp" width="840" height="460" fetchpriority="high" alt="Restaurant Gurman, Spécialités Croates" data-i18n-alt="logo_alt">
       <h1 class="l" data-i18n="door">Poussez la porte.</h1>
+      <span class="arrow" aria-hidden="true">↓</span>
     </header>
 
     <section class="cap cr" style="--bg:url(assets/salle.jpg)">
@@ -177,9 +192,9 @@ footer .call{display:inline-block}
 
     <section class="cap c1" style="--bg:url(assets/f/040.webp)">
       <h2 class="l" data-i18n="sea_h">Au fond de la salle, un tableau : la mer.</h2>
-      <p class="lab" data-i18n="illus">Image générée</p>
     </section>
 
+    <img class="win" id="w1" src="assets/ceva.jpg" width="800" height="900" loading="lazy" alt="Une assiette de ćevapčići grillés avec de l'ajvar rouge, de l'oignon et de la salade" data-i18n-alt="alt1">
     <section class="cap c2" style="--bg:url(assets/f/065.webp)">
       <h2 class="xl" data-i18n="grill_h">Le gril croate.</h2>
       <ul class="dishes">
@@ -189,8 +204,8 @@ footer .call{display:inline-block}
       </ul>
     </section>
 
+    <img class="win" id="w2" src="assets/plj.jpg" width="960" height="760" loading="lazy" alt="Une pljeskavica grillée avec des oignons rouges, de l'ajvar et de la salade" data-i18n-alt="alt3">
     <section class="cap c3" style="--bg:url(assets/f/082.webp)">
-      <img class="proof" src="assets/ceva.jpg" width="800" height="900" loading="lazy" alt="Une assiette de ćevapčići grillés avec de l'ajvar rouge, de l'oignon et de la salade" data-i18n-alt="alt1">
       <h2 class="l" data-i18n="q1">« Alors venez avec un bon appétit ! »</h2>
       <p class="lab" data-i18n="qc1">Avis d'un client</p>
     </section>
@@ -211,15 +226,19 @@ footer .call{display:inline-block}
       <p data-i18n="end_addr">2, rue Grande-Duchesse<br>Charlotte, Belvaux<br>Midi et soir, fermé le lundi</p>
       <img class="proof plate" id="plate" src="assets/grill.jpg" width="800" height="830" loading="lazy" alt="Une grande assiette de grillades mixtes : brochette, saucisse, ćevapčići et viande grillée" data-i18n-alt="alt2">
     </section>
+
+    <section class="cap c7" style="--bg:url(assets/facade.jpg)">
+      <h2 class="l" data-i18n="ven_h">2, rue Grande-Duchesse Charlotte, L‑4430 Belvaux.</h2>
+      <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant%20Gurman&amp;destination_place_id=ChIJGRocuujK6kcRa_jmzXR97gE" target="_blank" rel="noopener" data-i18n="dir">Itinéraire</a>
+    </section>
   </div>
 </div>
 
 <section class="shore" id="venir">
-  <div class="shore-img"><img src="assets/large.webp" width="1456" height="816" loading="lazy" alt="" aria-hidden="true"></div>
   <div class="shore-in">
     <div class="shore-text">
-      <h2 class="l" data-i18n="ven_h">2, rue Grande-Duchesse Charlotte, L‑4430 Belvaux.</h2>
-      <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant%20Gurman&amp;destination_place_id=ChIJGRocuujK6kcRa_jmzXR97gE" target="_blank" rel="noopener" data-i18n="dir">Itinéraire</a>
+      <h2 class="l" data-i18n="hours_h">Midi et soir, fermé le lundi.</h2>
+      <a class="tel-l l" href="tel:+352593697">59 36 97</a>
     </div>
     <div>
       <a class="maplink" href="https://maps.google.com/?cid=139186579119208555" target="_blank" rel="noopener" aria-label="Ouvrir Restaurant Gurman dans Google Maps" data-i18n-aria="map_aria">
@@ -250,7 +269,6 @@ var I18N = {
     door: "Poussez la porte.",
     room_h: "À l'intérieur c'est très beau.",
     sea_h: "Au fond de la salle, un tableau : la mer.",
-    illus: "Image générée",
     qc1: "Avis d'un client",
     grill_h: "Le gril croate.",
     d1: "petites saucisses de viande hachée, grillées",
@@ -258,6 +276,9 @@ var I18N = {
     d3: "purée de poivrons rouges, avec les grillades",
     alt1: "Une assiette de ćevapčići grillés avec de l'ajvar rouge, de l'oignon et de la salade",
     q1: "« Alors venez avec un bon appétit ! »",
+    alt3: "Une pljeskavica grillée avec des oignons rouges, de l'ajvar et de la salade",
+    front_alt: "La façade du restaurant à la tombée du jour : lanternes allumées, enseigne « Restaurant Gurman »",
+    hours_h: "Midi et soir, fermé le lundi.",
     room_alt: "La salle du restaurant : arches de brique, murs jaunes, serviettes jaunes pliées en pointe sur les tables",
     q4: "« C'est un restaurant familial, le service est chaleureux. »",
     alt2: "Une grande assiette de grillades mixtes : brochette, saucisse, ćevapčići et viande grillée",
@@ -281,7 +302,6 @@ var I18N = {
     door: "Treten Sie ein.",
     room_h: "Drinnen ist es sehr schön.",
     sea_h: "Hinten im Saal hängt ein Bild vom Meer.",
-    illus: "Generiertes Bild",
     qc1: "Gästestimme, übersetzt",
     grill_h: "Vom kroatischen Grill.",
     d1: "kleine Hackfleischröllchen vom Grill",
@@ -289,6 +309,9 @@ var I18N = {
     d3: "rotes Paprikamus, zum Gegrillten",
     alt1: "Ein Teller gegrillte Ćevapčići mit rotem Ajvar, Zwiebel und Salat",
     q1: "„Bringen Sie also guten Appetit mit!“",
+    alt3: "Eine gegrillte Pljeskavica mit roten Zwiebeln, Ajvar und Salat",
+    front_alt: "Die Fassade des Restaurants in der Abenddämmerung: brennende Laternen, Schild „Restaurant Gurman“",
+    hours_h: "Mittags und abends, montags geschlossen.",
     room_alt: "Der Gastraum des Restaurants: Backsteinbögen, gelbe Wände, gelbe Servietten, spitz gefaltet auf den Tischen",
     q4: "„Es ist ein familiäres Restaurant, der Service ist herzlich.“",
     alt2: "Ein großer Teller mit gemischtem Grillfleisch: Spieß, Wurst, Ćevapčići und Gegrilltes",
@@ -312,7 +335,6 @@ var I18N = {
     door: "Push the door open.",
     room_h: "It's really beautiful inside.",
     sea_h: "At the back of the room hangs a painting of the sea.",
-    illus: "Generated image",
     qc1: "From a customer review, translated",
     grill_h: "The Croatian grill.",
     d1: "small grilled minced-meat sausages",
@@ -320,6 +342,9 @@ var I18N = {
     d3: "red pepper relish, served with the grilled meats",
     alt1: "A plate of grilled ćevapčići with red ajvar, onion and salad",
     q1: "“So bring a good appetite!”",
+    alt3: "A grilled pljeskavica with red onion, ajvar and salad",
+    front_alt: "The restaurant's front at dusk: lanterns lit, a sign reading “Restaurant Gurman”",
+    hours_h: "Lunch and dinner, closed on Mondays.",
     room_alt: "The restaurant's dining room: brick arches, yellow walls, yellow napkins folded to a point on the tables",
     q4: "“It's a family restaurant, and the service is warm.”",
     alt2: "A large plate of mixed grill: skewer, sausage, ćevapčići and grilled meat",
@@ -371,7 +396,8 @@ var I18N = {
   var dock = document.getElementById('dock');
   var walk = document.getElementById('walk');
   function prog() { var r = walk.getBoundingClientRect(), t = r.height - window.innerHeight; return Math.max(0, Math.min(1, -r.top / t)); }
-  function dockAt(p) { var off = p >= 0.947; dock.classList.toggle('off', off); dock.firstChild.tabIndex = off ? -1 : 0; }
+  var K = 1170 / 1320; /* the walk grew by one stop: the earlier stops keep their length */
+  function dockAt(p) { var off = (p >= 0.947 * K && p < 0.915) || walk.getBoundingClientRect().bottom < window.innerHeight * 0.55; dock.classList.toggle('off', off); dock.firstChild.tabIndex = off ? -1 : 0; }
 
   if (reduce) {
     /* still version: the dock leaves once the last stop, with its own number, is on screen */
@@ -389,7 +415,10 @@ var I18N = {
   var room = document.getElementById('room'), roomImg = room.firstChild, plate = document.getElementById('plate'), wide = window.matchMedia('(min-width:900px)');
   function cl(x) { return Math.max(0, Math.min(1, x)); }
   /* each stop: scroll in, scroll out, film position in, film position out. The walk slows at a stop so the words can be read. */
-  var S = [[0, 0.06, 0, 0.02], [0.11, 0.21, 0.04, 0.30], [0.262, 0.40, 0.32, 0.38], [0.449, 0.556, 0.50, 0.58], [0.605, 0.696, 0.66, 0.70], [0.737, 0.819, 0.76, 0.80], [0.860, 0.918, 0.86, 0.89], [0.963, 1.01, 1, 1]];
+  var S = [[0, 0.06, 0, 0.02], [0.11, 0.21, 0.04, 0.30], [0.262, 0.40, 0.32, 0.38], [0.449, 0.556, 0.50, 0.58], [0.605, 0.696, 0.66, 0.70], [0.737, 0.819, 0.76, 0.80], [0.860, 0.918, 0.86, 0.89], [0.963, 1.012, 1, 1]].map(function (s) { return [s[0] * K, s[1] * K, s[2], s[3]]; });
+  S.push([0.94, 1.01, 1, 1]); /* their front door */
+  var front = document.getElementById('front'), frontImg = front.firstChild;
+  var wins = [[document.getElementById('w1'), 3], [document.getElementById('w2'), 4]];
   var pts = []; S.forEach(function (s) { pts.push([s[0], s[2]], [s[1], s[3]]); });
 
   function pad(n) { return ('00' + n).slice(-3); }
@@ -406,6 +435,8 @@ var I18N = {
     var W = cv.clientWidth, H = cv.clientHeight, s = Math.max(W / 464, H / 832), h = 832 * s;
     var y0 = Math.min(0, Math.max(H - h, H * 0.5 - h * 0.6)), ty = y0 + 0.722 * h;
     var pw = Math.min(1.35 * 0.234 * 464 * s, 0.3 * H), ph = pw * 830 / 800 + 12, c6 = plate.parentNode;
+    /* each window grows out of the far end of the arcade */
+    wins.forEach(function (w) { var el = w[0]; w[2] = W / 2 - (el.offsetLeft + el.offsetWidth / 2); w[3] = y0 + 0.6 * h - (el.offsetTop + el.offsetHeight / 2); el._o = -1; });
     plate.style.width = pw + 'px'; plate.style.left = (W / 2 - c6.offsetLeft - pw / 2) + 'px'; plate.style.top = (ty - c6.offsetTop - ph + 4) + 'px';
   }
   function nearest(i) { for (var d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
@@ -456,12 +487,23 @@ var I18N = {
       if (k === 0 && p <= b) o = 1;
       if (c._o === o) return; c._o = o;
       c.style.opacity = o; c.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
-      if (k === caps.length - 1) plate.style.transform = 'translateY(' + ((o - 1) * 16) + 'vh) rotate(' + (-2 - (1 - o) * 6) + 'deg)';
+      if (c === plate.parentNode) plate.style.transform = 'translateY(' + ((o - 1) * 16) + 'vh) rotate(' + (-2 - (1 - o) * 6) + 'deg)';
     });
     /* the real room fades in behind the door, holds, then the walk goes through its arch into the arcade */
-    var z = cl((p - 0.21) / 0.075), ro = cl((p - 0.065) / 0.035) * (1 - cl((z - 0.4) / 0.6));
+    var z = cl((p - 0.21 * K) / (0.075 * K)), ro = cl((p - 0.065 * K) / (0.035 * K)) * (1 - cl((z - 0.4) / 0.6));
     if (room._o !== ro) { room._o = ro; room.style.opacity = ro; room.style.visibility = ro ? 'visible' : 'hidden'; }
     if (ro) roomImg.style.transform = 'translateX(' + (wide.matches ? -50 : -45) + '%) scale(' + (1 + z * z * 5) + ')';
+    wins.forEach(function (w) {
+      var el = w[0], a = S[w[1]][0], b = S[w[1]][1], g = cl((p - (a - 0.04)) / 0.04), l = cl((p - b) / 0.028);
+      g = 1 - Math.pow(1 - g, 3);
+      var o = Math.min(1, g * 1.5) * (1 - l), key = o ? p : 0;
+      if (el._o === key) return; el._o = key;
+      el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden';
+      if (o) el.style.transform = 'translate(' + (w[2] * (1 - g)) + 'px,' + (w[3] * (1 - g)) + 'px) scale(' + ((0.05 + 0.95 * g) * (1 + l * l * 2.2)) + ')';
+    });
+    var fo = cl((p - 0.905) / 0.03);
+    if (front._o !== fo) { front._o = fo; front.style.opacity = fo; front.style.visibility = fo ? 'visible' : 'hidden'; }
+    if (fo) frontImg.style.transform = 'scale(' + (1.14 - 0.14 * cl((p - 0.905) / 0.095)) + ')';
     dockAt(p);
     requestAnimationFrame(tick);
   }
