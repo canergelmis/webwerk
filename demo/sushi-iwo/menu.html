@@ -27,6 +27,8 @@ body{background:#fff}
 .mhero{background:var(--g-platter);padding:calc(var(--bar) + var(--s5)) var(--s4) 0;display:grid;gap:0;overflow:hidden}
 .mhero h1{font-size:var(--t5);font-weight:600;line-height:1.05;letter-spacing:-.02em}
 .mhero .line{font-size:var(--t3);margin-top:var(--s2);max-width:24ch}
+.mhero .note{font-size:var(--t1)}
+.mhero .line + .note{margin-top:var(--s3)}
 .mhero .acts{margin-top:var(--s4)}
 .mhero .svc{align-items:flex-start;scroll-margin-top:calc(var(--bar) + 150px)}
 .mhero .txt{position:relative;z-index:2}
@@ -130,6 +132,8 @@ body{background:#fff}
     <div class="txt">
       <h1 id="m-t" data-t="m_h1">La carte</h1>
       <p class="line" data-t="m_line">Près de 200 plats, sushi et wok.</p>
+      <p class="note" data-t="m_price">Prix sur place ou par téléphone.</p>
+      <p class="note" data-t="m_allerg">Allergènes : demandez-nous.</p>
       <div class="acts">
         <div class="svc" id="commander" data-own>
           <p data-t="order_on">Commander sur</p>
@@ -155,9 +159,9 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_0">
         <h3 id="cat_0"><span class="mini" aria-hidden="true"></span><span data-t="cat_0">Plateaux</span></h3>
         <ul class="items">
-          <li><span class="n">NIGIRI Salmon</span><span class="d" data-t="dsc_0">10 pièces · 10 nigiri saumon</span></li>
+          <li><span class="n">Nigiri Salmon</span><span class="d" data-t="dsc_0">10 pièces · 10 nigiri saumon</span></li>
           <li><span class="n">Salmon Lovers</span><span class="d" data-t="dsc_1">22 pièces · 8 California saumon avocat, 8 Spring roll saumon avocat, 6 Sushi saumon</span></li>
-          <li><span class="n">Fish LOVERS</span><span class="d" data-t="dsc_2">22 pièces · 8 California saumon avocat, 8 California thon avocat, 3 Sushi saumon, 3 Sushi thon</span></li>
+          <li><span class="n">Fish Lovers</span><span class="d" data-t="dsc_2">22 pièces · 8 California saumon avocat, 8 California thon avocat, 3 Sushi saumon, 3 Sushi thon</span></li>
           <li><span class="n">Super Mix</span><span class="d" data-t="dsc_3">20 pièces · 8 California forêt tempura, 5 sashimi saumon, 3 sushi saumon, 2 sushi teriyaki thon, 2 sushi teriyaki saumon</span></li>
           <li><span class="n">Salmon Dream</span><span class="d" data-t="dsc_4">40 pièces · 8 Maki saumon, 8 California saumon avocat, 8 California saumon concombre cheese, 8 Saumon roll cheese, 8 Spring roll saumon avocat, 1 Wakame, 1 Edamame, 1 Salade de choux</span></li>
           <li><span class="n">Super Niku</span><span class="d" data-t="dsc_5">40 pièces · 8 Maki thon cuit, 8 California scampis concombre, 8 California surimi avocat, 8 California poulet concombre, 8 California bœuf jardinier, 1 Wakame, 1 Edamame, 1 Salade de choux</span></li>
@@ -168,13 +172,13 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_1">
         <h3 id="cat_1"><span class="mini" aria-hidden="true"></span><span data-t="cat_1">Combo box</span></h3>
         <ul class="items">
-          <li><span class="n">Combo A</span><span class="d" data-t="dsc_8">22 pièces · 4 maki saumon, 4 maki surimi, 4 maki concombre sésames, 4 maki thon cuit, 6 sushi saumon</span></li>
-          <li><span class="n">Combo B</span><span class="d" data-t="dsc_9">végétarien · 26 pièces · 2 gunkan mango, 4 maki carotte, 4 maki concombre sésames, 8 soja roll concombre cheese, 8 spring roll avocat cheese</span></li>
+          <li><span class="n">Combo A</span><span class="d" data-t="dsc_8">22 pièces · 4 maki saumon, 4 maki surimi, 4 maki concombre sésame, 4 maki thon cuit, 6 sushi saumon</span></li>
+          <li><span class="n">Combo B</span><span class="d" data-t="dsc_9">végétarien · 26 pièces · 2 gunkan mango, 4 maki carotte, 4 maki concombre sésame, 8 soja roll concombre cheese, 8 spring roll avocat cheese</span></li>
           <li><span class="n">Combo C</span><span class="d" data-t="dsc_10">24 pièces · 24 fines tranches de sashimi mixtes</span></li>
           <li><span class="n">Combo D</span><span class="d" data-t="dsc_11">28 pièces · 4 sushi saumon, 4 california saumon avocat, 4 fried roll saumon cheese, 8 california foie délicieuse, 8 california fried chicken parmesan</span></li>
-          <li><span class="n">Box L</span><span class="d" data-t="dsc_12">34 pièces · 2 nems, 4 scampis fried, 4 samoussas, 4 maki surimi, 4 maki thon cuit, 8 fried roll saumon spicy, 8 fried roll saumon fraisée</span></li>
+          <li><span class="n">Box L</span><span class="d" data-t="dsc_12">34 pièces · 2 nems, 4 scampis fried, 4 samoussas, 4 maki surimi, 4 maki thon cuit, 8 fried roll saumon spicy, 8 fried roll saumon fraise</span></li>
           <li><span class="n">Box V</span><span class="d" data-t="dsc_13">26 pièces</span></li>
-          <li><span class="n">Box S</span><span class="d" data-t="dsc_14">24 pièces · 2 sushi saumon, 2 sushi thon, 4 sushi teriyaki saumon, 4 crevettes panées au PDT, 4 harumaki, 8 fried roll saumon avocat</span></li>
+          <li><span class="n">Box S</span><span class="d" data-t="dsc_14">24 pièces · 2 sushi saumon, 2 sushi thon, 4 sushi teriyaki saumon, 4 crevettes panées à la pomme de terre, 4 harumaki, 8 fried roll saumon avocat</span></li>
           <li><span class="n">Box X</span><span class="d" data-t="dsc_15">48 pièces</span></li>
         </ul>
       </section>
@@ -201,8 +205,8 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_4">
         <h3 id="cat_4"><span class="mini" aria-hidden="true"></span><span data-t="cat_4">Tataki</span></h3>
         <ul class="items">
-          <li><span class="n">TATAKI Saumon</span><span class="d" data-t="dsc_16">6 pièces</span></li>
-          <li><span class="n">TATAKI Thon</span><span class="d" data-t="dsc_16">6 pièces</span></li>
+          <li><span class="n">Tataki Saumon</span><span class="d" data-t="dsc_16">6 pièces</span></li>
+          <li><span class="n">Tataki Thon</span><span class="d" data-t="dsc_16">6 pièces</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_5">
@@ -324,50 +328,50 @@ body{background:#fff}
           <li><span class="n">Chicken Mangue</span></li>
           <li><span class="n">Ebi Tempura Piquant</span></li>
           <li><span class="n">Ebi Mango</span></li>
-          <li><span class="n">Ebi fraisée</span></li>
+          <li><span class="n">Ebi Fraisée</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_13">
         <h3 id="cat_13"><span class="mini" aria-hidden="true"></span><span data-t="cat_13">Fusion rolls</span></h3>
         <ul class="items">
           <li><span class="n">T Roll</span><span class="d" data-t="dsc_20">Filet de bœuf, avocat, concombre, betteraves, patates douces, panais, pomme de terre, ciboulette, sauce pikanto</span></li>
-          <li><span class="n">G Roll</span><span class="d" data-t="dsc_21">Scampis tempura, thon, massago, piquant, avocat, concombre, carotte, ciboulette</span></li>
-          <li><span class="n">V Roll</span><span class="d" data-t="dsc_22">Concombre émincé, radis jaune, betteraves, patates douces, panais, pomme de terre, avocat, radis rouge, fromage Philadelphia, carotte jeune, édamame</span></li>
-          <li><span class="n">Passion Roll</span><span class="d" data-t="dsc_23">Saumon, thon, avocat, massago, sauce pikanto, sauce teriyaki, chips, piment, ciboulette</span></li>
+          <li><span class="n">G Roll</span><span class="d" data-t="dsc_21">Scampis tempura, thon, masago, piquant, avocat, concombre, carotte, ciboulette</span></li>
+          <li><span class="n">V Roll</span><span class="d" data-t="dsc_22">Concombre émincé, radis jaune, betteraves, patates douces, panais, pomme de terre, avocat, radis rouge, fromage Philadelphia, carotte jeune, edamame</span></li>
+          <li><span class="n">Passion Roll</span><span class="d" data-t="dsc_23">Saumon, thon, avocat, masago, sauce pikanto, sauce teriyaki, chips, piment, ciboulette</span></li>
           <li><span class="n">Long Roll</span><span class="d" data-t="dsc_24">Scampis tempura, mangue, avocat, concombre, sauce viné</span></li>
           <li><span class="n">Feng Roll</span><span class="d" data-t="dsc_25">Scampis tempura, mangue, avocat, concombre, sauce kioly</span></li>
-          <li><span class="n">X Roll</span><span class="d" data-t="dsc_26">Saumon, surimi, massago, amandes séchées, chili doux, avocat, ciboulette</span></li>
-          <li><span class="n">Love Roll</span><span class="d" data-t="dsc_27">Saumon, thon, surimi, tobiko, massago, sauce teriyaki, avocat, chips violette, ciboulette, piment</span></li>
+          <li><span class="n">X Roll</span><span class="d" data-t="dsc_26">Saumon, surimi, masago, amandes séchées, chili doux, avocat, ciboulette</span></li>
+          <li><span class="n">Love Roll</span><span class="d" data-t="dsc_27">Saumon, thon, surimi, tobiko, masago, sauce teriyaki, avocat, chips violettes, ciboulette, piment</span></li>
           <li><span class="n">D Roll</span><span class="d" data-t="dsc_28">Filet de poulet, avocat, concombre, betteraves, patates douces, panais, pommes de terre, ciboulette, sauce pikanto</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_14">
         <h3 id="cat_14"><span class="mini" aria-hidden="true"></span><span data-t="cat_14">Hot rolls</span></h3>
         <ul class="items">
-          <li><span class="n">Phila Roll</span><span class="d" data-t="dsc_29">Saumon, avocat, massago, cébette, sauce piquante et fromage Philadelphia</span></li>
+          <li><span class="n">Phila Roll</span><span class="d" data-t="dsc_29">Saumon, avocat, masago, cébette, sauce piquante et fromage Philadelphia</span></li>
           <li><span class="n">Umi Roll</span><span class="d" data-t="dsc_30">Surimi, saumon, avocat, mangue, amandes et sauce mimili</span></li>
           <li><span class="n">Igo Roll</span><span class="d" data-t="dsc_31">Saumon, crevettes, fraise, fromage Philadelphia et sauce fiégo</span></li>
-          <li><span class="n">Pura Roll</span><span class="d" data-t="dsc_32">Scampis tempura, concombre émincés, mangue, sauce mimili et sauce pura</span></li>
+          <li><span class="n">Pura Roll</span><span class="d" data-t="dsc_32">Scampis tempura, concombre émincé, mangue, sauce mimili et sauce pura</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_15">
         <h3 id="cat_15"><span class="mini" aria-hidden="true"></span><span data-t="cat_15">Crunchy</span></h3>
         <ul class="items">
           <li><span class="n">Crunchy saumon</span><span class="d" data-t="dsc_33">8 pièces · saumon, concombre ou avocat</span></li>
-          <li><span class="n">Crunchy ebi</span><span class="d" data-t="dsc_34">8 pièces · Crevette, Tobigo, concombre ou avocat</span></li>
-          <li><span class="n">Crunchy chicken</span><span class="d" data-t="dsc_35">8 pièces · Pané de poulet, parmesan, concombre ou avocat</span></li>
+          <li><span class="n">Crunchy ebi</span><span class="d" data-t="dsc_34">8 pièces · Crevette, tobiko, concombre ou avocat</span></li>
+          <li><span class="n">Crunchy chicken</span><span class="d" data-t="dsc_35">8 pièces · Poulet pané, parmesan, concombre ou avocat</span></li>
           <li><span class="n">Crunchy scampis tempura</span><span class="d" data-t="dsc_36">8 pièces · Scampis tempura, concombre ou avocat</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_16">
-        <h3 id="cat_16"><span class="mini" aria-hidden="true"></span><span data-t="cat_16">Tacos suchi</span></h3>
+        <h3 id="cat_16"><span class="mini" aria-hidden="true"></span><span data-t="cat_16">Tacos sushi</span></h3>
         <ul class="items">
           <li><span class="n">Tacos saumon</span></li>
           <li><span class="n">Tacos chikin (poulet)</span></li>
           <li><span class="n">Tacos thon cuit</span></li>
           <li><span class="n">Tacos scampi tempura</span></li>
           <li><span class="n">Tacos végi</span></li>
-          <li><span class="n">Tacos gyuniku (boeuf)</span></li>
+          <li><span class="n">Tacos gyuniku (bœuf)</span></li>
         </ul>
       </section>
     </div>
@@ -385,8 +389,8 @@ body{background:#fff}
           <li><span class="n">Riz Sauté au Poulet</span></li>
           <li><span class="n">Riz Sauté au Bœuf</span></li>
           <li><span class="n">Riz Sauté aux Scampis</span></li>
-          <li><span class="n">Riz Sauté au Crabe</span><span class="d" data-t="dsc_37">Chair de crabe, surimi, oeuf</span></li>
-          <li><span class="n">Riz Sauté Maison</span><span class="d" data-t="dsc_38">Filet de poulet, filet de boeuf et scampis</span></li>
+          <li><span class="n">Riz Sauté au Crabe</span><span class="d" data-t="dsc_37">Chair de crabe, surimi, œuf</span></li>
+          <li><span class="n">Riz Sauté Maison</span><span class="d" data-t="dsc_38">Filet de poulet, filet de bœuf et scampis</span></li>
           <li><span class="n">Riz Sauté aux Légumes</span><span class="d" data-t="dsc_18">végétarien</span></li>
         </ul>
       </section>
@@ -396,7 +400,7 @@ body{background:#fff}
           <li><span class="n">Nouilles Sautées au Poulet</span></li>
           <li><span class="n">Nouilles Sautées au Bœuf</span></li>
           <li><span class="n">Nouilles Sautées aux Scampis</span></li>
-          <li><span class="n">Nouilles Sautées Spéciales</span><span class="d" data-t="dsc_38">Filet de poulet, filet de boeuf et scampis</span></li>
+          <li><span class="n">Nouilles Sautées Spéciales</span><span class="d" data-t="dsc_38">Filet de poulet, filet de bœuf et scampis</span></li>
           <li><span class="n">Nouilles Sautées aux Légumes</span><span class="d" data-t="dsc_18">végétarien</span></li>
         </ul>
       </section>
@@ -425,19 +429,19 @@ body{background:#fff}
         <ul class="items">
           <li><span class="n">Scampis Curry</span></li>
           <li><span class="n">Scampis Poivre et Sel</span></li>
-          <li><span class="n">Scampis Légumes Piquante</span></li>
+          <li><span class="n">Scampis Légumes Piquants</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_22">
         <h3 id="cat_22"><span class="mini" aria-hidden="true"></span><span data-t="cat_22">Spécialités maison</span></h3>
         <ul class="items">
           <li><span class="n">Canard Laqué de Pékin</span></li>
-          <li><span class="n">Canard Grillé À L'orange</span></li>
+          <li><span class="n">Canard Grillé à l'Orange</span></li>
           <li><span class="n">Canard Grillé aux Légumes</span></li>
           <li><span class="n">Trois Délices de Bonheur Sautés</span></li>
           <li><span class="n">Légumes Variés Sautés</span></li>
           <li><span class="n">Beignet de Poulet Sauce Aigre-Douce</span></li>
-          <li><span class="n">Beignet de Poulet Sauce Caramélisé</span></li>
+          <li><span class="n">Beignet de Poulet Sauce Caramélisée</span></li>
           <li><span class="n">Beignet de Calamars Poivre et Sel</span></li>
           <li><span class="n">Cuisse de grenouille au poivre et sel</span></li>
         </ul>
@@ -454,7 +458,7 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_23">
         <h3 id="cat_23"><span class="mini" aria-hidden="true"></span><span data-t="cat_23">Ramen bowls</span></h3>
         <ul class="items">
-          <li><span class="n">Gyüniko ramen</span></li>
+          <li><span class="n">Gyuniku ramen</span></li>
           <li><span class="n">Chikin ramen</span></li>
           <li><span class="n">Salmon ramen</span></li>
           <li><span class="n">Scampis ramen</span></li>
@@ -463,10 +467,10 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_24">
         <h3 id="cat_24"><span class="mini" aria-hidden="true"></span><span data-t="cat_24">Poke bowls</span></h3>
         <ul class="items">
-          <li><span class="n">Poke Bowl Gyuniku</span><span class="d" data-t="dsc_39">Filet de boeuf, avocat, salade de choux, edamame, jeune de carottes, sauce sésame</span></li>
-          <li><span class="n">Poke Bowl Chikin</span><span class="d" data-t="dsc_40">Filet de poulet, avocat, salade de choux, edamame, jeune de carottes, sauce sésame</span></li>
-          <li><span class="n">Poke Bowl Saké</span><span class="d" data-t="dsc_41">Dés de saumon, avocat, salade de choux, edamame, jeune de carottes, sauce sésame</span></li>
-          <li><span class="n">Poke Bowl Ebi Tempura</span><span class="d" data-t="dsc_42">Scampis tempura, avocat, salade de choux, edamame, jeune de carottes, sauce sésame</span></li>
+          <li><span class="n">Poke Bowl Gyuniku</span><span class="d" data-t="dsc_39">Filet de bœuf, avocat, salade de choux, edamame, jeunes carottes, sauce sésame</span></li>
+          <li><span class="n">Poke Bowl Chikin</span><span class="d" data-t="dsc_40">Filet de poulet, avocat, salade de choux, edamame, jeunes carottes, sauce sésame</span></li>
+          <li><span class="n">Poke Bowl Saké</span><span class="d" data-t="dsc_41">Dés de saumon, avocat, salade de choux, edamame, jeunes carottes, sauce sésame</span></li>
+          <li><span class="n">Poke Bowl Ebi Tempura</span><span class="d" data-t="dsc_42">Scampis tempura, avocat, salade de choux, edamame, jeunes carottes, sauce sésame</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_25">
@@ -526,7 +530,7 @@ body{background:#fff}
           <li><span class="n">Moelleux au Chocolat</span></li>
           <li><span class="n">Lychées</span></li>
           <li><span class="n">Coco Givré</span><span class="d" data-t="dsc_46">1 pièce</span></li>
-          <li><span class="n">mochi crème à la mangue</span><span class="d" data-t="dsc_46">1 pièce</span></li>
+          <li><span class="n">Mochi crème à la mangue</span><span class="d" data-t="dsc_46">1 pièce</span></li>
           <li><span class="n">Mochi crème Sakura</span><span class="d" data-t="dsc_46">1 pièce</span></li>
           <li><span class="n">Mochi crème aux fruits de la passion</span><span class="d" data-t="dsc_46">1 pièce</span></li>
           <li><span class="n">Mochi crème au litchi</span><span class="d" data-t="dsc_46">1 pièce</span></li>
@@ -544,11 +548,11 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_29">
         <h3 id="cat_29"><span class="mini" aria-hidden="true"></span><span data-t="cat_29">Boissons non alcoolisées</span></h3>
         <ul class="items">
-          <li><span class="n">COCA-COLA 33cl CANETTE</span><span class="d" data-t="dsc_47">Coca-Cola Original Taste - 33cl</span></li>
-          <li><span class="n">Coca-Cola Zero</span><span class="d" data-t="dsc_48">Coca-Cola Zéro - 33cl</span></li>
-          <li><span class="n">Sprite</span><span class="d" data-t="dsc_49">Sprite - 33cl</span></li>
-          <li><span class="n">Fanta</span><span class="d" data-t="dsc_50">Fanta Orange - 33cl</span></li>
-          <li><span class="n">FUZE TEA PEACH HIBISCUS 40cl PET</span></li>
+          <li><span class="n">Coca-Cola 33 cl canette</span><span class="d" data-t="dsc_47">Coca-Cola Original Taste - 33 cl</span></li>
+          <li><span class="n">Coca-Cola Zero</span><span class="d" data-t="dsc_48">Coca-Cola Zéro - 33 cl</span></li>
+          <li><span class="n">Sprite</span><span class="d" data-t="dsc_49">Sprite - 33 cl</span></li>
+          <li><span class="n">Fanta</span><span class="d" data-t="dsc_50">Fanta Orange - 33 cl</span></li>
+          <li><span class="n">Fuze Tea Peach Hibiscus 40 cl PET</span></li>
           <li><span class="n">Rosport Blue</span><span class="d" data-t="dsc_51">(500 ml)</span></li>
           <li><span class="n">Rosport Viva</span><span class="d" data-t="dsc_51">(500 ml)</span></li>
         </ul>
@@ -556,16 +560,16 @@ body{background:#fff}
       <section class="cat" aria-labelledby="cat_30">
         <h3 id="cat_30"><span class="mini" aria-hidden="true"></span><span data-t="cat_30">Bières</span></h3>
         <ul class="items">
-          <li><span class="n">Tsingtao</span><span class="d" data-t="dsc_52">4.7 % vol, 330ml</span></li>
+          <li><span class="n">Tsingtao</span><span class="d" data-t="dsc_52">4,7 % vol, 330 ml</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_31">
         <h3 id="cat_31"><span class="mini" aria-hidden="true"></span><span data-t="cat_31">Vins et crémant</span></h3>
         <ul class="items">
-          <li><span class="n">Chardonnay</span><span class="d" data-t="dsc_53">Vin blanc. Cépage Chardonnay. Couleur jaune paille, nez exotique. Mangue et fruit de la passion, bel équilibre en bouche avec une note citronnée. 13.5 % vol, 750ml</span></li>
-          <li><span class="n">Primitivo Puglia Gran Sasso</span><span class="d" data-t="dsc_54">Vin rouge. Cépage Primitivo. Couleur rouge rubis avec reflets violacés, nez aux arôme de cerises, bel équilibre en bouche. 13.5 % vol, 750ml</span></li>
-          <li><span class="n">Belle Émilie</span><span class="d" data-t="dsc_55">Vin rosé. Cépage Grenache et Cinsault. Belle couleur rose pâle. Nez agréable avec des note de cassis et friande marquée par des petits fruits rouges. 13 % vol, 750ml</span></li>
-          <li><span class="n">Bernard-Massard</span><span class="d" data-t="dsc_56">Crémant. Cuvée de l'Écusson brut. 12 % vol, 200ml</span></li>
+          <li><span class="n">Chardonnay</span><span class="d" data-t="dsc_53">Vin blanc. Cépage Chardonnay. Couleur jaune paille, nez exotique. Mangue et fruit de la passion, bel équilibre en bouche avec une note citronnée. 13,5 % vol, 750 ml</span></li>
+          <li><span class="n">Primitivo Puglia Gran Sasso</span><span class="d" data-t="dsc_54">Vin rouge. Cépage Primitivo. Couleur rouge rubis avec reflets violacés, nez aux arômes de cerises, bel équilibre en bouche. 13,5 % vol, 750 ml</span></li>
+          <li><span class="n">Belle Émilie</span><span class="d" data-t="dsc_55">Vin rosé. Cépage Grenache et Cinsault. Belle couleur rose pâle. Nez agréable avec des notes de cassis, friand et marqué par de petits fruits rouges. 13 % vol, 750 ml</span></li>
+          <li><span class="n">Bernard-Massard</span><span class="d" data-t="dsc_56">Crémant. Cuvée de l'Écusson brut. 12 % vol, 200 ml</span></li>
         </ul>
       </section>
       <section class="cat" aria-labelledby="cat_32">
@@ -573,12 +577,12 @@ body{background:#fff}
         <ul class="items">
           <li><span class="n">Riz Nature</span></li>
           <li><span class="n">Riz Vinaigré</span></li>
-          <li><span class="n">Riz Sauté Oeuf</span></li>
+          <li><span class="n">Riz Sauté Œuf</span></li>
           <li><span class="n">Nouilles Nature</span></li>
-          <li><span class="n">Nouilles Sautées Oeuf</span></li>
-          <li><span class="n">Édamamé</span><span class="d" data-t="dsc_57">Graines de soja</span></li>
-          <li><span class="n">WAKAME</span><span class="d" data-t="dsc_58">Salade d'algue</span></li>
-          <li><span class="n">KORUSURO</span><span class="d" data-t="dsc_59">Salade de Chou</span></li>
+          <li><span class="n">Nouilles Sautées Œuf</span></li>
+          <li><span class="n">Edamame</span><span class="d" data-t="dsc_57">Graines de soja</span></li>
+          <li><span class="n">Wakame</span><span class="d" data-t="dsc_58">Salade d'algues</span></li>
+          <li><span class="n">Korusuro</span><span class="d" data-t="dsc_59">Salade de chou</span></li>
           <li><span class="n">Soja Sauce Salée</span></li>
           <li><span class="n">Soja Sauce Sucrée</span></li>
           <li><span class="n">Gingembre Mariné</span></li>
@@ -634,6 +638,8 @@ window.I18N = {
   "nav_infos": "Infos",
   "m_h1": "Die Speisekarte",
   "m_line": "Fast 200 Gerichte, Sushi und Wok.",
+  "m_price": "Preise vor Ort oder telefonisch.",
+  "m_allerg": "Allergene: Fragen Sie uns.",
   "order_on": "Bestellen über",
   "a_fam": "Bereiche der Speisekarte",
   "alt_platter": "Maki und Tulip-Sushi aus Knetmasse mit kleinen rosa Blüten auf einer runden Holzplatte (Illustration)",
@@ -643,11 +649,11 @@ window.I18N = {
   "alt_entrees": "Gyoza und Edamame aus Knetmasse auf kleinen Tellern, auf einer runden Holzplatte (Illustration)",
   "alt_dessert": "Mochis und ein Schokoladenküchlein aus Knetmasse mit Stiefmütterchen auf einer kleinen runden Platte (Illustration)",
   "alt_table": "Von oben: ein runder Tisch voller kleiner Teller mit Sushi, Nudeln und Schalen aus Knetmasse (Illustration)",
-  "ayce_h": "À volonté, vor Ort.",
-  "ayce_p": "All you can eat, mit der Familie oder in der Gruppe. Sie bestellen auf dem Tablet, so viel Sie möchten.",
+  "ayce_h": "All you can eat im Restaurant.",
+  "ayce_p": "Mit der Familie oder in der Gruppe: Sie bestellen auf dem Tablet, so viel Sie möchten.",
   "m_infos": "Öffnungszeiten und Adresse",
   "call": "Reservieren / Anrufen",
-  "f_disc": "Knetfiguren-Illustrationen und -Animationen, computergeneriert.",
+  "f_disc": "Illustrationen und Animationen aus Knetmasse, computergeneriert.",
   "f_credit": "Website: Webwerk",
   "f_unoff": "Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.",
   "fam_sushi": "Sushi",
@@ -763,6 +769,8 @@ window.I18N = {
   "nav_infos": "Info",
   "m_h1": "The menu",
   "m_line": "Nearly 200 dishes, sushi and wok.",
+  "m_price": "Prices on site or by phone.",
+  "m_allerg": "Allergens: please ask us.",
   "order_on": "Order on",
   "a_fam": "Menu sections",
   "alt_platter": "Clay maki and tulip sushi with small pink flowers on a round wooden board (illustration)",
@@ -772,8 +780,8 @@ window.I18N = {
   "alt_entrees": "Clay gyoza and edamame on small plates, on a round wooden board (illustration)",
   "alt_dessert": "Clay mochis and a chocolate fondant with pansies on a small round board (illustration)",
   "alt_table": "Seen from above: a round table covered in small clay plates of sushi, noodles and bowls (illustration)",
-  "ayce_h": "As much as you like, in the restaurant.",
-  "ayce_p": "All you can eat, with family or as a group. You order on the tablet, as much as you like.",
+  "ayce_h": "All you can eat, in the restaurant.",
+  "ayce_p": "With family or as a group: you order on the tablet, as much as you like.",
   "m_infos": "Opening hours and address",
   "call": "Book / Call",
   "f_disc": "Clay illustrations and animations, computer-generated.",

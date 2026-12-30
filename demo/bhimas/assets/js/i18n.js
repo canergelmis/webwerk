@@ -6,6 +6,9 @@
   'use strict';
   var DICT = {
     en: {
+      'call': 'Call', 'prices': 'Prices at the restaurant or by phone',
+      'gl.unlimited': '', 'gl.family': '', 'gl.ragifish': 'Finger-millet balls with a tangy fish curry',
+      'gada.what': 'A gada is a mace: two golden ones stand in our dining room. Ask us how the challenge works.',
       'title.home': 'Bhimas Indian Kitchen & Bar · Bonnevoie',
       'title.food': 'Food · Bhimas Indian Kitchen & Bar',
       'title.gada': 'The Gada · Bhimas Indian Kitchen & Bar',
@@ -16,7 +19,7 @@
       'veg': 'Veg & Non-Veg',
       'lunch': 'Lunch Buffet', 'weekend': 'Weekend Specials',
       'days.wedfri': 'Wednesday to Friday', 'days.every': 'Every Wednesday to Friday',
-      'time.lunch': '12:00 PM - 02:00PM', 'days.weekend': 'Friday Evening to Sunday Evening',
+      'time.lunch': '12:00 - 14:00', 'days.weekend': 'Friday Evening to Sunday Evening',
       's.dine': 'Dine In', 's.take': 'Take Away', 's.party': 'Party Services',
       'disc': 'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
       // home
@@ -32,7 +35,7 @@
       'g.uggani': 'Spiced puffed rice with green-chilli fritters',
       'g.pesarattu': 'Green-gram batter, stuffed and shaped into balls',
       'g.mirchi': 'Green-chilli fritters, cut and fried twice',
-      'g.bagara': 'Spiced, tempered rice',
+      'gl.bagara': 'Spiced, tempered rice',
       'tickets.aria': 'Lunch Buffet and Weekend Specials',
       'lunch.say': 'vegetarian and non-vegetarian dishes, traditional curries, rice, breads, desserts, and much more',
       'wk.script': 'Weekend', 'wk.slab': 'Specials',
@@ -56,6 +59,14 @@
       'dish.rice': 'Rice', 'dish.sweets': 'Sweets'
     },
     fr: {
+      'call': 'Appeler', 'prices': 'Prix sur place ou par téléphone',
+      'gl.unlimited': 'Buffet à volonté', 'gl.family': 'Venez en famille et entre amis.', 'gl.ragifish': 'Boules de millet rouge et curry de poisson acidulé',
+      'gada.what': 'Une gada est une masse d’armes : deux gadas dorées se dressent dans notre salle. Demandez-nous comment se passe le défi.',
+      'desc.home': 'Cuisine indienne authentique, vraies épices. Dosa, biryani hyderabadi, thali. Végétarien et non végétarien. 4b Dernier Sol, 2543 Bonnevoie, Luxembourg.',
+      'desc.food': 'Biryani hyderabadi et spécialités maison : Raagi Mudda, Nellore Chepala Pulusu, Uggani Bajji, Pesarattu Stuffed Balls, Telangana Cut Mirchi. Buffet du midi, du mercredi au vendredi, 12:00 - 14:00.',
+      'desc.gada': 'Lift the Gada. Earn the Biryani. Venez en famille et entre amis.',
+      'desc.visit': 'Bhimas Indian Kitchen & Bar, 4b Dernier Sol, 2543 Bonnevoie, Luxembourg. +352 27 53 25 49. Sur place · À emporter · Fêtes et réceptions.',
+      'desc.game': 'Lift the Gada. Earn the Biryani. Le jeu de Bhimas Indian Kitchen & Bar, 4b Dernier Sol, 2543 Bonnevoie, Luxembourg.',
       'title.home': 'Bhimas Indian Kitchen & Bar · Bonnevoie',
       'title.food': 'Cuisine · Bhimas Indian Kitchen & Bar',
       'title.gada': 'The Gada · Bhimas Indian Kitchen & Bar',
@@ -66,8 +77,8 @@
       'veg': 'Végétarien & non végétarien',
       'lunch': 'Buffet du midi', 'weekend': 'Spécialités du week-end',
       'days.wedfri': 'Du mercredi au vendredi', 'days.every': 'Du mercredi au vendredi',
-      'time.lunch': '12 h – 14 h', 'days.weekend': 'Du vendredi soir au dimanche soir',
-      's.dine': 'Sur place', 's.take': 'À emporter', 's.party': 'Service traiteur',
+      'time.lunch': '12:00 - 14:00', 'days.weekend': 'Du vendredi soir au dimanche soir',
+      's.dine': 'Sur place', 's.take': 'À emporter', 's.party': 'Fêtes et réceptions',
       'disc': "Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.",
       'posters.aria': 'Pages', 'poster.play': 'À vous de jouer',
       'alt.biryani': 'Biryani hyderabadi dans un pot en terre, son couvercle de pâte ouvert',
@@ -75,15 +86,15 @@
       'alt.thali': 'Un thali chez Bhimas : biryani, currys, naan et douceurs sur une feuille de bananier',
       'alt.vegthali': 'Un thali végétarien chez Bhimas : bols de dal, pois chiches, currys de légumes et yaourt autour d’un naan',
       'hours': 'Heures d’ouverture', 'days.sat': 'Samedi', 'days.sun': 'Dimanche', 'days.montue': 'Lundi et mardi', 'closed': 'Fermé',
-      'g.ragi': 'Boules moelleuses de millet rouge (éleusine)',
+      'g.ragi': 'Boules moelleuses de millet rouge (éleusine), avec un curry de poulet, de viande (« mutton ») ou de poisson',
       'g.fish': 'Poisson au curry acidulé de tamarin',
       'g.uggani': 'Riz soufflé épicé et beignets de piment vert',
       'g.pesarattu': 'Pâte de haricot mungo, farcie et roulée en boulettes',
       'g.mirchi': 'Beignets de piment vert, coupés et frits deux fois',
-      'g.bagara': 'Riz parfumé aux épices',
+      'gl.bagara': 'Riz parfumé aux épices, curry de viande (« mutton »)',
       'tickets.aria': 'Buffet du midi et spécialités du week-end',
       'lunch.say': 'plats végétariens et non végétariens, currys traditionnels, riz, pains, desserts et bien plus encore',
-      'wk.script': 'Le week-end', 'wk.slab': 'Spécialités',
+      'wk.script': 'Spécialités', 'wk.slab': 'du week-end',
       'alt.gadas': 'Les deux gadas dorées dressées dans la salle de Bhimas',
       'alt.neon': "L'enseigne néon blanche BHIMAS dans un mur végétal fleuri de blanc, à l'intérieur de Bhimas",
       'hall.aria': 'Chez Bhimas',
@@ -101,6 +112,14 @@
       'dish.rice': 'Riz', 'dish.sweets': 'Douceurs'
     },
     de: {
+      'call': 'Anrufen', 'prices': 'Preise vor Ort oder telefonisch',
+      'gl.unlimited': 'All you can eat', 'gl.family': 'Bringen Sie Familie und Freunde mit.', 'gl.ragifish': 'Fingerhirse-Bällchen mit säuerlichem Fischcurry',
+      'gada.what': 'Eine Gada ist eine Keule: Zwei goldene stehen in unserem Gastraum. Fragen Sie uns, wie die Challenge abläuft.',
+      'desc.home': 'Authentische indische Küche, echte Gewürze. Dosa, Hyderabadi Biryani, Thali. Vegetarisch und nicht vegetarisch. 4b Dernier Sol, 2543 Bonnevoie, Luxembourg.',
+      'desc.food': 'Hyderabadi Biryani und Spezialitäten des Hauses: Raagi Mudda, Nellore Chepala Pulusu, Uggani Bajji, Pesarattu Stuffed Balls, Telangana Cut Mirchi. Mittagsbuffet, Mittwoch bis Freitag, 12:00 - 14:00.',
+      'desc.gada': 'Lift the Gada. Earn the Biryani. Bringen Sie Familie und Freunde mit.',
+      'desc.visit': 'Bhimas Indian Kitchen & Bar, 4b Dernier Sol, 2543 Bonnevoie, Luxembourg. +352 27 53 25 49. Vor Ort · Zum Mitnehmen · Feiern & Feste.',
+      'desc.game': 'Lift the Gada. Earn the Biryani. Das Spiel von Bhimas Indian Kitchen & Bar, 4b Dernier Sol, 2543 Bonnevoie, Luxembourg.',
       'title.home': 'Bhimas Indian Kitchen & Bar · Bonnevoie',
       'title.food': 'Küche · Bhimas Indian Kitchen & Bar',
       'title.gada': 'The Gada · Bhimas Indian Kitchen & Bar',
@@ -108,11 +127,11 @@
       'title.game': 'Bhimas Gada Challenge · Bhimas Indian Kitchen & Bar',
       'nav.aria': 'Hauptnavigation', 'lang.aria': 'Sprache',
       'nav.home': 'Start', 'nav.food': 'Küche', 'nav.gada': 'The Gada', 'nav.visit': 'Besuch',
-      'veg': 'Mit & ohne Fleisch',
+      'veg': 'Vegetarisch & nicht vegetarisch',
       'lunch': 'Mittagsbuffet', 'weekend': 'Wochenend-Spezialitäten',
       'days.wedfri': 'Mittwoch bis Freitag', 'days.every': 'Mittwoch bis Freitag',
-      'time.lunch': '12–14 Uhr', 'days.weekend': 'Freitagabend bis Sonntagabend',
-      's.dine': 'Vor Ort', 's.take': 'Zum Mitnehmen', 's.party': 'Party-Service',
+      'time.lunch': '12:00 - 14:00', 'days.weekend': 'Freitagabend bis Sonntagabend',
+      's.dine': 'Vor Ort', 's.take': 'Zum Mitnehmen', 's.party': 'Feiern & Feste',
       'disc': 'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.',
       'posters.aria': 'Seiten', 'poster.play': 'Jetzt spielen',
       'alt.biryani': 'Hyderabadi Biryani im Tontopf, das Teigsiegel geöffnet',
@@ -120,15 +139,15 @@
       'alt.thali': 'Ein Thali bei Bhimas: Biryani, Currys, Naan und Süßes auf einem Bananenblatt',
       'alt.vegthali': 'Ein vegetarisches Thali bei Bhimas: Schälchen mit Dal, Kichererbsen, Gemüsecurrys und Joghurt rund um ein Naan',
       'hours': 'Öffnungszeiten', 'days.sat': 'Samstag', 'days.sun': 'Sonntag', 'days.montue': 'Montag und Dienstag', 'closed': 'Geschlossen',
-      'g.ragi': 'Weiche Bällchen aus Fingerhirse',
+      'g.ragi': 'Weiche Bällchen aus Fingerhirse, mit Hähnchen-, Fleisch- („Mutton“) oder Fischcurry',
       'g.fish': 'Fisch in säuerlichem Tamarindencurry',
       'g.uggani': 'Gewürzter Puffreis mit frittierten grünen Chilis',
       'g.pesarattu': 'Mungbohnenteig, gefüllt und zu Bällchen geformt',
       'g.mirchi': 'Grüne Chilis im Teigmantel, geschnitten und zweimal frittiert',
-      'g.bagara': 'Reis mit angerösteten Gewürzen',
+      'gl.bagara': 'Reis mit angerösteten Gewürzen, dazu Fleischcurry („Mutton“)',
       'tickets.aria': 'Mittagsbuffet und Wochenend-Spezialitäten',
       'lunch.say': 'vegetarische und nicht vegetarische Gerichte, traditionelle Currys, Reis, Brot, Desserts und vieles mehr',
-      'wk.script': 'Am Wochenende', 'wk.slab': 'Spezialitäten',
+      'wk.script': 'Wochenend-', 'wk.slab': 'Spezialitäten',
       'alt.gadas': 'Die zwei goldenen Gadas im Gastraum von Bhimas',
       'alt.neon': 'Der weiße BHIMAS-Neonschriftzug in einer Pflanzenwand mit weißen Blüten, drinnen bei Bhimas',
       'hall.aria': 'Bei Bhimas',
@@ -137,7 +156,7 @@
       'alt.dining': 'Der Gastraum: dunkle Tische mit Platzsets im Fliesenmuster, grüne Wände mit südindischen Gemälden',
       'find.aria': 'So finden Sie uns',
       'g.nav': 'Spiel', 'g.help': 'Demo noch einmal ansehen', 'g.sound': 'Ton', 'g.pause': 'Pause', 'g.order': 'Bestellkarte',
-      'g.rule': 'Fang, was die Karte verlangt. Vorsicht, Chilis!',
+      'g.rule': 'Fangen Sie, was die Karte verlangt. Vorsicht, Chilis!',
       'g.start': 'Start', 'g.retry': 'Noch einmal', 'g.score': 'Punkte', 'g.best': 'Rekord', 'g.paused': 'Pause',
       'g.caught': 'Gefangen: {d}', 'g.slotCaught': '{d}, gefangen', 'g.dup': 'Schon auf dem Blatt: {d}',
       'g.chilliKnock': 'Chili! Verloren: {d}', 'g.chilli': 'Chili!', 'g.time': 'Die Zeit ist um',
@@ -163,6 +182,11 @@
     each('[data-t]', function (el) { var s = t(el.getAttribute('data-t')); if (s != null) el.textContent = s; });
     each('[data-t-alt]', function (el) { var s = t(el.getAttribute('data-t-alt')); if (s != null) el.alt = s; });
     each('[data-t-aria]', function (el) { var s = t(el.getAttribute('data-t-aria')); if (s != null) el.setAttribute('aria-label', s); });
+    // the description under each page's name; English is the one in the markup
+    each('meta[data-t-desc]', function (el) {
+      if (!el.getAttribute('data-en')) el.setAttribute('data-en', el.content);
+      el.content = t(el.getAttribute('data-t-desc')) || el.getAttribute('data-en');
+    });
     each('[data-lang]', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     document.dispatchEvent(new CustomEvent('bh:lang', { detail: lang }));
   }

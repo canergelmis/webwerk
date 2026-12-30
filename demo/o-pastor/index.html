@@ -101,6 +101,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   padding:var(--s3) var(--gut) var(--s4);
 }
 .lang{ justify-self:end; display:flex; align-items:center; gap:var(--s1); }
+.jump, .lang{ grid-row:1; grid-column:1; }
+.jump{ justify-self:start; align-self:center; display:flex; gap:var(--s2); }
+.jump a{ position:relative; border-bottom:1px solid var(--ink); }
+.jump a::after{ content:""; position:absolute; inset:-14px -7px; }
+@media (max-width:899.98px){ .jump{ grid-row:5; justify-self:center; margin-top:var(--s3); gap:var(--s4); } }
 .lang span{ opacity:.45; }
 .lang button{ padding:10px 4px; margin:-2px 0; font-size:var(--t1); letter-spacing:.14em; line-height:1; border-bottom:1px solid transparent; }
 .lang button[aria-pressed="true"]{ border-bottom-color:var(--ink); }
@@ -167,6 +172,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .pz-head{ grid-area:head; }
 .pz-head .st{ font-size:var(--t4); line-height:1.06; max-width:12em; text-wrap:balance; }
 .pz-head .sans{ display:block; margin-top:var(--s3); }
+.pz-head .ask{ margin-top:var(--s2); font-style:italic; }
 .list{ margin-top:var(--s5); }
 .list.l1{ grid-area:l1; }
 .list.l2{ grid-area:l2; }
@@ -261,6 +267,9 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .info{ margin-top:var(--s5); display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--s3); }
 .info .addr{ font-size:var(--t3); line-height:1.2; }
 .info .terr{ font-size:var(--t2); margin-top:var(--s2); text-wrap:balance; }
+.info .hrs{ margin-top:0; }
+.info .tel[href]{ position:relative; border-bottom:1px solid var(--ink); }
+.info .tel[href]::after{ content:""; position:absolute; inset:-9px -10px; }
 .info .dir{ display:inline-block; margin-top:var(--s2); padding:var(--s1) 0; border-bottom:1px solid var(--ink); }
 @media (min-width:900px){
   .find{ padding-top:var(--s7); padding-bottom:var(--s6); }
@@ -345,7 +354,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   opacity:0; will-change:transform;
 }
 .moving .door,
-.moving .stamp{ border-color:color-mix(in srgb, var(--crim) 18%, transparent); }
+.moving .stamp:not(.docked){ border-color:color-mix(in srgb, var(--crim) 18%, transparent); }
 /* the plate is always printed crimson; the travelling O only ever rings it */
 .moving #dot{ visibility:hidden; }
 .plate-in, .stamp svg text{ transition:color .25s, fill .25s; }
@@ -362,6 +371,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
 <header class="hero">
+  <nav class="jump sans" aria-label="Sur cette page" data-i18n-aria="jump_label"><a href="#carte" data-i18n="jump_menu">Carte</a><a href="#reserver" data-i18n="jump_info">Infos</a></nav>
   <div class="lang sans" role="group" aria-label="Langue" data-i18n-aria="lang_label">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button><span aria-hidden="true">·</span><button type="button" data-lang="nl" aria-pressed="false">NL</button><span aria-hidden="true">·</span><button type="button" data-lang="de" aria-pressed="false">DE</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="pt" aria-pressed="false">PT</button>
   </div>
@@ -405,11 +415,12 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   </section>
 
   <!-- 3 · the plate -->
-  <section class="pizze" aria-labelledby="pz-h">
+  <section class="pizze" id="carte" aria-labelledby="pz-h">
     <div class="pz">
       <div class="pz-head">
         <h2 class="st" id="pz-h" data-i18n="pz_title">21 pizzas, de la Margherita à la Pastor.</h2>
         <span class="sans" data-i18n="pz_base">Sur base tomate et mozzarella, sauf la Biancaneve</span>
+        <p class="ask" data-i18n="price">Prix sur place ou par téléphone.</p>
       </div>
       <ul class="list l1">
         <li><span class="n">Margherita</span><i data-i18n="pz1">tomate, mozzarella</i></li>
@@ -435,11 +446,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         <li><span class="n">Tonno</span><i data-i18n="pz12">thon, oignon, olives</i></li>
         <li><span class="n">Hawaii</span><i data-i18n="pz13">jambon, ananas</i></li>
         <li><span class="n">Végétarienne</span><i data-i18n="pz14">légumes</i></li>
-        <li><span class="n">Calzone</span><i data-i18n="pz15">jambon, oeuf</i></li>
+        <li><span class="n">Calzone</span><i data-i18n="pz15">jambon, œuf</i></li>
         <li><span class="n">Fruits de mer</span><i data-i18n="pz16"></i></li>
         <li><span class="n">Chef</span><i data-i18n="pz17">salami, jambon, jambon cru, légumes</i></li>
         <li><span class="n">Parma</span><i data-i18n="pz18">jambon cru, roquette</i></li>
-        <li><span class="n">Contadina</span><i data-i18n="pz19">jambon, salami, lardons, oignons, oeuf</i></li>
+        <li><span class="n">Contadina</span><i data-i18n="pz19">jambon, salami, lardons, oignons, œuf</i></li>
         <li><span class="n">Biancaneve</span><i data-i18n="pz20">crème blanche, mozzarella, jambon, lardons, oignons</i></li>
       </ul>
       <div class="plate-cell">
@@ -536,7 +547,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
       <div class="info" id="reserver">
         <div class="addr-col">
-          <p class="addr">3, route de Luxembourg<br>L-6210 Consdorf</p><p class="terr" data-i18n="days">Ouvert du mercredi au dimanche. Fermé lundi et mardi.</p><p class="terr" data-i18n="take">Aussi à emporter.</p>
+          <p class="addr">3, route de Luxembourg<br>L-6210 Consdorf</p><p class="terr" data-i18n="days">Ouvert du mercredi au dimanche. Fermé lundi et mardi.</p><p class="terr hrs"><span data-i18n="hours">Horaires&nbsp;: appelez-nous au</span> <a class="tel nw" href="tel:+35226784370">26 78 43 70</a></p><p class="terr" data-i18n="take">Aussi à emporter.</p>
           <a class="dir sans" href="https://www.google.com/maps/search/?api=1&amp;query=O%20Pastor%20Consdorf&amp;query_place_id=ChIJLQDg0JVelUcR23J6tiksCog" target="_blank" rel="noopener" data-i18n="directions">Itinéraire</a>
         </div>
         <a class="call" href="tel:+35226784370"><span data-i18n="call">Réserver une table</span><span class="n">26 78 43 70</span></a>
@@ -562,7 +573,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
    Edit only this block. Dish names stay as written on their board;
    the ingredient line ("ing") is given per language (fr, nl, de, en, pt).
    Each pair is [left, right]; on desktop they mirror around a dot.
-   "also" is the "Et aussi" line: a name, or [name, note in brackets].
+   "also" is the "Et aussi" line: a name, or [name, { note per language }];
+   the note is shown in brackets, only in the languages that have one.
    ===================================================================== */
 // NOTE: the trail stop "food3" names a board dish (Burger Pastor); change it when the board changes.
 // Board below: their Facebook post of 27 Nov 2026.
@@ -571,7 +583,7 @@ const BOARD = {
   pairs: [
     [
       { name: 'Bitoque', ing: {
-        fr: "de porc ou de boeuf, sauce brune à l'ail, riz, frites et pickles",
+        fr: "de porc ou de bœuf, sauce brune à l'ail, riz, frites et pickles",
         nl: 'met varkens- of rundvlees, bruine knoflooksaus, rijst, frietjes en tafelzuur',
         de: 'vom Schwein oder Rind, braune Knoblauchsauce, Reis, Pommes frites und Mixed Pickles',
         en: 'pork or beef, brown garlic sauce, rice, fries and pickles',
@@ -590,8 +602,8 @@ const BOARD = {
         de: 'paniertes gemischtes Hackfleisch, Salat, Gewürzgurken, Tomate, Zwiebeln und Pommes frites',
         en: 'breaded mixed-mince patty, lettuce, gherkins, tomato, onion and fries',
         pt: 'carne picada mista panada, alface, pepinos em conserva, tomate, cebola e batatas fritas' } },
-      { name: 'Tagliata de boeuf', ing: {
-        fr: 'faux-filet de boeuf, tomates, roquette, parmesan et frites',
+      { name: 'Tagliata de bœuf', ing: {
+        fr: 'faux-filet de bœuf, tomates, roquette, parmesan et frites',
         nl: 'entrecote, tomaten, rucola, parmezaan en frietjes',
         de: 'Rumpsteak, Tomaten, Rucola, Parmesan und Pommes frites',
         en: 'beef sirloin, tomatoes, rocket, parmesan and fries',
@@ -605,7 +617,7 @@ const BOARD = {
         en: 'mixed mince, yoghurt sauce, chillies, mayonnaise, garlic, fries and rice',
         pt: 'carne picada mista, molho de iogurte, malaguetas, maionese, alho, batatas fritas e arroz' } },
       { name: 'Pad Kra Pao', ing: {
-        fr: 'sauté thaï : viande hachée mixte, riz, piments et oeuf',
+        fr: 'sauté thaï : viande hachée mixte, riz, piments et œuf',
         nl: 'Thaise wokschotel: gemengd gehakt, rijst, chilipepers en ei',
         de: 'thailändisches Pfannengericht: gemischtes Hackfleisch, Reis, Chilis und Ei',
         en: 'Thai stir-fry: mixed mince, rice, chillies and egg',
@@ -613,8 +625,11 @@ const BOARD = {
     ]
   ],
   also: [
-    'Escalope de porc panée', 'Faux-filet', 'Chili con carne', 'Burritos',
-    'Spaghettis à la bolognaise', 'Dessert du jour'
+    ['Escalope de porc panée', { nl: 'gepaneerde varkensschnitzel', de: 'paniertes Schweineschnitzel', en: 'breaded pork escalope', pt: 'escalope de porco panado' }],
+    ['Faux-filet', { nl: 'entrecote', de: 'Rumpsteak', en: 'sirloin steak', pt: 'bife da vazia' }],
+    'Chili con carne', 'Burritos',
+    ['Spaghettis à la bolognaise', { pt: 'esparguete à bolonhesa' }],
+    ['Dessert du jour', { nl: 'dessert van de dag', de: 'Tagesdessert', en: 'dessert of the day', pt: 'sobremesa do dia' }]
   ]
 };
 </script>
@@ -627,6 +642,7 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, café, restaurant en pizzeria aan de route de Luxembourg 3 in Consdorf. 21 pizza’s, suggesties van het seizoen en een terras. Reserveren kan telefonisch op 26 78 43 70.',
       skip: 'Naar de inhoud', lang_label: 'Taal',
+      jump_label: 'Op deze pagina', jump_menu: 'Kaart', jump_info: 'Info', price: 'Prijzen ter plaatse of telefonisch.', hours: 'Openingsuren: bel ons op',
       call: 'Reserveer een tafel',
       trail_label: 'Na de wandeling',
       food1: 'Een Diekirch op het terras.',
@@ -643,7 +659,7 @@ const BOARD = {
       pz1: 'tomaat, mozzarella', pz2: 'ham', pz4: 'pikante salami',
       pz5: 'pikante salami, pepperoncini', pz6: 'champignons', pz7: 'ansjovis, kappertjes, olijven',
       pz8: 'ham, champignons', pz9: 'ham, salami, groenten', pz10: 'parmezaan, gorgonzola, geitenkaas',
-      pz11: 'scampi’s, look', pz12: 'tonijn, ui, olijven', pz13: 'ham, ananas', pz14: 'groenten',
+      pz11: 'scampi’s, knoflook', pz12: 'tonijn, ui, olijven', pz13: 'ham, ananas', pz14: 'groenten',
       pz15: 'ham, ei', pz16: 'zeevruchten', pz17: 'salami, ham, rauwe ham, groenten',
       pz18: 'rauwe ham, rucola', pz19: 'ham, salami, spekblokjes, uien, ei',
       pz20: 'witte roomsaus, mozzarella, ham, spekblokjes, uien',
@@ -663,8 +679,9 @@ const BOARD = {
     },
     de: {
       title: 'O Pastor · Consdorf',
-      meta: 'O Pastor, Café, Restaurant und Pizzeria in der Route de Luxembourg 3, Consdorf. 21 Pizzas, saisonale Vorschläge und eine Terrasse. Reservierung telefonisch unter 26 78 43 70.',
+      meta: 'O Pastor, Café, Restaurant und Pizzeria in der Route de Luxembourg 3, Consdorf. 21 Pizzas, saisonale Empfehlungen und eine Terrasse. Reservierung telefonisch unter 26 78 43 70.',
       skip: 'Zum Inhalt', lang_label: 'Sprache',
+      jump_label: 'Auf dieser Seite', jump_menu: 'Karte', jump_info: 'Infos', price: 'Preise vor Ort oder telefonisch.', hours: 'Öffnungszeiten: telefonisch unter',
       call: 'Tisch reservieren',
       trail_label: 'Nach der Wanderung',
       food1: 'Ein Diekirch auf der Terrasse.',
@@ -686,8 +703,8 @@ const BOARD = {
       pz18: 'Rohschinken, Rucola', pz19: 'Schinken, Salami, Speckwürfel, Zwiebeln, Ei',
       pz20: 'Sahnesauce, Mozzarella, Schinken, Speckwürfel, Zwiebeln',
       pz21: 'Tomate, Mozzarella, Lachs, Thunfisch, Scampi',
-      stamp_title: 'Vorschläge', stamp_ring: 'Vorschläge',
-      board_quote: 'Neue Vorschläge erwarten Sie bei O Pastor!',
+      stamp_title: 'Empfehlungen', stamp_ring: 'Empfehlungen',
+      board_quote: 'Neue Empfehlungen erwarten Sie bei O Pastor!',
       also: 'Und außerdem',
       bye: 'Bis bald bei O&nbsp;Pastor!',
       map_aria: 'Karte öffnen: O Pastor, 3 route de Luxembourg, Consdorf',
@@ -701,8 +718,9 @@ const BOARD = {
     },
     en: {
       title: 'O Pastor · Consdorf',
-      meta: 'O Pastor, café, restaurant and pizzeria at 3, route de Luxembourg in Consdorf. 21 pizzas, seasonal suggestions and a terrace. Book by phone on 26 78 43 70.',
+      meta: 'O Pastor, café, restaurant and pizzeria at 3, route de Luxembourg in Consdorf. 21 pizzas, seasonal specials and a terrace. Book by phone on 26 78 43 70.',
       skip: 'Skip to content', lang_label: 'Language',
+      jump_label: 'On this page', jump_menu: 'Menu', jump_info: 'Info', price: 'Prices at the restaurant or by phone.', hours: 'Opening times: call us on',
       call: 'Book a table',
       trail_label: 'After the walk',
       food1: 'A Diekirch on the terrace.',
@@ -724,14 +742,14 @@ const BOARD = {
       pz18: 'cured ham, rocket', pz19: 'ham, salami, bacon, onions, egg',
       pz20: 'cream sauce, mozzarella, ham, bacon, onions',
       pz21: 'tomato, mozzarella, salmon, tuna, scampi',
-      stamp_title: 'Suggestions', stamp_ring: 'Suggestions',
-      board_quote: 'New suggestions are waiting for you at O Pastor!',
+      stamp_title: 'Specials', stamp_ring: 'Specials',
+      board_quote: 'New specials are waiting for you at O Pastor!',
       also: 'And also',
       bye: 'See you soon at O&nbsp;Pastor!',
       map_aria: 'Open the map: O Pastor, 3 route de Luxembourg, Consdorf',
       map_church: 'Church', map_house: 'O Pastor, no. 3',
       days: 'Open Wednesday to Sunday. Closed Monday and Tuesday.',
-      take: 'Takeaway too.',
+      take: 'Takeaway available.',
       directions: 'Directions',
       disc: 'A Webwerk demonstration, built from public information and photos, with no official link to the venue. Anonymous visit statistics, with no cookies and no personal data.',
       credits: 'Photos via Google Maps: Laurent Hoffmann (lamb), Shourov (rigatoni) and a guest (Parma pizza).',
@@ -741,6 +759,7 @@ const BOARD = {
       title: 'O Pastor · Consdorf',
       meta: 'O Pastor, café, restaurante e pizzaria na route de Luxembourg, 3, em Consdorf. 21 pizzas, sugestões da época e uma esplanada. Reservas por telefone: 26 78 43 70.',
       skip: 'Ir para o conteúdo', lang_label: 'Idioma',
+      jump_label: 'Nesta página', jump_menu: 'Ementa', jump_info: 'Info', price: 'Preços no local ou por telefone.', hours: 'Horários: ligue-nos para o',
       call: 'Reservar mesa',
       trail_label: 'Depois da caminhada',
       food1: 'Uma Diekirch na esplanada.',
@@ -793,7 +812,7 @@ const BOARD = {
     document.getElementById('pairs').innerHTML = BOARD.pairs.map(p =>
       '<div class="pair">' + side(p[0], 'pt') + '<span class="mid" aria-hidden="true">·</span>' + side(p[1], 'lu') + '</div>').join('');
     document.getElementById('also-list').innerHTML = BOARD.also.map(a =>
-      Array.isArray(a) ? esc(a[0]) + ' <i>(' + esc(a[1]) + ')</i>' : esc(a)).join(', ') + '.';
+      Array.isArray(a) ? esc(a[0]) + (a[1][lang] ? ' <i>(' + esc(a[1][lang]) + ')</i>' : '') : esc(a)).join(', ') + '.';
     const ring = (I18N[lang] || fr).stamp_ring + ' · ' + pick(BOARD.season) + ' · ';
     document.getElementById('ring-text').textContent = ring + ring;
   }
@@ -1111,7 +1130,7 @@ const BOARD = {
     pathEl.style.strokeDashoffset = (L - l).toFixed(1);
     spin.style.transform = 'rotate(' + (y * 0.04).toFixed(2) + 'deg)';
 
-    let c, lift = 1, docked = false;
+    let c, lift = 1, docked = false, stamped = false;
     if (y < T.join) {
       c = lerp(H0, rider(l), y / T.join);
       const dx = (c.x + c.w / 2) - (H0.x + H0.w / 2), dy = (c.y + c.h / 2) - (H0.y + H0.h / 2);
@@ -1130,7 +1149,7 @@ const BOARD = {
     else if (y < T.rp[1]) c = leg(T.RP, y);
     else if (y < T.ps[0]) { c = P; docked = true; }
     else if (y < T.ps[1]) c = leg(T.PS, y);
-    else if (y < T.sd[0]) c = S;
+    else if (y < T.sd[0]) { c = S; stamped = true; }
     else if (y < T.sd[1]) c = leg(T.SD, y);
     else c = D;
     if (y < T.rp[0]) drawn = 0;
@@ -1151,11 +1170,11 @@ const BOARD = {
     const vw = document.documentElement.clientWidth;
     if (c.w > T.gs + 1 && c.x - scrollX + c.w > vw - 8) c = { ...c, x: scrollX + vw - 8 - c.w };
     if (c.w > T.gs + 1 && c.x - scrollX < 8) c = { ...c, x: scrollX + 8 };
-    plate.classList.toggle('docked', docked);
+    plate.classList.toggle('docked', docked); stamp.classList.toggle('docked', stamped);
     trav.style.transform = 'translate3d(' + (c.x - scrollX) + 'px,' + (c.y - y) + 'px,0)';
     // a full disc is drawn as a fill, so no centre hole can show
     trav.style.backgroundColor = (bs >= c.w / 2 - 0.5 && bt >= c.h / 2 - 0.5) ? 'var(--crim)' : 'transparent';
-    trav.style.opacity = docked ? 0 : lift;
+    trav.style.opacity = docked || stamped ? 0 : lift;   // its own ring takes over, with the lettering on it
   }
 
   let ticking = false;
@@ -1197,9 +1216,9 @@ const BOARD = {
   document.body.appendChild(g);
 })();
 
-// a mouse screen cannot dial: the hero button leads to the number instead, and the label beside the number stops being a link
+// a mouse screen cannot dial: the hero button leads to the number instead, and the numbers in the address block stop being links
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  document.querySelectorAll('.call:not(.dial)').forEach(a => a.removeAttribute('href'));
+  document.querySelectorAll('.call:not(.dial), .info .tel').forEach(a => a.removeAttribute('href'));
 }
 
 // the phone booking button: the first-screen button itself floats. It glides from its place to the bottom as the page starts to move, and hides where the address has its own

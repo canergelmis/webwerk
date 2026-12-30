@@ -40,7 +40,7 @@
 
   const DISHES = {
     rice: 'Rice', dal: 'Dal', sambar: 'Sambar', rasam: 'Rasam', pachadi: 'Pachadi', sweets: 'Sweets',
-    biryani: 'Hyderabadi Biryani', ragi: 'Ragi Mudda', dosa: 'Dosa', idli: 'Idli / Vada',
+    biryani: 'Hyderabadi Biryani', ragi: 'Raagi Mudda', dosa: 'Dosa', idli: 'Idli / Vada',
   };
   const ALL = Object.keys(DISHES);
 

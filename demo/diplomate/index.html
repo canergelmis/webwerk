@@ -203,6 +203,8 @@ main{overflow-x:clip}
 .b-win .fr .t3{margin:0}
 .b-win>div{padding:28px var(--gutter)}
 .b-win .t3{margin-top:12px}
+.b-win li .gloss{display:block;margin:0 0 4px;text-transform:none;line-height:1.3}
+html[lang="pt"] .b-win li .gloss{display:none}
 .b-win ul{margin-top:24px}
 .b-win li{font-family:'League Gothic',sans-serif;font-size:calc(var(--gm) * .75);line-height:.95;text-transform:uppercase;border-top:3px solid var(--ink);padding:5px 0 2px;break-inside:avoid}
 /* 6. açaí & jus */
@@ -343,7 +345,15 @@ main{overflow-x:clip}
 .hero-next.gone{opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s .2s}
 /* on phones the arrow sits in the gold bar, at its left end */
 @media (max-width:1023.98px){.hero-next{z-index:41;bottom:calc(4px + env(safe-area-inset-bottom,0px));width:44px;height:44px;background:var(--ink);color:var(--gold);box-shadow:none}}
-@media (max-width:359.98px){.cta{justify-content:flex-end}}
+/* the bar's right end opens the menu; the call action keeps the space between the arrow and it */
+@media (max-width:1023.98px){
+  .cta{right:88px;padding-left:64px;padding-right:8px}
+  .cta-menu{left:auto;right:0;width:88px;padding-left:0;padding-right:0;border-left:2px solid var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+}
+.cta{white-space:nowrap}
+@media (max-width:399.98px){.cta svg{display:none}.cta{gap:6px}}
+@media (max-width:379.98px){.cta{font-size:14px}}
+@media (max-width:359.98px){.cta{right:64px;padding-left:56px;padding-right:4px;font-size:14px}.cta-menu{right:0;width:64px;padding:0 0 env(safe-area-inset-bottom,0px)}}
 @media (prefers-reduced-motion:reduce){.hero-next,.hero-next.gone{transition:none}}
 .gold{background:var(--gold);color:var(--ink)}
 .hero-info.gold .g{color:var(--ink)}
@@ -403,6 +413,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
         <p class="g" data-i18n="h_brand">PICANHA HOUSE</p>
         <p class="t4" data-i18n="h_kind">Café, restaurant, bar.</p>
         <p class="t4" data-i18n="addr">9, route de Kayl, Dudelange</p>
+        <p class="t4" data-i18n="hours">Tous les jours, du matin à 1h</p>
       </div>
     </div>
   </section>
@@ -464,14 +475,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
     </div>
     <div class="on-red">
       <p class="g up xl" lang="pt" data-i18n="pdd">Prato do dia</p>
-      <p class="t3" lang="pt">Sugestões</p>
-      <ul lang="pt">
-        <li>Peito de frango grelhado</li>
-        <li>Bitoque</li>
-        <li>Bifana</li>
-        <li>Hambúrguer</li>
-        <li>Omelete</li>
-        <li>Salgados</li>
+      <p class="t3"><span lang="pt">Sugestões</span></p>
+      <p class="gloss" data-i18n="gl_sug">Suggestions</p>
+      <ul>
+        <li><span lang="pt">Peito de frango grelhado</span><span class="gloss" data-i18n="gl_peito">Blanc de poulet grillé</span></li>
+        <li><span lang="pt">Bitoque</span><span class="gloss" data-i18n="gl_bitoque">Steak à la portugaise</span></li>
+        <li><span lang="pt">Bifana</span><span class="gloss" data-i18n="gl_bifana">Sandwich au porc</span></li>
+        <li><span lang="pt">Hambúrguer</span></li>
+        <li><span lang="pt">Omelete</span></li>
+        <li><span lang="pt">Salgados</span><span class="gloss" data-i18n="gl_salgados">En-cas salés</span></li>
       </ul>
     </div>
   </section>
@@ -480,7 +492,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
   <section class="band on-acai b-acai" aria-labelledby="acai-titre">
     <div class="txt">
       <h2 class="g up l" id="acai-titre" lang="pt">Isto aqui não é açaí… é perigo</h2>
+      <p class="gloss" data-i18n="gl_perigo">Ceci n'est pas un açaí… c'est un danger.</p>
       <p class="t3 vegan" lang="pt">O nosso açaí é 100% vegano.</p>
+      <p class="gloss" data-i18n="gl_vegan">Notre açaí est 100 % végane.</p>
       <p class="t4 jus"><b data-i18n="jus_t">Jus de fruits, plus de 20 saveurs.</b> <span data-i18n="jus_p">Mangue, corossol, fraise, cupuaçu, maracujá, ananas, acérola, goyave, orange, cajá.</span></p>
     </div>
     <img class="ac" src="assets/v2-acai.webp" width="584" height="800" data-i18n-alt="alt_acai" alt="Un açaí en coupe, imprimé comme une affiche" loading="lazy" decoding="async">
@@ -533,6 +547,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createEl
 
 <button class="hero-next" type="button" data-i18n-label="aria_next" aria-label="Voir la suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
 <a class="cta" href="tel:+35228261194"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span data-i18n="cta">Réserver</span><span class="num"> 28 26 11 94</span></a>
+<a class="cta cta-menu" href="carte.html" data-i18n="nav_bar">Menu</a>
 
 <footer class="foot">
   <img src="assets/logo-badge.webp" width="656" height="575" data-i18n-alt="alt_badge" alt="Le Diplomate, Picanha House, café, restaurant, bar">
@@ -551,7 +566,7 @@ var I18N = {
  fr:{
   aria_home:"Le Diplomate, accueil", aria_pages:"Pages", aria_lang:"Langue",
   alt_badge:"Le Diplomate, Picanha House, café, restaurant, bar",
-  nav_other:"Menu",
+  nav_other:"Menu", nav_bar:"Menu",
   meta_title:"Le Diplomate — Picanha House à Dudelange",
   meta_desc:"Le Diplomate, Picanha House à Dudelange : rodízio de viande à volonté, picanha, plat du jour, açaí, jus de fruits et caipirinhas. 9, route de Kayl.",
   h_s1:"O BRASIL TEM<br> MORADA EM", h_s2:"DUDELANGE…", h_s3:"E O NOME É",
@@ -578,12 +593,13 @@ var I18N = {
   alt_acai:"Un açaí en coupe, imprimé comme une affiche",
   soir_l:"Soirées brésiliennes. Les dates sont sur Instagram.",
   gl_reune:"Venez entre amis, en famille ou à deux.",
+  gl_sug:"Suggestions", gl_peito:"Blanc de poulet grillé", gl_bitoque:"Steak à la portugaise", gl_bifana:"Sandwich au porc", gl_salgados:"En-cas salés", gl_perigo:"Ceci n'est pas un açaí… c'est un danger.", gl_vegan:"Notre açaí est 100 % végane.",
   disclaimer:"Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement ; la picanha en tête de page et les cinq broches sont des illustrations générées, et les photos des plats sont retravaillées en affiche. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."
  },
  pt:{
   aria_home:"Le Diplomate, início", aria_pages:"Páginas", aria_lang:"Idioma",
   alt_badge:"Le Diplomate, Picanha House, café, restaurante, bar",
-  nav_other:"Menu",
+  nav_other:"Menu", nav_bar:"Menu",
   meta_title:"Le Diplomate — Picanha House em Dudelange",
   meta_desc:"Le Diplomate, Picanha House em Dudelange: rodízio de carnes à vontade, picanha, prato do dia, açaí, sumos naturais e caipirinhas. 9, route de Kayl.",
   h_s1:"O BRASIL TEM<br> MORADA EM", h_s2:"DUDELANGE…", h_s3:"E O NOME É",
@@ -610,6 +626,7 @@ var I18N = {
   alt_acai:"Um açaí em taça, impresso como um cartaz",
   soir_l:"Noites brasileiras. As datas estão no Instagram.",
   gl_reune:"Reúne os amigos, a família ou aquela pessoa especial.",
+  gl_sug:"Sugestões", gl_peito:"Peito de frango grelhado", gl_bitoque:"Bitoque", gl_bifana:"Bifana", gl_salgados:"Salgados", gl_perigo:"Isto aqui não é açaí… é perigo.", gl_vegan:"O nosso açaí é 100% vegano.",
   disclaimer:"Proposta de site não oficial, criada pela Webwerk a partir de informações e fotografias públicas, sem qualquer ligação ao estabelecimento; a picanha no topo da página e os cinco espetos são ilustrações geradas, e as fotografias dos pratos foram tratadas em estilo de cartaz. Estatísticas de visitas anónimas, sem cookies nem dados pessoais."
  },
  de:{
@@ -624,15 +641,15 @@ var I18N = {
   alt_hero:"Illustration: Picanha am Spieß",
   rod_h:"Rodízio –<br> Fleisch satt",
   pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
-  gl_hero:"Brasilien hat eine Adresse in Düdelingen, und sie heißt Le Diplomate.", gl_justo:"Picanha zum fairen Preis.", gl_pesado:"Hier fällt das Rodízio üppig aus.", pdj:"Plat du jour", pdd:"Prato do dia",
+  gl_hero:"Brasilien hat eine Adresse in Düdelingen, und sie heißt Le Diplomate.", gl_justo:"Picanha zum fairen Preis.", gl_pesado:"Hier gibt's Rodízio reichlich.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Mango, Graviola, Erdbeere, Cupuaçu, Maracuja, Ananas, Acerola, Guave, Orange, Cajá.",
-  soir_h:"Abende", info_h:"Infos & Reservierung", hours:"Täglich von morgens bis 1 Uhr",
+  soir_h:"Brasilianische<br> Abende", info_h:"Infos & Reservierung", hours:"Täglich von morgens bis 1 Uhr",
   order_l:"Bestellen:", map_go:"In Google Maps öffnen →", aria_map:"Le Diplomate auf Google Maps, 9, route de Kayl",
   alt_carving:"Picanha am Spieß, Nahaufnahme",
   alt_five:"Illustration: fünf Churrasco-Spieße in einer Reihe",
   br_1:"Picanha", br_2:"Gegrillte Ananas", br_3:"Hähnchen", br_4:"Wurst", br_5:"Costela",
   mix_h:"Gemischte Grillplatte",
-  mix_p:"Mit Pommes, gegrillter Ananas, Reis, schwarzen Bohnen, gebratener Banane, Vinaigrette, Farofa und Grünkohl.",
+  mix_p:"Mit Pommes, gegrillter Ananas, Reis, schwarzen Bohnen, gebratener Banane, Vinaigrette, Farofa und Couve (brasilianischer Blattkohl).",
   alt_skewer:"Picanha am Spieß, als Plakat gedruckt",
   alt_carving3:"Ein am Tisch angeschnittenes Stück Fleisch, rot auf schwarz gedruckt",
   alt_costela:"Rinderrippe am Spieß, als Plakat gedruckt",
@@ -640,14 +657,15 @@ var I18N = {
   midi:"Mittags &amp; abends",
   jus_t:"Fruchtsäfte, über 20 Sorten.",
   alt_acai:"Eine Schale Açaí, als Plakat gedruckt",
-  soir_l:"Brasilianische Abende. Die Termine stehen auf Instagram.",
+  soir_l:"Die Termine stehen auf Instagram.",
   gl_reune:"Kommen Sie mit Freunden, mit der Familie oder zu zweit.",
+  nav_bar:"Karte", gl_sug:"Empfehlungen", gl_peito:"Gegrillte Hähnchenbrust", gl_bitoque:"Steak auf portugiesische Art", gl_bifana:"Schweinefleisch-Sandwich", gl_salgados:"Herzhafte Snacks", gl_perigo:"Das ist kein Açaí… das ist gefährlich.", gl_vegan:"Unser Açaí ist 100 % vegan.",
   disclaimer:"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal; die Picanha oben auf der Seite und die fünf Spieße sind generierte Illustrationen, die Fotos der Gerichte wurden im Plakatstil bearbeitet. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten."
  },
  en:{
   aria_home:"Le Diplomate, home", aria_pages:"Pages", aria_lang:"Language",
   alt_badge:"Le Diplomate, Picanha House, café, restaurant, bar",
-  nav_other:"Menu",
+  nav_other:"Menu", nav_bar:"Menu",
   meta_title:"Le Diplomate — Picanha House in Dudelange",
   meta_desc:"Le Diplomate, Picanha House in Dudelange: all-you-can-eat rodízio, picanha, dish of the day, açaí, fruit juices and caipirinhas. 9, route de Kayl.",
   h_s1:"O BRASIL TEM<br> MORADA EM", h_s2:"DUDELANGE…", h_s3:"E O NOME É",
@@ -658,7 +676,7 @@ var I18N = {
   pes_a:"Aqui o<br> rodízio é", pes_b:"PESADO",
   gl_hero:"Brazil has an address in Dudelange, and it's called Le Diplomate.", gl_justo:"Picanha at a fair price.", gl_pesado:"Here, the rodízio is generous.", pdj:"Plat du jour", pdd:"Prato do dia",
   jus_p:"Mango, soursop, strawberry, cupuaçu, passion fruit, pineapple, acerola, guava, orange, cajá.",
-  soir_h:"Nights", info_h:"Info & bookings", hours:"Every day, from morning until 1 a.m.",
+  soir_h:"Brazilian<br> nights", info_h:"Info & bookings", hours:"Every day, from morning until 1 a.m.",
   order_l:"Order:", map_go:"Open in Google Maps →", aria_map:"Le Diplomate on Google Maps, 9, route de Kayl",
   alt_carving:"Picanha on the skewer, close up",
   alt_five:"Illustration: five churrasco skewers standing in a row",
@@ -672,8 +690,9 @@ var I18N = {
   midi:"Lunch &amp; dinner",
   jus_t:"Fruit juices, over 20 flavours.",
   alt_acai:"An açaí bowl, printed as a poster",
-  soir_l:"Brazilian nights. Dates are on Instagram.",
+  soir_l:"Dates are on Instagram.",
   gl_reune:"Come with friends, with family, or just the two of you.",
+  gl_sug:"Suggestions", gl_peito:"Grilled chicken breast", gl_bitoque:"Portuguese-style steak", gl_bifana:"Pork sandwich", gl_salgados:"Savoury snacks", gl_perigo:"This isn't açaí… it's danger.", gl_vegan:"Our açaí is 100% vegan.",
   disclaimer:"An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue; the picanha at the top of the page and the five skewers are generated illustrations, and the dish photos are reworked as posters. Anonymous visit statistics, with no cookies and no personal data."
  }
 };
@@ -989,7 +1008,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     if (!heroDone && heroEl && heroEl.getBoundingClientRect().top < h * .8) heroIn();
     if (sec && sec.classList.contains('live')) {
       var r = sec.getBoundingClientRect();
-      if (r.bottom > -h && r.top < h * 2) again = draw(cl(-r.top / (r.height - h)));
+      if (r.bottom > -h && r.top < h * 2) again = draw(cl(-r.top / (r.height - h))) || again;
     }
     if (pass) {
       var jr = justo.getBoundingClientRect();

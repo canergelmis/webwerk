@@ -244,7 +244,8 @@ br.br-d { display: none; }
   box-shadow: 6px 6px 0 var(--ink); border: 3px solid var(--ink);
   transition: translate .12s ease-out, box-shadow .12s ease-out;
 }
-.cta:hover, .cta:focus-visible { translate: -2px -2px; box-shadow: 8px 8px 0 var(--ink); outline: none; }
+.cta:hover, .cta:focus-visible { translate: -2px -2px; box-shadow: 8px 8px 0 var(--ink); }
+.cta:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 .cta:active { translate: 3px 3px; box-shadow: 3px 3px 0 var(--ink); }
 
 /* stills mode (screenshots): no pin, so a full-page capture shows the painting behind the proof */
@@ -799,3 +800,32 @@ a.bill:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
   .ticket--r .ticket__stub { flex-flow: column nowrap; }
   .ticket--r .ticket__stub .nw { white-space: normal; }
 }
+
+/* ---------- the call button and the way to the hours, on Home and Visit ---------- */
+.cta--call { font-size: 17px; padding: 12px 16px 10px; border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold-deep); }
+.cta--call:hover, .cta--call:focus-visible { box-shadow: 6px 6px 0 var(--gold-deep); }
+.credits a.cta--call, .credits a.cta--call:hover, .credits a.cta--call:focus-visible { color: var(--ink); padding: 12px 16px 10px; margin: 8px 0 6px; line-height: 1; }
+.credits__row { align-items: center; }
+@media (max-width: 819px) { .credits__time { display: block; } }
+.neon-hero__go { margin: 16px 0 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
+.neon-hero__hours { font: 600 var(--body)/1.3 var(--f-body); color: var(--gold); text-decoration: none; padding: 10px 6px; }
+.neon-hero__hours:hover, .neon-hero__hours:focus-visible { color: var(--cream); }
+.neon-hero__photo { height: min(calc(100svh - 274px), 640px); min-height: 320px; }
+@media (min-width: 820px) { .neon-hero__photo { height: calc(100svh - 200px); min-height: 400px; } }
+#hours { scroll-margin-top: var(--nav-h); }
+/* the stills keep their room before they load, so a link to the hours lands on them */
+.hall__still--entry img { aspect-ratio: 1088 / 1200; }
+.hall__still--welcome img, .hall__still--wall img { aspect-ratio: 3 / 2; }
+@media (max-width: 379px) { .credits--two .credits__what { white-space: normal; } }
+/* the longer French and German lines take two rows on the weekend stub, no stray dot */
+@media (min-width: 900px) {
+  :is(:root:lang(fr), :root:lang(de)) .ticket--r .ticket__stub { flex-direction: column; }
+  :is(:root:lang(fr), :root:lang(de)) .ticket--r .ticket__stub > i { display: none; }
+}
+
+/* ---------- small explanations under their own words, and the price line ---------- */
+.gloss:empty { display: none; }
+.ticket__sub--gl { margin-top: 4px; }
+.gada__what { max-width: 36ch; font-size: 17px; }
+@media (max-width: 819px) { .gada__what { font-size: 15px; } }
+.board__ask { margin: 14px auto 0; text-align: center; font: 500 var(--small)/1.4 var(--f-body); color: var(--cream); opacity: .85; }

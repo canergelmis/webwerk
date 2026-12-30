@@ -118,6 +118,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .lockup{position:relative;z-index:3;margin:-16vw var(--gut) 0}
 .lockup img{width:100%}
 .notes{position:relative;z-index:3;padding:22px var(--gut) 0;font-size:var(--t-body);line-height:1.55;color:var(--peach-2)}
+.notes__map{text-decoration:underline;text-decoration-color:rgba(245,198,161,.4);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.notes__map:hover{text-decoration-color:var(--peach)}
 .notes .award{margin-top:18px;color:var(--peach)}
 
 /* =====================================================================
@@ -207,6 +209,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 /* ---------- la carte: their menu, set in panels cut into the wall ---------- */
 .carte__title{font-weight:400;font-size:var(--t-title);line-height:1.05}
 .carte__season{margin:16px auto 0;max-width:30ch;font-style:italic;font-size:var(--t-body);color:var(--peach-2)}
+.carte__price{margin-top:10px;font-size:var(--t-small);color:var(--peach-2)}
 .cbay{padding-bottom:40px}
 .cbay .frame{margin:0 30px 0 0}
 .cbay .frame__pic{aspect-ratio:1/1}
@@ -272,6 +275,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .visit__links{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .btn{display:inline-block;padding:14px 22px;background:var(--peach);color:var(--navy);font-weight:600;font-size:var(--t-cap);letter-spacing:.18em;text-transform:uppercase;line-height:1.2;transition:background-color .2s}
 .btn:hover{background:#fbd9bd}
+.btn:focus-visible{outline-color:var(--peach)}
 .visit__links .cap{color:var(--peach-2)}
 
 /* ---------- footer · midnight, the logo as on their carte ---------- */
@@ -502,7 +506,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 
     <div class="notes">
       <p data-i18n="hero_hours">Du lundi au samedi, de 18h à 1h. Sans réservation.</p>
-      <p data-i18n="hero_where">À l'étage du restaurant La Lorraine, 7, Place d'Armes, <span class="nw">L-1136</span> Luxembourg.</p>
+      <p><a class="notes__map" href="https://www.google.com/maps/search/?api=1&amp;query=Perle+Noire+7+Place+d%27Armes+Luxembourg" target="_blank" rel="noopener" data-i18n="hero_where">À l'étage du restaurant La Lorraine, 7, Place d'Armes, <span class="nw">L-1136</span> Luxembourg.</a></p>
       <p class="cap award"><span data-i18n="award">Bar de l'Année 2026, Gault&amp;Millau</span></p>
     </div>
   </section>
@@ -517,7 +521,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
         </figure>
         <div class="recess salon__text">
           <div class="liner">
-            <p data-i18n="salon_text">Du lundi au samedi, de 18h à 1h, Perle Noire vous accueille dans une ambiance feutrée et raffinée à l'étage du restaurant La Lorraine. Vous y retrouverez des sièges en velours confortables, une lumière tamisée.</p>
+            <p data-i18n="salon_text">Du lundi au samedi, de 18h à 1h, Perle Noire vous accueille dans une ambiance feutrée et raffinée à l'étage du restaurant La Lorraine. Vous y retrouverez des sièges en velours confortables et une lumière tamisée.</p>
           </div>
         </div>
       </div>
@@ -542,6 +546,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
         <header class="lintel carte__head">
           <h2 class="carte__title" id="carte-t" data-i18n="carte_title">La carte</h2>
           <p class="carte__season" data-i18n="carte_season">Une carte de saison. Et toujours un Negroni.</p>
+          <p class="carte__price" data-i18n="carte_price">Prix au bar.</p>
         </header>
 
         <div class="bay grid cbay">
@@ -632,14 +637,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
         <img src="assets/toast.jpg" alt="Des mains lèvent leurs cocktails pour trinquer" data-i18n-alt="alt_toast" width="1200" height="800" loading="lazy">
       </figure>
       <div class="nights__text">
-        <p class="nights__one" data-i18n="nights_one">Comme le World Martini Day&nbsp;: de 21h à 3h.</p>
+        <p class="nights__one" data-i18n="nights_one">Pour le World Martini Day, la soirée allait de 21h à&nbsp;3h.</p>
         <div class="liner" lang="en">
           <p>We advise starting earlier with an oyster dinner :)</p>
         </div>
         <hr class="rule">
         <div class="playlist">
           <h3 class="playlist__name">MIXING RHYTHM</h3>
-          <p class="playlist__sub" data-i18n="playlist_sub">Notre playlist, sur Spotify.</p>
+          <p class="playlist__sub" data-i18n="playlist_sub">Notre playlist.</p>
           <div class="liner" lang="en">
             <p>We love our playlist. In such a small, cozy space, the sounds are as important as the drinks.</p>
             <p>You love our playlist, apparently.</p>
@@ -700,7 +705,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
       alt_rouge: "ROUGE, ein leuchtend roter Bloody Mary auf der grünen Marmorbar",
       carte_title: "Die Karte",
       carte_season: "Eine Saisonkarte. Und immer ein Negroni.",
-      alt_lulu: "LULU in einer Schale, eine Zeste von der schwarzen Olive am Rand",
+      carte_price: "Preise an der Bar.",
+      alt_lulu: "LULU in einer Schale, mit einer Zeste aus schwarzer Olive am Rand",
       sec_fresh: "Frische &amp; Leichtigkeit",
       st_rouge: "Bloody Mary – Scharf – Bestseller",
       in_rouge: "Tomate, Spirituose aus Mutti Triple Tomato Concentrato, Yuzu-Ponzu, grüne Paprika, Himbeere, Aji-Amarillo-Chili",
@@ -738,7 +744,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
       in_good: "Flussfischbrühe ohne Salz – Spirulina – Lachsöl",
       alt_delft: "Austernschalen in Delfter Blau mit Goldrand, an der Wand des Raums", alt_wide: "Der Raum: nachtblaue Samtbänke, grüne Samtsessel, goldene Bogenpaneele und Messinglampen", alt_oysters: "Austern auf Eis mit Zitrone auf einer hohen Etagere",
       cap_oysters: "Austern aus der Bretagne, erst kurz vor dem Servieren geöffnet.",
-      t_cheese: "Auswahl gereifter Käse", t_cheese_d: "Mit geröstetem Brot &amp; hausgemachten Beilagen",
+      t_cheese: "Auswahl gereifter Käse", t_cheese_d: "Mit geröstetem Brot &amp; hausgemachten Condiments",
       t_oysters: "Ausgewählte Austern", t_oysters_d: "Mit Schalotte &amp; Zitrone, Algenbutter",
       t_caviar: "‘I Am Caviar’ Oscietra", t_caviar_d: "&amp; hausgemachte Blinis",
       t_charcut: "Charcuterie-Auswahl",
@@ -746,9 +752,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
       sec_champ: "Champagner",
       nights_label: "Die Abende",
       nights_lead: "An manchen Abenden: DJ-Sets und Guest Shifts.",
-      nights_one: "Wie der World Martini Day: von 21 bis 3 Uhr.",
+      nights_one: "Am World Martini Day ging der Abend von 21 bis 3&nbsp;Uhr.",
       alt_toast: "Hände heben ihre Cocktails zum Anstoßen",
-      playlist_sub: "Unsere Playlist, auf Spotify.",
+      playlist_sub: "Unsere Playlist.",
       visit_title: "So finden Sie uns",
       v_when: "Wann", v_when_d: "Montag bis Samstag, von 18 bis 1 Uhr.",
       v_where: "Wo", v_where_d: "Im Obergeschoss des Restaurants La Lorraine, 7, Place d'Armes, <span class='nw'>L-1136</span> Luxemburg.",
@@ -774,6 +780,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
       alt_rouge: "ROUGE, a bright red Bloody Mary on the green marble bar",
       carte_title: "The menu",
       carte_season: "A seasonal menu. And always a Negroni on it.",
+      carte_price: "Prices at the bar.",
       alt_lulu: "LULU in a coupe, with a black olive zest on the rim",
       sec_fresh: "Fresh &amp; Light",
       st_rouge: "Bloody Mary – Spicy – Best seller",
@@ -820,9 +827,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
       sec_champ: "Champagne",
       nights_label: "The nights",
       nights_lead: "Some nights, DJ sets and guest shifts.",
-      nights_one: "Like World Martini Day: 9 pm to 3 am.",
+      nights_one: "For World Martini Day, the night ran from 9 pm to 3 am.",
       alt_toast: "Hands raising their cocktails in a toast",
-      playlist_sub: "Our playlist, on Spotify.",
+      playlist_sub: "Our playlist.",
       visit_title: "Finding us",
       v_when: "When", v_when_d: "Monday to Saturday, from 6 pm to 1 am.",
       v_where: "Where", v_where_d: "Upstairs at La Lorraine, 7 Place d'Armes, <span class='nw'>L-1136</span> Luxembourg.",
@@ -840,7 +847,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   I18N.fr = fr;
 
   const buttons = [...document.querySelectorAll('.langs button')];
-  const apply = lang => {
+  const apply = (lang, save = true) => {
     const d = I18N[lang] || fr;
     document.documentElement.lang = lang;
     document.title = d.title;
@@ -851,16 +858,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
     // the sources under English quotes are set in the page language
     document.querySelectorAll('[data-i18n-lang]').forEach(el => el.setAttribute('lang', lang));
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('pn-lang', lang); } catch (e) {}
+    if (save) try { localStorage.setItem('pn-lang', lang); } catch (e) {}
   };
   buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
-  let start = 'fr';
+  let chosen;
   try {
     const q = new URLSearchParams(location.search).get('lang');
     const saved = localStorage.getItem('pn-lang');
-    start = [q, saved].find(l => l && I18N[l]) || 'fr';
+    chosen = [q, saved].find(l => l && I18N[l]);
   } catch (e) {}
-  if (start !== 'fr') apply(start);
+  // no ?lang= and no saved choice: the device language, not stored as a choice
+  const start = chosen || (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase()).find(l => I18N[l]) || 'fr';
+  if (start !== 'fr') apply(start, !!chosen);
 
   // ---------- header: transparent over the hero, a solid bar once you scroll ----------
   const bar = document.getElementById('topbar');
