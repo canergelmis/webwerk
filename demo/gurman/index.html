@@ -494,12 +494,13 @@ var I18N = {
     if (room._o !== ro) { room._o = ro; room.style.opacity = ro; room.style.visibility = ro ? 'visible' : 'hidden'; }
     if (ro) roomImg.style.transform = 'translateX(' + (wide.matches ? -50 : -45) + '%) scale(' + (1 + z * z * 5) + ')';
     wins.forEach(function (w) {
-      var el = w[0], a = S[w[1]][0], b = S[w[1]][1], g = cl((p - (a - 0.04)) / 0.04), l = cl((p - b) / 0.028);
+      var el = w[0], a = S[w[1]][0], b = S[w[1]][1], g0 = Math.max(a - 0.04, S[w[1] - 1][1] + 0.018), g = cl((p - g0) / (a - g0)), l = cl((p - b) / 0.018); /* a window waits until the caption before it has gone */
       g = 1 - Math.pow(1 - g, 3);
       var o = Math.min(1, g * 1.5) * (1 - l), key = o ? p : 0;
       if (el._o === key) return; el._o = key;
       el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden';
-      if (o) el.style.transform = 'translate(' + (w[2] * (1 - g)) + 'px,' + (w[3] * (1 - g)) + 'px) scale(' + ((0.05 + 0.95 * g) * (1 + l * l * 2.2)) + ')';
+      /* leaving: the window lifts away and fades with its caption, it never grows over the text */
+      if (o) el.style.transform = 'translate(' + (w[2] * (1 - g)) + 'px,' + (w[3] * (1 - g) - l * 0.07 * window.innerHeight) + 'px) scale(' + ((0.05 + 0.95 * g) * (1 + l * 0.1)) + ')';
     });
     var fo = cl((p - 0.905) / 0.03);
     if (front._o !== fo) { front._o = fo; front.style.opacity = fo; front.style.visibility = fo ? 'visible' : 'hidden'; }
