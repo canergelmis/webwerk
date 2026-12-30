@@ -39,6 +39,10 @@
     if(reduce){film.poster=base+'-end.jpg';}
     else{
       film.poster=base+'-start.jpg';film.src=base+'.mp4';
+      // the name waits until the first falling slice has passed under it
+      var nm=document.querySelector('.hero h1');
+      if(nm){nm.classList.add('pre');var show=function(){nm.classList.remove('pre');};
+        film.addEventListener('timeupdate',function(){if(film.currentTime>.45)show();});setTimeout(show,3000);}
       var go=function(){var pm=film.play();if(pm&&pm.catch)pm.catch(function(){});};go();
       addEventListener('pointerdown',function(){if(film.paused&&!film.ended)go();},{passive:true});
     }
