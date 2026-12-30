@@ -772,9 +772,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
   <a href="#visit" data-t="nav_find">Find us</a>
 </nav>
 
-<button class="cue" id="cue" type="button"><span class="sr" data-t="scroll">Scroll down</span>
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
 
 <main id="top">
   <section class="menu page" id="menu" aria-label="Menu">
@@ -942,7 +939,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 
 // scroll cue: glides to the next stop, adapts to the ground beneath it
 (() => {
-  const cue = document.getElementById('cue');
+  const cue = document.getElementById('cue'); if (!cue) return;   // r53: this page has no scroll arrow
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const top = el => el.getBoundingClientRect().top + scrollY;
   const end = el => top(el) + el.offsetHeight - innerHeight - innerHeight * .45 * .6;
