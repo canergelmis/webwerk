@@ -76,20 +76,21 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   max-width:100%;
 }
 
-/* the same button, kept in reach on a phone: it appears once the first screen has passed and steps aside at the address */
+/* on a phone the first-screen button is the one that stays: it leaves its place as the page starts to move, settles at the bottom, and steps aside at the address */
 .dial{
-  display:none; position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:6;
-  min-height:52px; padding:8px var(--s3); max-width:calc(100% - 2 * var(--gut)); white-space:nowrap;
-  background:var(--crim); color:var(--paper); box-shadow:0 0 0 1px rgba(247,240,228,.55), 0 10px 26px rgba(17,17,17,.28);
-  transform:translate(-50%, calc(100% + 40px)); visibility:hidden;
-  transition:transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s;
+  display:none; position:fixed; left:50%; top:0; z-index:6; white-space:nowrap;
+  max-width:calc(100% - 2 * var(--gut));
+  background:var(--ink); color:var(--paper); box-shadow:0 0 0 1.5px rgba(247,240,228,.85), 0 10px 26px rgba(17,17,17,.22);
+  transform:translate(-50%, var(--dy, 120vh)); will-change:transform;
+  transition:opacity .3s;
 }
 .dial:focus-visible{ outline-color:var(--paper); }
+.dial-off .dial{ opacity:0; visibility:hidden; transition:opacity .3s, visibility 0s linear .3s; }
 @media not all and (hover:hover) and (pointer:fine){
-  .dial{ display:inline-flex; }
-  .dial-on .dial{ transform:translate(-50%, 0); visibility:visible; transition:transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .dial-js .dial{ display:inline-flex; }
+  .dial-js .hero-foot .call{ visibility:hidden; }
 }
-@media (prefers-reduced-motion:reduce){ .dial{ transition:none !important; } }
+.safe{ position:fixed; left:0; bottom:0; width:0; height:env(safe-area-inset-bottom); visibility:hidden; pointer-events:none; }
 
 /* ---------- 1 · hero ---------- */
 .hero{
@@ -549,7 +550,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 </footer>
 
 <div class="trav" aria-hidden="true"></div>
-<a class="call dial" href="tel:+35226784370" data-i18n="call">Réserver une table</a>
+<a class="call dial" href="tel:+35226784370"><span data-i18n="call">Réserver une table</span><span class="n">26 78 43 70</span></a><i class="safe" aria-hidden="true"></i>
 <!-- the way on from the door: one line down the whole page, drawn as you scroll, the O at its head -->
 <svg class="way" aria-hidden="true"><defs><clipPath id="way-dark" clipPathUnits="userSpaceOnUse"><rect/><rect/></clipPath></defs><path class="w-ink" d=""/><path class="w-paper" d="" clip-path="url(#way-dark)"/></svg>
 
@@ -1199,15 +1200,25 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.querySelectorAll('.call:not(.dial)').forEach(a => a.removeAttribute('href'));
 }
 
-// the phone call button: shown once the first screen has passed, hidden again where the address and its own button are on screen
+// the phone booking button: the first-screen button itself floats. It glides from its place to the bottom as the page starts to move, and hides where the address has its own
 (() => {
-  const dial = document.querySelector('.dial'), hero = document.querySelector('.hero'), info = document.querySelector('.info'), root = document.documentElement;
+  const dial = document.querySelector('.dial'), home = document.querySelector('.hero-foot .call'), info = document.querySelector('.info'), safe = document.querySelector('.safe'), root = document.documentElement;
   if (!dial || matchMedia('(hover:hover) and (pointer:fine)').matches) { if (dial) dial.inert = true; return; }
+  root.classList.add('dial-js');
   const upd = () => {
-    const on = hero.getBoundingClientRect().bottom < innerHeight * .35 && info.getBoundingClientRect().top > innerHeight * .8;
-    root.classList.toggle('dial-on', on); dial.inert = !on;
+    const vh = innerHeight, h = dial.offsetHeight, y0 = home.getBoundingClientRect().top + scrollY;
+    const slot = vh - h - 14 - safe.offsetHeight;
+    const t = Math.min(1, Math.max(0, scrollY / 180)), e = t * t * (3 - 2 * t);
+    const y = y0 <= slot ? y0 + (slot - y0) * e : slot;
+    dial.style.setProperty('--dy', y.toFixed(1) + 'px');
+    const off = info.getBoundingClientRect().top < vh * .8;
+    root.classList.toggle('dial-off', off); dial.inert = off;
   };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  const ask = () => { upd(); requestAnimationFrame(upd); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
+  new ResizeObserver(ask).observe(document.body);
+  upd();
 })();
 </script>
 </body>
