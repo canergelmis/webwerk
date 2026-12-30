@@ -399,6 +399,18 @@ button.dish-row:hover .dn{color:var(--amber)}
 .hero .gloss{margin-top:4px;font-style:italic;color:var(--cream);opacity:.86;text-shadow:0 1px 14px rgba(18,12,9,.7)}
 .soir-g + .soir-g{margin-top:var(--s2)}
 @media (max-width:359px){:root{--t-name:36px;--t-sec:28px}}
+/* specimen hero3: three text tiers in the hero; a soft ground behind them on desktop */
+.hero .sub2{margin-top:10px;max-width:30ch}
+@media (min-width:900px){
+  .hero-in::before{content:"";position:absolute;z-index:-1;inset:-48px -64px -48px -64px;background:radial-gradient(closest-side, rgba(18,12,9,.62), rgba(18,12,9,0));pointer-events:none}
+  /* where: the picture keeps its tall shape beside the text, so the Palace stays in it and nothing is enlarged */
+  .palais.sec{display:grid;grid-template-columns:5fr 1fr 6fr;align-items:center}
+  .palais .p-img{grid-column:1;aspect-ratio:4/5;width:100%}
+  .palais .p-img img{object-position:50% 30%}
+  .palais > .grid{grid-column:3;display:block}
+  .palais .p-head{padding-top:0}
+  .palais .p-info{padding-top:var(--s4)}
+}
 </style>
 </head>
 <body>
@@ -422,8 +434,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   <div class="hero-in">
     <h1 class="name" id="h1">Bistrot de la Presse</h1>
     <p class="sub" lang="lb">Déi kleng Chamber</p>
-    <p class="gloss small" data-i18n="hero_gloss">« La petite Chambre », face à la vraie</p>
-    <p class="sub2 small" data-i18n="hero_what">Spécialités luxembourgeoises, face au Palais grand-ducal</p>
+    <p class="sub2 small" data-i18n="hero_what">« La petite Chambre », face à la vraie. Spécialités luxembourgeoises.</p>
     <div class="hero-cta">
       <a class="btn solid" href="https://bookings.zenchef.com/results?rid=375332" target="_blank" rel="noopener" data-i18n="cta_book">Réserver</a>
       <a class="btn" href="tel:+35227743060" data-i18n="cta_call">Appeler</a>
@@ -544,8 +555,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_p: "Fêtez votre prochain événement privé ou une occasion spéciale chez nous.",
       ev_cta: "Demander par téléphone",
       alt_unes: "Le mur de la salle, couvert de unes de journaux et de portraits encadrés.",
-      hero_what: "Spécialités luxembourgeoises, face au Palais grand-ducal",
-      hero_gloss: "« La petite Chambre », face à la vraie",
+      hero_what: "« La petite Chambre », face à la vraie. Spécialités luxembourgeoises.",
       s2_more: "Lors du changement de trône, en octobre 2025, le bistrot était plein de journalistes étrangers.",
       s2_gloss: "« La petite Chambre » : le surnom que députés et journalistes ont donné au bistrot, en face de la vraie. Son nom vient de la Maison de la Presse, siège du Conseil de presse, longtemps installée à l'étage.",
       v_close: "Fermer",
@@ -586,8 +596,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_p: "Feiern Sie Ihre nächste private Feier oder einen besonderen Anlass bei uns.",
       ev_cta: "Telefonisch anfragen",
       alt_unes: "Die Wand des Lokals, voller gerahmter Zeitungstitelseiten und Porträts.",
-      hero_what: "Luxemburger Spezialitäten, gegenüber dem großherzoglichen Palast",
-      hero_gloss: "„Die kleine Kammer“, gegenüber der echten",
+      hero_what: "„Die kleine Kammer“, gegenüber der echten. Luxemburger Spezialitäten.",
       s2_more: "Beim Thronwechsel im Oktober 2025 war das Bistrot voll mit ausländischen Journalistinnen und Journalisten.",
       s2_gloss: "„Die kleine Kammer“: So nannten Abgeordnete und Journalisten das Bistrot, gleich gegenüber der echten. Sein Name kommt von der Maison de la Presse, dem Presserat, der lange im Stockwerk darüber seinen Sitz hatte.",
       v_close: "Schließen",
@@ -628,8 +637,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       ev_p: "Celebrate your next private event or special occasion with us.",
       ev_cta: "Enquire by phone",
       alt_unes: "The wall of the room, covered in framed newspaper front pages and portraits.",
-      hero_what: "Luxembourgish specialities, opposite the Grand Ducal Palace",
-      hero_gloss: "“The little Chamber”, across from the real one",
+      hero_what: "“The little Chamber”, across from the real one. Luxembourgish specialities.",
       s2_more: "At the change of throne in October 2025, the bistrot was full of foreign journalists.",
       s2_gloss: "“The little Chamber”: the nickname MPs and journalists gave the bistrot, across from the real one. Its name comes from the Maison de la Presse, the press council that long had its offices upstairs.",
       v_close: "Close",
