@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>La carte — Le Diplomate, Dudelange</title>
-<meta name="description" content="La carte du Diplomate à Dudelange : rodízio de viande à volonté, picanha, plats et menu du jour, snaks, açaí, jus de fruits et caipirinhas.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23000'/><circle cx='16' cy='16' r='11' fill='none' stroke='%23f20a08' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%23fbfbfb'/></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La carte — Le Diplomate, Dudelange">
+<meta property="og:description" content="La carte du Diplomate à Dudelange : rodízio de viande à volonté, picanha, plats et menu du jour, snacks, açaí, jus de fruits et caipirinhas.">
+<meta property="og:url" content="https://webwerk.lu/demo/diplomate/carte.html">
+<meta property="og:image" content="https://webwerk.lu/demo/diplomate/apercu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="La carte du Diplomate à Dudelange : rodízio de viande à volonté, picanha, plats et menu du jour, snacks, açaí, jus de fruits et caipirinhas.">
 <style>
 /* ---------- fonts: self-hosted, zero Google requests (ACCEPTANCE G9) ---------- */
 @font-face{font-family:'League Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/leaguegothic-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -111,6 +121,10 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .plate-w.tap::after{content:"";position:absolute;right:5%;bottom:5%;width:max(30px,calc(var(--pw) * .15));aspect-ratio:1;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px var(--paper);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbfbfb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center/56% no-repeat}
 .menu li.on .n,.dish h3.on{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mat .ask{margin-top:8px}
+.mat .eg{text-align:center;margin-top:8px}
+.lk{position:relative;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lk::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;translate:0 -50%}
 .tag{font-size:var(--gm);line-height:1.04;text-align:center;margin-top:-6px}
 /* the dishes: names in white on the black, as printed */
 .dish{margin-top:22px}
@@ -225,8 +239,10 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   <!-- 1. the placemat: title, then the rodízio plate lands on the first red band -->
   <section class="mat" aria-labelledby="carte">
     <h1 class="g up" id="carte"><span data-i18n="cart_h">La carte</span><span class="sub">Le Diplomate</span></h1>
+    <p class="t4 ask" data-i18n="prix">Prix sur place ou par téléphone</p>
     <div class="bar hero"><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.02"><span class="face"><b style="font-size:1.75em">Picanha</b><small>1 / 5</small></span></button></span></div>
     <h2 class="g up tag" id="rodizio-titre" data-i18n="rod_h">Rodízio de viande<br> à volonté</h2>
+    <p class="t4 eg" data-i18n="rod_eg">Broches citées à titre d'exemple.</p>
     <ul class="vh" data-reveal><li data-i18n="r_1">Picanha</li><li data-i18n="r_2">Ananas grillé</li><li data-i18n="r_3">Poulet</li><li data-i18n="r_4">Saucisse</li><li data-i18n="r_5">Costela</li></ul>
   </section>
 
@@ -236,11 +252,11 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     <div class="duo">
       <div class="dish">
         <h3 class="g up">Picanha</h3>
-        <p class="t4" data-i18n="pic_d">Picanha 250 gr, accompagnée de 1 saucisse, frites, ananas grillée, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
+        <p class="t4" data-i18n="pic_d">Picanha 250 g, accompagnée de 1 saucisse, frites, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
       </div>
       <div class="dish">
         <h3 class="g up" data-i18n="mix_n">Viandes mix grillées</h3>
-        <p class="t4" data-i18n="mix_d">250 gr, accompagnée de picanha, maminha, saucisse, blanc de poulet roulé au bacon, ailes de poulet, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
+        <p class="t4" data-i18n="mix_d">250 g, accompagnée de picanha, maminha, saucisse, blanc de poulet roulé au bacon, ailes de poulet, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.</p>
       </div>
     </div>
     <!-- the sides both plates come with, as the bowls on their table -->
@@ -267,9 +283,9 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     </ul>
   </section>
 
-  <!-- 3. snaks divers (their spelling) -->
-  <section class="mat" aria-labelledby="snaks-titre">
-    <div class="bar flip"><h2 class="g up" id="snaks-titre" data-i18n="snaks_h">Snaks divers</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:.92"><span class="face"><b style="font-size:1.35em">Sanduíche de picanha</b><small>1 / 7</small></span></button></span></div>
+  <!-- 3. snacks divers -->
+  <section class="mat" aria-labelledby="snacks-titre">
+    <div class="bar flip"><h2 class="g up" id="snacks-titre" data-i18n="snacks_h">Snacks divers</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:.92"><span class="face"><b style="font-size:1.35em">Sanduíche de picanha</b><small>1 / 7</small></span></button></span></div>
     <ul class="menu two">
         <li><span class="n" data-i18n="m_sandu">Sanduíche de picanha</span></li>
         <li><span class="n">Bifanas</span></li>
@@ -314,10 +330,10 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   <!-- 6. infos -->
   <section class="mat infos" aria-labelledby="infos">
     <div class="bar flip"><h2 class="g up" id="infos" data-i18n="info_h">Infos et réservations</h2><span class="plate-w"><span class="plate seal" data-turn><img src="assets/logo-badge.webp" width="656" height="575" alt="" loading="lazy" decoding="async"></span></span></div>
-    <p class="t3" data-i18n="addr">9, route de Kayl, Dudelange</p>
+    <p class="t3"><a class="lk" href="https://maps.google.com/?cid=14437344271265188422" target="_blank" rel="noopener" data-i18n="addr">9, route de Kayl, Dudelange</a></p>
     <p class="t4" data-i18n="hours">Tous les jours, du matin à 1h</p>
     <p class="calls"><a class="call" href="tel:+35228261194">28 26 11 94</a> <a class="call" href="tel:+352691103489">+352 691 103 489</a></p>
-    <p class="t4 order" data-i18n="order">Commander : Wolt, Uber Eats, Wedely</p>
+    <p class="t4 order"><span data-i18n="order_l">Commander :</span> <a class="lk" href="https://wolt.com/fr/lux/luxembourg-south/restaurant/le-diplomate-lux" target="_blank" rel="noopener">Wolt</a>, <a class="lk" href="https://www.ubereats.com/lu/store/le-diplomate/KQLOSwXnVyK45LQlrNXRHw" target="_blank" rel="noopener">Uber Eats</a>, <a class="lk" href="https://www.wedely.com/restaurant/272585-le-diplomate" target="_blank" rel="noopener">Wedely</a></p>
   </section>
 </main>
 
@@ -326,7 +342,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 <footer class="foot">
   <div class="fmeta">
     <p class="t3">Le Diplomate</p>
-    <p class="t4">Instagram @diplomatelux</p>
+    <p class="t4">Instagram <a class="lk" href="https://www.instagram.com/diplomatelux/" target="_blank" rel="noopener">@diplomatelux</a></p>
   </div>
   <p class="disc" data-i18n="disclaimer">Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement ; sur la page d'accueil, la picanha en tête et les cinq broches sont des illustrations générées. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</p>
 </footer>
@@ -338,25 +354,26 @@ var I18N = {
   alt_badge:"Le Diplomate, Picanha House, café, restaurant, bar",
   nav_other:"Accueil",
   meta_title:"La carte — Le Diplomate, Dudelange",
-  meta_desc:"La carte du Diplomate à Dudelange : rodízio de viande à volonté, picanha, plats et menu du jour, snaks, açaí, jus de fruits et caipirinhas.",
+  meta_desc:"La carte du Diplomate à Dudelange : rodízio de viande à volonté, picanha, plats et menu du jour, snacks, açaí, jus de fruits et caipirinhas.",
   cart_h:"La carte",
   rod_h:"Rodízio de viande<br> à volonté",
-  pic_d:"Picanha 250 gr, accompagnée de 1 saucisse, frites, ananas grillée, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.",
+  pic_d:"Picanha 250 g, accompagnée de 1 saucisse, frites, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.",
   mix_n:"Viandes mix grillées",
-  mix_d:"250 gr, accompagnée de picanha, maminha, saucisse, blanc de poulet roulé au bacon, ailes de poulet, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.",
+  mix_d:"250 g, accompagnée de picanha, maminha, saucisse, blanc de poulet roulé au bacon, ailes de poulet, ananas grillé, riz, haricots noirs, banane frite, vinaigrette, farofa et choux verts.",
   plats_h:"Plats et menu du jour",
   m_escalope:"Escalope de poulet", m_poitrine:"Poitrine de poulet", m_steak:"Steak de bœuf",
   m_poisson:"Filet de poisson", m_morue:"Morue à Brás", m_passarinho:"Poulet à passarinho",
   m_omelette:"Omelette",
   alt_p_pic:"Picanha sur la broche, photo du restaurant", r_1:"Picanha", r_2:"Ananas grillé", r_3:"Poulet", r_4:"Saucisse", r_5:"Costela", alt_p_viande:"Viande grillée au fromage sur la broche, photo du restaurant", alt_p_acai:"Açaí en coupe, photo du restaurant",
   aria_sides:"Accompagnements", s_riz:"Riz", s_haricots:"Haricots noirs", s_vinaigrette:"Vinai&shy;grette", s_choux:"Choux verts", s_frites:"Frites",
-  snaks_h:"Snaks divers", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
+  snacks_h:"Snacks divers", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Gâteau brigadeiro",
   jus_h:"Jus de fruits", jus_more:"plus de 20 saveurs",
   f_mangue:"Mangue", f_corossol:"Corossol", f_fraise:"Fraise", f_ananas:"Ananas",
   f_acerola:"Acérola", f_goyave:"Goyave", f_orange:"Orange",
   cta:"Réserver", info_h:"Infos et réservations", addr:"9, route de Kayl, Dudelange",
-  hours:"Tous les jours, du matin à 1h", order:"Commander : Wolt, Uber Eats, Wedely",
+  hours:"Tous les jours, du matin à 1h", order_l:"Commander :",
+  prix:"Prix sur place ou par téléphone", rod_eg:"Broches citées à titre d'exemple.",
   disclaimer:"Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement ; sur la page d'accueil, la picanha en tête et les cinq broches sont des illustrations générées. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."
  },
  pt:{
@@ -376,13 +393,14 @@ var I18N = {
   m_omelette:"Omelete",
   alt_p_pic:"Picanha no espeto, fotografia do restaurante", r_1:"Picanha", r_2:"Ananás grelhado", r_3:"Frango", r_4:"Linguiça", r_5:"Costela", alt_p_viande:"Carne grelhada com queijo no espeto, fotografia do restaurante", alt_p_acai:"Açaí na taça, fotografia do restaurante",
   aria_sides:"Acompanhamentos", s_riz:"Arroz", s_haricots:"Feijão preto", s_vinaigrette:"Vina&shy;grete", s_choux:"Couve", s_frites:"Batatas fritas",
-  snaks_h:"Snacks", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
+  snacks_h:"Snacks", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Sobremesas", m_brig:"Bolo de brigadeiro",
   jus_h:"Sumos naturais", jus_more:"mais de 20 sabores",
   f_mangue:"Manga", f_corossol:"Graviola", f_fraise:"Morango", f_ananas:"Ananás",
   f_acerola:"Acerola", f_goyave:"Goiaba", f_orange:"Laranja",
   cta:"Reservar", info_h:"Informações e reservas", addr:"9, route de Kayl, Dudelange",
-  hours:"Todos os dias, de manhã até à 1h", order:"Encomendar: Wolt, Uber Eats, Wedely",
+  hours:"Todos os dias, de manhã até à 1h", order_l:"Encomendar:",
+  prix:"Preços no local ou por telefone", rod_eg:"Espetos indicados a título de exemplo.",
   disclaimer:"Proposta de site não oficial, criada pela Webwerk a partir de informações e fotografias públicas, sem qualquer ligação ao estabelecimento; na página inicial, a picanha no topo e os cinco espetos são ilustrações geradas. Estatísticas de visitas anónimas, sem cookies nem dados pessoais."
  },
  de:{
@@ -393,22 +411,23 @@ var I18N = {
   meta_desc:"Die Karte des Diplomate in Düdelingen: Rodízio mit Fleisch satt, Picanha, Hauptgerichte und Tagesmenü, Snacks, Açaí, Fruchtsäfte und Caipirinhas.",
   cart_h:"Die Karte",
   rod_h:"Rodízio –<br> Fleisch satt",
-  pic_d:"Picanha 250 g, dazu 1 Wurst, Pommes, gegrillte Ananas, Reis, schwarze Bohnen, gebratene Banane, Vinaigrette, Farofa und Grünkohl.",
+  pic_d:"Picanha 250 g, dazu 1 Wurst, Pommes, gegrillte Ananas, Reis, schwarze Bohnen, gebratene Banane, Vinaigrette, Farofa und Couve (brasilianischer Blattkohl).",
   mix_n:"Gemischte Grillplatte",
-  mix_d:"250 g, mit Picanha, Maminha, Wurst, Hähnchenbrust im Speckmantel, Hähnchenflügeln, gegrillter Ananas, Reis, schwarzen Bohnen, gebratener Banane, Vinaigrette, Farofa und Grünkohl.",
+  mix_d:"250 g, mit Picanha, Maminha, Wurst, Hähnchenbrust im Speckmantel, Hähnchenflügeln, gegrillter Ananas, Reis, schwarzen Bohnen, gebratener Banane, Vinaigrette, Farofa und Couve (brasilianischer Blattkohl).",
   plats_h:"Hauptgerichte und Tagesmenü",
   m_escalope:"Hähnchenschnitzel", m_poitrine:"Hähnchenbrust", m_steak:"Rindersteak",
   m_poisson:"Fischfilet", m_morue:"Bacalhau à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelett",
   alt_p_pic:"Picanha am Spieß, Foto des Restaurants", r_1:"Picanha", r_2:"Gegrillte Ananas", r_3:"Hähnchen", r_4:"Wurst", r_5:"Costela", alt_p_viande:"Gegrilltes Fleisch mit Käse am Spieß, Foto des Restaurants", alt_p_acai:"Açaí im Becher, Foto des Restaurants",
-  aria_sides:"Beilagen", s_riz:"Reis", s_haricots:"Schwarze Bohnen", s_vinaigrette:"Vinai&shy;grette", s_choux:"Grün&shy;kohl", s_frites:"Pommes",
-  snaks_h:"Snacks", m_sandu:"Picanha-Sandwich", m_tosta:"Tosta mista",
+  aria_sides:"Beilagen", s_riz:"Reis", s_haricots:"Schwarze Bohnen", s_vinaigrette:"Vinai&shy;grette", s_choux:"Blatt&shy;kohl", s_frites:"Pommes",
+  snacks_h:"Snacks", m_sandu:"Picanha-Sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro-Kuchen",
   jus_h:"Fruchtsäfte", jus_more:"über 20 Sorten",
   f_mangue:"Mango", f_corossol:"Graviola", f_fraise:"Erdbeere", f_ananas:"Ananas",
   f_acerola:"Acerola", f_goyave:"Guave", f_orange:"Orange",
   cta:"Reservieren", info_h:"Infos & Reservierung", addr:"9, route de Kayl, Dudelange",
-  hours:"Täglich von morgens bis 1 Uhr", order:"Bestellen: Wolt, Uber Eats, Wedely",
+  hours:"Täglich von morgens bis 1 Uhr", order_l:"Bestellen:",
+  prix:"Preise vor Ort oder telefonisch", rod_eg:"Die Spieße sind Beispiele.",
   disclaimer:"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal; auf der Startseite sind die Picanha oben und die fünf Spieße generierte Illustrationen. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten."
  },
  en:{
@@ -424,17 +443,18 @@ var I18N = {
   mix_d:"250 g, with picanha, maminha, sausage, chicken breast rolled in bacon, chicken wings, grilled pineapple, rice, black beans, fried banana, vinaigrette, farofa and collard greens.",
   plats_h:"Mains and menu of the day",
   m_escalope:"Chicken escalope", m_poitrine:"Chicken breast", m_steak:"Beef steak",
-  m_poisson:"Fish fillet", m_morue:"Cod à Brás", m_passarinho:"Frango à passarinho",
+  m_poisson:"Fish fillet", m_morue:"Bacalhau à Brás (salt cod, egg and potato)", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelette",
   alt_p_pic:"Picanha on the skewer, the restaurant's photo", r_1:"Picanha", r_2:"Grilled pineapple", r_3:"Chicken", r_4:"Sausage", r_5:"Costela", alt_p_viande:"Grilled beef with cheese on the skewer, the restaurant's photo", alt_p_acai:"Açaí in a cup, the restaurant's photo",
   aria_sides:"Sides", s_riz:"Rice", s_haricots:"Black beans", s_vinaigrette:"Vinai&shy;grette", s_choux:"Collard greens", s_frites:"Fries",
-  snaks_h:"Snacks", m_sandu:"Picanha sandwich", m_tosta:"Tosta mista",
+  snacks_h:"Snacks", m_sandu:"Picanha sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro cake",
   jus_h:"Fruit juices", jus_more:"over 20 flavours",
   f_mangue:"Mango", f_corossol:"Soursop", f_fraise:"Strawberry", f_ananas:"Pineapple",
   f_acerola:"Acerola", f_goyave:"Guava", f_orange:"Orange",
   cta:"Book a table", info_h:"Info & bookings", addr:"9, route de Kayl, Dudelange",
-  hours:"Every day, from morning until 1 a.m.", order:"Order: Wolt, Uber Eats, Wedely",
+  hours:"Every day, from morning until 1 a.m.", order_l:"Order:",
+  prix:"Prices on site or by phone", rod_eg:"Skewers named as examples.",
   disclaimer:"An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue; on the home page, the picanha at the top and the five skewers are generated illustrations. Anonymous visit statistics, with no cookies and no personal data."
  }
 };

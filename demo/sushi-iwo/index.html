@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iwo · Sushi &amp; wok à Ettelbruck</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="iwo, sushi et wok à Ettelbruck : à volonté ou à la carte, sur place, à emporter ou en livraison. 9, Place Marie-Adélaïde, sur le parking Cactus.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="iwo · Sushi &amp; wok à Ettelbruck">
@@ -15,7 +18,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un nigiri en pâte à modeler avec une fleur rose, sur un petit plateau en bois (illustration)">
 <meta name="theme-color" content="#EEB1C7">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion', 'film');</script>
 <style>
@@ -129,7 +131,7 @@ html.film .hero-stage .rest.on{opacity:1}
 /* ---------- 5 · infos: one mint ground, the clay car park and the clay box as its objects ---------- */
 .infos{background:var(--g-mint);padding:var(--s6) var(--s4);scroll-margin-top:var(--bar);overflow:hidden}
 .infos-grid{display:grid;gap:var(--s5)}
-.infos .head{position:relative;z-index:3}
+.infos .head,.infos .times{position:relative;z-index:3}
 .infos .head p{font-size:var(--t2);max-width:36ch}
 .infos .head .addr{font-size:var(--t3);font-weight:400}
 .maplink{position:relative;z-index:2;display:block;text-decoration:none;margin:0 calc(var(--s4) * -1)}
@@ -146,19 +148,22 @@ html.film .hero-stage .rest.on{opacity:1}
 .order .svc{margin-top:calc(var(--s3) * -1)}
 .order{scroll-margin-top:calc(var(--bar) + var(--s3))}
 
-/* ---------- 6 · horaires + contact: the Chez ground again, so the page closes on a colour change ---------- */
+/* ---------- 6 · contact: the Chez ground again, so the page closes on a colour change ---------- */
 .visit{background:#F6CFDA;padding:var(--s6) var(--s4)}
 .visit-grid{display:grid;gap:var(--s6)}
 .block{position:relative;z-index:2}
-.block h2{font-size:var(--t4);font-weight:600;line-height:1.2;margin-bottom:var(--s3)}
+.block h2,.block h3{font-size:var(--t4);font-weight:600;line-height:1.2;margin-bottom:var(--s3)}
 .hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .hours th,.hours td{padding:var(--s2) 0;border-top:1px solid rgba(27,27,27,.16);text-align:left;vertical-align:top;font-weight:400}
 .hours td{text-align:right;white-space:nowrap}
 .hours th{width:100%}
-.hours td span{display:block}
+.hours td span + span::before{content:" · "}
 /* today: bold, with a small dot; nothing that looks like a button */
 .hours tr.today th,.hours tr.today td{font-weight:700}
 .hours tr.today th > span:first-child::after{content:"";display:inline-block;width:8px;height:8px;margin-left:var(--s2);border-radius:50%;background:var(--hot);vertical-align:middle}
+/* narrow phones: both services still fit on one line; the narrowest stack them */
+@media (max-width:374.98px){.hours{font-size:.9375rem}.hours tr.today th > span:first-child::after{display:none}}
+@media (max-width:339.98px){.hours td span{display:block}.hours td span + span::before{content:none}}
 .contact{list-style:none;display:grid;gap:var(--s3)}
 .contact li{display:flex;flex-direction:column}
 .contact .k{font-size:var(--t1)}
@@ -177,7 +182,7 @@ html.film .hero-stage .rest.on{opacity:1}
   .hero-col{--clear0:23.5%;--clear1:28.5%;width:calc(100vw / 3);align-items:flex-start;padding:0 var(--s4) calc(.2 * var(--w) - 40px) var(--s6)}
   .brand{align-items:flex-start;text-align:left;padding:0}
   .wordmark{font-size:min(200px,15vw)}
-  .tag{margin-top:var(--s3);max-width:none;text-wrap:pretty}
+  .tag{margin-top:var(--s3);max-width:none}
   .hero-stage{position:absolute;z-index:1;margin:0;left:calc(100vw / 3 + (200vw / 3 - var(--w)) / 2);top:calc(100vh - 40px - 1.11 * var(--w))}
   .hero-cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s5)}
 
@@ -228,17 +233,17 @@ html.film .hero-stage .rest.on{opacity:1}
   .chez .room{justify-self:start;width:min(100%,500px);rotate:2deg}
 
   .infos{padding:var(--s7) var(--s6)}
-  .infos-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "map order";gap:var(--s5) var(--s7);max-width:1200px;margin:0 auto;align-items:center}
-  .infos .head{grid-area:head}
+  .infos-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head times" "map order";gap:var(--s5) var(--s7);max-width:1200px;margin:0 auto;align-items:center}
+  .infos .head{grid-area:head;align-self:start}
+  .infos .times{grid-area:times;align-self:start}
   .maplink{grid-area:map;margin:0}
   .maplink img{-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
   .order{grid-area:order;margin-top:0}
   .order .box{width:min(100%,340px)}
 
   .visit{padding:var(--s7) var(--s6)}
-  .visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);max-width:1200px;margin:0 auto;align-items:start}
-  .hours td span{display:inline}
-  .hours td span + span::before{content:" · "}
+  .visit-grid{max-width:1200px;margin:0 auto}
+  .contact{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
 }
 
 /* ---------- motion: the build itself is a stop-motion video (JS); the wordmark steps in ---------- */
@@ -275,7 +280,7 @@ html.film .hero-stage .rest.on{opacity:1}
   <div class="hero-col">
     <div class="brand">
       <h1 class="wordmark" id="hero-t"><svg aria-hidden="true"><use href="#mark"/></svg>iwo<span class="vh" data-t="h1_vh"> · sushi &amp; wok à Ettelbruck</span></h1>
-      <p class="tag" data-t="tag">Sushi &amp; wok, à volonté ou à la carte</p>
+      <p class="tag" data-t="tag">Sushi &amp; wok à Ettelbruck, à volonté ou à la carte</p>
     </div>
     <div class="hero-stage plated pl-hero">
       <img class="still" src="assets/clay-hero.webp" width="1440" height="1800" alt="Un nigiri au saumon en pâte à modeler, posé sur un petit plateau rond en bois clair, avec une fleur rose à quatre pétales (illustration)" data-ta="alt:alt_hero" fetchpriority="high">
@@ -361,6 +366,22 @@ html.film .hero-stage .rest.on{opacity:1}
       <p data-t="inf_p">Entre le Conservatoire du Nord et la banque Reiff.</p>
     </div>
 
+    <div class="block times">
+      <h3 id="hours-t"><span data-t="h_title">Horaires</span></h3>
+      <table class="hours">
+        <caption class="vh" data-t="h_cap">Horaires d’ouverture</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row"><span data-t="d1">Lundi</span></th><td><span>18:00–22:30</span></td></tr>
+          <tr data-day="2"><th scope="row"><span data-t="d2">Mardi</span></th><td><span>18:00–22:30</span></td></tr>
+          <tr data-day="3"><th scope="row"><span data-t="d3">Mercredi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
+          <tr data-day="4"><th scope="row"><span data-t="d4">Jeudi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
+          <tr data-day="5"><th scope="row"><span data-t="d5">Vendredi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
+          <tr data-day="6"><th scope="row"><span data-t="d6">Samedi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
+          <tr data-day="0"><th scope="row"><span data-t="d0">Dimanche</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <a class="maplink pop" href="https://www.google.com/maps/search/?api=1&amp;query=iwo%20Ettelbruck&amp;query_place_id=ChIJUfI2L5NVlUcRoFltyi_GRhg" target="_blank" rel="noopener" aria-label="Plan en pâte à modeler : iwo sur le parking Cactus. Ouvrir dans Google Maps" data-ta="aria-label:map_aria">
       <span class="park plated pl-parking"><img src="assets/clay-parking.webp" width="1200" height="1500" loading="lazy" alt=""></span>
       <span class="plaque" data-t="map_park">Parking Cactus</span>
@@ -380,24 +401,9 @@ html.film .hero-stage .rest.on{opacity:1}
   </div>
 </section>
 
-<!-- 6 · HORAIRES + CONTACT: the Chez ground, so the page closes on a colour change -->
-<section class="visit" aria-labelledby="hours-t contact-t">
+<!-- 6 · CONTACT: the Chez ground, so the page closes on a colour change -->
+<section class="visit" aria-labelledby="contact-t">
   <div class="visit-grid">
-      <div class="block">
-        <h2 id="hours-t"><span data-t="h_title">Horaires</span></h2>
-        <table class="hours">
-          <caption class="vh" data-t="h_cap">Horaires d’ouverture</caption>
-          <tbody>
-            <tr data-day="1"><th scope="row"><span data-t="d1">Lundi</span></th><td><span>18:00–22:30</span></td></tr>
-            <tr data-day="2"><th scope="row"><span data-t="d2">Mardi</span></th><td><span>18:00–22:30</span></td></tr>
-            <tr data-day="3"><th scope="row"><span data-t="d3">Mercredi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
-            <tr data-day="4"><th scope="row"><span data-t="d4">Jeudi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
-            <tr data-day="5"><th scope="row"><span data-t="d5">Vendredi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
-            <tr data-day="6"><th scope="row"><span data-t="d6">Samedi</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
-            <tr data-day="0"><th scope="row"><span data-t="d0">Dimanche</span></th><td><span>12:00–14:00</span><span>18:00–22:30</span></td></tr>
-          </tbody>
-        </table>
-      </div>
       <div class="block">
         <h2 id="contact-t"><span data-t="c_title">Contact</span></h2>
         <ul class="contact">
@@ -436,7 +442,7 @@ window.I18N = {
     a_home: 'iwo, Startseite', a_nav: 'Hauptnavigation', a_call: 'Restaurant anrufen', a_next: 'Weiter nach unten', a_lang: 'Sprache',
     nav_menu: 'Speisekarte', nav_infos: 'Infos',
     h1_vh: ' · Sushi & Wok in Ettelbruck',
-    tag: 'Sushi & Wok, all you can eat oder à la carte',
+    tag: 'Sushi & Wok in Ettelbruck, all\u00a0you\u00a0can\u00a0eat oder à la carte',
     alt_hero: 'Ein Lachs-Nigiri aus Knetmasse auf einem kleinen runden Podest aus hellem Holz, mit einer rosa Blüte mit vier Blütenblättern (Illustration)',
     order: 'Bestellen', call: 'Reservieren / Anrufen',
     carte_h: 'Fast 200 Gerichte, Sushi und Wok.',
@@ -449,8 +455,8 @@ window.I18N = {
     alt_poke: 'Eine Poke Bowl aus Knetmasse mit Lachs, Avocado und Edamame auf einer runden Holzplatte (Illustration)',
     alt_dessert: 'Mochis und ein Schokoladenküchlein aus Knetmasse mit Stiefmütterchen auf einer kleinen runden Platte (Illustration)',
     see_menu: 'Ganze Speisekarte ansehen', order_on: 'Bestellen über', hours_addr: 'Öffnungszeiten und Adresse',
-    alt_table: 'Von oben: ein runder Tisch voller kleiner Teller mit Sushi, Nudeln und Schalen aus Knetmasse (Illustration)', ayce_h: 'À volonté, vor Ort.',
-    ayce_p: 'All you can eat, mit der Familie oder in der Gruppe. Sie bestellen auf dem Tablet, so viel Sie möchten.',
+    alt_table: 'Von oben: ein runder Tisch voller kleiner Teller mit Sushi, Nudeln und Schalen aus Knetmasse (Illustration)', ayce_h: 'All you can eat im Restaurant.',
+    ayce_p: 'Mit der Familie oder in der Gruppe: Sie bestellen auf dem Tablet, so viel Sie möchten.',
     alt_room: 'Foto: der Gastraum von iwo mit der Kirschblütenwand und den runden Deckenelementen aus Holz',
     chez_h: 'Bei iwo',
     cap_room: 'Der Gastraum mit seiner Kirschblütenwand.',
@@ -463,7 +469,7 @@ window.I18N = {
     today: 'heute',
     c_title: 'Kontakt', c_phone: 'Telefon', c_wa: 'Auf WhatsApp schreiben',
     c_dir: 'Anfahrt', c_dir_a: 'In Google Maps öffnen',
-    f_disc: 'Knetfiguren-Illustrationen und -Animationen, computergeneriert. Foto des Gastraums: Google Maps.',
+    f_disc: 'Illustrationen und Animationen aus Knetmasse, computergeneriert. Foto des Gastraums: Google Maps.',
     f_credit: 'Website: Webwerk',
     f_unoff: 'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.'
   },
@@ -474,7 +480,7 @@ window.I18N = {
     a_home: 'iwo, home', a_nav: 'Main navigation', a_call: 'Call the restaurant', a_next: 'Scroll down', a_lang: 'Language',
     nav_menu: 'Menu', nav_infos: 'Info',
     h1_vh: ' · sushi & wok in Ettelbruck',
-    tag: 'Sushi & wok, all you can eat or à la carte',
+    tag: 'Sushi & wok in Ettelbruck, all\u00a0you\u00a0can\u00a0eat or à la carte',
     alt_hero: 'A salmon nigiri made of modelling clay on a small round pale-wood stand, with a pink four-petal blossom (illustration)',
     order: 'Order', call: 'Book / Call',
     carte_h: 'Nearly 200 dishes, sushi and wok.',
@@ -487,8 +493,8 @@ window.I18N = {
     alt_poke: 'A clay poke bowl with salmon, avocado and edamame on a round wooden board (illustration)',
     alt_dessert: 'Clay mochis and a chocolate fondant with pansies on a small round board (illustration)',
     see_menu: 'See the full menu', order_on: 'Order on', hours_addr: 'Opening hours and address',
-    alt_table: 'Seen from above: a round table covered in small clay plates of sushi, noodles and bowls (illustration)', ayce_h: 'As much as you like, in the restaurant.',
-    ayce_p: 'All you can eat, with family or as a group. You order on the tablet, as much as you like.',
+    alt_table: 'Seen from above: a round table covered in small clay plates of sushi, noodles and bowls (illustration)', ayce_h: 'All you can eat, in the restaurant.',
+    ayce_p: 'With family or as a group: you order on the tablet, as much as you like.',
     alt_room: 'Photo: iwo’s dining room, with its cherry-blossom wall and the round wooden ceiling panels',
     chez_h: 'At iwo',
     cap_room: 'The dining room, with its cherry-blossom wall.',

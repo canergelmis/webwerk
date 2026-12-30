@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>La carte, Bistrot de la Presse, Luxembourg</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="La carte, Bistrot de la Presse, Luxembourg">
+<meta property="og:description" content="La carte du Bistrot de la Presse : spécialités luxembourgeoises, viandes, poissons, burgers, pinsa, salades et desserts faits maison.">
+<meta property="og:url" content="https://webwerk.lu/demo/bistrot-de-la-presse/carte.html">
+<meta property="og:image" content="https://webwerk.lu/demo/bistrot-de-la-presse/apercu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="La carte du Bistrot de la Presse : spécialités luxembourgeoises, viandes, poissons, burgers, pinsa, salades et desserts faits maison.">
 <meta name="theme-color" content="#120c09">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23120c09'/%3E%3Cpath d='M14 30h36c0 12-8 18-18 18s-18-6-18-18zM48 33c6-2 9 1 8 5-1 3-5 4-9 3M10 50c8 4 36 4 44 0' fill='none' stroke='%23d9503f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* Gloock 400 latin-ext */
 @font-face {
@@ -111,8 +121,8 @@
   --t-h2:clamp(28px, calc(28px + 16 * (100vw - 390px) / 1050), 44px);
   --t-dish:clamp(20px, calc(20px + 2 * (100vw - 390px) / 1050), 22px);
   --t-body:clamp(16px, calc(16px + 1 * (100vw - 390px) / 1050), 17px);
-  --t-small:clamp(13px, calc(13px + 1 * (100vw - 390px) / 1050), 14px);
-  --t-label:11px;
+  --t-small:14px;
+  --t-label:12px;
   /* spacing */
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:56px; --s6:80px; --s7:120px;
   --edge:16px; --gap:12px; --sec:80px; --gi:32px;
@@ -397,6 +407,9 @@ button.dish-row:hover .dn{color:var(--amber)}
 .back svg{width:18px;height:10px;transform:scaleX(-1)}
 .back:hover{color:var(--cream)}
 .mp h1{margin-top:var(--s3);font-family:var(--serif);font-weight:300;font-size:var(--t-name);line-height:1.05;letter-spacing:-.01em}
+.mp-price{margin-top:var(--s2)}
+.mp-price a{white-space:nowrap;border-bottom:1px solid rgba(217,80,63,.7);transition:border-color .3s}
+.mp-price a:hover{border-color:var(--amber)}
 .mgs{margin-top:var(--s5);display:grid;gap:var(--s5)}
 .mg{border-top:1px solid rgba(239,230,214,.14);padding-top:var(--s3)}
 .mg ul{list-style:none}
@@ -456,11 +469,12 @@ button.dish-row:hover .dn{color:var(--amber)}
   <div class="mp-in">
   <a class="back" href="./#carte"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span data-i18n="back">Retour</span></a>
   <h1 data-i18n="m_title">La carte</h1>
+  <p class="mp-price small dim"><span data-i18n="m_price">Prix sur place ou par téléphone :</span> <a href="tel:+35227743060">+352 27 74 30 60</a></p>
   <div class="mgs">
     <section class="mg" aria-labelledby="g0">
       <h2 class="label kick" id="g0" data-i18n="g0">Spécialités luxembourgeoises</h2>
       <ul>
-        <li><span class="dn">Tartare de Boeuf</span><span class="dd" data-i18n="m0_0">Filet de bœuf Black Angus, frites</span></li>
+        <li><span class="dn">Tartare de bœuf</span><span class="dd" data-i18n="m0_0">Filet de bœuf Black Angus, frites</span></li>
         <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/wainzoossiss-seq.mp4" data-poster="assets/clips/wainzoossiss-seq-poster.jpg"><span class="dn" lang="lb">Wäinzoossiss</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/wainzoossiss-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/wainzoossiss-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="m0_1">Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde</span></button></li>
         <li><span class="dn" lang="lb">Judd mat Gaardebounen</span><span class="dd" data-i18n="m0_2">Collet de porc fumé, fèves et pommes de terre</span></li>
         <li><button type="button" class="dish-row" aria-haspopup="dialog" data-clip="assets/clips/kniddelen-seq.mp4" data-poster="assets/clips/kniddelen-seq-poster.jpg"><span class="dn" lang="lb">Kniddelen mat Speck</span><span class="win" aria-hidden="true" style="--p:url(assets/clips/kniddelen-t-poster.jpg)"><video muted loop playsinline preload="none" data-src="assets/clips/kniddelen-t.mp4"></video><span class="pm" aria-hidden="true"><svg viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span></span><span class="dd" data-i18n="m0_3">Quenelles de farine à la luxembourgeoise, lard</span></button></li>
@@ -484,7 +498,7 @@ button.dish-row:hover .dn{color:var(--amber)}
       <h2 class="label kick" id="g2" data-i18n="g2">Poissons</h2>
       <ul>
         <li><span class="dn">Scampi Grillés</span><span class="dd" data-i18n="m2_0">Scampi grillés, sauce à l'ail, salade et frites</span></li>
-        <li><span class="dn">Salmon grillés</span><span class="dd" data-i18n="m2_1">Pavé de saumon grillé, pommes de terre et légumes</span></li>
+        <li><span class="dn">Saumon grillé</span><span class="dd" data-i18n="m2_1">Pavé de saumon grillé, pommes de terre et légumes</span></li>
         <li><span class="dn">Fish &amp; Chips</span><span class="dd" data-i18n="m2_2">Filet d'aiglefin, sauce rémoulade et frites</span></li>
       </ul>
     </section>
@@ -510,7 +524,7 @@ button.dish-row:hover .dn{color:var(--amber)}
     <section class="mg" aria-labelledby="g5">
       <h2 class="label kick" id="g5" data-i18n="g5">Salades</h2>
       <ul>
-        <li><span class="dn">Cesar Salad</span><span class="dd" data-i18n="m5_0">Filet de poulet, salade, sauce César, parmesan</span></li>
+        <li><span class="dn">Caesar Salad</span><span class="dd" data-i18n="m5_0">Filet de poulet, salade, sauce César, parmesan</span></li>
         <li><span class="dn">Grand Duke Salad</span><span class="dd" data-i18n="m5_1">Lardons, pommes de terre, salade, œuf</span></li>
       </ul>
     </section>
@@ -535,7 +549,7 @@ button.dish-row:hover .dn{color:var(--amber)}
     <video class="vw-media" muted loop playsinline preload="none" aria-hidden="true"></video>
     <img class="vw-media" alt="" hidden>
     <div class="vw-shade"></div>
-    <div class="vw-text"><h2 id="vw-name"></h2><p></p><button type="button" class="vw-next"><span data-i18n="v_next">Ensuite</span><span class="nn"></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="vw-text"><h2 id="vw-name"></h2><p></p><button type="button" class="vw-next"><span data-i18n="v_next">Suivant</span><span class="nn"></span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
   </div>
   <button type="button" class="vw-close" aria-label="Fermer" data-i18n-aria="v_close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 </div>
@@ -554,7 +568,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   var I18N = {
  "fr": {
   "v_close": "Fermer",
-  "v_next": "Ensuite",
+  "v_next": "Suivant",
   "m0_0": "Filet de bœuf Black Angus, frites",
   "m0_1": "Saucisse de porc et de bœuf, purée de pommes de terre, légumes, sauce à la moutarde",
   "m0_2": "Collet de porc fumé, fèves et pommes de terre",
@@ -598,12 +612,13 @@ button.dish-row:hover .dn{color:var(--amber)}
   "full_btn": "Toute la carte",
   "back": "Retour",
   "m_title": "La carte",
+  "m_price": "Prix sur place ou par téléphone :",
   "meta_title": "La carte, Bistrot de la Presse, Luxembourg",
   "meta_desc": "La carte du Bistrot de la Presse : spécialités luxembourgeoises, viandes, poissons, burgers, pinsa, salades et desserts faits maison."
  },
  "de": {
   "v_close": "Schließen",
-  "v_next": "Danach",
+  "v_next": "Weiter",
   "m0_0": "Black-Angus-Rinderfilet, Pommes frites",
   "m0_1": "Wurst aus Schweine- und Rindfleisch, Kartoffelpüree, Gemüse und Senfsauce",
   "m0_2": "Geräucherter Schweinenacken, dicke Bohnen und Kartoffeln",
@@ -647,6 +662,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   "full_btn": "Die ganze Karte",
   "back": "Zurück",
   "m_title": "Die Karte",
+  "m_price": "Preise vor Ort oder telefonisch:",
   "meta_title": "Die Karte, Bistrot de la Presse, Luxemburg",
   "meta_desc": "Die Karte des Bistrot de la Presse: Luxemburger Spezialitäten, Fleisch, Fisch, Burger, Pinsa, Salate und hausgemachte Desserts."
  },
@@ -696,6 +712,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   "full_btn": "The full menu",
   "back": "Back",
   "m_title": "The menu",
+  "m_price": "Prices on site or by phone:",
   "meta_title": "The menu, Bistrot de la Presse, Luxembourg",
   "meta_desc": "The Bistrot de la Presse menu: Luxembourgish specialities, meat, fish, burgers, pinsa, salads and homemade desserts."
  }
@@ -703,7 +720,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   var current = "fr";
   function t(key) { return (I18N[current] && I18N[current][key]) || I18N.fr[key] || ""; }
   function each(sel, fn) { var n = document.querySelectorAll(sel); for (var i = 0; i < n.length; i++) fn(n[i]); }
-  function applyLang(lang) {
+  function applyLang(lang, save) {
     if (!I18N[lang]) lang = "fr";
     current = lang;
     document.documentElement.lang = lang;
@@ -712,11 +729,20 @@ button.dish-row:hover .dn{color:var(--amber)}
     each("[data-i18n]", function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     each(".langs button", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
-    try { localStorage.setItem("presse_lang", lang); } catch (e) {}
+    if (save) { try { localStorage.setItem("presse_lang", lang); } catch (e) {} }
   }
-  each(".langs button", function (b) { b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); }); });
-  var initLang = "fr";
+  each(".langs button", function (b) { b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang"), true); }); });
+  /* the device language, only when the visitor has not chosen one */
+  function deviceLang() {
+    var l = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (I18N[c]) return c; }
+    return "fr";
+  }
+  var initLang = deviceLang();
   try { var saved = localStorage.getItem("presse_lang"); if (saved && I18N[saved]) initLang = saved; } catch (e) {}
+  // ?lang= wins, and is kept for the next page (not from the embedded preview)
+  var ql = (/[?&]lang=(\w+)/.exec(location.search) || [])[1];
+  if (ql && I18N[ql]) { initLang = ql; if (window.top === window.self) { try { localStorage.setItem("presse_lang", ql); } catch (e) {} } }
   applyLang(initLang);
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

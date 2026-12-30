@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Ramen Samurai</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" id="m-desc" content="Ramen Samurai, ramen restaurant at 17 Avenue Monterey, Luxembourg.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ramen Samurai">
@@ -271,6 +274,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* phones: one red Order button in the header row, as on the menu page; nothing floats over the murals */
 @media (max-width:899px){.hd{align-items:center}.hd-r{flex-wrap:nowrap;gap:10px}.qa-w{flex:0 0 auto}.qa a{display:none}.qa{border-color:var(--red);background:var(--red);-webkit-backdrop-filter:none;backdrop-filter:none}.qa button{border-left:0;font-weight:900;font-size:15px;letter-spacing:.04em;padding:0 14px;color:#fff}.hd-menu{padding-left:13px;padding-right:13px}
   html:not([lang=en]) .hd-r{gap:6px}html:not([lang=en]) .hd-logo img{height:38px}html:not([lang=en]) .hd-menu,html:not([lang=en]) .qa button{font-size:13px;padding-left:10px;padding-right:10px}html:not([lang=en]) .langs{font-size:12px}}
+/* phones: the Order panel also carries call, directions and hours, so they are one tap from the first screen */
+.ord-i{display:none}
+@media (max-width:899px){
+  .hd .ord{min-width:264px;max-height:calc(100vh - 84px);max-height:calc(100svh - 84px);overflow-y:auto}
+  .ord-i{display:flex;flex-direction:column;border-top:1.5px solid rgba(246,233,200,.6)}
+  .ord-i small{display:block;margin-top:2px;font-weight:500;font-size:13px;letter-spacing:0;color:rgba(246,233,200,.78)}
+  .ord-i a:hover small,.ord-i a:focus-visible small{color:#fff}
+  .ord-i .hours{padding:13px 18px;border-top:1px solid rgba(246,233,200,.2)}
+}
 /* smallest phones: the header fits in every language */
 @media (max-width:349px){.hd{align-items:flex-start}.hd-logo img{height:38px}.hd-r{gap:9px;flex-wrap:wrap}.hd-menu{font-size:14px;padding:9px 11px}.langs::before{inset:2px -5px}.qa a,.qa button{padding:0 10px}.qa a:first-child{padding-left:14px}.qa a:last-child{padding-right:14px}}
 </style>
@@ -284,7 +296,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <button data-l="en" aria-pressed="true">EN</button><span>·</span><button data-l="fr" aria-pressed="false">FR</button><span>·</span><button data-l="de" aria-pressed="false">DE</button>
     </div>
     <a class="hd-menu" href="menu.html" data-t="menu_h">Menu</a>
-    <div class="qa-w"><div class="qa" role="group" aria-label="Quick actions" data-ta="aria-label:qa_h"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria" data-t="call">Call</a><button type="button" class="qa-o" aria-expanded="false" aria-controls="ord" data-t="order">Order</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria" data-t="dir">Directions</a></div><div class="ord" id="ord" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a></div></div>
+    <div class="qa-w"><div class="qa" role="group" aria-label="Quick actions" data-ta="aria-label:qa_h"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria" data-t="call">Call</a><button type="button" class="qa-o" aria-expanded="false" aria-controls="ord" data-t="order">Order</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria" data-t="dir">Directions</a></div><div class="ord" id="ord" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a><div class="ord-i"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria"><span data-t="call">Call</span>&nbsp;26&nbsp;10&nbsp;88&nbsp;66</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria"><span data-t="dir">Directions</span><small data-t="addr">17 Avenue Monterey, Luxembourg</small></a><dl class="hours" aria-label="Opening hours" data-ta="aria-label:hours_h"><dt data-t="d_mon">Monday</dt><dd data-t="closed">Closed</dd><dt data-t="d_tf">Tuesday–Friday</dt><dd>12:00–22:30</dd><dt data-t="d_sat">Saturday</dt><dd>12:00–23:00</dd><dt data-t="d_sun">Sunday</dt><dd>12:00–21:00</dd></dl></div></div></div>
   </nav>
 </header>
 
@@ -355,7 +367,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </div>
 
 <section class="proof" id="proof">
-  <div class="bowls"><ul><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shoyu-ramen-160.webp" srcset="img/dish-shoyu-ramen-160.webp 160w, img/dish-shoyu-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Shoyu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shio-ramen-160.webp" srcset="img/dish-shio-ramen-160.webp 160w, img/dish-shio-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Shio Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-red-miso-ramen-160.webp" srcset="img/dish-red-miso-ramen-160.webp 160w, img/dish-red-miso-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Red Miso Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-mayu-ramen-160.webp" srcset="img/dish-mayu-ramen-160.webp 160w, img/dish-mayu-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Mayu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-ramen-meat-lovers-160.webp" srcset="img/dish-ramen-meat-lovers-160.webp 160w, img/dish-ramen-meat-lovers-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Ramen Meat Lovers</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-tofu-minced-beef-160.webp" srcset="img/dish-tofu-minced-beef-160.webp 160w, img/dish-tofu-minced-beef-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Tofu and Minced Beef</span></a></li></ul></div>
+  <div class="bowls"><ul><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shoyu-ramen-160.webp" srcset="img/dish-shoyu-ramen-160.webp 160w, img/dish-shoyu-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Shoyu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-shio-ramen-160.webp" srcset="img/dish-shio-ramen-160.webp 160w, img/dish-shio-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Shio Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-red-miso-ramen-160.webp" srcset="img/dish-red-miso-ramen-160.webp 160w, img/dish-red-miso-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Red Miso Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-mayu-ramen-160.webp" srcset="img/dish-mayu-ramen-160.webp 160w, img/dish-mayu-ramen-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Mayu Ramen</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-ramen-meat-lovers-160.webp" srcset="img/dish-ramen-meat-lovers-160.webp 160w, img/dish-ramen-meat-lovers-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span>Ramen Meat Lovers</span></a></li><li><a href="menu.html#b-tonkotsu"><img src="img/dish-tofu-minced-beef-160.webp" srcset="img/dish-tofu-minced-beef-160.webp 160w, img/dish-tofu-minced-beef-720.webp 720w" sizes="(min-width:700px) 220px, 160px" alt="" loading="lazy" decoding="async" width="720" height="720"><span data-t="d_tofu">Tofu and Minced Beef</span></a></li></ul></div>
 </section>
 <button class="cue" type="button"><span class="sr">Scroll down</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <footer class="foot">
@@ -382,7 +394,7 @@ const TX = {
     qa_h:'Quick actions', dir:'Directions', dir_aria:'Directions to 17 Avenue Monterey, on Google Maps',
     hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Order', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/en/restaurant/210657-ramen-samurai',
     foot:'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
-    title:'Ramen Samurai', desc:'Ramen Samurai, ramen restaurant at 17 Avenue Monterey, Luxembourg.', locale:'en_GB',
+    d_tofu:'Tofu and Minced Beef', title:'Ramen Samurai', desc:'Ramen Samurai, ramen restaurant at 17 Avenue Monterey, Luxembourg.', locale:'en_GB',
     a_room:'The room at Ramen Samurai: timber beams, cloth clouds, shop-flag bunting, paper lanterns and three festival banners',
     a_shrine:'Illustration: festival bearers carry a giant ramen bowl as a shrine',
     a_oni:'Illustration: a one-eyed oni slurps ramen beside a laughing townsman',
@@ -396,7 +408,7 @@ const TX = {
     qa_h:'Actions rapides', dir:'Itinéraire', dir_aria:'Itinéraire vers le 17, avenue Monterey, sur Google Maps',
     hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Commander', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/fr/restaurant/210657-ramen-samurai',
     foot:'Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.',
-    title:'Ramen Samurai', desc:'Ramen Samurai, restaurant de ramen au 17, avenue Monterey, à Luxembourg.', locale:'fr_LU',
+    d_tofu:'Tofu et bœuf haché', title:'Ramen Samurai', desc:'Ramen Samurai, restaurant de ramen au 17, avenue Monterey, à Luxembourg.', locale:'fr_LU',
     a_room:'La salle de Ramen Samurai : poutres en bois, nuages de tissu, fanions de boutique, lanternes en papier et trois bannières de fête',
     a_shrine:'Illustration : des porteurs de fête portent un bol de ramen géant comme un sanctuaire',
     a_oni:'Illustration : un oni cyclope aspire ses ramen à côté d’un villageois hilare',
@@ -410,7 +422,7 @@ const TX = {
     qa_h:'Schnellzugriff', dir:'Route', dir_aria:'Route zur 17, Avenue Monterey, auf Google Maps',
     hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Bestellen', uber_url:'https://www.ubereats.com/lu-de/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/de/restaurant/210657-ramen-samurai',
     foot:'Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.',
-    title:'Ramen Samurai', desc:'Ramen Samurai, Ramen-Restaurant in der 17, Avenue Monterey in Luxemburg.', locale:'de_DE',
+    d_tofu:'Tofu und Rinderhack', title:'Ramen Samurai', desc:'Ramen Samurai, Ramen-Restaurant in der 17, Avenue Monterey in Luxemburg.', locale:'de_DE',
     a_room:'Der Gastraum von Ramen Samurai: Holzbalken, Stoffwolken, Ladenwimpel, Papierlaternen und drei Festbanner',
     a_shrine:'Illustration: Festträger tragen eine riesige Ramen-Schale wie einen Schrein',
     a_oni:'Illustration: Ein einäugiger Oni schlürft Ramen neben einem lachenden Städter',
@@ -435,7 +447,7 @@ function setLang(l){
   try { localStorage.setItem('rs-lang', l); } catch (e) {}
 }
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
-{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('rs-lang'); } catch (e) {} setLang(l || 'en'); }
+{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('rs-lang'); } catch (e) {} setLang(l || (navigator.language || '').slice(0, 2).toLowerCase()); }   // no choice yet: the browser's language, else English
 
 if (!document.documentElement.classList.contains('mo')) return;   // still sequence
 setTimeout(() => {   // start the motion after the first paint

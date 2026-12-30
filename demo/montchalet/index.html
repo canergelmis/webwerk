@@ -7,6 +7,14 @@
 <meta name="description" content="MontChalet, Bistro • Brasserie • Biergarten, 6 Am Duerf, Dudelange.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0E322F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MontChalet, Bistro • Brasserie • Biergarten, Dudelange">
+<meta property="og:description" content="MontChalet, Bistro • Brasserie • Biergarten, 6 Am Duerf, Dudelange.">
+<meta property="og:url" content="https://webwerk.lu/demo/montchalet/">
+<meta property="og:image" content="https://webwerk.lu/demo/montchalet/apercu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -46,6 +54,8 @@ button{font:inherit;color:inherit}
 .hero-in p{margin:14px auto 22px;max-width:22em;font-size:21px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .btn{display:inline-block;padding:15px 34px;border-radius:999px;background:var(--sage);color:var(--deep);font-weight:700;letter-spacing:.06em;text-decoration:none;font-size:18px}
 .btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(242,239,232,.7)}
+.hero-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hero-lk{display:inline-block;margin-top:10px;padding:10px 0;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .say{background:var(--petrol);padding:84px var(--pad) 76px}
 .say h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,10.5vw,96px);line-height:1.04;max-width:11em;text-wrap:balance}
 .say p{margin-top:22px;max-width:26em;color:var(--sage);font-size:21px}
@@ -62,6 +72,7 @@ button.row{cursor:pointer}
 .row .tx{flex:1;min-width:0}
 .row .dn{display:block;font-family:Marcellus,serif;font-size:27px;line-height:1.1}
 .row .dd{display:block;color:rgba(242,239,232,.76);font-size:18px;margin-top:4px}
+.row .dd:empty{display:none}
 .row.plain{padding:16px 0}
 .row.plain .dn{font-size:21px}
 .full{padding:44px 20px 0;max-width:760px;margin:0 auto}
@@ -132,7 +143,7 @@ button.row{cursor:pointer}
 <body>
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="film" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" poster="assets/film/film-m.jpg" src="assets/film/film-m.mp4"></video><video class="tri" muted loop playsinline preload="none" data-off="7.6"></video><video class="tri" muted loop playsinline preload="none" data-off="15.3"></video></div>
+  <div class="film" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" poster="assets/film/film-m.jpg"></video><video class="tri" muted loop playsinline preload="none" poster="assets/film/film-m.jpg" data-off="7.6"></video><video class="tri" muted loop playsinline preload="none" poster="assets/film/film-m.jpg" data-off="15.3"></video></div>
   <div class="shade"></div>
   <div class="top">
     <img src="assets/img/monogram-cream.webp" width="240" height="129" alt="">
@@ -141,7 +152,8 @@ button.row{cursor:pointer}
   <div class="hero-in">
     <h1 id="h1"><img src="assets/img/wordmark-cream.webp" width="895" height="300" alt="MontChalet, Bistro • Brasserie • Biergarten"></h1>
     <p data-i18n="place">Sur la place Am Duerf, à Dudelange.</p>
-    <a class="btn" href="tel:+35226511156" data-i18n="call">Appeler</a>
+    <div class="hero-acts"><a class="btn" href="tel:+35226511156" data-i18n="call">Appeler</a><a class="btn line" href="menu/" data-i18n="full">La carte</a></div>
+    <a class="hero-lk" href="#contact" data-i18n="hrs">Adresse et horaires</a>
   </div>
 </section>
 
@@ -165,7 +177,7 @@ button.row{cursor:pointer}
         <h3 data-i18n="p_table">À table</h3>
         <button type="button" class="row" data-clip="planche"><span class="th"><img src="assets/clips/planche.jpg" width="720" height="1280" alt="" loading="lazy"><i></i></span><span class="tx"><span class="dn">Charcuterie &amp; Fromage</span><span class="dd" data-i18n="r_planche_d">La planche à partager</span></span></button>
         <div class="row plain"><span class="tx"><span class="dn">Pinsa romana</span><span class="dd">Margherita, Diavolo, Burrata, Chèvre miel</span></span></div>
-        <div class="row plain"><span class="tx"><span class="dn">Burger au Bœuf Effiloché</span></span></div>
+        <div class="row plain"><span class="tx"><span class="dn">Burger au Bœuf Effiloché</span><span class="dd" data-i18n="r_boeuf_d"></span></span></div>
         <div class="row plain"><span class="tx"><span class="dn">Salade César</span></span></div>
         <div class="row plain"><span class="tx"><span class="dn">Chocolate cake</span></span></div>
       </div>
@@ -174,7 +186,7 @@ button.row{cursor:pointer}
         <button type="button" class="row" data-clip="vin"><span class="th"><img src="assets/clips/vin.jpg" width="720" height="1280" alt="" loading="lazy"><i></i></span><span class="tx"><span class="dn" data-i18n="r_vin">Vins</span><span class="dd" data-i18n="r_vin_d">Du Luxembourg, de France et d’Italie</span></span></button>
         <button type="button" class="row" data-clip="cocktails"><span class="th"><img src="assets/clips/cocktails.jpg" width="720" height="1280" alt="" loading="lazy"><i></i></span><span class="tx"><span class="dn">Cocktails</span><span class="dd">Spritz, espresso martini</span></span></button>
       </div>
-      <p class="full"><a class="btn line" href="menu/" data-i18n="full">Toute la carte</a></p>
+      <p class="full"><a class="btn line" href="menu/" data-i18n="full">La carte</a></p>
     </div>
   </div>
 </section>
@@ -207,7 +219,7 @@ button.row{cursor:pointer}
 <g class="pl-lab">
 <text x="473" y="291" text-anchor="end" data-i18n="map_church">Église Saint-Martin</text>
 <text x="351" y="484" data-i18n="map_hall">Hôtel de ville</text>
-<text x="94" y="463" data-i18n="map_station">Gare Dudelange-Centre</text>
+<text x="94" y="463" data-i18n="map_station">Dudelange-Centre</text>
 </g>
 <circle class="pl-st" cx="80" cy="479" r="6"/>
 <g transform="translate(262 158)">
@@ -242,9 +254,9 @@ button.row{cursor:pointer}
 </div>
 <script>
 var MC_I18N={
-fr:{lang:"Langue",place:"Sur la place Am Duerf, à Dudelange.",call:"Appeler",say_h:"Du premier café au dernier verre.",say_p:"Charcuterie & Fromage, pinsa romana, vins et cocktails.",day_h:"La carte",p_matin:"Le matin",p_table:"À table",p_soir:"Le soir",r_cafe:"Café",r_cafe_d:"Espresso et latte art",r_jus:"Jus d’orange frais",r_jus_d:"Fait maison",r_brunch_d:"Chaque dimanche",r_planche_d:"La planche à partager",r_vin:"Vins",r_vin_d:"Du Luxembourg, de France et d’Italie",salle:"La salle",soir_h:"La terrasse, jusqu’au soir.",hours:"Tous les jours 09:00⁠–⁠00:00, ven. et sam. jusqu’à 01:00",brunch:"Brunch, chaque dimanche, 11:00⁠–⁠15:00",dir:"Itinéraire",wolt:"Commander sur Wolt",uber:"Commander sur Uber Eats",full:"Toute la carte",tag:"Chez nous, on vous sert une bonne tartine.",video:"Vidéo",close:"Fermer",map_alt:"Plan dessiné : MontChalet sur la place Am Duerf, entre l’église Saint-Martin, l’hôtel de ville et la gare Dudelange-Centre",map_church:"Église Saint-Martin",map_hall:"Hôtel de ville",map_station:"Dudelange-Centre",note:"Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de vidéos publiques, sans lien avec l’établissement. Les vidéos sont les leurs, publiées sur leur Instagram. Plan : © les contributeurs d’OpenStreetMap. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."},
-de:{lang:"Sprache",place:"Auf der Place Am Duerf, in Düdelingen.",call:"Anrufen",say_h:"Vom ersten Kaffee bis zum letzten Glas.",say_p:"Charcuterie & Fromage, Pinsa Romana, Weine und Cocktails.",day_h:"Die Karte",p_matin:"Am Morgen",p_table:"Zu Tisch",p_soir:"Am Abend",r_cafe:"Kaffee",r_cafe_d:"Espresso und Latte Art",r_jus:"Frischer Orangensaft",r_jus_d:"Hausgemacht",r_brunch_d:"Jeden Sonntag",r_planche_d:"Die Platte zum Teilen",r_vin:"Weine",r_vin_d:"Aus Luxemburg, Frankreich und Italien",salle:"Der Gastraum",soir_h:"Die Terrasse, bis in den Abend.",hours:"Täglich 09:00⁠–⁠00:00, Fr. und Sa. bis 01:00",brunch:"Brunch, jeden Sonntag, 11:00⁠–⁠15:00",dir:"Anfahrt",wolt:"Bei Wolt bestellen",uber:"Bei Uber Eats bestellen",full:"Die ganze Karte",tag:"Bei uns gibt’s ein ordentliches Butterbrot.",video:"Video",close:"Schließen",map_alt:"Gezeichneter Plan: MontChalet auf der Place Am Duerf, zwischen der Kirche Saint-Martin, dem Rathaus und dem Bahnhof Dudelange-Centre",map_church:"Kirche Saint-Martin",map_hall:"Rathaus",map_station:"Dudelange-Centre",note:"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Videos, ohne Verbindung zum Lokal. Die Videos stammen vom Instagram-Konto des Lokals. Karte: © OpenStreetMap-Mitwirkende. Anonyme Besucherstatistik, ohne Cookies und ohne personenbezogene Daten."},
-en:{lang:"Language",place:"On Place Am Duerf, in Dudelange.",call:"Call",say_h:"From the first coffee to the last glass.",say_p:"Charcuterie & Fromage, pinsa romana, wines and cocktails.",day_h:"The menu",p_matin:"In the morning",p_table:"At the table",p_soir:"In the evening",r_cafe:"Coffee",r_cafe_d:"Espresso and latte art",r_jus:"Fresh orange juice",r_jus_d:"Homemade",r_brunch_d:"Every Sunday",r_planche_d:"The sharing board",r_vin:"Wines",r_vin_d:"From Luxembourg, France and Italy",salle:"The dining room",soir_h:"The terrace, into the evening.",hours:"Every day 09:00⁠–⁠00:00, Fri and Sat until 01:00",brunch:"Brunch, every Sunday, 11:00⁠–⁠15:00",dir:"Directions",wolt:"Order on Wolt",uber:"Order on Uber Eats",full:"The full menu",tag:"Here, you get a proper slice of bread and butter.",video:"Video",close:"Close",map_alt:"Drawn map: MontChalet on Place Am Duerf, between Saint-Martin church, the town hall and Dudelange-Centre station",map_church:"Saint-Martin church",map_hall:"Town hall",map_station:"Dudelange-Centre",note:"An unofficial website proposal by Webwerk, built from public information and videos, not affiliated with the venue. The videos are their own, from their Instagram. Map: © OpenStreetMap contributors. Anonymous visit statistics, with no cookies and no personal data."}
+fr:{lang:"Langue",place:"Sur la place Am Duerf, à Dudelange.",call:"Appeler",say_h:"Du premier café au dernier verre.",say_p:"Charcuterie & Fromage, pinsa romana, vins et cocktails.",day_h:"La carte",p_matin:"Le matin",p_table:"À table",p_soir:"Le soir",r_cafe:"Café",r_cafe_d:"Espresso et latte art",r_jus:"Jus d’orange frais",r_jus_d:"Fait maison",r_brunch_d:"Chaque dimanche",r_planche_d:"La planche à partager",r_vin:"Vins",r_vin_d:"Du Luxembourg, de France et d’Italie",salle:"La salle",soir_h:"La terrasse, jusqu’au soir.",hours:"Tous les jours 09:00⁠–⁠00:00, ven. et sam. jusqu’à 01:00",brunch:"Brunch, chaque dimanche, 11:00⁠–⁠15:00",dir:"Itinéraire",wolt:"Commander sur Wolt",uber:"Commander sur Uber Eats",full:"La carte",hrs:"Adresse et horaires",r_boeuf_d:"",tag:"Chez nous, on vous sert une bonne tartine.",video:"Vidéo",close:"Fermer",map_alt:"Plan dessiné : MontChalet sur la place Am Duerf, entre l’église Saint-Martin, l’hôtel de ville et la gare Dudelange-Centre",map_church:"Église Saint-Martin",map_hall:"Hôtel de ville",map_station:"Dudelange-Centre",note:"Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de vidéos publiques, sans lien avec l’établissement. Les vidéos sont les leurs, publiées sur leur Instagram. Plan : © les contributeurs d’OpenStreetMap. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."},
+de:{lang:"Sprache",place:"Auf der Place Am Duerf, in Düdelingen.",call:"Anrufen",say_h:"Vom ersten Kaffee bis zum letzten Glas.",say_p:"Charcuterie & Fromage, Pinsa Romana, Weine und Cocktails.",day_h:"Die Karte",p_matin:"Am Morgen",p_table:"Zu Tisch",p_soir:"Am Abend",r_cafe:"Kaffee",r_cafe_d:"Espresso und Latte Art",r_jus:"Frischer Orangensaft",r_jus_d:"Hausgemacht",r_brunch_d:"Jeden Sonntag",r_planche_d:"Die Platte zum Teilen",r_vin:"Weine",r_vin_d:"Aus Luxemburg, Frankreich und Italien",salle:"Der Gastraum",soir_h:"Die Terrasse, bis in den Abend.",hours:"Täglich 09:00⁠–⁠00:00, Fr. und Sa. bis 01:00",brunch:"Brunch, jeden Sonntag, 11:00⁠–⁠15:00",dir:"Anfahrt",wolt:"Bei Wolt bestellen",uber:"Bei Uber Eats bestellen",full:"Die Karte",hrs:"Adresse und Öffnungszeiten",r_boeuf_d:"Burger mit gezupftem Rindfleisch",tag:"Bei uns gibt’s ein ordentliches Butterbrot.",video:"Video",close:"Schließen",map_alt:"Gezeichneter Plan: MontChalet auf der Place Am Duerf, zwischen der Kirche Saint-Martin, dem Rathaus und dem Bahnhof Dudelange-Centre",map_church:"Kirche Saint-Martin",map_hall:"Rathaus",map_station:"Dudelange-Centre",note:"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Videos, ohne Verbindung zum Lokal. Die Videos stammen vom Instagram-Konto des Lokals. Karte: © OpenStreetMap-Mitwirkende. Anonyme Besucherstatistik, ohne Cookies und ohne personenbezogene Daten."},
+en:{lang:"Language",place:"On Place Am Duerf, in Dudelange.",call:"Call",say_h:"From the first coffee to the last glass.",say_p:"Charcuterie & Fromage, pinsa romana, wines and cocktails.",day_h:"The menu",p_matin:"In the morning",p_table:"To eat",p_soir:"In the evening",r_cafe:"Coffee",r_cafe_d:"Espresso and latte art",r_jus:"Fresh orange juice",r_jus_d:"Homemade",r_brunch_d:"Every Sunday",r_planche_d:"The sharing board",r_vin:"Wines",r_vin_d:"From Luxembourg, France and Italy",salle:"The dining room",soir_h:"The terrace, into the evening.",hours:"Every day 09:00⁠–⁠00:00, Fri and Sat until 01:00",brunch:"Brunch, every Sunday, 11:00⁠–⁠15:00",dir:"Directions",wolt:"Order on Wolt",uber:"Order on Uber Eats",full:"The menu",hrs:"Address and opening hours",r_boeuf_d:"Pulled beef burger",tag:"Here, you get a proper slice of bread and butter.",video:"Video",close:"Close",map_alt:"Drawn map: MontChalet on Place Am Duerf, between Saint-Martin church, the town hall and Dudelange-Centre station",map_church:"Saint-Martin church",map_hall:"Town hall",map_station:"Dudelange-Centre",note:"An unofficial website proposal by Webwerk, built from public information and videos, not affiliated with the venue. The videos are their own, from their Instagram. Map: © OpenStreetMap contributors. Anonymous visit statistics, with no cookies and no personal data."}
 };
 (function(){
   "use strict";
@@ -259,9 +271,15 @@ en:{lang:"Language",place:"On Place Am Duerf, in Dudelange.",call:"Call",say_h:"
   }
   var wide=window.matchMedia("(min-width:900px)"),still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   /* hero: one film on a phone; three panes of the same film, offset in time, on a wide screen */
-  var main=document.querySelector(".film video");
-  function tri(){if(!wide.matches||still)return;$$(".film .tri").forEach(function(v){if(v.src)return;var off=+v.getAttribute("data-off");
-    v.addEventListener("loadedmetadata",function(){try{v.currentTime=off;}catch(e){}v.play().catch(function(){});},{once:true});v.preload="auto";v.src=main.currentSrc||main.src;v.load();});}
+  var main=document.querySelector(".film video"),FILM="assets/film/film-m.mp4",asked=false;
+  function roll(src){if(!main.src){main.src=src;main.play().catch(function(){});}
+    $$(".film .tri").forEach(function(v){if(v.src)return;var off=+v.getAttribute("data-off");
+    v.addEventListener("loadedmetadata",function(){try{v.currentTime=off;}catch(e){}v.play().catch(function(){});},{once:true});v.preload="auto";v.src=src;v.load();});}
+  /* wide: the file is fetched once and the three panes share it; reduced motion: the poster only, no film */
+  function tri(){if(still)return;
+    if(!wide.matches){if(!main.src&&!asked){main.src=FILM;main.play().catch(function(){});}return;}
+    if(asked)return;asked=true;
+    fetch(FILM).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){roll(URL.createObjectURL(b));}).catch(function(){roll(FILM);});}
   tri();wide.addEventListener("change",tri);
   /* carte: a tap plays that row's footage. Phone: full screen. Wide: in the screen beside the list. */
   var cin=document.querySelector(".cin"),cv=cin.querySelector("video"),ccap=cin.querySelector(".cap"),
@@ -271,15 +289,20 @@ en:{lang:"Language",place:"On Place Am Duerf, in Dudelange.",call:"Call",say_h:"
   function show(b){if(cur===b)return;cur=b;var n=b.getAttribute("data-clip");$$("button.row").forEach(function(r){r.classList.toggle("on",r===b);});
     sv.poster="assets/clips/"+n+".jpg";sv.src="assets/clips/"+n+".mp4";sv.play().catch(function(){});caption(scap,b);}
   function open(b){last=b;var n=b.getAttribute("data-clip");cv.poster="assets/clips/"+n+".jpg";cv.src="assets/clips/"+n+".mp4";caption(ccap,b);
-    cin.hidden=false;document.documentElement.style.overflow="hidden";cv.play().catch(function(){});cin.querySelector(".x").focus();}
-  function close(){cin.hidden=true;cv.pause();cv.removeAttribute("src");cv.load();document.documentElement.style.overflow="";if(last)last.focus();}
+    cin.hidden=false;document.documentElement.style.overflow="hidden";cv.play().catch(function(){});cin.querySelector(".x").focus();
+    history.scrollRestoration="manual";history.pushState({cin:1},"");}
+  /* the phone's Back closes the viewer; closing it by hand takes that history step back */
+  function close(){if(cin.hidden)return;hide();if(history.state&&history.state.cin)history.back();}
+  window.addEventListener("popstate",function(){if(!cin.hidden)hide();setTimeout(function(){history.scrollRestoration="auto";},0);});
+  function hide(){cin.hidden=true;cv.pause();cv.removeAttribute("src");cv.load();document.documentElement.style.overflow="";if(last)last.focus();}
   $$("button.row").forEach(function(b){
     b.addEventListener("click",function(){if(wide.matches)show(b);else open(b);});
     b.addEventListener("mouseenter",function(){if(wide.matches&&!still)show(b);});
     b.addEventListener("focus",function(){if(wide.matches&&!still)show(b);});
   });
   cin.addEventListener("click",close);
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!cin.hidden)close();});
+  document.addEventListener("keydown",function(e){if(cin.hidden)return;if(e.key==="Escape")close();
+    else if(e.key==="Tab"){e.preventDefault();cin.querySelector(".x").focus();}}); /* one control inside */
   /* videos below the first screen load and play only when seen */
   if("IntersectionObserver" in window&&!still){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;

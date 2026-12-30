@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Ramen Samurai – Menu</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" id="m-desc" content="The Ramen Samurai menu: tonkotsu ramens, udon, side dishes, desserts, bubble tea and drinks. 17 Avenue Monterey, Luxembourg.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ramen Samurai">
@@ -80,6 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro{position:relative;z-index:3;overflow-x:clip;min-height:100svh;min-height:var(--sh,100svh);padding:calc(var(--hd) + 36px) 16px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .intro .logo{width:min(84vw,460px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:leap 1.15s cubic-bezier(.2,.8,.25,1) both}
 .intro h1{font-weight:900;font-size:clamp(44px,13vw,88px);line-height:1;letter-spacing:.04em;color:var(--cream);text-shadow:0 4px 24px rgba(0,0,0,.6);margin-top:-6px}
+.intro .price{font-size:14px;line-height:1.4;text-align:center;color:rgba(246,233,200,.86);text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .tags{width:min(100% - 14px,720px);margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 12px;position:relative}
 .tags::before,.tags::after{content:"";position:absolute;left:-10px;right:-10px;height:2px;background:rgba(233,220,192,.7);border-radius:2px}
 .tags::before{top:-14px}.tags::after{top:calc(50% + 3px)}
@@ -236,6 +240,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cue .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:899px){.cue{width:48px;height:48px}}
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
+/* phones: the Order panel also carries call, directions and hours, so they are one tap from the first screen */
+.ord-i{display:none}
+@media (max-width:899px){
+  .hd .ord{min-width:264px;max-height:calc(100vh - 84px);max-height:calc(100svh - 84px);overflow-y:auto}
+  .ord-i{display:flex;flex-direction:column;border-top:1.5px solid rgba(246,233,200,.6)}
+  .ord-i small{display:block;margin-top:2px;font-weight:500;font-size:13px;letter-spacing:0;color:rgba(246,233,200,.78)}
+  .ord-i a:hover small,.ord-i a:focus-visible small{color:#fff}
+  .ord-i .hours{padding:13px 18px;border-top:1px solid rgba(246,233,200,.2)}
+}
 /* smallest phones: the header fits in every language */
 @media (max-width:349px){.hd-logo img{height:38px}.hd-r{gap:9px}.hd-home{font-size:14px;padding:9px 11px}}
 </style>
@@ -248,7 +261,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="langs" role="group" aria-label="Language" data-ta="aria-label:lang">
       <button data-l="en" aria-pressed="true">EN</button><span>·</span><button data-l="fr" aria-pressed="false">FR</button><span>·</span><button data-l="de" aria-pressed="false">DE</button>
     </div>
-    <div class="ordw hd-ordw"><button type="button" class="ord-b hd-ord" aria-expanded="false" aria-controls="ord" data-t="order">Order</button><div class="ord" id="ord" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a></div></div>
+    <div class="ordw hd-ordw"><button type="button" class="ord-b hd-ord" aria-expanded="false" aria-controls="ord" data-t="order">Order</button><div class="ord" id="ord" hidden><a href="https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux" target="_blank" rel="noopener" aria-label="Order on Wolt" data-ta="href:wolt_url;aria-label:wolt">Wolt</a><a href="https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw" target="_blank" rel="noopener" data-ta="href:uber_url">Uber Eats</a><a href="https://www.wedely.com/en/restaurant/210657-ramen-samurai" target="_blank" rel="noopener" data-ta="href:wedely_url">Wedely</a><div class="ord-i"><a href="tel:+35226108866" aria-label="Call Ramen Samurai on 26 10 88 66" data-ta="aria-label:call_aria"><span data-t="call">Call</span>&nbsp;26&nbsp;10&nbsp;88&nbsp;66</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ramen%20Samurai%2017%20Avenue%20Monterey%20Luxembourg" target="_blank" rel="noopener" aria-label="Directions to 17 Avenue Monterey, on Google Maps" data-ta="aria-label:dir_aria"><span data-t="dir">Directions</span><small data-t="addr">17 Avenue Monterey, Luxembourg</small></a><dl class="hours" aria-label="Opening hours" data-ta="aria-label:hours_h"><dt data-t="d_mon">Monday</dt><dd data-t="closed">Closed</dd><dt data-t="d_tf">Tuesday–Friday</dt><dd>12:00–22:30</dd><dt data-t="d_sat">Saturday</dt><dd>12:00–23:00</dd><dt data-t="d_sun">Sunday</dt><dd>12:00–21:00</dd></dl></div></div></div>
     <a class="hd-home" href="index.html" data-t="home">Home</a>
   </nav>
 </header>
@@ -264,6 +277,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="intro">
   <img class="logo" src="img/logo-800.webp" alt="Ramen Samurai" width="800" height="543" fetchpriority="high">
   <h1 data-t="menu">Menu</h1>
+  <p class="price" data-t="price">Prices on site or by phone</p>
   <nav class="tags" aria-label="Menu categories" data-ta="aria-label:cats">
     <a class="tag" href="#b-tonkotsu" data-t="cat_tonkotsu">Tonkotsu Ramens</a>
     <a class="tag" href="#b-udon" data-t="cat_udon">Udon</a>
@@ -310,58 +324,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const L3 = (en, fr, de) => ({ en, fr, de });
 const FRUITS = L3('(mango, passion fruit, lychee, peach, strawberry, lemon, melon, banana)', '(mangue, fruit de la passion, litchi, pêche, fraise, citron, melon, banane)', '(Mango, Maracuja, Litschi, Pfirsich, Erdbeere, Zitrone, Melone, Banane)');
 const MENU = [
- { id:'tonkotsu', line:L3('Thick homemade broth, simmered for 12 hours', 'Bouillon épais maison, 12 heures de cuisson', 'Dicke hausgemachte Brühe, 12 Stunden gekocht'), mural:'mural-tonkotsu', ar:1109/1800, px:[.08, -.08], items:[
+ { id:'tonkotsu', line:L3('Thick homemade broth, simmered for 12 hours', 'Bouillon épais maison, 12 heures de cuisson', 'Sämige hausgemachte Brühe, 12 Stunden geköchelt'), mural:'mural-tonkotsu', ar:1109/1800, px:[.08, -.08], items:[
   ['Ramen Meat Lovers', L3('8 slices of chashu, narutomaki, tamago, soybean sprouts, leek, menma, nori', '8 tranches de chashu, narutomaki, tamago, pousses de soja, poireau, menma, nori', '8 Scheiben Chashu, Narutomaki, Tamago, Sojasprossen, Lauch, Menma, Nori')],
   ['Mayu Ramen', L3('Mayu: sesame oil with black garlic. 1 slice of pork or chicken chashu, or mixed vegetables, narutomaki, 1/2 tamago, soybean sprouts, leek, menma, nori', 'Mayu : huile de sésame à l’ail noir. 1 tranche de chashu de porc ou de poulet, ou assortiment de légumes, narutomaki, 1/2 tamago, pousses de soja, poireau, menma, nori', 'Mayu: Sesamöl mit schwarzem Knoblauch. 1 Scheibe Chashu vom Schwein oder Huhn oder gemischtes Gemüse, Narutomaki, 1/2 Tamago, Sojasprossen, Lauch, Menma, Nori')],
   ['Shoyu Ramen', L3('(shoyu tare: 4 soy sauces from different regions of Japan) 1 slice of pork or chicken chashu, or mixed vegetables, narutomaki, 1/2 tamago, soybean sprouts, leek, menma, nori', '(shoyu tare : 4 sauces soja de différentes régions du Japon) 1 tranche de chashu de porc ou de poulet, ou assortiment de légumes, narutomaki, 1/2 tamago, pousses de soja, poireau, menma, nori', '(Shoyu-Tare: 4 Sojasaucen aus verschiedenen Regionen Japans) 1 Scheibe Chashu vom Schwein oder Huhn oder gemischtes Gemüse, Narutomaki, 1/2 Tamago, Sojasprossen, Lauch, Menma, Nori')],
   ['Shio Ramen', L3('(shio tare: shiitake mushroom sauce) 1 slice of pork or chicken chashu, or mixed vegetables, narutomaki, 1/2 tamago, soybean sprouts, menma, nori', '(shio tare : sauce aux champignons shiitake) 1 tranche de chashu de porc ou de poulet, ou assortiment de légumes, narutomaki, 1/2 tamago, pousses de soja, menma, nori', '(Shio-Tare: Shiitake-Pilzsauce) 1 Scheibe Chashu vom Schwein oder Huhn oder gemischtes Gemüse, Narutomaki, 1/2 Tamago, Sojasprossen, Menma, Nori')],
   ['Red Miso Ramen', L3('1 slice of pork or chicken chashu, or mixed vegetables, narutomaki, 1/2 tamago, soybean sprouts, menma, nori', '1 tranche de chashu de porc ou de poulet, ou assortiment de légumes, narutomaki, 1/2 tamago, pousses de soja, menma, nori', '1 Scheibe Chashu vom Schwein oder Huhn oder gemischtes Gemüse, Narutomaki, 1/2 Tamago, Sojasprossen, Menma, Nori')],
-  ['Ramen or Rice with Tofu and Minced Beef', L3('(no broth, Japanese tofu, minced beef, sweet and savoury sauce, slightly spicy)', '(sans bouillon, tofu japonais, bœuf haché, sauce sucrée-salée, légèrement épicé)', '(ohne Brühe, japanischer Tofu, Rinderhack, süß-herzhafte Sauce, leicht scharf)')]]},
+  [L3('Ramen or Rice with Tofu and Minced Beef', 'Ramen ou riz au tofu et bœuf haché', 'Ramen oder Reis mit Tofu und Rinderhack'), L3('(no broth, Japanese tofu, minced beef, sweet and savoury sauce, slightly spicy)', '(sans bouillon, tofu japonais, bœuf haché, sauce sucrée-salée, légèrement épicé)', '(ohne Brühe, japanischer Tofu, Rinderhack, süß-herzhafte Sauce, leicht scharf)')]]},
  { id:'udon', line:L3('Homemade clear broth', 'Bouillon clair maison', 'Hausgemachte klare Brühe'), mural:'mural-udon', ar:1344/1800, items:[
-  ['Vegetarian Udon', L3('1/2 tamago, fried tofu and mixed vegetables', '1/2 tamago, tofu frit et assortiment de légumes', '1/2 Tamago, frittierter Tofu und gemischtes Gemüse')],
-  ['Udon with Beef', L3('(very mildly spicy) 1/2 tamago, beef simmered for 4 hours, coriander', '(très légèrement épicé) 1/2 tamago, bœuf mijoté 4 heures, coriandre', '(ganz leicht scharf) 1/2 Tamago, 4 Stunden geschmortes Rindfleisch, Koriander')]]},
+  [L3('Vegetarian Udon', 'Udon végétarien', 'Vegetarische Udon'), L3('1/2 tamago, fried tofu and mixed vegetables', '1/2 tamago, tofu frit et assortiment de légumes', '1/2 Tamago, frittierter Tofu und gemischtes Gemüse')],
+  [L3('Udon with Beef', 'Udon au bœuf', 'Udon mit Rindfleisch'), L3('(very mildly spicy) 1/2 tamago, beef simmered for 4 hours, coriander', '(très légèrement épicé) 1/2 tamago, bœuf mijoté 4 heures, coriandre', '(ganz leicht scharf) 1/2 Tamago, 4 Stunden geschmortes Rindfleisch, Koriander')]]},
  { id:'sides', mural:'mural-sides', ar:1344/1800, px:[-.5, .2], items:[
   ['Edamame', L3('Japanese soybeans, salt, Japanese spices', 'Fèves de soja japonaises, sel, épices japonaises', 'Japanische Sojabohnen, Salz, japanische Gewürze')],
-  ['Seaweed Salad', null],
+  [L3('Seaweed Salad', 'Salade d’algues', 'Algensalat'), null],
   ['Kara-Age', L3('5–6 pieces (fried chicken marinated in our homemade dashi, Japanese mayonnaise)', '5 à 6 pièces (poulet frit mariné dans notre dashi maison, mayonnaise japonaise)', '5–6 Stück (frittiertes Hähnchen, mariniert in unserem hausgemachten Dashi, japanische Mayonnaise)')],
   ['Buta Don', L3('(grilled chashu, leek, pickled ginger, Japanese mayonnaise, special sauce, on rice)', '(chashu grillé, poireau, gingembre mariné, mayonnaise japonaise, sauce spéciale, sur riz)', '(gegrilltes Chashu, Lauch, eingelegter Ingwer, japanische Mayonnaise, Spezialsauce auf Reis)')],
-  ['Gyoza with Chicken or Vegetable', L3('6 pieces', '6 pièces', '6 Stück')],
-  ['Japanese-Style Fries', null],
+  [L3('Gyoza with Chicken or Vegetable', 'Gyoza au poulet ou aux légumes', 'Gyoza mit Huhn oder Gemüse'), L3('6 pieces', '6 pièces', '6 Stück')],
+  [L3('Japanese-Style Fries', 'Frites à la japonaise', 'Pommes auf japanische Art'), null],
   ['Menma', L3('(finely stir-fried bamboo shoots, Japanese spices)', '(fines pousses de bambou sautées, épices japonaises)', '(fein gebratene Bambussprossen, japanische Gewürze)')],
-  ['Samurai Chicken Salad', L3('(green salad, corn, carrot, snow peas, low-temperature cooked chicken, Japanese sauce)', '(salade verte, maïs, carotte, pois gourmands, poulet cuit à basse température, sauce japonaise)', '(grüner Salat, Mais, Karotte, Zuckerschoten, bei Niedertemperatur gegartes Hähnchen, japanische Sauce)')],
+  [L3('Samurai Chicken Salad', 'Salade samouraï au poulet', 'Samurai-Hähnchensalat'), L3('(green salad, corn, carrot, snow peas, low-temperature cooked chicken, Japanese sauce)', '(salade verte, maïs, carotte, pois gourmands, poulet cuit à basse température, sauce japonaise)', '(grüner Salat, Mais, Karotte, Zuckerschoten, bei Niedertemperatur gegartes Hähnchen, japanische Sauce)')],
   ['Kimchi', null],
-  ['Shio Kombu Cucumber', L3('Crispy cucumber with shio kombu seasoning', 'Concombre croquant assaisonné au shio kombu', 'Knackige Gurke mit Shio-Kombu-Würzung')]]},
+  [L3('Shio Kombu Cucumber', 'Concombre au shio kombu', 'Gurke mit Shio Kombu'), L3('Crispy cucumber with shio kombu seasoning', 'Concombre croquant assaisonné au shio kombu', 'Knackige Gurke mit Shio-Kombu-Würzung')]]},
  { id:'desserts', mural:'mural-desserts', ar:1312/1800, px:[.38, -2.1], items:[
   ['Taiyaki', L3('(small fish-shaped sweet waffle, invented around 1900, with azuki red bean)', '(petite gaufre sucrée en forme de poisson, inventée vers 1900, aux haricots rouges azuki)', '(kleine süße Waffel in Fischform, um 1900 erfunden, mit roten Azukibohnen)')],
   ['Daifuku', L3('(soft ball of sticky rice dough with azuki red bean)', '(boule moelleuse de pâte de riz gluant aux haricots rouges azuki)', '(weiche Kugel aus Klebreisteig mit roten Azukibohnen)')],
   ['Dango', L3('(glutinous rice dumplings)', '(boulettes de riz gluant)', '(Klebreisbällchen)')]]},
  { id:'bubbletea', mural:'mural-bubbletea', ar:1348/1800, px:[-.5, .2], items:[
-  ['Classic Brown Sugar Milk Tea', L3('Brown sugar tapioca pearls with milk tea', 'Perles de tapioca au sucre brun et thé au lait', 'Tapiokaperlen mit braunem Zucker und Milchtee')],
-  ['Fruit Tea', FRUITS], ['Fruit Granita', FRUITS], ['Exotic Juice', FRUITS]]},
+  [L3('Classic Brown Sugar Milk Tea', 'Thé au lait classique au sucre brun', 'Klassischer Milchtee mit braunem Zucker'), L3('Brown sugar tapioca pearls with milk tea', 'Perles de tapioca au sucre brun et thé au lait', 'Tapiokaperlen mit braunem Zucker und Milchtee')],
+  [L3('Fruit Tea', 'Thé aux fruits', 'Früchtetee'), FRUITS], [L3('Fruit Granita', 'Granité aux fruits', 'Frucht-Granita'), FRUITS], [L3('Exotic Juice', 'Jus exotique', 'Exotischer Saft'), FRUITS]]},
  { id:'drinks', mural:'mural-drinks', ar:1344/1800, px:[-.5, .8], items:[
   [L3('Japanese Beer', 'Bière japonaise', 'Japanisches Bier'), L3('Asahi, Kirin or Sapporo', 'Asahi, Kirin ou Sapporo', 'Asahi, Kirin oder Sapporo')],
-  [L3('Japanese Sake', 'Saké japonais', 'Japanischer Sake'), L3('Cold or hot', 'froid ou chaud', 'kalt oder warm')],
+  [L3('Japanese Sake', 'Saké japonais', 'Japanischer Sake'), L3('Cold or hot', 'Froid ou chaud', 'Kalt oder warm')],
   ['Fuze Tea', null],
   [L3('Soft drinks', 'Sodas', 'Softdrinks'), L3('Coca-Cola, Coca-Cola Zero, Fanta Orange, Sprite', 'Coca-Cola, Coca-Cola Zero, Fanta Orange, Sprite', 'Coca-Cola, Coca-Cola Zero, Fanta Orange, Sprite')],
-  [L3('Juices', 'Jus de fruits', 'Säfte'), L3('Apple or orange', 'pomme ou orange', 'Apfel oder Orange')],
-  [L3('Water', 'Eau', 'Wasser'), L3('Rosport Blue, Viva still or sparkling', 'Rosport Blue, Viva plate ou pétillante', 'Rosport Blue, Viva still oder sprudelnd')]]}
+  [L3('Juices', 'Jus de fruits', 'Säfte'), L3('Apple or orange', 'Pomme ou orange', 'Apfel oder Orange')],
+  [L3('Water', 'Eau', 'Wasser'), L3('Rosport Blue, Viva still or sparkling', 'Rosport Blue, Viva plate ou pétillante', 'Rosport Blue, Viva still oder mit Kohlensäure')]]}
 ];
 const TX = {
-  en:{ menu:'Menu', home:'Home', lang:'Language', cats:'Menu categories',
+  en:{ menu:'Menu', price:'Prices on site or by phone', dir:'Directions', dir_aria:'Directions to 17 Avenue Monterey, on Google Maps', home:'Home', lang:'Language', cats:'Menu categories',
     cat_tonkotsu:'Tonkotsu Ramens', cat_udon:'Udon', cat_sides:'Side Dishes', cat_desserts:'Desserts', cat_bubbletea:'Bubble Tea', cat_drinks:'Drinks',
     addr:'17 Avenue Monterey, Luxembourg', addr_aria:'17 Avenue Monterey, Luxembourg, on Google Maps',
     ph:'Photo', close:'Close', hours_h:'Opening hours', d_mon:'Monday', closed:'Closed', d_tf:'Tuesday–Friday', d_sat:'Saturday', d_sun:'Sunday', call:'Call', call_aria:'Call Ramen Samurai on 26 10 88 66', wolt:'Order on Wolt', wolt_url:'https://wolt.com/en/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Order', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/en/restaurant/210657-ramen-samurai',
     foot:'An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visit statistics, with no cookies and no personal data.',
     title:'Ramen Samurai – Menu', desc:'The Ramen Samurai menu: tonkotsu ramens, udon, side dishes, desserts, bubble tea and drinks. 17 Avenue Monterey, Luxembourg.', locale:'en_GB',
     logo:'Ramen Samurai' },
-  fr:{ menu:'Carte', home:'Accueil', lang:'Langue', cats:'Rubriques de la carte',
+  fr:{ menu:'Carte', price:'Prix sur place ou par téléphone', dir:'Itinéraire', dir_aria:'Itinéraire vers le 17, avenue Monterey, sur Google Maps', home:'Accueil', lang:'Langue', cats:'Rubriques de la carte',
     cat_tonkotsu:'Ramens tonkotsu', cat_udon:'Udon', cat_sides:'Accompagne\u00ADments', cat_desserts:'Desserts', cat_bubbletea:'Bubble tea', cat_drinks:'Boissons',
     addr:'17, avenue Monterey, Luxembourg', addr_aria:'17, avenue Monterey, Luxembourg, sur Google Maps',
     ph:'Photo', close:'Fermer', hours_h:'Horaires', d_mon:'Lundi', closed:'Fermé', d_tf:'Mardi–vendredi', d_sat:'Samedi', d_sun:'Dimanche', call:'Appeler', call_aria:'Appeler Ramen Samurai au 26 10 88 66', wolt:'Commander sur Wolt', wolt_url:'https://wolt.com/fr/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Commander', uber_url:'https://www.ubereats.com/lu/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/fr/restaurant/210657-ramen-samurai',
     foot:'Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.',
     title:'Ramen Samurai – Carte', desc:'La carte de Ramen Samurai : ramens tonkotsu, udon, accompagnements, desserts, bubble tea et boissons. 17, avenue Monterey, Luxembourg.', locale:'fr_LU',
     logo:'Ramen Samurai' },
-  de:{ menu:'Speisekarte', home:'Startseite', lang:'Sprache', cats:'Kategorien der Speisekarte',
+  de:{ menu:'Speisekarte', price:'Preise vor Ort oder telefonisch', dir:'Route', dir_aria:'Route zur 17, Avenue Monterey, auf Google Maps', home:'Startseite', lang:'Sprache', cats:'Kategorien der Speisekarte',
     cat_tonkotsu:'Tonkotsu-Ramen', cat_udon:'Udon', cat_sides:'Beilagen', cat_desserts:'Desserts', cat_bubbletea:'Bubble Tea', cat_drinks:'Getränke',
     addr:'17, Avenue Monterey, Luxemburg', addr_aria:'17, Avenue Monterey, Luxemburg, auf Google Maps',
     ph:'Foto', close:'Schließen', hours_h:'Öffnungszeiten', d_mon:'Montag', closed:'Geschlossen', d_tf:'Dienstag–Freitag', d_sat:'Samstag', d_sun:'Sonntag', call:'Anrufen', call_aria:'Ramen Samurai unter 26 10 88 66 anrufen', wolt:'Bei Wolt bestellen', wolt_url:'https://wolt.com/de/lux/luxembourg/restaurant/ramen-samurai-lux', order:'Bestellen', uber_url:'https://www.ubereats.com/lu-de/store/ramen-samurai/yKK16rxBXWmgw2wjTmmMJw', wedely_url:'https://www.wedely.com/de/restaurant/210657-ramen-samurai',
@@ -372,6 +386,7 @@ const TX = {
 /* real dish photos, matched by the Wolt item name; only photos Wolt does not mark as illustrative */
 const PH = { 'Ramen Meat Lovers':'ramen-meat-lovers', 'Mayu Ramen':'mayu-ramen', 'Shoyu Ramen':'shoyu-ramen', 'Shio Ramen':'shio-ramen', 'Red Miso Ramen':'red-miso-ramen', 'Ramen or Rice with Tofu and Minced Beef':'tofu-minced-beef',
   'Vegetarian Udon':'vegetarian-udon', 'Udon with Beef':'udon-with-beef', 'Edamame':'edamame', 'Buta Don':'buta-don', 'Taiyaki':'taiyaki', 'Daifuku':'daifuku', 'Dango':'dango' };
+const ph = n => PH[n.en || n];
 const DECO = {
   tonkotsu: '<i class="moon" id="moon"></i><i class="fire" style="left:10%;top:68%;width:80%;height:32%"></i>',
   udon: '<i class="fire" style="left:0;top:0;width:52%;height:100%;animation-duration:.9s"></i><i class="fire" style="left:0;top:40%;width:40%;height:60%;animation-duration:1.4s;animation-delay:-.5s"></i>',
@@ -390,7 +405,7 @@ document.getElementById('rooms').innerHTML = MENU.map((c, ci) => {
     <div class="content"><div class="air"></div>
       <article class="board" id="b-${c.id}">
         <header class="noren"><h2 data-t="cat_${c.id}"></h2>${c.line ? `<p data-m="${ci}.line"></p>` : ''}</header>
-        <ul class="items">${c.items.map(([n, d], ii) => `<li${PH[n] ? ' class="ph"' : ''}>${PH[n] ? `<button class="coin" type="button" data-p="${PH[n]}" data-mn="${ci}.${ii}.n"><img src="img/dish-${PH[n]}-160.webp" alt="" loading="lazy" decoding="async" width="160" height="160"></button>` : ''}<h3 data-m="${ci}.${ii}.n"></h3>${d ? `<p data-m="${ci}.${ii}.d"></p>` : ''}</li>`).join('')}</ul>
+        <ul class="items">${c.items.map(([n, d], ii) => `<li${ph(n) ? ' class="ph"' : ''}>${ph(n) ? `<button class="coin" type="button" data-p="${ph(n)}" data-mn="${ci}.${ii}.n"><img src="img/dish-${ph(n)}-160.webp" alt="" loading="lazy" decoding="async" width="160" height="160"></button>` : ''}<h3 data-m="${ci}.${ii}.n"></h3>${d ? `<p data-m="${ci}.${ii}.d"></p>` : ''}</li>`).join('')}</ul>
       </article><div class="tail"></div></div>
   </section>`;
 }).join('');
@@ -418,7 +433,7 @@ function setLang(l){
 
 (() => {
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
-{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('rs-lang'); } catch (e) {} setLang(l || 'en'); }
+{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('rs-lang'); } catch (e) {} setLang(l || (navigator.language || '').slice(0, 2).toLowerCase()); }   // no choice yet: the browser's language, else English
 
 /* murals load one room ahead of the scroll */
 const lazyIO = new IntersectionObserver(es => es.forEach(e => {
@@ -664,7 +679,7 @@ requestAnimationFrame(frame);
     var to=next(); if(to==null) return; var from=scrollY;
     if(reduce.matches){ scrollTo(0,to); return; }
     var dur=Math.min(Math.max((to-from)/innerHeight*700,500),1800), t0=performance.now();
-    anim=function(t){ if(!anim) return; var u=Math.min((t-t0)/dur,1), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; scrollTo(0,from+(to-from)*e); if(u<1) requestAnimationFrame(anim); else anim=null; };
+    anim=function(t){ if(!anim) return; var u=Math.min((t-t0)/dur,1), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(u<1) requestAnimationFrame(anim); else anim=null; };
     requestAnimationFrame(anim);
   }
   cue.addEventListener('click',glide);
