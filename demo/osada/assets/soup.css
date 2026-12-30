@@ -53,10 +53,14 @@ main,footer{position:relative;z-index:3}
 
 /* 0 first screen */
 .hero{height:100vh;height:100svh;position:relative;padding:0 var(--pad)}
-.hero h1{position:absolute;left:var(--pad);top:4.5svh;width:min(46vw,210px)}
+.hero h1{position:absolute;left:var(--pad);top:4.5svh;width:min(58vw,260px);transition:opacity .5s}
+/* the name waits until the first falling slice has passed under it, and sits on a soft pool of calm soup */
+.hero h1.pre{opacity:0;transition:none}
+.hero h1::before{content:"";position:absolute;inset:-26% -9%;z-index:-1;background:radial-gradient(closest-side,rgba(243,239,230,.6),rgba(243,239,230,0))}
+@media (prefers-reduced-motion:reduce){.hero h1{transition:none}}
 /* phones: the logo starts below the language bar, so the 44 px buttons never sit on it */
 @media (max-width:599px){.hero h1{top:max(4.5svh,52px)}}
-.hero h1 img{width:100%;height:auto;filter:brightness(.74) contrast(1.2) saturate(1.15)}
+.hero h1 img{width:100%;height:auto;filter:brightness(.6) contrast(1.3) saturate(1.3)}
 .hero .lede{position:absolute;left:var(--pad);right:var(--pad);bottom:10svh}
 .lead{font:600 var(--f-lead)/1.04 "Brygada 1918",serif;letter-spacing:-.012em;color:var(--ink)}
 .meta{margin-top:16px;max-width:26em;color:var(--ink)}
@@ -78,7 +82,9 @@ main,footer{position:relative;z-index:3}
 .proof figcaption{margin-top:8px;font-size:13px;line-height:1.4}
 
 /* the seam */
-.seam{height:104vh;position:relative}
+/* a full breath of white above the line, a short one of red below it, so the barszcz arrives soon */
+.seam{height:78vh;position:relative}
+.seam:not(.short) .line,.seam:not(.short) .caps{top:66.7%}
 #red{padding-top:0}
 #red .row:first-child{min-height:30vh;justify-content:flex-start;padding-top:0}
 .seam .line{position:absolute;left:0;right:0;top:50%;height:0}
@@ -139,7 +145,7 @@ footer .langs{margin-top:6px;margin-left:-13px;font:700 13px/1 Lato,sans-serif;l
 .bl li{padding:7px 0;break-inside:avoid}
 
 @media (min-width:900px){
-  .hero h1{top:13vh;width:250px}
+  .hero h1{top:13vh;width:320px}
   .hero .lede{bottom:12vh}
   .lead{white-space:nowrap;font-size:min(4.4vw,76px)}
   .row p,.dl p,.sub span,.facts{font-size:clamp(16px,1.25vw,19px)}
