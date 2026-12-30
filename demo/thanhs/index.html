@@ -789,23 +789,6 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
     </div>
   </section>
 
-  <!-- the third dish lands: a still, in the scenes' language -->
-  <section class="still" id="banhmi" aria-label="Bánh Mì">
-    <picture class="st-img">
-      <img src="img/ph-banhmi-wide.webp" alt="" width="1440" height="1200" loading="lazy">
-    </picture>
-    <div class="cap">
-      <p class="dish">Bánh Mì</p>
-      <p data-t="banhmi_d">French baguette &amp; Vietnamese recipe</p>
-      <ul class="anat">
-        <li data-t="an_bag">Baguette</li>
-        <li data-t="an_pickles">Pickles</li>
-        <li data-t="an_cor">Coriander</li>
-        <li data-t="an_fill">Pork, chicken, beef or tofu</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- two doors: the menu, their story -->
   <nav class="doors" id="doors" aria-label="Menu and our story" data-ta="aria-label:a_doors">
     <a class="door d-menu" href="menu.html"><img src="img/ph-soupe.webp" alt="" width="1280" height="800" loading="lazy"><span class="dk" data-t="nav_menu">Menu</span><span class="dl" data-t="door_menu">Starters, mains, desserts &amp; drinks</span></a>
@@ -1001,7 +984,8 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       desk: (W, H) => { const a = Math.min(.9 * W, .84 * H / R), b = Math.min(.88 * W, .74 * H / R);
         return [{ w: a, cx: W / 2, cy: .52 * H }, { w: b, cx: .57 * W + .007 * b, cy: H / 2 }]; },
       // r25: the end frame centres bowl + sauce dish as a pair (.22-.965 of the frame), both whole
-      mob: (W, H) => { const a = 1.7 * W, b = 1.25 * W;
+      // r53: the film opens on the whole bowl (it spans .04-.96 of the frame), not cut at the sides
+      mob: (W, H) => { const a = (W - 24) / .92, b = 1.25 * W;
         return [{ w: a, cx: W / 2, cy: .4 * H }, { w: b, cx: W / 2 - .09 * b, cy: .41 * H }]; } }
   };
 
