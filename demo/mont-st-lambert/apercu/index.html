@@ -14,6 +14,12 @@
 <meta name="theme-color" content="#0b2c52" />
 <meta property="og:title" content="Mont St-Lambert — une proposition de site" />
 <meta property="og:description" content="Une proposition de site pour Mont St-Lambert, bar-restaurant thaï et chinois à Limpertsberg, en FR/DE/EN." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://webwerk.lu/demo/mont-st-lambert/apercu/" />
+<meta property="og:image" content="https://webwerk.lu/demo/mont-st-lambert/apercu/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/fonts/archivo-79dc5e10-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 <style>
@@ -56,7 +62,7 @@
     padding:6px 14px;font-size:.72rem;color:var(--cy);display:flex;align-items:center;gap:8px}
   .bbar .url b{color:var(--wht);font-weight:400}
   .bbar .url .lock{color:var(--amber);font-size:.7rem}
-  .screen{position:relative;width:100%;overflow:hidden;background:#241812;height:600px}
+  .screen{position:relative;width:100%;overflow:hidden;background:#241812;aspect-ratio:1280/854;max-height:600px}
   .screen iframe{position:absolute;top:0;left:0;width:1280px;height:854px;border:0;transform-origin:top left}
   .screen .veil{position:absolute;inset:0;cursor:pointer;background:transparent}
   .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0 0}
@@ -82,7 +88,7 @@
     .titleblock div:nth-child(2n){border-right:0}
     .titleblock div:nth-last-child(-n+3){border-bottom:1px solid var(--faint)}
     .titleblock div:nth-last-child(-n+2){border-bottom:0}
-    .screen{height:420px}
+    .screen{aspect-ratio:390/844;max-height:none}
     .stage .tag{display:none}
   }
   @media(prefers-reduced-motion:reduce){ .dimline .bar{transform:scaleX(1);animation:none} }
@@ -99,7 +105,7 @@
   <section class="plate">
     <span class="fig">FIG. — Proposition de site</span>
     <h1>Mont St-Lambert<span class="sub">Bar-restaurant thaï et chinois, Limpertsberg <span class="note">composé pour vous ✎</span></span></h1>
-    <p class="lede">Mont St-Lambert n'a pas de site à lui : sa fiche Google renvoie vers une plateforme de commande. En voici un : la cuisine thaïe et chinoise, le bar et la carte, en français, en allemand et en anglais.</p>
+    <p class="lede">Mont St-Lambert n'a pas de site à lui : sa fiche Google n'en indique aucun. En voici un : la cuisine thaïe et chinoise, le bar et la carte, en français, en allemand et en anglais.</p>
     <div class="dimline"><span>Concept</span><span class="bar"></span><span>Mise en ligne</span></div>
   </section>
   <section class="stage">
@@ -129,14 +135,16 @@
   </div>
   <footer>
     <a class="home" href="https://webwerk.lu/">WEBWER<span class="k">K</span> — nous dessinons le web.</a>
-    <span class="note">Aperçu réalisé à titre indicatif à partir de sources publiques — proposition non officielle, sans lien avec la maison. Les plats et les photos proviennent de sources publiques. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
+    <span class="note">Aperçu réalisé à titre indicatif à partir de sources publiques — proposition non officielle, sans lien avec la maison. Les dessins à la craie sont des illustrations. Carte et bières reprises de sources publiques, à confirmer avec la maison. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
   </footer>
 </main>
 <script>
   (function(){
     var screen=document.querySelector('.screen'), frame=document.querySelector('.screen iframe');
-    var BASE=1280;
-    function fit(){ var s=screen.clientWidth/BASE; frame.style.transform='scale('+s+')'; }
+    /* phones get the phone layout, wider screens the desktop one */
+    var phone=matchMedia('(max-width:640px)');
+    function fit(){ var w=phone.matches?390:1280, s=screen.clientWidth/w;
+      frame.style.width=w+'px'; frame.style.height=(phone.matches?844:854)+'px'; frame.style.transform='scale('+s+')'; }
     fit(); window.addEventListener('resize',fit); frame.addEventListener('load',fit);
   })();
 </script>

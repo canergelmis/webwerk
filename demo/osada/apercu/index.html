@@ -13,7 +13,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#0b2c52" />
 <meta property="og:title" content="Osada — une proposition de site" />
-<meta property="og:description" content="L'adresse osada.lu renvoie vers Facebook. Une proposition de site pour Osada, en français, allemand et anglais." />
+<meta property="og:description" content="L'adresse osada.lu renvoie vers Facebook. Une proposition de site pour Osada, en français, polonais, allemand et anglais." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://webwerk.lu/demo/osada/apercu/" />
+<meta property="og:image" content="https://webwerk.lu/demo/osada/apercu/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/fonts/archivo-79dc5e10-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 <style>
@@ -60,7 +66,7 @@
     padding:6px 14px;font-size:.72rem;color:var(--cy);display:flex;align-items:center;gap:8px}
   .bbar .url b{color:var(--wht);font-weight:400}
   .bbar .url .lock{color:var(--amber);font-size:.7rem}
-  .screen{position:relative;width:100%;overflow:hidden;background:#241c14;height:600px}
+  .screen{position:relative;width:100%;overflow:hidden;background:#241c14;aspect-ratio:1280/854;max-height:600px}
   .screen iframe{position:absolute;top:0;left:0;width:1280px;height:854px;border:0;transform-origin:top left}
   .screen .veil{position:absolute;inset:0;cursor:pointer;background:transparent}
   .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0 0}
@@ -86,7 +92,7 @@
     .titleblock div:nth-child(2n){border-right:0}
     .titleblock div:nth-last-child(-n+3){border-bottom:1px solid var(--faint)}
     .titleblock div:nth-last-child(-n+2){border-bottom:0}
-    .screen{height:420px}
+    .screen{aspect-ratio:390/844;max-height:none}
     .stage .tag{display:none}
   }
   @media(prefers-reduced-motion:reduce){ .dimline .bar{transform:scaleX(1);animation:none} }
@@ -103,7 +109,7 @@
   <section class="plate">
     <span class="fig">FIG. — Proposition de site</span>
     <h1>Osada<span class="sub">Brasserie polonaise au Pfaffenthal <span class="note">composé pour vous ✎</span></span></h1>
-    <p class="lede">L'adresse osada.lu renvoie aujourd'hui vers Facebook. Voici à quoi pourrait ressembler un vrai site : la cuisine polonaise, le żurek et l'accès, en français, en allemand et en anglais.</p>
+    <p class="lede">L'adresse osada.lu renvoie aujourd'hui vers Facebook. Voici à quoi pourrait ressembler un vrai site : la cuisine polonaise, la carte et l'épicerie, en français, en polonais, en allemand et en anglais.</p>
     <div class="dimline"><span>Concept</span><span class="bar"></span><span>Mise en ligne</span></div>
   </section>
   <section class="stage">
@@ -133,14 +139,16 @@
   </div>
   <footer>
     <a class="home" href="https://webwerk.lu/">WEBWER<span class="k">K</span> — nous dessinons le web.</a>
-    <span class="note">Proposition non officielle, réalisée à partir de sources publiques, sans lien avec Osada. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
+    <span class="note">Proposition non officielle, réalisée à partir de sources publiques, sans lien avec Osada. Le film et les fonds de soupe sont des images générées et ne montrent pas les plats réels. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
   </footer>
 </main>
 <script>
   (function(){
     var screen=document.querySelector('.screen'), frame=document.querySelector('.screen iframe');
-    var BASE=1280;
-    function fit(){ var s=screen.clientWidth/BASE; frame.style.transform='scale('+s+')'; }
+    /* phones get the phone layout, wider screens the desktop one */
+    var phone=matchMedia('(max-width:640px)');
+    function fit(){ var w=phone.matches?390:1280, s=screen.clientWidth/w;
+      frame.style.width=w+'px'; frame.style.height=(phone.matches?844:854)+'px'; frame.style.transform='scale('+s+')'; }
     fit(); window.addEventListener('resize',fit); frame.addEventListener('load',fit);
   })();
 </script>
