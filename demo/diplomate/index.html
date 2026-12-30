@@ -321,7 +321,10 @@ main{overflow-x:clip}
 .foot{padding-bottom:88px}
 @media (min-width:1024px){.cta{display:none}.hcall{display:flex;align-items:center;gap:8px;background:var(--gold);padding:0 14px}.foot{padding-bottom:48px}}
 /* the opening film ends on black; our arrow plays it */
-.film-on .b-film{height:205vh;height:205svh;background:var(--ink)}
+.film-on .b-film{height:290vh;height:290svh;background:var(--ink)}
+/* the film does not end on a colour or a fade: its last frame holds, and the page rises over it */
+.film-on .hero{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;min-height:100vh;min-height:100svh}
+.film-on .hero::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;translate:-50% 0;background:var(--ink);box-shadow:0 -18px 40px rgba(0,0,0,.6)}
 .film-cue{bottom:13%}
 .film-stage canvas{filter:saturate(.84) hue-rotate(5deg)}
 .hero-next{position:fixed;z-index:40;left:var(--gutter);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(251,251,251,.94);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;transition:opacity .2s linear,visibility 0s}
@@ -787,7 +790,34 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     })(fi);
     film.classList.add('live');
     document.body.classList.add('filmed');
-    var tiny = document.createElement('canvas'); tiny.width = 12; tiny.height = 20;
+    /* a frame's two edge columns, kept only where the blade is: steel stays, dark ground and embers go to black */
+    var edges = function(im){
+      if (im._ed !== undefined) return im._ed;
+      im._ed = null;
+      try {
+        var hh = im.height, cc = document.createElement('canvas'); cc.width = 2; cc.height = hh;
+        var x = cc.getContext('2d'), band = 4;
+        x.drawImage(im, 3, 0, band, hh, 0, 0, 1, hh); x.drawImage(im, im.width - 3 - band, 0, band, hh, 1, 0, 1, hh);
+        var id = x.getImageData(0, 0, 2, hh), d = id.data, keep = [new Float32Array(hh), new Float32Array(hh)];
+        for (var y = 0; y < hh; y++) for (var s2 = 0; s2 < 2; s2++) {
+          var o = (y * 2 + s2) * 4, r = d[o], g = d[o + 1], b = d[o + 2], mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+          keep[s2][y] = mn > 105 && mx - mn < 60 ? 1 : 0;   /* bright and grey: the blade */
+        }
+        for (y = 0; y < hh; y++) for (s2 = 0; s2 < 2; s2++) {
+          var a = 0, n = 0, R = 0, G = 0, B = 0;
+          for (var q = -4; q <= 4; q++) { var yy = y + q; if (yy < 0 || yy >= hh) continue; a += keep[s2][yy]; n++; if (keep[s2][yy]) { var oo = (yy * 2 + s2) * 4; R += d[oo]; G += d[oo + 1]; B += d[oo + 2]; } }
+          var on = a / n, m = a || 1; o = (y * 2 + s2) * 4;
+          d[o + 3] = 255;
+          im['_c' + s2] = im['_c' + s2] || []; im['_c' + s2][y] = [R / m * on, G / m * on, B / m * on];
+        }
+        for (y = 0; y < hh; y++) for (s2 = 0; s2 < 2; s2++) { o = (y * 2 + s2) * 4; var v = im['_c' + s2][y]; d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; }
+        x.putImageData(id, 0, 0);
+        var wide8 = document.createElement('canvas'); wide8.width = 8; wide8.height = hh;   /* four columns a side, so a stretched draw never samples past the edge */
+        var x8 = wide8.getContext('2d'); x8.imageSmoothingEnabled = false; x8.drawImage(cc, 0, 0, 1, hh, 0, 0, 4, hh); x8.drawImage(cc, 1, 0, 1, hh, 4, 0, 4, hh);
+        im._ed = wide8;
+      } catch (e) {}
+      return im._ed;
+    };
     /* the name opens the page: the heading moves onto the film, the hero keeps it as a poster line */
     var h1 = $('.hero h1');
     if (h1 && cue) {
@@ -798,28 +828,32 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
   var drawFilm = function(target){
     fcur = fcur < 0 ? target : fcur + (target - fcur) * .25;
     if (Math.abs(target - fcur) < .0005) fcur = target;
-    var p = cl(fcur / .93);                    /* a short hold on black at the end */
-    var x = cl(p / .7) * (FN - 1), i = Math.round(x), im = null;   /* the knife and the cut, then it goes dark */
+    var p = cl(fcur / .94);                    /* a short hold on the last frame before the page rises */
+    var x = p * (FN - 1), i = Math.round(x), im = null;
     for (var d = 0; d < FN && !im; d++) im = fr[i - d] || fr[i + d];
     var dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
-    var red = ease(cl((p - .7) / .3)), key = i + ':' + W + ':' + H + ':' + red.toFixed(3) + ':' + !!im;
+    var key = i + ':' + W + ':' + H + ':' + !!im;
     if (key !== fkey) {
       fkey = key;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       var c = cv.getContext('2d');
       c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
       if (im) {
-        var wide = W / H >= .75;               /* phone: cover. Wide screen: full height, on a soft blow-up of itself */
-        if (wide) {
-          tiny.getContext('2d').drawImage(im, 0, 0, 12, 20);
-          c.imageSmoothingEnabled = true; c.globalAlpha = .55;
-          c.drawImage(tiny, 1, 5, 10, 10, 0, 0, W, H); c.globalAlpha = 1;
-        }
+        var wide = W / H >= .75;               /* phone: cover. Wide screen: full height on black, the blade carried to both edges */
         var k = wide ? H / im.height : Math.max(W / im.width, H / im.height);
-        var w = im.width * k, h = im.height * k;
-        c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+        var w = im.width * k, h = im.height * k, x0 = (W - w) / 2;
+        if (wide && x0 > 1) {
+          var ed = edges(im);
+          if (ed) { c.imageSmoothingEnabled = true; c.drawImage(ed, 1, 0, 2, im.height, 0, 0, x0 + 2, H); c.drawImage(ed, 5, 0, 2, im.height, x0 + w - 2, 0, W - x0 - w + 2, H); }
+        }
+        c.drawImage(im, x0, (H - h) / 2, w, h);
+        if (wide && x0 > 1) {             /* the blade comes out of the dark at both sides: no seam where the frame ends */
+          var gl = c.createLinearGradient(0, 0, x0 + w * .16, 0); gl.addColorStop(0, 'rgba(0,0,0,.96)'); gl.addColorStop(.55, 'rgba(0,0,0,.5)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = gl; c.fillRect(0, 0, x0 + w * .16, H);
+          var gr = c.createLinearGradient(W, 0, x0 + w * .84, 0); gr.addColorStop(0, 'rgba(0,0,0,.96)'); gr.addColorStop(.55, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = gr; c.fillRect(x0 + w * .84, 0, W - x0 - w * .84, H);
+        }
       }
-      if (red) { c.globalAlpha = red; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }   /* the cut fades to black: no red field */
     }
     if (cue) cue.style.opacity = (1 - cl(fcur / .06)).toFixed(2);
     return fcur !== target;
@@ -934,7 +968,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     var atEnd = h + y >= document.documentElement.scrollHeight - 4;
     if (film) {
       var fr0 = film.getBoundingClientRect();
-      if (fr0.bottom > -h) { if (drawFilm(cl(-fr0.top / (fr0.height - h)))) again = true; }
+      if (fr0.bottom > -h) { if (drawFilm(cl(-fr0.top / (fr0.height - 2 * h)))) again = true; }   /* the last screen of the block is the page rising */
     }
     if (!heroDone && heroEl && heroEl.getBoundingClientRect().top < h * .8) heroIn();
     if (sec && sec.classList.contains('live')) {
