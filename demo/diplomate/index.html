@@ -783,11 +783,16 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
   var film = $('.b-film'), cv = $('.film-stage canvas'), cue = $('.film-cue');
   var FN = 23, fr = [], fcur = -1, fkey = '';   /* stops as the knife goes through: the raw close-up that followed is not shown */
   if (film && cv && cv.getContext && document.documentElement.classList.contains('film-on')) {
-    for (var fi = 0; fi < FN; fi++) (function(i){
-      var im = new Image(); im.decoding = 'async';
-      im.onload = function(){ fr[i] = im; fkey = ''; ask(); };
+    /* the first frame alone, then the rest in order, four at a time: on a slow line the skewer is there early and the film fills from its start */
+    var fq = 0, fnext = function(){
+      if (fq >= FN) return;
+      var i = fq++, im = new Image(), on = function(){ fnext(); if (!i) { fnext(); fnext(); fnext(); } };
+      im.decoding = 'async'; if (!i) im.fetchPriority = 'high';
+      im.onload = function(){ fr[i] = im; fkey = ''; ask(); on(); };
+      im.onerror = on;
       im.src = 'seq/couteau-hd/f' + ('00' + i).slice(-3) + '.webp';
-    })(fi);
+    };
+    fnext();
     film.classList.add('live');
     document.body.classList.add('filmed');
     /* a frame's two edge columns, kept only where the blade is: steel stays, dark ground and embers go to black */
@@ -830,7 +835,8 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     if (Math.abs(target - fcur) < .0005) fcur = target;
     var p = cl(fcur / .94);                    /* a short hold on the last frame before the page rises */
     var x = p * (FN - 1), i = Math.round(x), im = null;
-    for (var d = 0; d < FN && !im; d++) im = fr[i - d] || fr[i + d];
+    for (var d = 0; d < FN && !im; d++) im = fr[i - d];   /* not here yet: hold the latest frame before it */
+    for (d = 1; d < FN && !im; d++) im = fr[i + d];
     var dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
     var key = i + ':' + W + ':' + H + ':' + !!im;
     if (key !== fkey) {
