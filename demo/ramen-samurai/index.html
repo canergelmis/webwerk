@@ -492,7 +492,7 @@ const BANNERS = [                          // banner rectangles in room-photo pi
 ];
 const ARTS = [
   { el: $('a0'), fx: .5, ar: 1169 / 1800, steam: [[.40,.42,1.2],[.50,.40,1.4],[.60,.42,1.1]], fw: [0.05, 0.30] },
-  { el: $('a1'), fx: .5, sweep: .46, ar: 1441 / 1800, steam: [[.40,.62,1.3],[.52,.60,1],[.72,.72,.9],[.78,.73,.7]] },
+  { el: $('a1'), fx: .5, sweep: .46, whole: 1, ar: 1441 / 1800, steam: [[.40,.62,1.3],[.52,.60,1],[.72,.72,.9],[.78,.73,.7]] },
   { el: $('a2'), fx: .48, ar: 1089 / 1800, steam: [[.62,.36,.8],[.72,.36,.7]] },
   { el: $('a3'), fx: .52, ar: 1491 / 2000, steam: [[.34,.47,1.3],[.47,.44,1.5],[.6,.47,1.2],[.72,.5,.8]] }
 ];
@@ -519,7 +519,8 @@ function layout(){
   k = Math.max(W / RW, H / RH); rw = RW * k; rh = RH * k; ry = (H - rh) / 2;
   const room = $('room'); room.style.width = rw + 'px'; room.style.height = rh + 'px';
   Th = portrait ? H : H * .9; Ty = portrait ? 0 : H * .07;
-  ARTS.forEach(a => { a.w = Th * a.ar; a.el.style.width = a.w + 'px'; a.el.style.height = Th + 'px'; });
+  // phones: a mural marked whole hangs at the screen's width, like a scroll, so all of it shows at once
+  ARTS.forEach(a => { a.h = portrait && a.whole ? Math.min(Th, W * .94 / a.ar) : Th; a.w = a.h * a.ar; a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; });
   const sky = $('sky'); sky.style.height = H + 'px'; sky.w = H * 2600 / 1103;
   if (sky.w < W * 1.25) { sky.style.height = (W * 1.25 * 1103 / 2600) + 'px'; sky.w = W * 1.25; }
   // two panels split at x=0.47, clear of the cats' faces
@@ -662,15 +663,15 @@ function frame(now){
     const range = Math.max(0, a.w - W);
     const c0 = clamp(W / 2 - a.fx * a.w, W - a.w, 0) - (W - a.w) / 2, sw = a.sweep ? range * a.sweep : Math.min(range * .32, a.w * .16);
     const pan = range ? clamp(c0 + lerp(sw, -sw, sst(uLive)), -range / 2, range / 2) : 0;
-    const tx = (W - a.w) / 2 + pan, ty = Ty;
-    const sb = b.h / Th, bx = b.x + b.w / 2 - a.w * sb / 2, by = b.y;
+    const tx = (W - a.w) / 2 + pan, ty = Ty + (Th - a.h) * .46;
+    const sb = b.h / a.h, bx = b.x + b.w / 2 - a.w * sb / 2, by = b.y;
     const sc = lerp(sb, 1, ex), x = lerp(bx, tx, ex), y = lerp(by, ty, ex);
     const sway = Math.sin(time * .9 + i) * .25 * ex;
     a.el.style.transform = `translate3d(${x}px,${y}px,0) scale(${sc}) rotate(${sway}deg)`;
     a.el.style.opacity = clamp(open * 8, 0, 1);
     a.el.firstElementChild.style.clipPath = reveal < 1 ? `inset(0 0 ${(1 - reveal) * 100}% 0)` : 'none';
-    a.el.querySelector('.rod.b').style.transform = `translateY(${reveal * Th}px)`;
-    artRects[i] = { x, y, w: a.w * sc, h: Th * sc };
+    a.el.querySelector('.rod.b').style.transform = `translateY(${reveal * a.h}px)`;
+    artRects[i] = { x, y, w: a.w * sc, h: a.h * sc };
     artVis[i] = ex;
     roomO = Math.min(roomO, 1 - sst(seg(open, .45, .95)));
     anyOpen = Math.max(anyOpen, ex);
