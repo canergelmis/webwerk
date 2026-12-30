@@ -421,6 +421,18 @@ button.dish-row:hover .dn{color:var(--amber)}
 .mp h1,.h2,.vw-text h2{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;line-height:1.04}
 .vw-text h2{font-size:var(--t-h2)}
 @media (max-width:359px){:root{--t-name:36px;--t-sec:28px}}
+/* specimen bar: one fixed bar on phones, booking first (wide, red), calling second; the header booking button rests on phones */
+.actbar{display:none}
+@media (max-width:899px){
+  .actbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:var(--night);border-top:1px solid rgba(239,230,214,.14);padding-bottom:env(safe-area-inset-bottom)}
+  .actbar a{position:static;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:0}
+  .actbar a::after{display:none}
+  .actbar .ab-book{flex:1.75;background:var(--brass);color:var(--night)}
+  .actbar .ab-call{flex:1;color:var(--cream)}
+  .actbar svg{width:17px;height:17px;flex:none}
+  .top .btn{display:none}
+  .hero-cta{display:none} /* the bar is on screen from the first moment */
+}
 </style>
 </head>
 <body>
@@ -531,7 +543,7 @@ button.dish-row:hover .dn{color:var(--amber)}
   </div>
 </footer>
 
-<a class="callbar" href="tel:+35227743060"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-i18n="cta_call">Appeler</span><span class="cb-n">+352 27 74 30 60</span></a>
+<div class="actbar"><a class="ab-book" href="https://bookings.zenchef.com/results?rid=375332" target="_blank" rel="noopener" data-i18n="cta_book">Réserver</a><a class="ab-call" href="tel:+35227743060"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-i18n="cta_call">Appeler</span></a></div>
 
 <script>
 (function () {
