@@ -33,7 +33,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .tag{margin-top:14px;background:var(--cream);color:var(--blue);font:700 16px/1 var(--c);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .plaque{margin-top:18px;display:inline-block;background:var(--blue);color:var(--cream);font:700 22px/1 var(--c);letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:6px;border:1.5px solid var(--cream);text-decoration:none}
 .fade{opacity:0;transition:opacity .45s}.fade.on{opacity:1}
-.hint{position:absolute;bottom:18px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--blue);border:2px solid var(--cream);color:var(--cream);font:700 22px/40px var(--c);text-align:center}
+.cue{position:fixed;left:50%;bottom:16px;z-index:9;width:52px;height:52px;margin-left:-26px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--cream);-webkit-tap-highlight-color:transparent}
+.cue svg{display:block;width:100%;height:100%;overflow:visible;animation:bob 2.4s ease-in-out infinite}
+.cue{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.cue .ring{fill:rgba(20,14,10,.66);stroke:currentColor;stroke-width:1.6}
+.cue .chev{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-origin:24px 24px;transition:transform .3s}
+.cue.up .chev{transform:rotate(180deg)}
+@media (hover:hover){.cue:hover .ring{fill:rgba(60,48,40,.8)}}
+.cue:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
 .call{position:fixed;right:14px;bottom:14px;z-index:9;width:54px;height:54px;border-radius:50%;background:var(--blue);border:2px solid var(--cream);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none}
 .call.on{opacity:1;pointer-events:auto}
 .lang{position:fixed;top:12px;right:12px;z-index:10;display:flex;gap:2px;background:rgba(11,11,11,.72);border-radius:99px;padding:3px;backdrop-filter:blur(6px)}
@@ -56,8 +65,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .slate li:nth-child(2n)::before{color:#9cc9ea}.slate li:nth-child(3n)::before{color:#bcd98c}
 .salle{position:relative;height:92vh;height:92svh;min-height:520px;overflow:hidden;background:#1a120c}
 .salle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(1.12);will-change:transform}
-.salle::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68) 60%)}
+.salle::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68) 60%)}
 .salle figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:7%;text-align:center}
+.salle figcaption h2{font:700 clamp(46px,14vw,120px)/.98 var(--c);margin:0 0 12px;color:var(--cream);text-transform:uppercase}
 .salle figcaption p{margin:0 auto;max-width:640px;font:500 20px/1.3 Barlow,sans-serif}
 .salle figcaption small{display:block;margin-top:8px;font:600 13px var(--c);letter-spacing:.16em;text-transform:uppercase}
 .salle{margin:0}
@@ -85,9 +95,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  .list .wide{grid-column:1/-1}
 }
 
-#signphoto{position:absolute;inset:0;background:#050505 url(assets/sign.webp) 46% 20%/112% auto no-repeat;filter:brightness(1.25);opacity:0;transition:opacity .6s}
-#signphoto.on{opacity:1}
-.bill{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(92vw,560px);background:var(--cream);color:var(--ink);padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6);text-align:left;font:500 16px/1.45 Barlow,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,96% 98%,92% 100%,88% 98%,84% 100%,80% 98%,76% 100%,72% 98%,68% 100%,64% 98%,60% 100%,56% 98%,52% 100%,48% 98%,44% 100%,40% 98%,36% 100%,32% 98%,28% 100%,24% 98%,20% 100%,16% 98%,12% 100%,8% 98%,4% 100%,0 98%)}
+#filmB .stage{background:#050505}#cvB{will-change:transform}
+.bill{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:min(92vw,560px);background:var(--cream);color:var(--ink);padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6);text-align:left;font:500 16px/1.45 Barlow,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,96% 98%,92% 100%,88% 98%,84% 100%,80% 98%,76% 100%,72% 98%,68% 100%,64% 98%,60% 100%,56% 98%,52% 100%,48% 98%,44% 100%,40% 98%,36% 100%,32% 98%,28% 100%,24% 98%,20% 100%,16% 98%,12% 100%,8% 98%,4% 100%,0 98%)}
 .bill b{font:700 22px var(--c);color:var(--blue);letter-spacing:.04em}
 .bill .row{display:flex;justify-content:space-between;gap:12px;border-top:1.5px dashed rgba(0,0,0,.25);padding:7px 0}
 .bill .row>span:first-child{font:700 13px var(--c);letter-spacing:.16em;text-transform:uppercase;color:#6b5e52;padding-top:3px}
@@ -97,12 +106,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .bill.fade{transform:translate(-50%,40px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.3,.35,1)}
 .bill.fade.on{transform:translate(-50%,0)}
 @media (min-aspect-ratio:21/20){
- #signphoto{background-size:auto 88%;background-position:1% 50%}
  .bill{left:auto;right:4vw;bottom:auto;top:12vh;width:min(32vw,480px);transform:none}
  .bill.fade{transform:translateY(40px)}.bill.fade.on{transform:none}
 }
 
-.coin{background:#050505;padding:72px 16px 40px;text-align:center}
+.coin{background:#050505;padding:72px 16px 96px;text-align:center}
 .coin h2{font:700 clamp(46px,14vw,120px)/.9 var(--c);margin:0;color:var(--cream);text-transform:uppercase}
 .coin .where{margin:12px auto 0;max-width:620px;font:400 18px/1.35 Barlow,sans-serif}
 .map{display:block;margin:28px auto 0;max-width:600px;text-decoration:none}
@@ -134,14 +142,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  <div class="tag">Bistrot des gens heureux</div>
  <a class="plaque" href="tel:+35226483302"><span data-i="cta">Réserver</span> 26 48 33 02</a>
 </div>
-<div class="slate fade" id="c_ardoise"><h2 data-i="a_h">L'ardoise arrive</h2><ul lang="fr"><li>la belle entrecôte</li><li>le cordon bleu crème champignon</li><li>le gros cassoulet</li><li>le gros jarret de cochon</li><li>le burger Beaulieu♥</li></ul></div>
-<div class="ov"><div class="chap fade" id="c_tablee"><h2 data-i="t_h">Les belles<br>tablées</h2><p data-i="t_q">« Les Beaulieusards c'est nous, mais c'est vous aussi ! »</p></div></div>
-<div class="hint" id="hint" aria-hidden="true">↓</div>
+<div class="slate fade" id="c_ardoise"><h2 data-i="a_h">À l'ardoise</h2><ul lang="fr"><li>la belle entrecôte</li><li>le cordon bleu crème champignon</li><li>le gros cassoulet</li><li>le gros jarret de cochon</li><li>le burger Beaulieu♥</li></ul></div>
 </div></section>
 
 <figure class="salle" id="salle">
  <img src="assets/salle-960.webp" srcset="assets/salle-960.webp 960w, assets/salle-1920.webp 1920w" sizes="100vw" width="1920" height="1440" loading="lazy" alt="Une table ronde à nappe vichy rouge, dressée, dans la salle de la Brasserie Beaulieu" data-ia="salle_alt">
- <figcaption><p data-i="s_q">« un bistrot canon à la déco authentique, des plats généreux et un tiramisu minute dressé devant vous ! »</p><small data-i="s_by">Un client</small></figcaption>
+ <figcaption><h2 data-i="t_h">Les belles<br>tablées</h2><p data-i="s_q">« un bistrot canon à la déco authentique, des plats généreux et un tiramisu minute dressé devant vous ! »</p><small data-i="s_by">Un client</small></figcaption>
 </figure>
 
 <section class="carte" id="carte">
@@ -160,8 +166,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 </section>
 
 <section class="film" id="filmB"><div class="stage">
-<canvas id="cvB"></canvas>
-<div id="signphoto" role="img" aria-label="L'enseigne au néon de la Brasserie Beaulieu, la nuit" data-ia="sign_alt"></div>
+<canvas id="cvB" role="img" aria-label="L'enseigne au néon de la Brasserie Beaulieu, la nuit" data-ia="sign_alt"></canvas>
 <div class="bill fade live" id="bill">
  <b>BRASSERIE BEAULIEU</b>
  <div style="margin:4px 0 10px">25, rue Félix de Blochausen, L-1243 Luxembourg-Bonnevoie</div>
@@ -233,11 +238,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 </section>
 </main>
 
+<button type="button" class="cue" id="cue" aria-label="Voir la suite" data-ia="cue"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring" cx="24" cy="24" r="22.5"/><path class="chev" d="M16.5 20.5 L24 28 L31.5 20.5"/></svg></button>
 <a class="call" id="call" href="tel:+35226483302" aria-label="Réserver : 26 48 33 02" data-ia="call"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f6f1e7" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 
 <script>
 const MAN={"hero":{"m":97,"d":97},"ardoise":{"m":73,"d":73},"frites":{"m":97,"d":97},"vin":{"m":73,"d":73},"tablee":{"m":73,"d":73},"night":{"m":97,"d":97},"sign":{"m":97,"d":97}};
-const I={"de":{"meta":"Französische Brasserie in Bonneweg: die Kreidetafel, dazu Entrecôte, Cordon bleu, Burger und Pommes. Reservierung unter 26 48 33 02.","cta":"Reservieren","a_h":"Die Kreidetafel kommt","t_h":"Die großen<br>Runden","t_q":"„Die Beaulieusards, das sind wir, aber auch ihr!“","s_q":"„ein tolles Bistro mit authentischer Deko, großzügigen Portionen und einem Tiramisu, frisch vor Ihren Augen angerichtet!“","s_by":"Ein Gast, aus dem Französischen","c_h":"Unsere schöne<br>Winterkarte","c_sub":"„Nicht unbedingt für alle, die gerade Diät halten“","c_ent":"Zum Auftakt","c_pla":"Und danach","c_fin":"Zum Schluss","c_tira":"„Bei uns schneit es Schokolade auf die Tiramisus!“","c_note":"Die Kreidetafel wechselt mit den Jahreszeiten.","b_res":"Reservieren","b_mail":"E-Mail","b_hk":"Öffnungszeiten","b_hv":"täglich, 10 bis 1 Uhr","b_go":"Anfahrt","b_gov":"Route →","b_del":"Lieferung","b_soc":"Folgen","b_bye":"Dicke Küsse an ALLE Beaulieusards!","m_h":"An der Ecke","m_w":"An der Ecke Rue Félix de Blochausen und Rue des Trévires, in Bonneweg.","m_go":"Zur Route","m_osm":"Karte gezeichnet nach Daten von OpenStreetMap","m_gare":"Bahnhof","disc":"Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies.","@lang":"Sprache","@call":"Reservieren: 26 48 33 02","@map_alt":"Brasserie Beaulieu in Google Maps öffnen","@salle_alt":"Ein runder, gedeckter Tisch mit rot karierter Tischdecke im Gastraum der Brasserie Beaulieu","@sign_alt":"Das Neonschild der Brasserie Beaulieu bei Nacht","@p1":"Ein Cordon bleu mit Pilzrahmsauce und Salat","@p2":"Eine glasierte Schweinshaxe auf dem Teller","@p3":"Ein Burger mit Gemüse"},"en":{"meta":"A French brasserie in Bonnevoie: the blackboard, entrecôte, cordon bleu, burgers and fries. Book on 26 48 33 02.","cta":"Book","a_h":"The blackboard arrives","t_h":"The big<br>tables","t_q":"“The Beaulieusards: that's us, but it's you too!”","s_q":"“a cracking bistro with authentic décor, generous plates and a tiramisu made to order in front of you!”","s_by":"A guest, translated from French","c_h":"Our lovely<br>winter menu","c_sub":"“Not really for anyone on a diet”","c_ent":"To start","c_pla":"And then","c_fin":"And to finish","c_tira":"“Here, it snows chocolate on the tiramisu!”","c_note":"The blackboard changes with the seasons.","b_res":"Book","b_mail":"Email","b_hk":"Hours","b_hv":"every day, 10 am to 1 am","b_go":"Get here","b_gov":"Directions →","b_del":"Delivery","b_soc":"Follow","b_bye":"Big kisses to ALL Beaulieusards!","m_h":"On the corner","m_w":"On the corner of rue Félix de Blochausen and rue des Trévires, in Bonnevoie.","m_go":"Get directions","m_osm":"Map drawn from OpenStreetMap data","m_gare":"Station","disc":"An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies.","@lang":"Language","@call":"Book: 26 48 33 02","@map_alt":"Open Brasserie Beaulieu in Google Maps","@salle_alt":"A round table laid with a red gingham cloth in the dining room of Brasserie Beaulieu","@sign_alt":"The neon sign of Brasserie Beaulieu at night","@p1":"A cordon bleu in mushroom cream sauce, with salad","@p2":"A glazed pork knuckle on its plate","@p3":"A burger with vegetables"}};
+const I={"de":{"meta":"Französische Brasserie in Bonneweg: die Kreidetafel, dazu Entrecôte, Cordon bleu, Burger und Pommes. Reservierung unter 26 48 33 02.","cta":"Reservieren","a_h":"Von der Tafel","t_h":"Die großen<br>Runden","s_q":"„ein tolles Bistro mit authentischer Deko, großzügigen Portionen und einem Tiramisu, frisch vor Ihren Augen angerichtet!“","s_by":"Ein Gast, aus dem Französischen","c_h":"Unsere schöne<br>Winterkarte","c_sub":"„Nicht unbedingt für alle, die gerade Diät halten“","c_ent":"Zum Auftakt","c_pla":"Und danach","c_fin":"Zum Schluss","c_tira":"„Bei uns schneit es Schokolade auf die Tiramisus!“","c_note":"Die Kreidetafel wechselt mit den Jahreszeiten.","b_res":"Reservieren","b_mail":"E-Mail","b_hk":"Öffnungszeiten","b_hv":"täglich, 10 bis 1 Uhr","b_go":"Anfahrt","b_gov":"Route →","b_del":"Lieferung","b_soc":"Folgen","b_bye":"Dicke Küsse an ALLE Beaulieusards!","m_h":"An der Ecke","m_w":"An der Ecke Rue Félix de Blochausen und Rue des Trévires, in Bonneweg.","m_go":"Zur Route","m_osm":"Karte gezeichnet nach Daten von OpenStreetMap","m_gare":"Bahnhof","disc":"Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies.","@lang":"Sprache","@cue":"Weiter","@call":"Reservieren: 26 48 33 02","@map_alt":"Brasserie Beaulieu in Google Maps öffnen","@salle_alt":"Ein runder, gedeckter Tisch mit rot karierter Tischdecke im Gastraum der Brasserie Beaulieu","@sign_alt":"Das Neonschild der Brasserie Beaulieu bei Nacht","@p1":"Ein Cordon bleu mit Pilzrahmsauce und Salat","@p2":"Eine glasierte Schweinshaxe auf dem Teller","@p3":"Ein Burger mit Gemüse"},"en":{"meta":"A French brasserie in Bonnevoie: the blackboard, entrecôte, cordon bleu, burgers and fries. Book on 26 48 33 02.","cta":"Book","a_h":"From the chalkboard","t_h":"The big<br>tables","s_q":"“a cracking bistro with authentic décor, generous plates and a tiramisu made to order in front of you!”","s_by":"A guest, translated from French","c_h":"Our lovely<br>winter menu","c_sub":"“Not really for anyone on a diet”","c_ent":"To start","c_pla":"And then","c_fin":"And to finish","c_tira":"“Here, it snows chocolate on the tiramisu!”","c_note":"The blackboard changes with the seasons.","b_res":"Book","b_mail":"Email","b_hk":"Hours","b_hv":"every day, 10 am to 1 am","b_go":"Get here","b_gov":"Directions →","b_del":"Delivery","b_soc":"Follow","b_bye":"Big kisses to ALL Beaulieusards!","m_h":"On the corner","m_w":"On the corner of rue Félix de Blochausen and rue des Trévires, in Bonnevoie.","m_go":"Get directions","m_osm":"Map drawn from OpenStreetMap data","m_gare":"Station","disc":"An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies.","@lang":"Language","@cue":"See what comes next","@call":"Book: 26 48 33 02","@map_alt":"Open Brasserie Beaulieu in Google Maps","@salle_alt":"A round table laid with a red gingham cloth in the dining room of Brasserie Beaulieu","@sign_alt":"The neon sign of Brasserie Beaulieu at night","@p1":"A cordon bleu in mushroom cream sauce, with salad","@p2":"A glazed pork knuckle on its plate","@p3":"A burger with vegetables"}};
 const FR='assets/fr/';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kind=()=>innerWidth/innerHeight>1.05?'d':'m';
@@ -288,7 +294,7 @@ function Film(sec,cv,names,vh,skip){
   if(pm)o.blit(pm,1);if(im)o.blit(im,pm?xf:1);
   o.cur=key;return st};
  return o}
-const A=Film($('filmA'),$('cvA'),['hero','ardoise','frites','tablee'],300);
+const A=Film($('filmA'),$('cvA'),['hero','ardoise','frites'],300);
 const B=Film($('filmB'),$('cvB'),['sign'],300,46);
 function feed(){
  const act=(A.p()>=1&&B.near())?B:A,st=act.state(),c=act.chs(),s=act.set(st.name),f=act.fidx(st);
@@ -320,18 +326,28 @@ function tick(){
  const a=A.draw(),n=a.name,t=a.t,endA=A.p()>=1;
  $('hero').style.opacity=n==='hero'?(t<.9?1:Math.max(0,1-(t-.9)/.1)):0;
  $('hero').style.visibility=n==='hero'?'visible':'hidden';
- $('hint').style.opacity=(n==='hero'&&t<.04)?.85:0;
- on('c_ardoise',n==='ardoise'&&t>.7&&t<.97);place($('c_ardoise'),kind()==='d'?[.319,.359,.681,.729,1920,1080]:[.278,.409,.755,.625,1080,1920]);
- on('c_tablee',n==='tablee'&&t>.55);
+ on('c_ardoise',n==='ardoise'&&t>.62&&t<.97);place($('c_ardoise'),kind()==='d'?[.319,.359,.681,.729,1920,1080]:[.278,.409,.755,.625,1080,1920]);
  const sr=salle.getBoundingClientRect();
  if(sr.top<innerHeight&&sr.bottom>0){const k=(innerHeight-sr.top)/(innerHeight+sr.height);simg.style.transform='scale(1.12) translateY('+((.5-k)*8).toFixed(2)+'%)'}
  const b=B.draw(),m=b.name,q=b.t,inB=B.p()>0;
- on('signphoto',m==='sign'&&q>.45);
+ // the sign glides aside as the bill comes in: one picture, no swap
+ {const k=m==='sign'?Math.min(1,Math.max(0,(q-.5)/.22)):0,e=k*k*(3-2*k);B.cv.style.transform=kind()==='d'?'translateX('+(-21*e).toFixed(2)+'%)':'translateY('+(-25*e).toFixed(2)+'%) scale('+(1+.1*e).toFixed(3)+')'}
  on('bill',m==='sign'&&q>.72);
  on('call',(a.ci>0||endA)&&!(m==='sign'&&q>.6)&&B.p()<1);
 }
 addEventListener('scroll',()=>{moved=performance.now();clearTimeout(rest);rest=setTimeout(kick,170);kick()},{passive:true});addEventListener('load',feed);addEventListener('resize',size);size();
 setTimeout(()=>{if(!armed){armed=1;play()}},4000);
+const cue=$('cue');let glide=0;
+const stops=()=>{const top=e=>e.getBoundingClientRect().top+scrollY,la=A.sec.offsetHeight-innerHeight,n=A.chs().length,o=[];
+ for(let i=0;i<n;i++)o.push(top(A.sec)+la*(i+.86)/n);
+ o.push(top(salle),top($('carte')),top(B.sec)+(B.sec.offsetHeight-innerHeight)*.9,top($('coin')));
+ const max=document.documentElement.scrollHeight-innerHeight;return o.map(y=>Math.min(max,Math.round(y)))};
+const atEnd=()=>scrollY>=stops().pop()-8;
+function go(y){cancelAnimationFrame(glide);const y0=scrollY,d=y-y0;if(calm)return scrollTo(0,y);const T=Math.min(2600,Math.max(700,Math.abs(d)/innerHeight*900)),t0=performance.now();
+ const step=now=>{const u=Math.min(1,(now-t0)/T),e=u<.5?2*u*u:1-2*(1-u)*(1-u);scrollTo(0,y0+d*e);if(u<1)glide=requestAnimationFrame(step)};glide=requestAnimationFrame(step)}
+cue.addEventListener('click',()=>{if(atEnd())return go(0);go(stops().find(y=>y>scrollY+8))});
+for(const ev of ['wheel','touchstart','keydown'])addEventListener(ev,()=>cancelAnimationFrame(glide),{passive:true});
+addEventListener('scroll',()=>cue.classList.toggle('up',atEnd()),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.35});
 document.querySelectorAll('.map').forEach(d=>io.observe(d));
 const FRT={};document.querySelectorAll('[data-i]').forEach(e=>FRT[e.dataset.i]=e.innerHTML);
