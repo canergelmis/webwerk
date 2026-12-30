@@ -103,6 +103,15 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .plate{display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:var(--paper);overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 calc(var(--pw) * .045) var(--paper),inset 0 0 0 calc(var(--pw) * .052) #d6d6d6;will-change:transform}
 .plate img{width:100%;height:100%;object-fit:var(--fit,cover);scale:var(--z,.86)}
 .plate.spin{transition:rotate .9s cubic-bezier(.2,.8,.2,1)}
+.plate{position:relative}
+.plate .face{position:absolute;inset:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;padding:0 15%;text-align:center;opacity:0;transition:opacity .22s;font-size:calc(var(--pw) * .135);box-shadow:inset 0 0 0 calc(var(--pw) * .045) var(--paper),inset 0 0 0 calc(var(--pw) * .052) #d6d6d6}
+.plate.show .face{opacity:1}
+.plate .face b{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em;text-wrap:balance;hyphens:auto;overflow-wrap:anywhere}
+.plate .face small{font-family:'Public Sans',sans-serif;font-weight:700;font-size:max(11px,.4em);color:var(--red);letter-spacing:.04em}
+.plate-w.tap{position:relative}
+.plate-w.tap::after{content:"";position:absolute;right:5%;bottom:5%;width:max(30px,calc(var(--pw) * .15));aspect-ratio:1;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px var(--paper);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbfbfb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center/56% no-repeat}
+.menu li.on .n,.dish h3.on{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tag{font-size:var(--gm);line-height:1.04;text-align:center;margin-top:-6px}
 /* the dishes: names in white on the black, as printed */
 .dish{margin-top:22px}
@@ -208,6 +217,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     <h1 class="g up" id="carte"><span data-i18n="cart_h">La carte</span><span class="sub">Le Diplomate</span></h1>
     <div class="bar hero"><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.02"><img src="assets/cut-picanha-macro.webp" width="900" height="1316" data-i18n-alt="alt_p_pic" alt="Picanha sur la broche, photo du restaurant" fetchpriority="high" decoding="async"></button></span></div>
     <h2 class="g up tag" id="rodizio-titre" data-i18n="rod_h">Rodízio de viande<br> à volonté</h2>
+    <ul class="vh" data-reveal><li data-i18n="r_1">Picanha</li><li data-i18n="r_2">Ananas grillé</li><li data-i18n="r_3">Poulet</li><li data-i18n="r_4">Saucisse</li><li data-i18n="r_5">Costela</li></ul>
   </section>
 
   <!-- 2. plats et menu du jour (their category) -->
@@ -326,7 +336,7 @@ var I18N = {
   m_escalope:"Escalope de poulet", m_poitrine:"Poitrine de poulet", m_steak:"Steak de bœuf",
   m_poisson:"Filet de poisson", m_morue:"Morue à Brás", m_passarinho:"Poulet à passarinho",
   m_omelette:"Omelette",
-  alt_p_pic:"Picanha sur la broche, photo du restaurant", alt_p_viande:"Viande grillée au fromage sur la broche, photo du restaurant", alt_p_acai:"Açaí en coupe, photo du restaurant",
+  alt_p_pic:"Picanha sur la broche, photo du restaurant", r_1:"Picanha", r_2:"Ananas grillé", r_3:"Poulet", r_4:"Saucisse", r_5:"Costela", alt_p_viande:"Viande grillée au fromage sur la broche, photo du restaurant", alt_p_acai:"Açaí en coupe, photo du restaurant",
   aria_sides:"Accompagnements", s_riz:"Riz", s_haricots:"Haricots noirs", s_vinaigrette:"Vinai&shy;grette", s_choux:"Choux verts", s_frites:"Frites",
   snaks_h:"Snaks divers", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Gâteau brigadeiro",
@@ -352,7 +362,7 @@ var I18N = {
   m_escalope:"Escalope de frango", m_poitrine:"Peito de frango", m_steak:"Bife de vaca",
   m_poisson:"Filete de peixe", m_morue:"Bacalhau à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelete",
-  alt_p_pic:"Picanha no espeto, fotografia do restaurante", alt_p_viande:"Carne grelhada com queijo no espeto, fotografia do restaurante", alt_p_acai:"Açaí na taça, fotografia do restaurante",
+  alt_p_pic:"Picanha no espeto, fotografia do restaurante", r_1:"Picanha", r_2:"Ananás grelhado", r_3:"Frango", r_4:"Linguiça", r_5:"Costela", alt_p_viande:"Carne grelhada com queijo no espeto, fotografia do restaurante", alt_p_acai:"Açaí na taça, fotografia do restaurante",
   aria_sides:"Acompanhamentos", s_riz:"Arroz", s_haricots:"Feijão preto", s_vinaigrette:"Vina&shy;grete", s_choux:"Couve", s_frites:"Batatas fritas",
   snaks_h:"Snacks", m_sandu:"Sanduíche de picanha", m_tosta:"Tosta mista",
   desserts_h:"Sobremesas", m_brig:"Bolo de brigadeiro",
@@ -378,7 +388,7 @@ var I18N = {
   m_escalope:"Hähnchenschnitzel", m_poitrine:"Hähnchenbrust", m_steak:"Rindersteak",
   m_poisson:"Fischfilet", m_morue:"Bacalhau à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelett",
-  alt_p_pic:"Picanha am Spieß, Foto des Restaurants", alt_p_viande:"Gegrilltes Fleisch mit Käse am Spieß, Foto des Restaurants", alt_p_acai:"Açaí im Becher, Foto des Restaurants",
+  alt_p_pic:"Picanha am Spieß, Foto des Restaurants", r_1:"Picanha", r_2:"Gegrillte Ananas", r_3:"Hähnchen", r_4:"Wurst", r_5:"Costela", alt_p_viande:"Gegrilltes Fleisch mit Käse am Spieß, Foto des Restaurants", alt_p_acai:"Açaí im Becher, Foto des Restaurants",
   aria_sides:"Beilagen", s_riz:"Reis", s_haricots:"Schwarze Bohnen", s_vinaigrette:"Vinai&shy;grette", s_choux:"Grün&shy;kohl", s_frites:"Pommes",
   snaks_h:"Snacks", m_sandu:"Picanha-Sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro-Kuchen",
@@ -404,7 +414,7 @@ var I18N = {
   m_escalope:"Chicken escalope", m_poitrine:"Chicken breast", m_steak:"Beef steak",
   m_poisson:"Fish fillet", m_morue:"Cod à Brás", m_passarinho:"Frango à passarinho",
   m_omelette:"Omelette",
-  alt_p_pic:"Picanha on the skewer, the restaurant's photo", alt_p_viande:"Grilled beef with cheese on the skewer, the restaurant's photo", alt_p_acai:"Açaí in a cup, the restaurant's photo",
+  alt_p_pic:"Picanha on the skewer, the restaurant's photo", r_1:"Picanha", r_2:"Grilled pineapple", r_3:"Chicken", r_4:"Sausage", r_5:"Costela", alt_p_viande:"Grilled beef with cheese on the skewer, the restaurant's photo", alt_p_acai:"Açaí in a cup, the restaurant's photo",
   aria_sides:"Sides", s_riz:"Rice", s_haricots:"Black beans", s_vinaigrette:"Vinai&shy;grette", s_choux:"Collard greens", s_frites:"Fries",
   snaks_h:"Snacks", m_sandu:"Picanha sandwich", m_tosta:"Tosta mista",
   desserts_h:"Desserts", m_brig:"Brigadeiro cake",
@@ -504,11 +514,39 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
 /* the table gets laid as the page scrolls: each plate slides onto its band and turns into place; a tap spins it */
 (function(){
   var plates = [].slice.call(document.querySelectorAll('[data-turn]'));
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* a plate that is showing a dish follows the language switch */
+  [].forEach.call(document.querySelectorAll('.lang button'), function(bt){ bt.addEventListener('click', function(){ setTimeout(function(){ plates.forEach(function(el){ if (el._write) el._write(); }); }, 0); }); });
   plates.forEach(function(el){
-    el._spin = 0;
-    el.addEventListener('click', function(){ el._spin += 360; el.classList.add('spin'); el.style.rotate = el._spin + 'deg'; });
+    el._spin = 0; el._i = 0;
+    var sec = el.closest('.mat'), face = null;
+    var names = function(){ return [].slice.call(sec.querySelectorAll('[data-reveal] li, .dish h3, .menu .n')); };
+    if (el.tagName === 'BUTTON' && names().length) {
+      face = document.createElement('span'); face.className = 'face'; face.setAttribute('aria-live', 'polite');
+      el.appendChild(face); el.parentNode.classList.add('tap');
+    }
+    var write = function(){
+      var list = names(), i = el._i;
+      list.forEach(function(n, k){ (n.closest('.menu li') || n).classList.toggle('on', k === i - 1); });
+      face.textContent = '';
+      if (i) {
+        var b = document.createElement('b'), c = document.createElement('small');
+        b.textContent = list[i - 1].textContent; c.textContent = i + ' / ' + list.length;
+        var w = Math.max.apply(null, b.textContent.split(/[\s-]+/).map(function(x){ return x.length; })), n = b.textContent.length;
+        b.style.fontSize = (w <= 8 && n <= 12 ? 1.75 : w <= 10 && n <= 22 ? 1.35 : 1) + 'em';   /* short names are lettered large */
+        face.appendChild(b); face.appendChild(c);
+      }
+      el.classList.toggle('show', !!i);
+    };
+    el._write = function(){ if (face && el._i) write(); };
+    el.addEventListener('click', function(){
+      if (!still) { el._spin += 360; el.classList.add('spin'); el.style.rotate = el._spin + 'deg'; }
+      if (!face) return;
+      el._i = (el._i + 1) % (names().length + 1);   /* after the last dish, back to the photo */
+      setTimeout(write, still ? 0 : 240);
+    });
   });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   var pops = [].slice.call(document.querySelectorAll('.pop')), raf = 0;
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
   var ease = function(v){ return 1 - Math.pow(1 - v, 3); };
