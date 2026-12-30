@@ -1,9 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brasserie Beaulieu, Luxembourg-Bonnevoie</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="Brasserie française à Bonnevoie : l'ardoise, l'entrecôte, le cordon bleu, le burger et des frites. Réservation au 26 48 33 02.">
 <meta property="og:title" content="Brasserie Beaulieu, Luxembourg-Bonnevoie"><meta property="og:image" content="assets/salle-1920.webp">
 <meta name="theme-color" content="#0b0b0b">
@@ -67,35 +63,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .slate li{font-weight:700;white-space:nowrap}
 .slate li::before{content:"× ";color:#f3a9b9}
 .slate li:nth-child(2n)::before{color:#9cc9ea}.slate li:nth-child(3n)::before{color:#bcd98c}
-.salle{position:relative;height:92vh;height:92svh;min-height:520px;overflow:hidden;background:#1a120c}
+.salle{position:absolute;inset:0;overflow:hidden;background:#1a120c;opacity:0;visibility:hidden;pointer-events:none}
 .salle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(1.12);will-change:transform}
 .salle::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68) 60%)}
-.salle figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:7%;text-align:center}
+.salle figcaption{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .7s cubic-bezier(.2,1,.3,1)}.salle.cap figcaption{opacity:1;transform:none}
+.salle figcaption{position:absolute;z-index:1;left:16px;right:16px;bottom:96px;text-align:center}
 .salle figcaption h2{font:700 clamp(46px,14vw,120px)/.98 var(--c);margin:0 0 12px;color:var(--cream);text-transform:uppercase}
 .salle figcaption p{margin:0 auto;max-width:640px;font:500 20px/1.3 Barlow,sans-serif}
 .salle figcaption small{display:block;margin-top:8px;font:600 13px var(--c);letter-spacing:.16em;text-transform:uppercase}
 .salle{margin:0}
 
-.carte{color:var(--ink);background:#f5eee3;padding:72px 0 64px;text-align:center}
+.carte{color:var(--ink);background:#f5eee3;padding:96px 0 88px;text-align:center}
 .carte h2{font:700 clamp(46px,14vw,120px)/.98 var(--c);color:var(--blue);margin:0 auto;padding:0 16px;max-width:1100px;text-transform:uppercase}
 .carte .sub{margin:14px auto 0;padding:0 16px;font:500 20px/1.3 Barlow,sans-serif;color:var(--blue)}
-.plates{margin:44px 0 0;padding:40px 26px 46px;display:grid;grid-template-columns:1fr 1fr;gap:28px;justify-items:center;align-items:center;background:
- repeating-linear-gradient(0deg,rgba(214,28,20,.74) 0 24px,transparent 24px 48px),
- repeating-linear-gradient(90deg,rgba(214,28,20,.74) 0 24px,transparent 24px 48px),#f5eee3}
-.plates img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px #f7f5f0,10px 14px 16px 8px rgba(70,8,0,.38);background:#ddd}
-.plates img:first-child{grid-column:1/-1;max-width:290px}
-.list{max-width:980px;margin:52px auto 0;padding:0 22px;display:grid;gap:28px;text-align:left}
-.list h3{font:700 13px var(--c);letter-spacing:.2em;color:var(--red);margin:0 0 8px;text-transform:uppercase}
+.band{height:48px;margin:48px 0 0;background:repeating-linear-gradient(0deg,rgba(214,28,20,.74) 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,rgba(214,28,20,.74) 0 12px,transparent 12px 24px),#f5eee3}
+.list{max-width:900px;margin:64px auto 0;padding:0 22px;display:grid;gap:52px;text-align:center}
+.list h3{font:700 13px var(--c);letter-spacing:.24em;color:var(--red);margin:0 0 18px;text-transform:uppercase}
+.list h3::after{content:"";display:block;width:36px;height:1px;margin:14px auto 0;background:rgba(40,65,90,.35)}
 .list ul{list-style:none;margin:0;padding:0}
-.list li{font:500 18px/1.6 Barlow,sans-serif;color:var(--ink)}
-.list li::before{content:"× ";color:var(--red);font-weight:700}
-.list .note{font:400 16px/1.4 Barlow,sans-serif;color:#6b5e52;margin:10px 0 0}
+.list li{font:500 19px/1.95 Barlow,sans-serif;color:var(--ink)}
+.list .note{font:400 15px/1.4 Barlow,sans-serif;color:#6b5e52;margin:18px 0 0}
 .list .fin{font:500 22px/1.25 Barlow,sans-serif;color:var(--blue);margin:0}
 @media(min-width:900px){
- .carte{padding:110px 0}
- .plates{grid-template-columns:repeat(3,1fr);gap:5vw;padding:64px 8vw 70px}
- .plates img:first-child{grid-column:auto;max-width:340px}
- .list{grid-template-columns:1fr 1fr;gap:56px;padding:0 6vw}
+ .carte{padding:140px 0 128px}
+ .list{grid-template-columns:1fr 1fr;gap:72px 56px;padding:0 6vw}
  .list .wide{grid-column:1/-1}
 }
 
@@ -147,21 +138,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  <a class="plaque" href="tel:+35226483302"><span data-i="cta">Réserver</span> 26 48 33 02</a>
 </div>
 <div class="slate fade" id="c_ardoise"><h2 data-i="a_h">À l'ardoise</h2><ul lang="fr"><li>la belle entrecôte</li><li>le cordon bleu crème champignon</li><li>le gros cassoulet</li><li>le gros jarret de cochon</li><li>le burger Beaulieu♥</li></ul></div>
-</div></section>
-
 <figure class="salle" id="salle">
- <img src="assets/salle-960.webp" srcset="assets/salle-960.webp 960w, assets/salle-1920.webp 1920w" sizes="100vw" width="1920" height="1440" loading="lazy" alt="Une table ronde à nappe vichy rouge, dressée, dans la salle de la Brasserie Beaulieu" data-ia="salle_alt">
+ <img src="assets/salle-960.webp" srcset="assets/salle-960.webp 960w, assets/salle-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="Une table ronde à nappe vichy rouge, dressée, dans la salle de la Brasserie Beaulieu" data-ia="salle_alt">
  <figcaption><h2 data-i="t_h">Les belles<br>tablées</h2><p data-i="s_q">« un bistrot canon à la déco authentique, des plats généreux et un tiramisu minute dressé devant vous ! »</p><small data-i="s_by">Un client</small></figcaption>
 </figure>
+</div></section>
 
 <section class="carte" id="carte">
  <h2 data-i="c_h">Notre belle<br>carte d'hiver</h2>
  <p class="sub" data-i="c_sub">« Pas trop pour ceux qui veulent faire régime »</p>
- <div class="plates">
-  <img src="assets/v/cordon.webp" width="720" height="720" loading="lazy" alt="Un cordon bleu nappé de sauce aux champignons, avec une salade" data-ia="p1">
-  <img src="assets/v/jarret.webp" width="720" height="720" loading="lazy" alt="Un jarret de cochon laqué sur son assiette" data-ia="p2">
-  <img src="assets/v/burger.webp" width="720" height="720" loading="lazy" alt="Un burger avec des légumes" data-ia="p3">
- </div>
+ <div class="band" aria-hidden="true"></div>
  <div class="list">
   <div><h3 data-i="c_ent">Pour commencer</h3><ul><li lang="fr">la terrine du Chef</li><li lang="fr">la rillette du Chef</li><li lang="fr">les sardines de Bertrand</li><li lang="fr">l'os à moelle</li><li lang="fr">les escargots</li><li lang="fr">la soupe du jour</li><li lang="fr">le foie gras maison</li><li lang="fr">la salade de poulet croustillant</li><li lang="fr">la salade du fromager</li><li lang="fr">le camembert frit au jambon de Bigorre</li></ul></div>
   <div><h3 data-i="c_pla">Et ensuite</h3><ul><li lang="fr">l'onglet de bœuf à l'échalote</li><li lang="fr">le cordon bleu crème champignon</li><li lang="fr">la belle entrecôte</li><li lang="fr">la choucroute du chef</li><li lang="fr">le gros cassoulet</li><li lang="fr">la pêche du jour</li><li lang="fr">le gros jarret de cochon</li><li lang="fr">le tartare de bœuf</li><li lang="fr">le bœuf bourguignon</li><li lang="fr">le burger Beaulieu♥</li><li lang="fr">le burger poulet</li><li lang="fr">le burger végétarien</li></ul></div>
@@ -247,7 +233,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 
 <script>
 const MAN={"hero":{"m":97,"d":97},"ardoise":{"m":73,"d":73},"frites":{"m":97,"d":97},"vin":{"m":73,"d":73},"tablee":{"m":73,"d":73},"night":{"m":97,"d":97},"sign":{"m":97,"d":97}};
-const I={"de":{"meta":"Französische Brasserie in Bonneweg: die Kreidetafel, dazu Entrecôte, Cordon bleu, Burger und Pommes. Reservierung unter 26 48 33 02.","cta":"Reservieren","a_h":"Von der Tafel","t_h":"Die großen<br>Runden","s_q":"„ein tolles Bistro mit authentischer Deko, großzügigen Portionen und einem Tiramisu, frisch vor Ihren Augen angerichtet!“","s_by":"Ein Gast, aus dem Französischen","c_h":"Unsere schöne<br>Winterkarte","c_sub":"„Nicht unbedingt für alle, die gerade Diät halten“","c_ent":"Zum Auftakt","c_pla":"Und danach","c_fin":"Zum Schluss","c_tira":"„Bei uns schneit es Schokolade auf die Tiramisus!“","c_note":"Die Kreidetafel wechselt mit den Jahreszeiten.","b_res":"Reservieren","b_mail":"E-Mail","b_hk":"Öffnungszeiten","b_hv":"täglich, 10 bis 1 Uhr","b_go":"Anfahrt","b_gov":"Route →","b_del":"Lieferung","b_soc":"Folgen","b_bye":"Dicke Küsse an ALLE Beaulieusards!","m_h":"An der Ecke","m_w":"An der Ecke Rue Félix de Blochausen und Rue des Trévires, in Bonneweg.","m_go":"Zur Route","m_osm":"Karte gezeichnet nach Daten von OpenStreetMap","m_gare":"Bahnhof","disc":"Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies.","@lang":"Sprache","@cue":"Weiter","@call":"Reservieren: 26 48 33 02","@map_alt":"Brasserie Beaulieu in Google Maps öffnen","@salle_alt":"Ein runder, gedeckter Tisch mit rot karierter Tischdecke im Gastraum der Brasserie Beaulieu","@sign_alt":"Das Neonschild der Brasserie Beaulieu bei Nacht","@p1":"Ein Cordon bleu mit Pilzrahmsauce und Salat","@p2":"Eine glasierte Schweinshaxe auf dem Teller","@p3":"Ein Burger mit Gemüse"},"en":{"meta":"A French brasserie in Bonnevoie: the blackboard, entrecôte, cordon bleu, burgers and fries. Book on 26 48 33 02.","cta":"Book","a_h":"From the chalkboard","t_h":"The big<br>tables","s_q":"“a cracking bistro with authentic décor, generous plates and a tiramisu made to order in front of you!”","s_by":"A guest, translated from French","c_h":"Our lovely<br>winter menu","c_sub":"“Not really for anyone on a diet”","c_ent":"To start","c_pla":"And then","c_fin":"And to finish","c_tira":"“Here, it snows chocolate on the tiramisu!”","c_note":"The blackboard changes with the seasons.","b_res":"Book","b_mail":"Email","b_hk":"Hours","b_hv":"every day, 10 am to 1 am","b_go":"Get here","b_gov":"Directions →","b_del":"Delivery","b_soc":"Follow","b_bye":"Big kisses to ALL Beaulieusards!","m_h":"On the corner","m_w":"On the corner of rue Félix de Blochausen and rue des Trévires, in Bonnevoie.","m_go":"Get directions","m_osm":"Map drawn from OpenStreetMap data","m_gare":"Station","disc":"An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies.","@lang":"Language","@cue":"See what comes next","@call":"Book: 26 48 33 02","@map_alt":"Open Brasserie Beaulieu in Google Maps","@salle_alt":"A round table laid with a red gingham cloth in the dining room of Brasserie Beaulieu","@sign_alt":"The neon sign of Brasserie Beaulieu at night","@p1":"A cordon bleu in mushroom cream sauce, with salad","@p2":"A glazed pork knuckle on its plate","@p3":"A burger with vegetables"}};
+const I={"de":{"meta":"Französische Brasserie in Bonneweg: die Kreidetafel, dazu Entrecôte, Cordon bleu, Burger und Pommes. Reservierung unter 26 48 33 02.","cta":"Reservieren","a_h":"Von der Tafel","t_h":"Die großen<br>Runden","s_q":"„ein tolles Bistro mit authentischer Deko, großzügigen Portionen und einem Tiramisu, frisch vor Ihren Augen angerichtet!“","s_by":"Ein Gast, aus dem Französischen","c_h":"Unsere schöne<br>Winterkarte","c_sub":"„Nicht unbedingt für alle, die gerade Diät halten“","c_ent":"Zum Auftakt","c_pla":"Und danach","c_fin":"Zum Schluss","c_tira":"„Bei uns schneit es Schokolade auf die Tiramisus!“","c_note":"Die Kreidetafel wechselt mit den Jahreszeiten.","b_res":"Reservieren","b_mail":"E-Mail","b_hk":"Öffnungszeiten","b_hv":"täglich, 10 bis 1 Uhr","b_go":"Anfahrt","b_gov":"Route →","b_del":"Lieferung","b_soc":"Folgen","b_bye":"Dicke Küsse an ALLE Beaulieusards!","m_h":"An der Ecke","m_w":"An der Ecke Rue Félix de Blochausen und Rue des Trévires, in Bonneweg.","m_go":"Zur Route","m_osm":"Karte gezeichnet nach Daten von OpenStreetMap","m_gare":"Bahnhof","disc":"Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Quellen. Anonyme Besuchsstatistik, ohne Cookies.","@lang":"Sprache","@cue":"Weiter","@call":"Reservieren: 26 48 33 02","@map_alt":"Brasserie Beaulieu in Google Maps öffnen","@salle_alt":"Ein runder, gedeckter Tisch mit rot karierter Tischdecke im Gastraum der Brasserie Beaulieu","@sign_alt":"Das Neonschild der Brasserie Beaulieu bei Nacht"},"en":{"meta":"A French brasserie in Bonnevoie: the blackboard, entrecôte, cordon bleu, burgers and fries. Book on 26 48 33 02.","cta":"Book","a_h":"From the chalkboard","t_h":"The big<br>tables","s_q":"“a cracking bistro with authentic décor, generous plates and a tiramisu made to order in front of you!”","s_by":"A guest, translated from French","c_h":"Our lovely<br>winter menu","c_sub":"“Not really for anyone on a diet”","c_ent":"To start","c_pla":"And then","c_fin":"And to finish","c_tira":"“Here, it snows chocolate on the tiramisu!”","c_note":"The blackboard changes with the seasons.","b_res":"Book","b_mail":"Email","b_hk":"Hours","b_hv":"every day, 10 am to 1 am","b_go":"Get here","b_gov":"Directions →","b_del":"Delivery","b_soc":"Follow","b_bye":"Big kisses to ALL Beaulieusards!","m_h":"On the corner","m_w":"On the corner of rue Félix de Blochausen and rue des Trévires, in Bonnevoie.","m_go":"Get directions","m_osm":"Map drawn from OpenStreetMap data","m_gare":"Station","disc":"An unofficial proposal by Webwerk, made from public sources. Anonymous visit statistics, no cookies.","@lang":"Language","@cue":"See what comes next","@call":"Book: 26 48 33 02","@map_alt":"Open Brasserie Beaulieu in Google Maps","@salle_alt":"A round table laid with a red gingham cloth in the dining room of Brasserie Beaulieu","@sign_alt":"The neon sign of Brasserie Beaulieu at night"}};
 const FR='assets/fr/';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kind=()=>innerWidth/innerHeight>1.05?'d':'m';
@@ -332,8 +318,8 @@ function tick(){
  $('hero').style.opacity=n==='hero'?(t<.9?1:Math.max(0,1-(t-.9)/.1)):0;
  $('hero').style.visibility=n==='hero'?'visible':'hidden';
  on('c_ardoise',n==='ardoise'&&t>.62&&t<.97);place($('c_ardoise'),kind()==='d'?[.319,.359,.681,.729,1920,1080]:[.278,.409,.755,.625,1080,1920]);
- const sr=salle.getBoundingClientRect();
- if(sr.top<innerHeight&&sr.bottom>0){const k=(innerHeight-sr.top)/(innerHeight+sr.height);simg.style.transform='scale(1.12) translateY('+((.5-k)*8).toFixed(2)+'%)'}
+ // the last fries frame dissolves slowly into their dining room
+ {const k=(n==='frites'&&!calm)?Math.min(1,Math.max(0,(t-.84)/.13)):(n==='frites'&&t>.9?1:0),e=k*k*(3-2*k);salle.style.opacity=e.toFixed(3);salle.style.visibility=e>0?'visible':'hidden';simg.style.transform='scale('+(1.1-.1*e).toFixed(3)+')';salle.classList.toggle('cap',k>=.9)}
  const b=B.draw(),m=b.name,q=b.t,inB=B.p()>0;
  // the sign glides aside as the bill comes in: one picture, no swap
  {const k=m==='sign'?Math.min(1,Math.max(0,(q-.5)/.22)):0,e=k*k*(3-2*k);B.cv.style.transform=kind()==='d'?'translateX('+(-21*e).toFixed(2)+'%)':'translateY('+(-25*e).toFixed(2)+'%) scale('+(1+.1*e).toFixed(3)+')'}
@@ -344,8 +330,8 @@ addEventListener('scroll',()=>{moved=performance.now();clearTimeout(rest);rest=s
 setTimeout(()=>{if(!armed){armed=1;play()}},4000);
 const cue=$('cue');let glide=0;
 const stops=()=>{const top=e=>e.getBoundingClientRect().top+scrollY,la=A.sec.offsetHeight-innerHeight,n=A.chs().length,o=[];
- for(let i=0;i<n;i++)o.push(top(A.sec)+la*(i+.86)/n);
- o.push(top(salle),top($('carte')),top(B.sec)+(B.sec.offsetHeight-innerHeight)*.9,top($('coin')));
+ for(let i=0;i<n;i++)o.push(top(A.sec)+la*(i+(i===n-1?.82:.86))/n);
+ o.push(top(A.sec)+la,top($('carte')),top(B.sec)+(B.sec.offsetHeight-innerHeight)*.9,top($('coin')));
  const max=document.documentElement.scrollHeight-innerHeight;return o.map(y=>Math.min(max,Math.round(y)))};
 const atEnd=()=>scrollY>=stops().pop()-8;
 function go(y){cancelAnimationFrame(glide);const y0=scrollY,d=y-y0;if(calm)return scrollTo(0,y);const T=Math.min(2600,Math.max(700,Math.abs(d)/innerHeight*900)),t0=performance.now();
