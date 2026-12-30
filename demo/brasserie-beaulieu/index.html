@@ -249,25 +249,39 @@ const live=new Set(), ok=im=>!!im&&im.rdy&&im.naturalWidth>0;
 let raf=0,t0i=0,armed=0,moved=-1e9,rest=0;
 const moving=()=>performance.now()-moved<140;
 const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick();feed()})};
-function get(s,tier,i){const im=new Image();im.decoding='async';s[tier][i]=im;live.add(im);
- const done=()=>{im.rdy=1;live.delete(im);if(!armed&&ready()){armed=1;setTimeout(play,200)}feed();kick()};
- im.onerror=done;im.onload=()=>{tier==='hi'&&im.decode?im.decode().then(done,done):done()};
- im.src=FR+s.n+'/'+s.k+(tier==='lo'?'l':'')+'/'+String(i).padStart(3,'0')+'.webp'}
+const BM=!!self.createImageBitmap&&!!self.AbortController;
+function get(s,tier,i){const blob=tier==='hi'&&BM,im=blob?{ac:new AbortController()}:new Image();s[tier][i]=im;live.add(im);
+ const done=()=>{if(s[tier][i]!==im)return;im.rdy=1;live.delete(im);if(!armed&&ready()){armed=1;setTimeout(play,200)}feed();kick()};
+ // a sharp frame is kept as its file; warm() decodes the ones near the position off the main thread
+ if(blob){fetch(url(s,tier,i),{signal:im.ac.signal}).then(r=>r.ok?r.blob():0).then(b=>{if(b){im.blob=b;im.naturalWidth=1}done()},done);return}
+ im.decoding='async';im.onerror=done;im.onload=()=>{tier==='hi'&&im.decode?im.decode().then(done,done):done()};
+ im.src=url(s,tier,i)}
+const url=(s,tier,i)=>FR+s.n+'/'+s.k+(tier==='lo'?'l':'')+'/'+String(i).padStart(3,'0')+'.webp';
+const WIN=[3,kind()==='d'?10:7],MAXD=4,NEAR=3;
+function cool(s,a,b){for(const [i,x] of s.bm)if(i<a||i>b){if(x)x.close();s.bm.delete(i)}}
+function warm(s,f){if(!BM)return;const dir=f>=s.lf?1:-1;if(f!==s.lf)s.dir=dir;s.lf=f;
+ const a=f-(s.dir>0?WIN[0]:WIN[1]),b=f+(s.dir>0?WIN[1]:WIN[0]);cool(s,a,b);
+ let busy=0;for(const x of s.bm.values())if(!x)busy++;
+ for(let d=0;d<=WIN[1]&&busy<MAXD;d++)for(const i of d?[f+d*s.dir,f-d*s.dir]:[f])if(i>=a&&i<=b&&ok(s.hi[i])&&!s.bm.has(i)&&busy<MAXD){busy++;s.bm.set(i,0);
+  createImageBitmap(s.hi[i].blob).then(x=>{if(s.bm.get(i)===0){s.bm.set(i,x);kick()}else x.close()},()=>{s.bm.delete(i)})}}
 function* ring(s,tier,f,R){for(let d=0;d<=R;d++)for(const i of d?[f+d,f-d]:[f])if(i>=s.s0&&i<s.N&&!s[tier][i])yield [s,tier,i]}
 function Film(sec,cv,names,vh,skip){
  const o={sec,cv,cx:cv.getContext('2d'),cur:'',sets:{}};
  o.chs=()=>names.filter(n=>MAN[n]&&MAN[n][kind()]);
  o.layout=()=>{sec.style.height=(o.chs().length*vh+100)+'vh'};
- o.set=n=>{const k=kind(),key=k+n;return o.sets[key]||(o.sets[key]={n,k,N:MAN[n][k],s0:skip||0,lo:[],hi:[]})};
+ o.set=n=>{const k=kind(),key=k+n;return o.sets[key]||(o.sets[key]={n,k,N:MAN[n][k],s0:skip||0,lo:[],hi:[],bm:new Map(),lf:0,dir:1})};
  o.p=()=>{const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)))};
  o.near=()=>{const r=sec.getBoundingClientRect();return r.top<innerHeight*2&&r.bottom>-innerHeight};
  o.state=()=>{const c=o.chs(),x=Math.min(c.length-1e-6,o.p()*c.length),ci=Math.floor(x);return {ci,name:c[ci],t:x-ci,first:ci===0}};
  o.fidx=st=>{const s=o.set(st.name),t0=st.first?.12:XF;let f=st.t<t0?s.s0:st.t<PLAY?s.s0+(st.t-t0)/(PLAY-t0)*(s.N-1-s.s0):s.N-1;
   if(st.first&&o.intro)f=Math.max(f,o.intro());return Math.round(Math.min(s.N-1,Math.max(s.s0,f)))};
- // at rest the sharp frame; while the page scrolls the fast frames, which decode quickly enough to follow (earlier first, so a film never runs ahead of itself)
- o.pick=(s,i)=>{if(!moving()&&ok(s.hi[i]))return [s.hi[i],i+'h'];for(let j=i;j>=s.s0;j--)if(ok(s.lo[j]))return [s.lo[j],j+'l'];
+ // the decoded sharp frame, else the nearest fast frame (earlier first, so a film never runs ahead of itself)
+ o.pick=(s,i)=>{let x=s.bm.get(i);if(x)return [x,i+'b'];
+  // while it moves, a decoded sharp frame a step or two away beats a soft one
+  if(moving())for(let d=1;d<=NEAR;d++)for(const j of [i-d*s.dir,i+d*s.dir])if((x=s.bm.get(j)))return [x,j+'b'];
+  if(!BM&&!moving()&&ok(s.hi[i]))return [s.hi[i],i+'h'];for(let j=i;j>=s.s0;j--)if(ok(s.lo[j]))return [s.lo[j],j+'l'];
   for(let j=i+1;j<s.N;j++)if(ok(s.lo[j]))return [s.lo[j],j+'l'];return [null,'']};
- o.blit=(im,alpha)=>{const c=o.cx,s=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.imageSmoothingQuality='high';c.globalAlpha=alpha;c.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);c.globalAlpha=1};
+ o.blit=(im,alpha)=>{const c=o.cx,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(cv.width/iw,cv.height/ih),w=iw*s,h=ih*s;c.imageSmoothingQuality='high';c.globalAlpha=alpha;c.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);c.globalAlpha=1};
  o.draw=()=>{const st=o.state(),c=o.chs();if(!o.near())return st;const s=o.set(st.name),[im,j]=o.pick(s,o.fidx(st));
   const xf=(!st.first&&st.t<XF)?st.t/XF:1,ps=xf<1?o.set(c[st.ci-1]):0,[pm,pj]=ps?o.pick(ps,ps.N-1):[null,''];
   const key=s.k+s.n+j+':'+xf.toFixed(2)+pj;if(key===o.cur||(!im&&!pm))return st;
@@ -279,7 +293,9 @@ const B=Film($('filmB'),$('cvB'),['sign'],300,46);
 function feed(){
  const act=(A.p()>=1&&B.near())?B:A,st=act.state(),c=act.chs(),s=act.set(st.name),f=act.fidx(st);
  const nx=c[st.ci+1]?act.set(c[st.ci+1]):act===A?B.set(B.chs()[0]):null,pv=c[st.ci-1]?act.set(c[st.ci-1]):null;
- for(const F of [A,B])for(const k in F.sets){const z=F.sets[k];if(z!==s&&z!==nx&&z!==pv&&z.hi.length){z.hi.forEach(im=>{im.onload=im.onerror=null;im.rdy=0;live.delete(im);im.src=''});z.hi=[]}}
+ for(const F of [A,B])for(const k in F.sets){const z=F.sets[k];if(z!==s&&z!==nx&&z!==pv&&z.hi.length){z.hi.forEach(im=>{im.ac&&im.ac.abort();im.onload=im.onerror=null;im.rdy=0;live.delete(im);im.src=''});z.hi=[]}}
+
+ for(const F of [A,B])for(const k in F.sets)if(F.sets[k]!==s)cool(F.sets[k],1,0);warm(s,f);
  if(live.size>=MAXC)return;
  const plan=function*(){
   if(document.readyState!=='complete'){yield* ring(s,'lo',f,INTRO()+6);return}  // keep the page's own load short
