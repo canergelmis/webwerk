@@ -774,7 +774,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
       <picture class="poster" aria-hidden="true">
         <source media="(prefers-reduced-motion: reduce) and (max-width: 899px)" srcset="seq/seq-bobun-m/f040.webp">
         <source media="(prefers-reduced-motion: reduce)" srcset="seq/seq-bobun-d/f053.webp">
-        <source media="(max-width: 899px)" srcset="seq/seq-bobun-m/f000.webp" width="820" height="469">
+        <source media="(max-width: 899px)" srcset="seq/seq-bobun-m/f000.webp" width="960" height="548">
         <img src="seq/seq-bobun-d/f000.webp" alt="" width="1280" height="731" loading="lazy">
       </picture>
       <canvas aria-hidden="true"></canvas>
@@ -984,13 +984,13 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
         return [{ w: a, cx: W / 2, cy: H - .97 * a * R + a * R / 2 }, { w: b, cx: .34 * W + .006 * b, cy: H / 2 }]; },
       mob: (W, H) => { const a = (W - 32) / .94, b = 1.6 * W;
         return [{ w: a, cx: W / 2, cy: .6 * H }, { w: b, cx: W / 2 + .006 * b, cy: .41 * H - .48 * b * R + b * R / 2 }]; } },
-    bobun: { dir: 'seq-bobun' + SET, sky: [[218, 231, 232], [232, 239, 239]], top: MOB ? [.34, .11] : [.14, .11], bot: MOB ? [.42, .14] : [.3, .14], bump: [.08, .45],   // r54: phones feather the opening frame further
-      desk: (W, H) => { const a = Math.min(.9 * W, .84 * H / R), b = Math.min(.88 * W, .74 * H / R);
-        return [{ w: a, cx: W / 2, cy: .52 * H }, { w: b, cx: .57 * W + .007 * b, cy: H / 2 }]; },
+    bobun: { dir: 'seq-bobun' + SET, sky: [[221, 228, 226], [232, 239, 239]], top: [.08, .11], bot: [.22, .14], bump: [.08, .45],   // r55: new opening frames hold the whole bowl with its foot (it spans .17-.83 of the frame, top .10, foot .72)
+      desk: (W, H) => { const a = Math.min(W, H / R), b = Math.min(.88 * W, .74 * H / R);
+        return [{ w: a, cx: W / 2, cy: .5 * H }, { w: b, cx: .57 * W + .007 * b, cy: H / 2 }]; },
       // r25: the end frame centres bowl + sauce dish as a pair (.22-.965 of the frame), both whole
-      // r53: the film opens on the whole bowl (it spans .04-.96 of the frame), not cut at the sides
-      mob: (W, H) => { const a = (W - 24) / .92, b = 1.25 * W;
-        return [{ w: a, cx: W / 2, cy: .4 * H }, { w: b, cx: W / 2 - .09 * b, cy: .41 * H }]; } }
+      // r55: the film opens on the whole bowl, rim to rim and down to its foot
+      mob: (W, H) => { const a = (W - 24) / .66, b = 1.25 * W;
+        return [{ w: a, cx: W / 2, cy: .46 * H }, { w: b, cx: W / 2 - .09 * b, cy: .41 * H }]; } }
   };
 
   // r43: full-resolution stills for the frames the film rests on (s = first frame, e = last).
