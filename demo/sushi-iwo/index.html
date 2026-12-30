@@ -573,12 +573,12 @@ window.I18N = {
   requestAnimationFrame(tick);
 })();
 
-/* the hero arrow: plays the scroll film at a set pace (the browser's own smooth scroll would rush it), then eases on
-   to the next section. Any touch, wheel or key from the reader stops it at once. Without the film it is a plain jump. */
+/* the hero arrow: plays the scroll film at a set pace (the browser's own smooth scroll would rush it), then glides on
+   to the next section: that move starts at the film's speed and slows to a stop, never longer than MAX. Any touch, wheel or key from the reader stops it at once. Without the film it is a plain jump. */
 (() => {
   const btn = document.querySelector('.hero-next'), run = document.querySelector('.hero-run');
   if (!btn || !run) return;
-  const hero = run.firstElementChild, FILM = 2600, ON = 700;
+  const hero = run.firstElementChild, FILM = 2600, MAX = 2600;
   let playing = 0; /* each play has its own number; stop() retires it */
   const stop = () => { playing++; };
   const gone = () => btn.classList.toggle('gone', scrollY > 8);
@@ -591,7 +591,7 @@ window.I18N = {
     const top = run.getBoundingClientRect().top + scrollY, bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0;
     const y0 = scrollY, y1 = top + Math.max(0, run.offsetHeight - hero.offsetHeight), y2 = Math.max(y1, top + run.offsetHeight - bar);
     if (!document.documentElement.classList.contains('pin') || y1 - y0 < 40) { scrollTo(0, y2); return; }
-    const me = playing, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+    const me = playing, t0 = performance.now(), ON = Math.max(600, Math.min(MAX, 2 * (y2 - y1) * FILM / (y1 - y0))), ease = t => 1 - (1 - t) * (1 - t);
     const step = now => {
       if (me !== playing) return;
       const t = now - t0;
