@@ -786,7 +786,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     for (var fi = 0; fi < FN; fi++) (function(i){
       var im = new Image(); im.decoding = 'async';
       im.onload = function(){ fr[i] = im; fkey = ''; ask(); };
-      im.src = 'seq/couteau/f' + ('00' + i).slice(-3) + '.webp';
+      im.src = 'seq/couteau-hd/f' + ('00' + i).slice(-3) + '.webp';
     })(fi);
     film.classList.add('live');
     document.body.classList.add('filmed');
@@ -796,8 +796,8 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
       im._ed = null;
       try {
         var hh = im.height, cc = document.createElement('canvas'); cc.width = 2; cc.height = hh;
-        var x = cc.getContext('2d'), band = 4;
-        x.drawImage(im, 3, 0, band, hh, 0, 0, 1, hh); x.drawImage(im, im.width - 3 - band, 0, band, hh, 1, 0, 1, hh);
+        var x = cc.getContext('2d'), band = Math.max(4, Math.round(im.width / 116)), off = Math.max(3, Math.round(im.width / 155)), sm = Math.max(4, Math.round(hh / 208));   /* sized to the frame */
+        x.drawImage(im, off, 0, band, hh, 0, 0, 1, hh); x.drawImage(im, im.width - off - band, 0, band, hh, 1, 0, 1, hh);
         var id = x.getImageData(0, 0, 2, hh), d = id.data, keep = [new Float32Array(hh), new Float32Array(hh)];
         for (var y = 0; y < hh; y++) for (var s2 = 0; s2 < 2; s2++) {
           var o = (y * 2 + s2) * 4, r = d[o], g = d[o + 1], b = d[o + 2], mn = Math.min(r, g, b), mx = Math.max(r, g, b);
@@ -805,7 +805,7 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
         }
         for (y = 0; y < hh; y++) for (s2 = 0; s2 < 2; s2++) {
           var a = 0, n = 0, R = 0, G = 0, B = 0;
-          for (var q = -4; q <= 4; q++) { var yy = y + q; if (yy < 0 || yy >= hh) continue; a += keep[s2][yy]; n++; if (keep[s2][yy]) { var oo = (yy * 2 + s2) * 4; R += d[oo]; G += d[oo + 1]; B += d[oo + 2]; } }
+          for (var q = -sm; q <= sm; q++) { var yy = y + q; if (yy < 0 || yy >= hh) continue; a += keep[s2][yy]; n++; if (keep[s2][yy]) { var oo = (yy * 2 + s2) * 4; R += d[oo]; G += d[oo + 1]; B += d[oo + 2]; } }
           var on = a / n, m = a || 1; o = (y * 2 + s2) * 4;
           d[o + 3] = 255;
           im['_c' + s2] = im['_c' + s2] || []; im['_c' + s2][y] = [R / m * on, G / m * on, B / m * on];
