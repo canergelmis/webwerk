@@ -14,6 +14,12 @@
 <meta name="theme-color" content="#0b2c52" />
 <meta property="og:title" content="Thanh's — une proposition de site" />
 <meta property="og:description" content="Thanh's n'a pas de site internet. En voici un — la carte, le Bò Bún et les deux adresses, en français, en allemand et en anglais, pensé pour le téléphone." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://webwerk.lu/demo/thanhs/apercu/" />
+<meta property="og:image" content="https://webwerk.lu/demo/thanhs/apercu/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/fonts/archivo-79dc5e10-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 <style>
@@ -60,7 +66,7 @@
     padding:6px 14px;font-size:.72rem;color:var(--cy);display:flex;align-items:center;gap:8px}
   .bbar .url b{color:var(--wht);font-weight:400}
   .bbar .url .lock{color:var(--amber);font-size:.7rem}
-  .screen{position:relative;width:100%;overflow:hidden;background:#1c2418;height:600px}
+  .screen{position:relative;width:100%;overflow:hidden;background:#1c2418;aspect-ratio:1280/854;max-height:600px}
   .screen iframe{position:absolute;top:0;left:0;width:1280px;height:854px;border:0;transform-origin:top left}
   .screen .veil{position:absolute;inset:0;cursor:pointer;background:transparent}
   .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0 0}
@@ -86,7 +92,7 @@
     .titleblock div:nth-child(2n){border-right:0}
     .titleblock div:nth-last-child(-n+3){border-bottom:1px solid var(--faint)}
     .titleblock div:nth-last-child(-n+2){border-bottom:0}
-    .screen{height:420px}
+    .screen{aspect-ratio:390/844;max-height:none}
     .stage .tag{display:none}
   }
   @media(prefers-reduced-motion:reduce){ .dimline .bar{transform:scaleX(1);animation:none} }
@@ -114,12 +120,12 @@
         <span class="url"><span class="lock">🔒</span> <b>thanh's</b> · aperçu</span>
       </div>
       <div class="screen">
-        <iframe title="Aperçu du site Thanh's" src="../index.html" loading="lazy" scrolling="no"></iframe>
-        <a class="veil" href="../index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site en grand"></a>
+        <iframe title="Aperçu du site Thanh's" src="../index.html?lang=fr" loading="lazy" scrolling="no"></iframe>
+        <a class="veil" href="../index.html?lang=fr" target="_blank" rel="noopener" aria-label="Ouvrir le site en grand"></a>
       </div>
     </div>
     <div class="actions">
-      <a class="btn" href="../index.html" target="_blank" rel="noopener">Ouvrir le site en grand ↗</a>
+      <a class="btn" href="../index.html?lang=fr" target="_blank" rel="noopener">Ouvrir le site en grand ↗</a>
       <a class="btn ghost" href="mailto:hello@webwerk.lu?subject=Thanh's%20—%20site">En parler avec nous</a>
     </div>
   </section>
@@ -133,14 +139,16 @@
   </div>
   <footer>
     <a class="home" href="https://webwerk.lu/">WEBWER<span class="k">K</span> — nous dessinons le web.</a>
-    <span class="note">Aperçu réalisé à titre indicatif à partir de sources publiques — proposition non officielle, sans lien avec la maison. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
+    <span class="note">Aperçu réalisé à titre indicatif à partir de sources publiques — proposition non officielle, sans lien avec la maison. Plusieurs grandes images, dont le bol en ouverture, sont des illustrations générées. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</span>
   </footer>
 </main>
 <script>
   (function(){
     var screen=document.querySelector('.screen'), frame=document.querySelector('.screen iframe');
-    var BASE=1280;
-    function fit(){ var s=screen.clientWidth/BASE; frame.style.transform='scale('+s+')'; }
+    /* phones get the phone layout, wider screens the desktop one */
+    var phone=matchMedia('(max-width:640px)');
+    function fit(){ var w=phone.matches?390:1280, s=screen.clientWidth/w;
+      frame.style.width=w+'px'; frame.style.height=(phone.matches?844:854)+'px'; frame.style.transform='scale('+s+')'; }
     fit(); window.addEventListener('resize',fit); frame.addEventListener('load',fit);
   })();
 </script>
