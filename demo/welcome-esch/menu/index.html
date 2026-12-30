@@ -54,7 +54,7 @@ html[lang="pt"] .sec{display:none}
 .mpre{margin-top:26px;font-family:var(--serif);font-size:19px;line-height:1;color:var(--terra-l)}
 .mtitle{font-family:var(--serif);font-weight:400;font-size:15vw;line-height:.86;letter-spacing:-.02em;margin-top:8px;white-space:nowrap}
 .mrule{margin-top:18px;font-size:16px;line-height:1.45;opacity:.94;max-width:30ch}
-.mhours{margin-top:12px;font-family:var(--serif);font-size:17px;line-height:1.3;color:var(--terra-l)}
+.mhours{margin-top:12px;font-family:var(--serif);font-size:17px;line-height:1.3;color:var(--terra-l);font-variant-numeric:lining-nums}
 .mhours span{display:block}.mh-t{white-space:nowrap}
 
 /* ---------- the week: one tiled plaque a day ---------- */
@@ -111,7 +111,7 @@ html.lay .day:not(.laid) .day-in{opacity:0}
 .carte-n{margin-top:16px;font-size:16px;color:#efe4cc;max-width:36ch}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:26px calc(var(--pad) * -1) 0;padding:0 var(--pad) 22px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips{gap:22px}
+.chips{gap:0 22px;flex-wrap:wrap;overflow:visible}
 .chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:rgba(248,244,234,.55);font-family:var(--serif);font-size:19px}
 .ch{padding:48px var(--pad) 52px;scroll-margin-top:0;container-type:inline-size}
 .ch.paper{background:var(--paper);color:var(--ink)}
@@ -128,14 +128,14 @@ html.lay .day:not(.laid) .day-in{opacity:0}
 .ch-fig.two img{aspect-ratio:4/5}
 .ch.ink .ch-fig img{box-shadow:0 0 0 1px rgba(248,244,234,.25)}
 .cl{list-style:none;margin-top:24px;border-top:1.5px solid currentColor;border-color:rgba(110,46,28,.3)}
-.cl li{padding:13px 0 12px;border-bottom:1.5px solid rgba(110,46,28,.3);break-inside:avoid}
-.cl b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
+.cl li{padding:11px 0 10px;border-bottom:1.5px solid rgba(110,46,28,.3);break-inside:avoid}
+.cl b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.22}
 .cl span{display:block;font-size:15px;margin-top:2px}
 .ch.ink .cl,.ch.ink .cl li{border-color:rgba(248,244,234,.28)}
 .ch.ink .cl span{color:#efe4cc}
 .p2{font-family:var(--sans);font-style:normal;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;margin-left:2px;vertical-align:3px;opacity:.85}
-.kids{margin-top:0;padding:13px 0 12px;border-bottom:1.5px solid rgba(248,244,234,.28)}
-.kids b{display:block;font-family:var(--serif);font-weight:400;font-size:21px}
+.kids{margin-top:0;padding:11px 0 10px;border-bottom:1.5px solid rgba(248,244,234,.28)}
+.kids b{display:block;font-family:var(--serif);font-weight:400;font-size:19px}
 .kids span{display:block;font-size:15px;margin-top:3px;color:#efe4cc}
 .ptonly{display:none!important} html[lang="pt"] .ptonly{display:block!important}
 .wgs{display:grid;gap:26px;margin-top:26px}
@@ -189,7 +189,7 @@ html.lay .day:not(.laid) .day-in{opacity:0}
   .napkin{width:128px}
   .mrule{font-size:18px}
   .week{padding:84px var(--pad) 72px}
-  .days{grid-template-columns:repeat(4,1fr);gap:26px;align-items:stretch}
+  .days{grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
   .day{display:flex}
   .day-in{flex:1}
   .day-n{font-size:27px}
@@ -312,8 +312,26 @@ html.lay .day:not(.laid) .day-in{opacity:0}
         </div>
       </article>
 
+      <article class="day">
+        <div class="cells" aria-hidden="true"></div>
+        <div class="day-in">
+          <header class="day-h"><h2 class="day-n" lang="pt">Sexta-feira</h2><span class="day-d caps sec" data-i18n="d5">Vendredi</span></header>
+          <div class="dish m"><i aria-hidden="true"></i><p class="dish-pt" lang="pt">Picanha desfilada no prato com a sua guarnição</p><p class="dish-s sec" data-i18n="d5m">Picanha effilée garnie au plat</p></div>
+          <div class="dish f"><i aria-hidden="true"></i><p class="dish-pt" lang="pt">Fritura mista de peixe</p><p class="dish-s sec" data-i18n="d5f">Friture mixte de poissons</p></div>
+        </div>
+      </article>
+
+      <article class="day dark">
+        <div class="cells" aria-hidden="true"></div>
+        <div class="day-in">
+          <header class="day-h"><h2 class="day-n" lang="pt">Sábado</h2><span class="day-d caps sec" data-i18n="d6">Samedi</span></header>
+          <div class="dish m"><i aria-hidden="true"></i><p class="dish-pt" lang="pt">Arroz de cabidela de frango</p><p class="dish-s sec" data-i18n="d6m">Riz à la cabidela au poulet</p></div>
+          <div class="dish f"><i aria-hidden="true"></i><p class="dish-pt" lang="pt">Paelha de peixe</p><p class="dish-s sec" data-i18n="d6f">Paella de poisson</p></div>
+        </div>
+      </article>
+
     </div>
-    <p class="wk-note" data-i18n="wk_note">Ici du lundi au jeudi, à titre d’exemple. Ouvert 7 jours sur 7 : appelez-nous pour le plat du jour.</p>
+    <p class="wk-note" data-i18n="wk_note">Une semaine d’exemple, du lundi au samedi. Le dimanche a sa liste, juste en dessous. Appelez-nous pour le plat du jour.</p>
   </section>
 
   <div class="frieze" aria-hidden="true"></div>
@@ -475,10 +493,10 @@ html.lay .day:not(.laid) .day-in{opacity:0}
   var I18N = {
     fr:{_title:"Le menu et la carte · Restaurant Welcome · Esch-sur-Alzette",lang_aria:"Langue",home_aria:"Restaurant Welcome, retour à l'accueil",week_aria:"Le plat du jour",
       title:"Le menu",rule:"Le plat du jour, le porcelet du dimanche et la carte de toute l’année. Sur place ou à emporter.",
-      d1:"Lundi",d2:"Mardi",d3:"Mercredi",d4:"Jeudi",
+      d1:"Lundi",d2:"Mardi",d3:"Mercredi",d4:"Jeudi",d5:"Vendredi",d6:"Samedi",d5m:"Picanha effilée garnie au plat",d5f:"Friture mixte de poissons",d6m:"Riz à la cabidela au poulet",d6f:"Paella de poisson",
       d1m:"Escalope de veau aux champignons",d1f:"Dorade grillée",d2m:"Travers de porc grillés",d2f:"Pâtes au saumon",
       d3m:"Steak à la portugaise ou de cheval",d3f:"Poisson-sabre grillé",d4m:"Grillade mixte de viandes",d4f:"Filets de poisson avec riz à la tomate",
-      wk_note:"Ici du lundi au jeudi, à titre d’exemple. Ouvert 7 jours sur 7 : appelez-nous pour le plat du jour.",
+      wk_note:"Une semaine d’exemple, du lundi au samedi. Le dimanche a sa liste, juste en dessous. Appelez-nous pour le plat du jour.",
       dom_s:"Le dimanche",s1:"Côte à l’os",s2:"Cabri",s3:"Porcelet au feu de bois",s4:"Rôti de veau",s5:"Steak de cheval",take:"Sur place ou à emporter",
       casa_s:"De la maison",c1:"Picanha garnie au plat",c2:"Morue grillée",c3:"Poulpe grillé",c4:"Paella de poisson",back:"Retour à l’accueil",
       alt_leitao:"Illustration façon azulejo peint à la main : un porcelet rôti sur une planche, avec des oranges et des pommes de terre.",
@@ -503,8 +521,8 @@ html.lay .day:not(.laid) .day-in{opacity:0}
       w_t:"Rouges"},
     pt:{_title:"A ementa e a carta · Restaurant Welcome · Esch-sur-Alzette",lang_aria:"Idioma",home_aria:"Restaurant Welcome, voltar ao início",week_aria:"O prato do dia",
       title:"A ementa",rule:"O prato do dia, o leitão de domingo e a carta de todo o ano. No local ou para levar.",
-      d1:"",d2:"",d3:"",d4:"",d1m:"",d1f:"",d2m:"",d2f:"",d3m:"",d3f:"",d4m:"",d4f:"",
-      wk_note:"Aqui de segunda a quinta, como exemplo. Aberto todos os dias: ligue-nos para saber o prato do dia.",
+      d1:"",d2:"",d3:"",d4:"",d5:"",d6:"",d5m:"",d5f:"",d6m:"",d6f:"",d1m:"",d1f:"",d2m:"",d2f:"",d3m:"",d3f:"",d4m:"",d4f:"",
+      wk_note:"Uma semana de exemplo, de segunda a sábado. O domingo tem a sua lista, logo abaixo. Ligue-nos para saber o prato do dia.",
       dom_s:"",s1:"",s2:"",s3:"",s4:"",s5:"",take:"No local ou para levar",casa_s:"",c1:"",c2:"",c3:"",c4:"",back:"Voltar ao início",
       alt_leitao:"Ilustração ao estilo de azulejo pintado à mão: um leitão assado numa tábua, com laranjas e batatas.",
       bom:"",foot_days:"Todos os dias",btn_call:"Ligar",
@@ -528,10 +546,10 @@ html.lay .day:not(.laid) .day-in{opacity:0}
       w_t:""},
     de:{_title:"Wochenkarte und Speisekarte · Restaurant Welcome · Esch-sur-Alzette",lang_aria:"Sprache",home_aria:"Restaurant Welcome, zur Startseite",week_aria:"Das Tagesgericht",
       title:"Die Karte",rule:"Das Tagesgericht, das Spanferkel am Sonntag und die Speisekarte fürs ganze Jahr. Vor Ort oder zum Mitnehmen.",
-      d1:"Montag",d2:"Dienstag",d3:"Mittwoch",d4:"Donnerstag",
+      d1:"Montag",d2:"Dienstag",d3:"Mittwoch",d4:"Donnerstag",d5:"Freitag",d6:"Samstag",d5m:"Picanha in Scheiben, mit Beilagen auf dem Teller",d5f:"Gemischte frittierte Fische",d6m:"Cabidela-Reis mit Huhn",d6f:"Fisch-Paella",
       d1m:"Kalbsschnitzel mit Champignons",d1f:"Gegrillte Dorade",d2m:"Gegrillte Schweinerippchen",d2f:"Nudeln mit Lachs",
       d3m:"Steak auf portugiesische Art oder Pferdesteak",d3f:"Gegrillter Degenfisch",d4m:"Gemischte Fleischgrillplatte",d4f:"Fischfilets mit Tomatenreis",
-      wk_note:"Hier Montag bis Donnerstag als Beispiel. Täglich geöffnet: Rufen Sie uns an, um das Tagesgericht zu erfahren.",
+      wk_note:"Eine Beispielwoche von Montag bis Samstag. Der Sonntag hat seine eigene Liste, gleich darunter. Rufen Sie uns an, um das Tagesgericht zu erfahren.",
       dom_s:"Sonntags",s1:"Rinderkotelett",s2:"Zicklein",s3:"Spanferkel vom Holzfeuer",s4:"Kalbsbraten",s5:"Pferdesteak",take:"Vor Ort oder zum Mitnehmen",
       casa_s:"Vom Haus",c1:"Picanha in Scheiben, mit Beilagen",c2:"Gegrillter Klippfisch",c3:"Gegrillter Oktopus",c4:"Fisch-Paella",back:"Zur Startseite",
       alt_leitao:"Illustration im Stil handbemalter Azulejos: ein gebratenes Spanferkel auf einem Brett, mit Orangen und Kartoffeln.",
@@ -556,10 +574,10 @@ html.lay .day:not(.laid) .day-in{opacity:0}
       w_t:"Rot"},
     en:{_title:"The menu · Restaurant Welcome · Esch-sur-Alzette",lang_aria:"Language",home_aria:"Restaurant Welcome, back to the home page",week_aria:"The dish of the day",
       title:"The menu",rule:"The dish of the day, the suckling pig on Sundays and the full menu all year. Eat in or take away.",
-      d1:"Monday",d2:"Tuesday",d3:"Wednesday",d4:"Thursday",
+      d1:"Monday",d2:"Tuesday",d3:"Wednesday",d4:"Thursday",d5:"Friday",d6:"Saturday",d5m:"Sliced picanha, served with its sides",d5f:"Mixed fried fish",d6m:"Chicken cabidela rice",d6f:"Fish paella",
       d1m:"Veal escalope with mushrooms",d1f:"Grilled sea bream",d2m:"Grilled pork ribs",d2f:"Pasta with salmon",
       d3m:"Steak Portuguese style, or horse steak",d3f:"Grilled scabbardfish",d4m:"Mixed grilled meats",d4f:"Fish fillets with tomato rice",
-      wk_note:"Monday to Thursday are shown as an example. Open every day: call us for today’s dishes.",
+      wk_note:"A sample week, Monday to Saturday. Sunday has its own list, just below. Call us for today’s dishes.",
       dom_s:"On Sundays",s1:"Rib of beef",s2:"Kid goat",s3:"Wood-fired suckling pig",s4:"Roast veal",s5:"Horse steak",take:"Eat in or take away",
       casa_s:"From the house",c1:"Sliced picanha, with the sides",c2:"Grilled salt cod",c3:"Grilled octopus",c4:"Fish paella",back:"Back to the home page",
       alt_leitao:"Hand-painted azulejo-style illustration: a roast suckling pig on a board, with oranges and potatoes.",
