@@ -685,6 +685,10 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
 /* r52: on laptops the ingredient lists read beside the large dish names */
 @media (min-width:900px){ .cap .anat li{font-size:16px;line-height:1.4} }
 @media (min-width:1200px){ .cap .anat{gap:8px} .cap .anat li{font-size:20px} }
+/* r54: on phones the second film takes about twice the scroll, so it plays at a calmer pace */
+@media (max-width:899px){ .scene.s-bobun{--len:290vh} }
+/* r54: the text band no longer ends in a hard line over the film; its ground melts into the stage below */
+.breath{background:linear-gradient(var(--mist) 0,var(--mist) calc(100% - 28vh),rgba(238,243,241,0) 100%)}
 </style>
 </head>
 <body>
@@ -980,7 +984,7 @@ footer .legal{flex:0 0 100%;margin:var(--s2) 0 0;padding-top:var(--s2);border-to
         return [{ w: a, cx: W / 2, cy: H - .97 * a * R + a * R / 2 }, { w: b, cx: .34 * W + .006 * b, cy: H / 2 }]; },
       mob: (W, H) => { const a = (W - 32) / .94, b = 1.6 * W;
         return [{ w: a, cx: W / 2, cy: .6 * H }, { w: b, cx: W / 2 + .006 * b, cy: .41 * H - .48 * b * R + b * R / 2 }]; } },
-    bobun: { dir: 'seq-bobun' + SET, sky: [[218, 231, 232], [232, 239, 239]], top: [.14, .11], bot: [.3, .14], bump: [.08, .45],
+    bobun: { dir: 'seq-bobun' + SET, sky: [[218, 231, 232], [232, 239, 239]], top: MOB ? [.34, .11] : [.14, .11], bot: MOB ? [.42, .14] : [.3, .14], bump: [.08, .45],   // r54: phones feather the opening frame further
       desk: (W, H) => { const a = Math.min(.9 * W, .84 * H / R), b = Math.min(.88 * W, .74 * H / R);
         return [{ w: a, cx: W / 2, cy: .52 * H }, { w: b, cx: .57 * W + .007 * b, cy: H / 2 }]; },
       // r25: the end frame centres bowl + sauce dish as a pair (.22-.965 of the frame), both whole
