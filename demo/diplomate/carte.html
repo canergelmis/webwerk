@@ -104,8 +104,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .plate img{width:100%;height:100%;object-fit:var(--fit,cover);scale:var(--z,.86)}
 .plate.spin{transition:rotate .9s cubic-bezier(.2,.8,.2,1)}
 .plate{position:relative}
-.plate .face{position:absolute;inset:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;padding:0 15%;text-align:center;opacity:0;transition:opacity .22s;font-size:calc(var(--pw) * .135);box-shadow:inset 0 0 0 calc(var(--pw) * .045) var(--paper),inset 0 0 0 calc(var(--pw) * .052) #d6d6d6}
-.plate.show .face{opacity:1}
+.plate .face{position:absolute;inset:0;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;padding:0 15%;text-align:center;font-size:calc(var(--pw) * .135);box-shadow:inset 0 0 0 calc(var(--pw) * .045) var(--paper),inset 0 0 0 calc(var(--pw) * .052) #d6d6d6}
 .plate .face b{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em;text-wrap:balance;hyphens:auto;overflow-wrap:anywhere}
 .plate .face small{font-family:'Public Sans',sans-serif;font-weight:700;font-size:max(11px,.4em);color:var(--red);letter-spacing:.04em}
 .plate-w.tap{position:relative}
@@ -121,16 +120,14 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 .bowls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .bowl,.cup,.saucer{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:8%;overflow-wrap:anywhere;hyphens:auto}
 .bowl{border:5px solid var(--paper);font-family:'League Gothic',sans-serif;font-size:22px;line-height:.95;text-transform:uppercase;color:var(--paper)}
-.bowl:nth-child(3n+2){background:var(--paper);color:var(--ink)}
 /* the juices: glasses seen from above */
 .more{margin-top:-10px}
 .cups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.cup{background:var(--red);color:var(--ink);box-shadow:inset 0 0 0 4px var(--paper);font-family:'Public Sans',sans-serif;font-weight:700;font-size:15px;line-height:1.2}
-.cup:nth-child(even){background:var(--paper)}
+.cup{color:var(--ink);box-shadow:inset 0 0 0 4px var(--paper);font-family:'Public Sans',sans-serif;font-weight:700;font-size:15px;line-height:1.2}
 /* the desserts: small plates */
 .saucers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .saucer{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 9px var(--paper),inset 0 0 0 10px #d6d6d6;font-family:'Public Sans',sans-serif;font-weight:700;font-size:17px;line-height:1.25;padding:14%}
-.glass{position:relative;flex:none;width:var(--pw);height:var(--pw);margin:calc((var(--bh) - var(--pw)) / 2) 0;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 calc(var(--pw) * .1) var(--ink),inset 0 0 0 calc(var(--pw) * .5) var(--red);filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.glass{position:relative;flex:none;width:var(--pw);height:var(--pw);margin:calc((var(--bh) - var(--pw)) / 2) 0;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 calc(var(--pw) * .1) var(--ink),inset 0 0 0 calc(var(--pw) * .5) var(--j,var(--red));filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .glass::after{content:"";position:absolute;left:54%;top:-12%;width:6px;height:62%;background:var(--paper);rotate:24deg;transform-origin:50% 100%}
 .js .pop{opacity:0;scale:.6}
 .js .pop.in{opacity:1;scale:1;transition:opacity .25s ease-out var(--d,0ms),scale .4s cubic-bezier(.2,1.4,.4,1) var(--d,0ms)}
@@ -188,6 +185,16 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   .foot{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:36px;align-items:center;max-width:1600px;margin:0 auto;text-align:left;padding:40px var(--gutter) 48px;border-top:2px solid var(--red)}
   .disc{flex-basis:100%}
 }
+/* round 4: two colours join from their own table (grilled pineapple gold, açaí), and one call to action */
+:root{--gold:#f5b82e;--acai:#3d1f52}
+.cta{position:fixed;z-index:40;right:var(--gutter);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:var(--gold);color:var(--ink);font-family:'Public Sans',sans-serif;font-weight:800;font-size:16px;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 2px var(--ink)}
+.cta svg{width:20px;height:20px;flex:none}
+.hcall{display:none}
+.foot{padding-bottom:88px}
+@media (min-width:1024px){.cta{display:none}.hcall{display:flex;align-items:center;gap:8px;background:var(--gold);padding:0 14px}.foot{padding-bottom:48px}}
+/* bowls and glasses take the colour of what is in them */
+.bowl{background:var(--c,transparent);color:var(--t,var(--paper))}
+.cup{background:var(--c,var(--paper))}
 </style>
 </head>
 <body>
@@ -206,7 +213,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
       <nav class="pages" data-i18n-label="aria_pages" aria-label="Pages">
         <a href="index.html" data-i18n="nav_other">Accueil</a>
       </nav>
-      <a class="hcall" href="tel:+35228261194">28 26 11 94</a>
+      <a class="hcall" href="tel:+35228261194"><span data-i18n="cta">Réserver</span> 28 26 11 94</a>
     </div>
   </div>
 </header>
@@ -215,14 +222,14 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
   <!-- 1. the placemat: title, then the rodízio plate lands on the first red band -->
   <section class="mat" aria-labelledby="carte">
     <h1 class="g up" id="carte"><span data-i18n="cart_h">La carte</span><span class="sub">Le Diplomate</span></h1>
-    <div class="bar hero"><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.02"><img src="assets/cut-picanha-macro.webp" width="900" height="1316" data-i18n-alt="alt_p_pic" alt="Picanha sur la broche, photo du restaurant" fetchpriority="high" decoding="async"></button></span></div>
+    <div class="bar hero"><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.02"><span class="face"><b style="font-size:1.75em">Picanha</b><small>1 / 5</small></span></button></span></div>
     <h2 class="g up tag" id="rodizio-titre" data-i18n="rod_h">Rodízio de viande<br> à volonté</h2>
     <ul class="vh" data-reveal><li data-i18n="r_1">Picanha</li><li data-i18n="r_2">Ananas grillé</li><li data-i18n="r_3">Poulet</li><li data-i18n="r_4">Saucisse</li><li data-i18n="r_5">Costela</li></ul>
   </section>
 
   <!-- 2. plats et menu du jour (their category) -->
   <section class="mat" aria-labelledby="plats-titre">
-    <div class="bar"><h2 class="g up" id="plats-titre" data-i18n="plats_h">Plats et menu du jour</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.04"><img src="assets/cut-cheese-skewer.webp" width="700" height="1120" data-i18n-alt="alt_p_viande" alt="Viande grillée au fromage sur la broche, photo du restaurant" loading="lazy" decoding="async"></button></span></div>
+    <div class="bar"><h2 class="g up" id="plats-titre" data-i18n="plats_h">Plats et menu du jour</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:1.04"><span class="face"><b style="font-size:1.75em">Picanha</b><small>1 / 13</small></span></button></span></div>
     <div class="duo">
       <div class="dish">
         <h3 class="g up">Picanha</h3>
@@ -235,12 +242,12 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     </div>
     <!-- the sides both plates come with, as the bowls on their table -->
     <ul class="bowls" data-i18n-label="aria_sides" aria-label="Accompagnements">
-      <li class="bowl pop" data-i18n="s_riz">Riz</li>
-      <li class="bowl pop" data-i18n="s_haricots">Haricots noirs</li>
-      <li class="bowl pop" data-i18n="s_vinaigrette">Vinai&shy;grette</li>
-      <li class="bowl pop">Farofa</li>
-      <li class="bowl pop" data-i18n="s_choux">Choux verts</li>
-      <li class="bowl pop" data-i18n="s_frites">Frites</li>
+      <li class="bowl pop" style="--c:#f4efe2;--t:#000" data-i18n="s_riz">Riz</li>
+      <li class="bowl pop" style="--c:#24150f" data-i18n="s_haricots">Haricots noirs</li>
+      <li class="bowl pop" style="--c:#c93a22" data-i18n="s_vinaigrette">Vinai&shy;grette</li>
+      <li class="bowl pop" style="--c:#e2b660;--t:#000">Farofa</li>
+      <li class="bowl pop" style="--c:#2f6b34" data-i18n="s_choux">Choux verts</li>
+      <li class="bowl pop" style="--c:#f2c230;--t:#000" data-i18n="s_frites">Frites</li>
     </ul>
     <ul class="menu two">
         <li><span class="n">Bitoque</span></li>
@@ -259,7 +266,7 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 
   <!-- 3. snaks divers (their spelling) -->
   <section class="mat" aria-labelledby="snaks-titre">
-    <div class="bar flip"><h2 class="g up" id="snaks-titre" data-i18n="snaks_h">Snaks divers</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:.92"><img src="assets/sticker-acai.webp" width="620" height="531" data-i18n-alt="alt_p_acai" alt="Açaí en coupe, photo du restaurant" loading="lazy" decoding="async"></button></span></div>
+    <div class="bar flip"><h2 class="g up" id="snaks-titre" data-i18n="snaks_h">Snaks divers</h2><span class="plate-w"><button type="button" class="plate" data-turn style="--z:.92"><span class="face"><b style="font-size:1.35em">Sanduíche de picanha</b><small>1 / 7</small></span></button></span></div>
     <ul class="menu two">
         <li><span class="n" data-i18n="m_sandu">Sanduíche de picanha</span></li>
         <li><span class="n">Bifanas</span></li>
@@ -284,21 +291,21 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
 
   <!-- 5. jus de fruits: a tray of glasses seen from above; caipirinhas by name only -->
   <section class="mat" aria-labelledby="jus-titre">
-    <div class="bar"><h2 class="g up" id="jus-titre" data-i18n="jus_h">Jus de fruits</h2><span class="glass" aria-hidden="true"></span></div>
+    <div class="bar"><h2 class="g up" id="jus-titre" data-i18n="jus_h">Jus de fruits</h2><span class="glass" style="--j:#f6a51c" aria-hidden="true"></span></div>
     <p class="t3 more" data-i18n="jus_more">plus de 20 saveurs</p>
     <ul class="cups">
-      <li class="cup pop" data-i18n="f_mangue">Mangue</li>
-      <li class="cup pop" data-i18n="f_corossol">Corossol</li>
-      <li class="cup pop" data-i18n="f_fraise">Fraise</li>
-      <li class="cup pop">Cupuaçu</li>
-      <li class="cup pop">Maracujá</li>
-      <li class="cup pop" data-i18n="f_ananas">Ananas</li>
-      <li class="cup pop" data-i18n="f_acerola">Acérola</li>
-      <li class="cup pop" data-i18n="f_goyave">Goyave</li>
-      <li class="cup pop" data-i18n="f_orange">Orange</li>
-      <li class="cup pop">Cajá</li>
+      <li class="cup pop" style="--c:#f6a51c" data-i18n="f_mangue">Mangue</li>
+      <li class="cup pop" style="--c:#efeadb" data-i18n="f_corossol">Corossol</li>
+      <li class="cup pop" style="--c:#ea5566" data-i18n="f_fraise">Fraise</li>
+      <li class="cup pop" style="--c:#d9c08f">Cupuaçu</li>
+      <li class="cup pop" style="--c:#f4c82a">Maracujá</li>
+      <li class="cup pop" style="--c:#f3dc5c" data-i18n="f_ananas">Ananas</li>
+      <li class="cup pop" style="--c:#e0452f" data-i18n="f_acerola">Acérola</li>
+      <li class="cup pop" style="--c:#f29a9a" data-i18n="f_goyave">Goyave</li>
+      <li class="cup pop" style="--c:#f58a1f" data-i18n="f_orange">Orange</li>
+      <li class="cup pop" style="--c:#f0b23a">Cajá</li>
     </ul>
-    <div class="bar flip"><h2 class="g up">Caipirinhas</h2><span class="glass" aria-hidden="true"></span></div>
+    <div class="bar flip"><h2 class="g up">Caipirinhas</h2><span class="glass" style="--j:#cfe08a" aria-hidden="true"></span></div>
   </section>
 
   <!-- 6. infos -->
@@ -310,6 +317,8 @@ h2.sec{font-size:var(--gm);margin-bottom:10px}
     <p class="t4 order" data-i18n="order">Commander : Wolt, Uber Eats, Wedely</p>
   </section>
 </main>
+
+<a class="cta" href="tel:+35228261194"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span data-i18n="cta">Réserver</span><span class="vh"> 28 26 11 94</span></a>
 
 <footer class="foot">
   <div class="fmeta">
@@ -343,7 +352,7 @@ var I18N = {
   jus_h:"Jus de fruits", jus_more:"plus de 20 saveurs",
   f_mangue:"Mangue", f_corossol:"Corossol", f_fraise:"Fraise", f_ananas:"Ananas",
   f_acerola:"Acérola", f_goyave:"Goyave", f_orange:"Orange",
-  info_h:"Infos et réservations", addr:"9, route de Kayl, Dudelange",
+  cta:"Réserver", info_h:"Infos et réservations", addr:"9, route de Kayl, Dudelange",
   hours:"Tous les jours, du matin à 1h", order:"Commander : Wolt, Uber Eats, Wedely",
   disclaimer:"Proposition de site non officielle, réalisée par Webwerk à partir d'informations et de photos publiques, sans lien avec l'établissement ; sur la page d'accueil, la picanha en tête et les cinq broches sont des illustrations générées. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle."
  },
@@ -369,7 +378,7 @@ var I18N = {
   jus_h:"Sumos naturais", jus_more:"mais de 20 sabores",
   f_mangue:"Manga", f_corossol:"Graviola", f_fraise:"Morango", f_ananas:"Ananás",
   f_acerola:"Acerola", f_goyave:"Goiaba", f_orange:"Laranja",
-  info_h:"Informações e reservas", addr:"9, route de Kayl, Dudelange",
+  cta:"Reservar", info_h:"Informações e reservas", addr:"9, route de Kayl, Dudelange",
   hours:"Todos os dias, de manhã até à 1h", order:"Encomendar: Wolt, Uber Eats, Wedely",
   disclaimer:"Proposta de site não oficial, criada pela Webwerk a partir de informações e fotografias públicas, sem qualquer ligação ao estabelecimento; na página inicial, a picanha no topo e os cinco espetos são ilustrações geradas. Estatísticas de visitas anónimas, sem cookies nem dados pessoais."
  },
@@ -395,7 +404,7 @@ var I18N = {
   jus_h:"Fruchtsäfte", jus_more:"über 20 Sorten",
   f_mangue:"Mango", f_corossol:"Graviola", f_fraise:"Erdbeere", f_ananas:"Ananas",
   f_acerola:"Acerola", f_goyave:"Guave", f_orange:"Orange",
-  info_h:"Infos & Reservierung", addr:"9, route de Kayl, Dudelange",
+  cta:"Reservieren", info_h:"Infos & Reservierung", addr:"9, route de Kayl, Dudelange",
   hours:"Täglich von morgens bis 1 Uhr", order:"Bestellen: Wolt, Uber Eats, Wedely",
   disclaimer:"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal; auf der Startseite sind die Picanha oben und die fünf Spieße generierte Illustrationen. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten."
  },
@@ -421,7 +430,7 @@ var I18N = {
   jus_h:"Fruit juices", jus_more:"over 20 flavours",
   f_mangue:"Mango", f_corossol:"Soursop", f_fraise:"Strawberry", f_ananas:"Pineapple",
   f_acerola:"Acerola", f_goyave:"Guava", f_orange:"Orange",
-  info_h:"Info & bookings", addr:"9, route de Kayl, Dudelange",
+  cta:"Book a table", info_h:"Info & bookings", addr:"9, route de Kayl, Dudelange",
   hours:"Every day, from morning until 1 a.m.", order:"Order: Wolt, Uber Eats, Wedely",
   disclaimer:"An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue; on the home page, the picanha at the top and the five skewers are generated illustrations. Anonymous visit statistics, with no cookies and no personal data."
  }
@@ -518,16 +527,15 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
   /* a plate that is showing a dish follows the language switch */
   [].forEach.call(document.querySelectorAll('.lang button'), function(bt){ bt.addEventListener('click', function(){ setTimeout(function(){ plates.forEach(function(el){ if (el._write) el._write(); }); }, 0); }); });
   plates.forEach(function(el){
-    el._spin = 0; el._i = 0;
+    el._spin = 0; el._i = 1; el._tapped = false;
     var sec = el.closest('.mat'), face = null;
     var names = function(){ return [].slice.call(sec.querySelectorAll('[data-reveal] li, .dish h3, .menu .n')); };
     if (el.tagName === 'BUTTON' && names().length) {
-      face = document.createElement('span'); face.className = 'face'; face.setAttribute('aria-live', 'polite');
-      el.appendChild(face); el.parentNode.classList.add('tap');
+      face = el.querySelector('.face'); face.setAttribute('aria-live', 'polite'); el.parentNode.classList.add('tap');
     }
     var write = function(){
       var list = names(), i = el._i;
-      list.forEach(function(n, k){ (n.closest('.menu li') || n).classList.toggle('on', k === i - 1); });
+      list.forEach(function(n, k){ (n.closest('.menu li') || n).classList.toggle('on', el._tapped && k === i - 1); });
       face.textContent = '';
       if (i) {
         var b = document.createElement('b'), c = document.createElement('small');
@@ -536,13 +544,13 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
         b.style.fontSize = (w <= 8 && n <= 12 ? 1.75 : w <= 10 && n <= 22 ? 1.35 : 1) + 'em';   /* short names are lettered large */
         face.appendChild(b); face.appendChild(c);
       }
-      el.classList.toggle('show', !!i);
     };
-    el._write = function(){ if (face && el._i) write(); };
+    el._write = function(){ if (face) write(); };
+    if (face) setTimeout(write, 0);   /* the first dish, in the reader's language */
     el.addEventListener('click', function(){
       if (!still) { el._spin += 360; el.classList.add('spin'); el.style.rotate = el._spin + 'deg'; }
       if (!face) return;
-      el._i = (el._i + 1) % (names().length + 1);   /* after the last dish, back to the photo */
+      el._i = el._i % names().length + 1; el._tapped = true;   /* after the last dish, the first again */
       setTimeout(write, still ? 0 : 240);
     });
   });
