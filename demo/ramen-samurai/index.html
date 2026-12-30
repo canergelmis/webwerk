@@ -118,6 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* the ramen-cat noren and the bowl behind it */
 .noren{will-change:transform}
 .noren .rod.t{z-index:3;top:-10px;height:18px;border-radius:9px}
+.noren.wide .rod.t::before,.noren.wide .rod.t::after{display:none}
 .slit{position:absolute;top:0;bottom:0;width:30px;transform:translateX(-50%);mix-blend-mode:screen;
   background:radial-gradient(40% 50% at 50% 55%,rgba(255,200,120,.75),rgba(255,150,60,0) 70%)}
 .nh{position:absolute;top:0;height:100%;background-repeat:no-repeat;will-change:transform;box-shadow:0 24px 50px rgba(0,0,0,.55)}
@@ -528,6 +529,7 @@ function layout(){
   nOff = portrait ? document.querySelector('.hd').offsetHeight + 8 : 0;
   const nTh = Th - nOff, nw = nTh * 1469 / 2000, nor = $('noren'), SEAM = .47, OV = 1;
   nor.style.width = nw + 'px'; nor.style.height = nTh + 'px'; nor.nw = nw;
+  nor.classList.toggle('wide', nw > W);   // wider than the screen: one hanging cord would show alone, so hide both
   for (const [el, a, b] of [[$('nl'), 0, SEAM], [$('nr'), SEAM, 1]]) {
     const l = a * nw - (a ? OV : 0), r = b * nw + (b < 1 ? OV : 0);
     el.style.left = l + 'px'; el.style.width = (r - l) + 'px';
