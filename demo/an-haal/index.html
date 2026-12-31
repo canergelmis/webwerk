@@ -2,386 +2,350 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>An Haal, restaurant à Echternach</title>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/aff-knid.webp" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/literata-normal-latin.woff2" crossorigin>
 <meta name="description" content="Restaurant An Haal, 10 rue de la Gare, Echternach. Cuisine &amp; convivialité. Lundi jour de repos. Tél. 72 60 81.">
 <meta name="robots" content="noindex">
 <style>
-@font-face{font-family:Literata;font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/literata-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:Literata;font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/literata-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:Cinzel;src:url(assets/fonts/cinzel-u7gt7GT7LEc.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:"Cinzel X";src:url(assets/fonts/cinzel-3mVu7gt79mT7.woff2) format('woff2');font-weight:400 900;font-display:swap}
-:root{--wall:#fcf5e5;--green:#0f1d0d;--ochre:#b4843c;--ochre-l:#e3bf7c;--ink:#1c2418;
-  --f-h:clamp(30px,6vw,52px);--f-b:17px;--f-l:12px;--f-s:13px}
-*{box-sizing:border-box;margin:0}
-html{background:var(--wall);scroll-behavior:smooth}
-body{font-family:Literata,Georgia,'Times New Roman',serif;color:var(--ink);background:var(--wall);font-size:var(--f-b);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.lab{font-family:Cinzel,"Cinzel X",serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:var(--f-l);color:var(--green)}
-h2,h3{text-wrap:balance;font-weight:500;font-size:var(--f-h);line-height:1.08;letter-spacing:-.01em}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/archivo-latin.woff2) format('woff2')}
+:root{--g:#17301a;--ink:#14291a;--o:#b4843c;--ol:#e3bf7c;--p:#f7efdc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--p)}
+body{font-family:Archivo,system-ui,sans-serif;font-weight:500;color:var(--ink);overflow-x:hidden}
+svg,img{display:block}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.src{display:block;margin-top:8px;font-size:var(--f-s);opacity:.78}
+#run{position:relative;height:calc(100svh + 6 * 90svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--p)}
 
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;pointer-events:none}
-.bar>*{pointer-events:auto}
-.lang{display:flex;gap:2px;background:var(--wall);padding:3px;border-radius:99px}
-.lang button{font-family:Cinzel,"Cinzel X",serif;font-size:var(--f-l);letter-spacing:.16em;padding:9px 11px;min-width:44px;min-height:38px;border-radius:99px;color:var(--green)}
-.lang button[aria-pressed=true]{background:var(--green);color:var(--wall)}
-.call{font-family:Cinzel,"Cinzel X",serif;font-weight:600;font-size:var(--f-s);letter-spacing:.14em;text-decoration:none;background:var(--green);color:var(--wall);padding:13px 18px;border-radius:99px;box-shadow:0 0 0 1px rgba(227,191,124,.45)}
+/* one poster = the whole screen, printed in two passes */
+.po{position:absolute;inset:0;visibility:hidden}
+.po.on{visibility:visible}
+.l1,.l2{position:absolute;inset:0;clip-path:inset(0 0 100% 0)}
+.l1{background:var(--pass1)}
+.l2{background:var(--ground);color:var(--ink);transform:translate(11px,-9px) rotate(.55deg);transform-origin:50% 40%}
+.po.on .l1{animation:wipe .6s cubic-bezier(.65,0,.3,1) forwards}
+.po.on .l2{animation:wipe .6s .52s cubic-bezier(.65,0,.3,1) forwards,reg .3s 1.2s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-3% -3% -3% -3%)}}
+@keyframes reg{to{transform:none}}
+.bar{position:absolute;left:0;right:0;top:0;height:10px;background:rgba(15,29,13,.55);box-shadow:0 6px 14px rgba(0,0,0,.25);transform:translateY(-20px);z-index:5}
+.po.on .bar{animation:bar .6s cubic-bezier(.65,0,.3,1),bar .6s .52s cubic-bezier(.65,0,.3,1)}
+@keyframes bar{from{transform:translateY(-20px)}to{transform:translateY(102svh)}}
+.stage:after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* scenes: a pinned wall; a niche opens (or closes) with the scroll */
-.scene{position:relative;height:250vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wall)}
-.plaster{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#fffaf0 0%,var(--wall) 60%,var(--wall) 100%)}
-.wallc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:78px 22px 26px;will-change:opacity}
-.world{position:absolute;inset:0;will-change:clip-path}
-.world img{position:absolute;left:0;top:0;object-fit:cover;display:block;will-change:transform}
-.cap{z-index:5;position:absolute;left:0;right:0;bottom:0;padding:30px 24px 36px;color:#fdf7ea;opacity:0;background:linear-gradient(to top,rgba(8,14,7,.86),rgba(8,14,7,.55) 62%,rgba(8,14,7,0))}
-.cap h2{max-width:16ch}
-.cap p{margin-top:12px;max-width:46ch}
-.logo{width:min(74vw,430px);height:auto}
-.first{z-index:6;color:#fdf7ea;pointer-events:none;background:linear-gradient(to bottom,rgba(8,14,7,.62),rgba(8,14,7,0) 38%,rgba(8,14,7,0) 52%,rgba(8,14,7,.8))}
-.sp{aspect-ratio:664/304}
-.top{z-index:7;pointer-events:none}
-.top h1{position:relative;font-size:0;line-height:0;pointer-events:auto}
-.top .w{position:absolute;left:0;top:0;filter:brightness(0) invert(1)}
-.first .lab{color:#fdf7ea}
-.first h2{margin-bottom:14px;max-width:14ch}
-#mur .world{background:#18230f}
-.h-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
-.facts{max-width:560px}
-.facts h3{color:var(--green);margin:0 0 12px}
-.facts ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;text-align:left}
-.facts li{padding:6px 0;border-bottom:1px solid rgba(15,29,13,.16)}
+/* the image: bigger than the phone, bleeding off both sides */
+.art{position:absolute;left:50%;bottom:-5svh;width:min(132vw,58svh);max-width:none;aspect-ratio:4/5;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
+.art.up{width:min(152vw,66svh);bottom:-8svh}
+.art img{position:absolute;inset:0;width:100%;height:100%}
+.art .steam{clip-path:inset(0 0 61% 0);filter:url(#boil)}
+.art .body{clip-path:inset(38.6% 0 0 0)}
 
-/* the card: plain wall, dishes in two columns */
-.card{position:relative;background:var(--wall);padding:84px 22px 96px}
-.card .in{max-width:820px;margin:0 auto}
-.card h3{color:var(--green)}
-.dishes{list-style:none;padding:0;margin:22px 0 0}
-.dishes li{padding:14px 0;border-bottom:1px solid rgba(15,29,13,.16)}
-.dishes b{display:block;font-weight:500;font-size:22px;line-height:1.25;color:var(--green)}
-.dishes span{font-size:var(--f-s)}
-.al{display:block;width:100%;height:auto;aspect-ratio:300/640;object-fit:cover}
-figcaption{font-size:var(--f-s);text-align:center;margin-top:10px;opacity:.78}
+.txt{position:absolute;left:6vw;right:6vw;top:calc(env(safe-area-inset-top) + 50px);z-index:3}
+.kick{font-weight:800;font-size:3.3vw;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;margin-bottom:1.6vw}
+.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.96;text-transform:uppercase;letter-spacing:-.012em;font-size:var(--fs,24.5vw)}
+.lb{font-weight:800;font-size:4.7vw;line-height:1.18;margin-top:2.4vw}
+.tr{font-weight:500;font-size:3.9vw;line-height:1.32;margin-top:.8vw}
+.src{position:absolute;left:-4.5vw;top:9svh;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;font-size:10px;letter-spacing:.03em;line-height:1;white-space:nowrap;opacity:.9}
+.inband{position:absolute;left:6vw;right:6vw;bottom:calc(env(safe-area-inset-bottom) + 86px);color:#f7efdc;z-index:2}
+.inband .tr{font-weight:800}
+.inband .own{font-size:11vw;line-height:1.02}
+.lg{height:16vw;width:auto;margin:0 0 3vw -1vw;filter:brightness(0);opacity:.9}
+h1{line-height:0}
+.own{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:4.7vw;line-height:1.05;margin-top:2vw}
 
-/* the house and find us, in their green */
-.house{background:var(--green);color:#f4ecd8;padding:80px 22px 40px}
-.house .in{max-width:1040px;margin:0 auto;display:grid;gap:44px}
-.house .lab{color:var(--ochre-l)}
-.house p{margin-top:14px;max-width:44ch}
-.proof{display:flex;gap:14px;align-items:flex-start}
-.proof figure{flex:1;min-width:0}
-.proof figure+figure{margin-top:14%}
-.find{background:var(--green);color:#f4ecd8;padding:40px 22px 90px}
-.find .in{max-width:1040px;margin:0 auto;display:grid;gap:36px;align-items:center}
-.find .lab{color:var(--ochre-l)}
-.find dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:18px}
-.find dt{font-family:Cinzel,"Cinzel X",serif;font-size:var(--f-l);letter-spacing:.18em;color:var(--ochre-l);padding-top:5px;text-transform:uppercase}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
-.btn{font-family:Cinzel,"Cinzel X",serif;font-weight:600;letter-spacing:.12em;font-size:var(--f-s);text-decoration:none;padding:16px 22px;border-radius:99px;border:1px solid var(--ochre-l);color:#f4ecd8}
-.btn.pri{background:var(--ochre);border-color:var(--ochre);color:#16130a}
-.btn:not(.pri){border:0;padding:16px 6px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--ochre-l)}
-.map{display:block;border-radius:6px;overflow:hidden;text-decoration:none}
-.map svg{display:block;width:100%;height:auto}
-footer{background:#0a140a;color:#cfc4a6;font-size:var(--f-s);padding:26px 22px 34px;text-align:center}
-footer p{max-width:70ch;margin:0 auto}
-footer p+p{margin-top:8px}
+.disc{position:absolute;right:-34vw;bottom:-22vw;width:120vw;aspect-ratio:1;border-radius:50%;background:var(--o)}
+.band{position:absolute;left:0;right:0;bottom:0;height:24svh;background:var(--o)}
+.list{list-style:none;margin-top:3vw}
+.list li{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:min(9.6vw,4.9svh);line-height:1.17;border-bottom:.5vw solid currentColor}
+.dishes{list-style:none;margin-top:4vw}
+.dishes li{padding:2.1vw 0;border-bottom:.4vw solid currentColor}
+.dishes b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:min(7vw,3.9svh);line-height:1.08}
+.dishes span{display:block;font-size:3.9vw;line-height:1.3;margin-top:.6vw}
 
-@media (min-width:900px){
-  :root{--f-b:18px}
-  .wallc{padding-top:40px}
-  .cap{padding:70px 72px 64px}
-  .cap h2{max-width:18ch}
-  .house .in{grid-template-columns:1fr 1.1fr;align-items:center}
-  .find .in{grid-template-columns:1fr 1fr}
-  .dishes{columns:2;column-gap:40px}
-  .proof{gap:16px;justify-content:center;align-items:flex-end}
-  .proof figure{max-width:250px}
-  .proof figure+figure{margin-top:0}
-  .dishes li{break-inside:avoid}
+
+.proof{position:absolute;left:0;right:0;bottom:0;height:66svh;z-index:2}
+.proof figure{position:absolute;margin:0}
+.proof .f1{inset:0}
+.proof .f1 img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.proof .f2{right:6vw;top:-5svh;width:36vw;background:var(--p);padding:1.4vw 1.4vw 0}
+.proof .f2 img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:72% center}
+.proof figcaption{font-weight:800;font-size:3.3vw;letter-spacing:.06em;text-transform:uppercase;color:#14291a}
+.proof .f1 figcaption{position:absolute;left:6vw;bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--p);padding:1vw 2vw}
+.proof .f2 figcaption{padding:1.4vw 0 1.6vw}
+.facts{margin-top:3.4vw;display:grid;grid-template-columns:auto 1fr;gap:1.4vw 4vw;font-size:3.9vw;line-height:1.3}
+.facts dt{font-weight:800;font-size:3.3vw;letter-spacing:.14em;text-transform:uppercase;padding-top:.4vw}
+.acts{display:flex;flex-wrap:wrap;gap:2.4vw;margin-top:4vw}
+.btn{display:inline-block;font-weight:800;font-size:3.9vw;letter-spacing:.04em;text-decoration:none;padding:2.6vw 4vw;border:.5vw solid currentColor}
+.map{position:absolute;left:6vw;right:6vw;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:2;display:block}
+.map svg{width:100%;height:auto}
+
+/* always there */
+.call{position:fixed;z-index:50;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%) rotate(-1.5deg);background:var(--p);color:#0f1d0d;
+  font-weight:800;font-size:15px;letter-spacing:.04em;padding:11px 18px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap}
+.call b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;letter-spacing:.03em;margin-left:8px}
+.lang{position:fixed;z-index:50;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;background:var(--p)}
+.lang button{font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.08em;color:#0f1d0d;background:none;border:0;padding:9px 9px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0f1d0d;color:var(--p)}
+
+footer{position:relative;background:#0f1d0d;color:#e9e1cd;padding:34px 6vw 96px;font-size:13px;line-height:1.55}
+footer p{max-width:62ch}footer p+p{margin-top:10px}
+
+@media(max-width:899px) and (max-height:720px){.inband{display:none}.band{height:13svh}.art{width:min(132vw,51svh)}.art.up{width:min(152vw,60svh)}}
+@media(min-width:900px){
+ .art{left:auto;right:-3vw;bottom:auto;top:50%;width:auto;height:118svh;transform:translateY(-50%);
+   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
+ .art.up{width:auto;bottom:auto}
+ .txt{left:5vw;right:auto;width:52vw;top:5svh}
+ .kick{font-size:1.05vw;margin-bottom:.6vw}
+ .big{font-size:var(--fsd,13.4vw)}
+ .lb{font-size:1.9vw;margin-top:1vw}.tr{font-size:1.45vw;margin-top:.3vw}.src{left:-3.3vw;top:10svh;font-size:11px}
+ .inband{left:auto;right:0;width:30vw;bottom:auto;top:50%;transform:translateY(-50%);padding:0 3vw}
+ .half .txt{width:40vw}
+ .inband .own{font-size:3.1vw;white-space:nowrap}
+ .lg{height:6.2vw;margin:0 0 1.6vw -.4vw}
+ .own{font-size:1.9vw;margin-top:1vw}
+ .disc{right:-10vw;bottom:-36vw;width:58vw}
+ .band{left:auto;top:0;height:auto;width:30vw}
+ .list{margin-top:1.4vw;columns:2;column-gap:3vw;width:66vw}
+ .list li{font-size:min(4vw,7.4svh);break-inside:avoid;border-bottom-width:.2vw}
+ .wide .txt{width:62vw}.wide .list{width:62vw}
+ .dishes{margin-top:1.4vw;columns:2;column-gap:3vw}
+ .dishes li{padding:.7vw 0;border-bottom-width:.16vw;break-inside:avoid}
+ .dishes b{font-size:min(2.5vw,4.6svh)}.dishes span{font-size:1.45vw;margin-top:.2vw}
+ .proof{left:auto;right:0;top:0;bottom:0;height:auto;width:50vw}
+ .proof .f2{right:auto;left:-8vw;top:auto;bottom:10svh;width:16vw;padding:.5vw .5vw 0}
+ .proof figcaption{font-size:1.05vw}
+ .proof .f1 figcaption{left:2vw;top:2vw;bottom:auto;padding:.4vw .8vw}
+ .proof .f2 figcaption{padding:.5vw 0 .6vw}
+ .facts{margin-top:1.4vw;gap:.5vw 2vw;font-size:1.45vw}.facts dt{font-size:1.05vw}
+ .acts{gap:.8vw;margin-top:1.6vw}.btn{font-size:1.45vw;padding:.8vw 1.4vw;border-width:.18vw}
+ .map{left:auto;right:5vw;bottom:auto;top:50%;transform:translateY(-50%);width:38vw}
+ .call{left:auto;right:28px;bottom:24px;transform:rotate(-2deg);font-size:16px}
+ .lang{right:28px;top:22px}
+ footer{padding:34px 5vw 60px}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .scene{height:auto}.pin{position:relative}
-}
+@media(prefers-reduced-motion:reduce){.l1,.l2{clip-path:none!important;animation:none!important;transform:none!important}.bar{display:none}}
 </style>
+<noscript><style>#run{height:auto}.stage{position:static;height:auto}.po{position:relative;visibility:visible;min-height:100svh}.l1,.l2{clip-path:none;transform:none}</style></noscript>
 </head>
 <body>
-
-<div class="bar">
-  <div class="lang" role="group" aria-label="Langue">
-    <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="en" aria-pressed="false">EN</button>
-  </div>
-  <a class="call" href="tel:+352726081" aria-label="Appeler le 72 60 81">72 60 81</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".012 .03" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<div class="lang" role="group" data-a="a7" aria-label="Langue">
+  <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="en" aria-pressed="false">EN</button>
 </div>
+<a class="call" href="tel:+352726081"><span data-t="call">Réserver</span> <b>72 60 81</b></a>
 
-<!-- 1 + 2: the wall, then the walk -->
-<section class="scene" data-mode="open" data-n="3" id="mur">
-  <div class="pin">
-    <div class="plaster"></div>
-    <div class="wallc">
-      <div class="logo sp"></div>
-      <div class="h-foot">
-        <p>10, rue de la Gare, Echternach</p>
-        <p class="lab" data-t="closed">Lundi jour de repos</p>
+<main id="run">
+<div class="stage">
+
+  <!-- 1: the house dish, as on their printed card -->
+  <section class="po" style="--pass1:#e9cf9a;--ground:#d7a64c;--ink:#14291a">
+    <div class="l1"><div class="art"><img src="assets/aff-knid-o.webp" alt=""></div></div>
+    <div class="l2">
+      <div class="art"><img class="body" src="assets/aff-knid.webp" width="960" height="1200" data-a="a1" alt="Affiche : une assiette de Kniddelen fumants, imprimée en deux encres"><img class="steam" src="assets/aff-knid.webp" width="960" height="1200" alt=""></div>
+      <div class="txt">
+        <h1><img class="lg" src="assets/logo.webp" width="663" height="303" alt="Restaurant An Haal, Cuisine &amp; convivialité"></h1>
+        <div class="kick"><span>Echternach</span></div>
+        <p class="src" data-t="aff_s">Image d'affiche, ce n'est pas une photo du plat.</p>
+        <h2 class="big">Kniddelen</h2>
+        <p class="lb">mat Speck an Kompott an Zalot</p>
+        <p class="tr" data-t="knid_p">avec lard, compote et salade</p>
       </div>
     </div>
-    <div class="world"><img fetchpriority="high" src="assets/gorge.webp" alt="Peinture : une gorge de rochers et un escalier en forêt"></div>
-    <div class="world"><img src="assets/autumn.webp" alt="Peinture : citrouille, marrons et un verre de vin"></div>
-    <div class="world"><img src="assets/pot.webp" alt="Peinture : une cocotte de Kniddelen au lard"></div>
-    <div class="wallc first" aria-hidden="true">
-      <div class="logo sp"></div>
-      <div class="h-foot">
-        <h2 data-t="walk_h">Après la marche, la table.</h2>
-        <p>10, rue de la Gare, Echternach</p>
-        <p class="lab" data-t="closed">Lundi jour de repos</p>
-      </div>
-    </div>
-    <div class="wallc top">
-      <h1><img class="logo" fetchpriority="high" src="assets/logo.webp" width="664" height="304" alt="Restaurant An Haal — Cuisine &amp; Convivialité"><img class="logo w" src="assets/logo.webp" width="664" height="304" alt="" aria-hidden="true"></h1>
-    </div>
-    <div class="cap">
-      <h2 data-t="walk_h">Après la marche, la table.</h2>
-      <p><span data-t="walk_q">« Lors de notre séjour de deux jours pour la randonnée […] dîner parmi les locaux est une expérience formidable. Produits frais et savoureux. Service chaleureux. »</span>
-      <span class="src" data-t="walk_s">Avis Google, traduit du néerlandais. Image peinte.</span></p>
-    </div>
-  </div>
-</section>
+    <i class="bar"></i>
+  </section>
 
-<!-- 3 + 4: weekly lunch on the wall, then the pot -->
-<section class="scene" data-mode="open" data-n="1" id="semaine">
-  <div class="pin">
-    <div class="plaster"></div>
-    <div class="wallc">
-      <div class="facts">
-        <h3 data-t="week_h">Le menu de la semaine</h3>
-        <p data-t="week_p">Chaque semaine, un menu par jour. Parmi les plats :</p>
-        <ul>
+  <!-- 2: the weekly menu, type only -->
+  <section class="po wide" style="--pass1:#f7efdc;--ground:transparent;--ink:#14291a">
+    <div class="l1"><div class="disc"></div></div>
+    <div class="l2">
+      <div class="txt">
+        <h2 class="big" style="--fs:16.6vw;--fsd:7.4vw" data-t="week_h">Le menu de la semaine</h2>
+        <p class="lb" data-t="week_p">Chaque semaine, un menu par jour. Parmi les plats :</p>
+        <ul class="list">
           <li>Kuddelfleck</li><li>Wäinzoossiss</li><li data-t="w7">Bouchée à la reine</li><li data-t="w8">Choucroute garnie</li><li>Boudin noir</li><li>Cordon bleu</li><li>Blanquette de veau</li><li data-t="w9">Strudel aux pommes</li>
         </ul>
       </div>
     </div>
-    <div class="world"><img src="assets/pot.webp" alt="Peinture : une cocotte de Kniddelen au lard"></div>
-    <div class="cap">
-      <h2>« Kniddelen » mat Speck an Kompott an Zalot</h2>
-      <p><span data-t="pot_p">Kniddelen avec lard, compote et salade. Ou au saumon fumé, sauce crème.</span>
-      <span class="src" data-t="pot_s">Notre carte. Image peinte, ce n'est pas une photo du plat.</span></p>
-    </div>
-  </div>
-</section>
+    <i class="bar"></i>
+  </section>
 
-<!-- 5: the card -->
-<section class="card" id="carte">
-  <div class="in">
-    <div>
-      <h3 data-t="card_h">Des plats du pays, et pour tous les goûts.</h3>
-      <ul class="dishes">
-        <li><b>« Kniddelen » mat Speck</b><span data-t="d1">lard, compote et salade</span></li>
-        <li><b>« Kniddelen » gereecherten Saumon</b><span data-t="d2">saumon fumé, sauce crème et salade</span></li>
-        <li><b>Spaghettis grand-mère</b><span data-t="d3">lard, tomates, champignons</span></li>
-        <li><b>Tarte flambée / Flammkuchen</b><span data-t="d4">à l'ardoise, devant la maison</span></li>
-        <li><b>Burgers</b></li>
-        <li><b>« Et un bon verre… ! »</b><span data-t="d6">la bière Battin</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 6: the season: the painting closes back into its niche -->
-<section class="scene" data-mode="close" data-n="1" id="saison">
-  <div class="pin">
-    <div class="plaster"></div>
-    <div class="wallc">
-      <div class="facts">
-        <h3 data-t="sea_h">La saison</h3>
-        <p data-t="sea_p">Moules et gibier à l'automne, citrouilles, marrons et Fiederwäissen.</p>
+  <!-- 3: a dish from the weekly menus -->
+  <section class="po" style="--pass1:#b4843c;--ground:#253f2d;--ink:#f7efdc">
+    <div class="l1"><div class="art up"><img src="assets/aff-wain-o.webp" alt=""></div></div>
+    <div class="l2">
+      <div class="art up"><img src="assets/aff-wain.webp" width="960" height="1200" data-a="a2" alt="Affiche : une saucisse en spirale et sa sauce moutarde, imprimée en deux encres"></div>
+      <div class="txt">
+        <div class="kick"><span data-t="k_onweek">Au menu de la semaine</span></div>
+        <p class="src" data-t="aff_s">Image d'affiche, ce n'est pas une photo du plat.</p>
+        <h2 class="big" style="--fs:17.4vw;--fsd:9.6vw;color:#e3bf7c;margin-top:.3em">Wäinzoossiss</h2>
+        <p class="lb" data-t="wain_p">avec sauce moutarde</p>
       </div>
     </div>
-    <div class="world"><img src="assets/autumn.webp" alt="Peinture : citrouille, marrons et un verre de vin"></div>
-    <div class="cap" style="opacity:1">
-      <h2 data-t="sea_c">Citrouilles, marrons, Fiederwäissen.</h2>
-      <p><span class="src" data-t="sea_s">Image peinte, d'après la table à notre porte</span></p>
-    </div>
-  </div>
-</section>
+    <i class="bar"></i>
+  </section>
 
-<!-- 7: the house -->
-<section class="house" id="maison">
-  <div class="in">
-    <div>
-      <h3 data-t="house_h">Une maison jaune, dans la rue piétonne.</h3>
-      <p data-t="house_p">Des arches de pierre, une terrasse sur les pavés, des ardoises écrites à la craie.</p>
-    </div>
-    <div class="proof">
-      <figure><img class="al" loading="lazy" src="assets/facade-nuit.webp" width="1120" height="840" alt="La façade jaune du restaurant, le soir"><figcaption data-t="ph1">La maison, le soir</figcaption></figure>
-      <figure><img class="al" loading="lazy" src="assets/salle.webp" width="840" height="1120" alt="La salle du restaurant" style="object-position:72% center"><figcaption data-t="ph2">La salle</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 8: find us -->
-<section class="find" id="venir">
-  <div class="in">
-    <div>
-      <h3 data-t="find_h">Passez la porte.</h3>
-      <dl>
-        <dt data-t="k1">Où</dt><dd>10, rue de la Gare<br>L-6440 Echternach</dd>
-        <dt data-t="k2">Quand</dt><dd data-t="v2">Lundi jour de repos</dd>
-        <dt data-t="k3">Réservation</dt><dd data-t="v3">Par téléphone</dd>
-      </dl>
-      <div class="acts">
-        <a class="btn pri" href="tel:+352726081" data-t="b1">Appeler 72 60 81</a>
-        <a class="btn" href="https://wa.me/352691304744" rel="noopener">WhatsApp</a>
-        <a class="btn" href="https://www.google.com/maps?cid=830371627342605333" rel="noopener" data-t="b3">Itinéraire</a>
+  <!-- 4: the card -->
+  <section class="po wide" style="--pass1:#f7efdc;--ground:transparent;--ink:#14291a">
+    <div class="l1"><div class="band"></div></div>
+    <div class="l2">
+      <div class="inband"><p class="own">Et un bon verre… !</p><p class="tr" data-t="d6">la bière Battin</p></div>
+      <div class="txt">
+        <h2 class="big" style="--fs:22vw;--fsd:8.4vw" data-t="card_b">La carte</h2>
+        <p class="lb" data-t="card_h">Des plats du pays, et pour tous les goûts.</p>
+        <ul class="dishes">
+          <li><b>Kniddelen mat Speck</b><span data-t="d1">lard, compote et salade</span></li>
+          <li><b>Kniddelen gereecherten Saumon</b><span data-t="d2">saumon fumé, sauce crème et salade</span></li>
+          <li><b>Spaghettis grand-mère</b><span data-t="d3">lard, tomates, champignons</span></li>
+          <li><b>Tarte flambée / Flammkuchen</b><span data-t="d4">à l'ardoise, devant la maison</span></li>
+          <li><b>Burgers</b></li>
+        </ul>
       </div>
     </div>
-    <a class="map" href="https://www.google.com/maps?cid=830371627342605333" rel="noopener" aria-label="An Haal sur Google Maps">
-      <svg viewBox="0 0 520 360" role="img" aria-hidden="true">
-        <rect width="520" height="360" fill="#16291a"/>
-        <g fill="#1d3523">
-          <rect x="20" y="24" width="150" height="110" rx="3"/><rect x="190" y="24" width="120" height="110" rx="3"/><rect x="330" y="24" width="170" height="110" rx="3"/>
-          <rect x="20" y="210" width="110" height="126" rx="3"/><rect x="150" y="210" width="160" height="126" rx="3"/><rect x="330" y="210" width="170" height="126" rx="3"/>
-        </g>
-        <rect x="0" y="146" width="520" height="52" fill="#e3bf7c" opacity=".16"/>
-        <g stroke="#e3bf7c" stroke-opacity=".35" stroke-width="1"><path d="M0 146H520M0 198H520"/></g>
-        <text x="26" y="178" fill="#e3bf7c" font-family="Cinzel,'Cinzel X',serif" font-size="13" letter-spacing="3">RUE DE LA GARE</text>
-        <text x="372" y="178" fill="#cfc4a6" font-family="Literata,Georgia,serif" font-size="12" data-t="map_p">rue piétonne</text>
-        <path d="M270 96 A 62 62 0 0 1 270 196 A 62 62 0 0 1 270 96 Z" fill="#b4843c"/>
-        <circle cx="270" cy="146" r="7" fill="#fcf5e5"/>
-        <text x="270" y="84" text-anchor="middle" fill="#fcf5e5" font-family="Cinzel,'Cinzel X',serif" font-size="15" letter-spacing="3">AN HAAL</text>
-        <text x="270" y="240" text-anchor="middle" fill="#cfc4a6" font-family="Literata,Georgia,serif" font-size="12">N° 10</text>
-      </svg>
-    </a>
-  </div>
-</section>
+    <i class="bar"></i>
+  </section>
+
+  <!-- 5: the season -->
+  <section class="po" style="--pass1:#e3bf7c;--ground:#e8d3a2;--ink:#14291a">
+    <div class="l1"><div class="art"><img src="assets/aff-saison-o.webp" alt=""></div></div>
+    <div class="l2">
+      <div class="art"><img src="assets/aff-saison.webp" width="960" height="1200" data-a="a3" alt="Affiche : des marrons et un verre de vin nouveau, imprimée en deux encres"></div>
+      <div class="txt">
+        <p class="src" data-t="sea_s">Image d'affiche, ce n'est pas une photo.</p>
+        <h2 class="big" style="--fs:22vw;--fsd:11vw" data-t="sea_h">La saison</h2>
+        <p class="lb" data-t="sea_p">Moules et gibier à l'automne, citrouilles, marrons et Fiederwäissen.</p>
+      </div>
+    </div>
+    <i class="bar"></i>
+  </section>
+
+  <!-- 6: the house, real photos by guests on Google Maps as proof -->
+  <section class="po half" style="--pass1:#b4843c;--ground:#17301a;--ink:#f7efdc">
+    <div class="l1"></div>
+    <div class="l2">
+      <div class="txt">
+        <h2 class="big" style="--fs:19vw;--fsd:8.6vw;color:#e3bf7c" data-t="house_b">La maison</h2>
+        <p class="lb" data-t="house_h">Une maison jaune, dans la rue piétonne.</p>
+      </div>
+      <div class="proof">
+        <figure class="f1"><img src="assets/facade-nuit.webp" width="1120" height="840" data-a="a4" alt="La façade jaune du restaurant, le soir"><figcaption data-t="ph1">La maison, le soir</figcaption></figure>
+        <figure class="f2"><img src="assets/salle.webp" width="840" height="1120" data-a="a5" alt="La salle du restaurant"><figcaption data-t="ph2">La salle</figcaption></figure>
+      </div>
+    </div>
+    <i class="bar"></i>
+  </section>
+
+  <!-- 7: find us -->
+  <section class="po" id="venir" style="--pass1:#f7efdc;--ground:#e3bf7c;--ink:#14291a">
+    <div class="l1"></div>
+    <div class="l2">
+      <div class="txt">
+        <h2 class="big" style="--fs:27vw;--fsd:10.4vw;margin-top:.1em">72 60 81</h2>
+        <dl class="facts">
+          <dt data-t="k1">Où</dt><dd>10, rue de la Gare<br>L-6440 Echternach</dd>
+          <dt data-t="k2">Quand</dt><dd data-t="v2">Lundi jour de repos</dd>
+          <dt data-t="k3">Réservation</dt><dd><span data-t="v3">Par téléphone</span><br>+352 72 60 81</dd>
+        </dl>
+        <div class="acts">
+          <a class="btn" href="https://wa.me/352691304744" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.google.com/maps?cid=830371627342605333" rel="noopener" data-t="b3">Itinéraire</a>
+        </div>
+      </div>
+      <a class="map" href="https://www.google.com/maps?cid=830371627342605333" rel="noopener" data-a="a8" aria-label="An Haal sur Google Maps">
+        <svg viewBox="0 0 520 300" role="img" aria-hidden="true">
+          <rect width="520" height="300" fill="#f7efdc"/>
+          <g fill="#b4843c">
+            <rect x="16" y="14" width="154" height="92"/><rect x="186" y="14" width="124" height="92"/><rect x="326" y="14" width="178" height="92"/>
+            <rect x="16" y="194" width="114" height="92"/><rect x="146" y="194" width="164" height="92"/><rect x="326" y="194" width="178" height="92"/>
+          </g>
+          <text x="22" y="160" fill="#14291a" font-family="Anton,Impact,sans-serif" font-size="30" letter-spacing="1">RUE DE LA GARE</text>
+          <text x="498" y="158" text-anchor="end" fill="#14291a" font-family="Archivo,sans-serif" font-weight="800" font-size="12" letter-spacing="2" data-t="map_u">RUE PIÉTONNE</text>
+          <rect x="226" y="60" width="84" height="46" fill="#14291a"/>
+          <text x="268" y="91" text-anchor="middle" fill="#f7efdc" font-family="Anton,Impact,sans-serif" font-size="22" letter-spacing="1">AN HAAL</text>
+          <circle cx="268" cy="118" r="7" fill="#14291a"/>
+          <text x="268" y="52" text-anchor="middle" fill="#14291a" font-family="Archivo,sans-serif" font-weight="800" font-size="12" letter-spacing="2" data-t="map_n">N° 10</text>
+        </svg>
+      </a>
+    </div>
+    <i class="bar"></i>
+  </section>
+</div>
+</main>
 
 <footer>
-  <p data-t="foot1">Proposition non officielle de Webwerk, réalisée à partir d'informations et de photos publiques, sans lien avec l'établissement. Les trois images peintes sont générées ; les photos de la maison viennent de clients sur Google Maps. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</p>
-  <p>Restaurant An Haal, 10, rue de la Gare, L-6440 Echternach. Tél. 72 60 81</p>
+  <p data-t="foot1">Proposition non officielle de Webwerk, réalisée à partir d'informations et de photos publiques, sans lien avec l'établissement. Les trois images d'affiche sont générées ; les photos de la maison viennent de clients sur Google Maps. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.</p>
+  <p data-t="foot2">Restaurant An Haal, 10, rue de la Gare, L-6440 Echternach. Tél. 72 60 81</p>
 </footer>
 
 <script>
 // ---------- languages ----------
 const I18N={
-de:{closed:'Montag Ruhetag',
- walk_h:'Nach der Wanderung an den Tisch.',
- walk_q:'„Während unseres zweitägigen Wanderaufenthalts […] unter Einheimischen zu essen ist ein tolles Erlebnis. Frische, schmackhafte Produkte. Herzlicher Service.“',
- walk_s:'Google-Bewertung, aus dem Niederländischen übersetzt. Gemaltes Bild.',
+de:{call:'Reservieren',map_n:'NR. 10',foot2:'Restaurant An Haal, 10, rue de la Gare, L-6440 Echternach. Tel. 72 60 81',
+ a1:'Plakat: ein dampfender Teller Kniddelen, in zwei Farben gedruckt',a2:'Plakat: eine Bratwurstschnecke mit Senfsauce, in zwei Farben gedruckt',a3:'Plakat: Maronen und ein Glas junger Wein, in zwei Farben gedruckt',a4:'Die gelbe Fassade des Restaurants am Abend',a5:'Die Gaststube des Restaurants',a7:'Sprache',a8:'An Haal auf Google Maps',
+ knid_p:'mit Speck, Kompott und Salat',
  week_h:'Das Wochenmenü',week_p:'Jede Woche ein Menü pro Tag. Zum Beispiel:',w7:'Königinpastete',w8:'Garniertes Sauerkraut',w9:'Apfelstrudel',
- pot_p:'Kniddelen mit Speck, Kompott und Salat. Oder mit Räucherlachs und Rahmsauce.',pot_s:'Unsere Karte. Gemaltes Bild, kein Foto des Gerichts.',
- card_h:'Gerichte von hier – und für jeden Geschmack.',
- d1:'Speck, Kompott und Salat',d2:'Räucherlachs, Rahmsauce und Salat',d3:'nach Großmutterart: Speck, Tomaten, Champignons',d4:'auf der Tafel vor dem Haus',d6:'Battin-Bier',
- sea_h:'Die Saison',sea_p:'Muscheln und Wild im Herbst, Kürbisse, Kastanien und Fiederwäissen.',
- sea_c:'Kürbisse, Kastanien, Fiederwäissen.',sea_s:'Gemaltes Bild nach dem Tisch vor unserer Tür',
- house_h:'Ein gelbes Haus in der Fußgängerzone.',house_p:'Steinbögen, eine Terrasse auf dem Pflaster, mit Kreide beschriebene Tafeln.',
- ph1:'Das Haus am Abend',ph2:'Die Gaststube',find_h:'Kommen Sie herein.',k1:'Wo',k2:'Wann',k3:'Reservierung',v2:'Montag Ruhetag',v3:'Telefonisch',
- b1:'Anrufen 72 60 81',b3:'Route',map_p:'Fußgängerzone',
- foot1:'Inoffizieller Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Die drei gemalten Bilder sind generiert; die Fotos des Hauses stammen von Gästen auf Google Maps. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.'},
-en:{closed:'Closed on Mondays',
- walk_h:'After the walk, come and eat.',
- walk_q:'“On our two-day walking trip […] eating among the locals is a great experience. Fresh, tasty food. Friendly service.”',
- walk_s:'Google review, translated from Dutch. Painted image.',
- week_h:'The weekly menu',week_p:'Each week, a set menu of the day. Dishes include:',w7:'Vol-au-vent',w8:'Choucroute (sauerkraut)',w9:'Apple strudel',
- pot_p:'Kniddelen (dumplings) with bacon, compote and salad. Or with smoked salmon in cream sauce.',pot_s:'From our menu. Painted image, not a photo of the dish.',
- card_h:'Local dishes, and something for everyone.',
- d1:'bacon, compote and salad',d2:'smoked salmon, cream sauce and salad',d3:'bacon, tomatoes, mushrooms',d4:'on the blackboard outside',d6:'Battin beer',
- sea_h:'In season',sea_p:'Mussels and game in autumn, pumpkins, chestnuts and Fiederwäissen (young wine).',
- sea_c:'Pumpkins, chestnuts, Fiederwäissen.',sea_s:'Painted image, after the table by our door',
- house_h:'A yellow house on the pedestrian street.',house_p:'Stone arches, a terrace on the cobbles, chalked-up blackboards.',
- ph1:'The house in the evening',ph2:'The dining room',find_h:'Come on in.',k1:'Where',k2:'When',k3:'Booking',v2:'Closed on Mondays',v3:'By phone',
- b1:'Call 72 60 81',b3:'Directions',map_p:'pedestrian street',
- foot1:'Unofficial proposal by Webwerk, built from public information and photos, not affiliated with the venue. The three painted images are generated; the photos of the house are by guests on Google Maps. Anonymous visit statistics, with no cookies and no personal data.'}};
+ k_onweek:'Im Wochenmenü',wain_p:'mit Senfsauce',d6:'Battin-Bier',aff_s:'Plakatbild, kein Foto des Gerichts.',
+ card_b:'Die Karte',card_h:'Gerichte von hier – und für jeden Geschmack.',
+ d1:'Speck, Kompott und Salat',d2:'Räucherlachs, Rahmsauce und Salat',d3:'Speck, Tomaten, Champignons',d4:'auf der Tafel vor dem Haus',
+ sea_h:'Die Saison',sea_p:'Muscheln und Wild im Herbst, Kürbis, Maronen und Fiederwäissen.',sea_s:'Plakatbild, kein Foto.',
+ map_u:'FUSSGÄNGERZONE',house_b:'Das Haus',house_h:'Ein gelbes Haus in der Fußgängerzone.',
+ ph1:'Das Haus am Abend',ph2:'Die Gaststube',k1:'Wo',k2:'Wann',k3:'Reservierung',v2:'Montag Ruhetag',v3:'Telefonisch',b3:'Anfahrt',
+ foot1:'Inoffizieller Vorschlag von Webwerk, erstellt auf Grundlage öffentlich zugänglicher Informationen und Fotos, ohne Verbindung zum Lokal. Die drei Plakatbilder sind generiert; die Fotos des Hauses stammen von Gästen auf Google Maps. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.'},
+en:{call:'Book',map_n:'NO. 10',foot2:'Restaurant An Haal, 10, rue de la Gare, L-6440 Echternach. Tel. 72 60 81',
+ a1:'Poster: a steaming plate of Kniddelen, printed in two inks',a2:'Poster: a coiled sausage with mustard sauce, printed in two inks',a3:'Poster: chestnuts and a glass of young wine, printed in two inks',a4:'The yellow front of the restaurant in the evening',a5:'The restaurant dining room',a7:'Language',a8:'An Haal on Google Maps',
+ knid_p:'dumplings with bacon, compote and salad',
+ week_h:'The weekly menu',week_p:'Each week, one menu per day. Dishes include:',w7:'Vol-au-vent',w8:'Choucroute garnie',w9:'Apple strudel',
+ k_onweek:'On the weekly menu',wain_p:'with mustard sauce',d6:'Battin beer',aff_s:'A poster image, not a photo of the dish.',
+ card_b:'The menu',card_h:'Local dishes, and something for everyone.',
+ d1:'bacon, compote and salad',d2:'smoked salmon, cream sauce and salad',d3:'bacon, tomatoes, mushrooms',d4:'on the blackboard outside',
+ sea_h:'In season',sea_p:'Mussels and game in autumn, pumpkin, chestnuts and Fiederwäissen (young wine).',sea_s:'A poster image, not a photo.',
+ map_u:'PEDESTRIAN STREET',house_b:'The house',house_h:'A yellow house on the pedestrian street.',
+ ph1:'The house in the evening',ph2:'The dining room',k1:'Where',k2:'When',k3:'Booking',v2:'Closed on Mondays',v3:'By phone',b3:'Directions',
+ foot1:'Unofficial proposal by Webwerk, built from public information and photos, not affiliated with the venue. The three poster images are generated; the photos of the house are by guests on Google Maps. Anonymous visit statistics, with no cookies and no personal data.'}};
 const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.innerHTML);
+const AT=e=>e.tagName==='IMG'?'alt':'aria-label';document.querySelectorAll('[data-a]').forEach(e=>FR[e.dataset.a]=e.getAttribute(AT(e)));
 function setLang(l){
   const d=l==='fr'?FR:I18N[l];
   document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v});
+  document.querySelectorAll('[data-a]').forEach(e=>{const v=d[e.dataset.a];if(v!=null)e.setAttribute(AT(e),v)});
   document.documentElement.lang=l;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   try{localStorage.setItem('anhaal-lang',l)}catch(e){}
-  requestAnimationFrame(all);
+  fit();
 }
+function fit(){document.querySelectorAll('.big').forEach(b=>{b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&n++<40){f*=.96;b.style.fontSize=f+'px'}})}
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-
-// ---------- the wall ----------
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
-const almond=(cx,cy,w,h)=>{const R=(h*h/4+w*w/4)/w;return `path('M ${cx} ${cy-h/2} A ${R} ${R} 0 0 1 ${cx} ${cy+h/2} A ${R} ${R} 0 0 1 ${cx} ${cy-h/2} Z')`};
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-const scenes=[...document.querySelectorAll('.scene')].map((el,k)=>{
-  const pin=el.querySelector('.pin'), three=el.dataset.n==='3';
-  return {el,pin,three,mode:el.dataset.mode,worlds:[...el.querySelectorAll('.world')],wallc:el.querySelector('.wallc'),first:el.querySelector('.first'),top:el.querySelector('.top'),cap:el.querySelector('.cap')};
-});
-
-function layout(sc){
-  const vw=sc.pin.clientWidth, vh=sc.pin.clientHeight||innerHeight, desk=vw>=900, slots=[];
-  const sw=0;
-  if(sc.three){
-    const logos=sc.el.querySelectorAll('.logo'), bay=vw/3;
-    logos.forEach(l=>l.style.width=Math.min(desk?bay-80:vw*.74,desk?400:430,vh*.5)+'px');
-    const pr=sc.pin.getBoundingClientRect(), top=logos[0].getBoundingClientRect().bottom-pr.top+vh*.035;
-    const bot=sc.wallc.querySelector('.h-foot').getBoundingClientRect().top-pr.top-vh*.03;
-    const lr=sc.top.querySelector('.logo').getBoundingClientRect(); sc.lx=lr.left-pr.left; sc.ly=lr.top-pr.top;
-    const nh=Math.max(120,Math.min(bot-top,vh*.6)), cy=top+nh/2;
-    if(desk){
-      const nw=nh/2.15;
-      for(let i=0;i<3;i++) slots.push({cx:bay/2+i*bay,cy,w:nw,h:nh});
-      slots.splice(0,3,slots[1],slots[0],slots[2]);
-    }else{
-      const nw=Math.min(vw*.5,nh/1.85);
-      slots.push({cx:vw/2,cy,w:nw,h:nh},{cx:-vw*.04,cy,w:nw,h:nh},{cx:vw*1.04,cy,w:nw,h:nh});
-    }
-  }else{
-    
-    const pad=desk?sw+24:22; sc.wallc.style.paddingLeft=sc.wallc.style.paddingRight=pad+'px';
-    const top=sc.wallc.firstElementChild.getBoundingClientRect().bottom-sc.pin.getBoundingClientRect().top;
-    const nh=Math.max(140,Math.min(vh-top-110,vh*.62)), nw=nh/2.15;
-    slots.push({cx:vw/2,cy:top+48+nh/2,w:nw,h:nh});
-  }
-  sc.slots=slots; sc.vw=vw; sc.vh=vh;
-}
-let T=reduce?9:-1; // seconds since the forest was ready
-function draw(sc){
-  const r=sc.el.getBoundingClientRect(), total=Math.max(1,sc.el.offsetHeight-sc.vh);
-  const q=clamp(-r.top/total), p=reduce?(q<.5?0:1):q;
-  let open,capT;
-  if(sc.mode==='close'){open=1-ease(clamp((p-.3)/.5));capT=1-clamp((p-.2)/.12)}
-  else{open=ease(clamp((p-.06)/.5));capT=clamp((p-.58)/.16)}
-  const so=open; let io=0; if(sc.three){io=T<0?1:1-ease(clamp((T-1.3)/1.4)); open=Math.max(open,io)}
-  sc.worlds.forEach((w,i)=>{
-    const s=sc.slots[i]; if(!s){w.style.display='none';return} w.style.display='';
-    const o=i===0?open:0, lid=sc.three?ease(clamp((T-1.9)/.8-(i-1)*.12)):1;
-    const fh=Math.max(sc.vh*3.2,sc.vw*2.4), fw=Math.min(sc.vw*3.4,fh*.95);
-    const ww=lerp(s.w,fw,o), hh=lerp(s.h*lid,fh,o), cx=lerp(s.cx,sc.vw/2,o), cy=lerp(s.cy,sc.vh/2,o);
-    w.style.zIndex=i===0?3:2; if(i!==0) w.style.opacity=1-clamp(open*2.2);
-    w.style.clipPath=almond(+cx.toFixed(1),+cy.toFixed(1),+ww.toFixed(1),+Math.max(hh,1).toFixed(1));
-    if(i===0&&sc.first){const on=io>.004&&so<.02;sc.first.style.visibility=on?'visible':'hidden';if(on){sc.first.style.clipPath=w.style.clipPath;sc.first.querySelector('h2').style.opacity=clamp((io-.72)/.25)}
-      const wl=sc.top.querySelector('.w');wl.style.visibility=on?'visible':'hidden';if(on)wl.style.clipPath=almond(+(cx-sc.lx).toFixed(1),+(cy-sc.ly).toFixed(1),+ww.toFixed(1),+Math.max(hh,1).toFixed(1))}
-    const im=w.firstElementChild, L=Math.max(0,cx-ww/2), R=Math.min(sc.vw,cx+ww/2);
-    const top=o>0?Math.max(0,cy-hh/2):s.cy-s.h/2, bot=o>0?Math.min(sc.vh,cy+hh/2):s.cy+s.h/2;
-    im.style.transform=`translate(${L}px,${top}px)`;im.style.width=(R-L)+'px';im.style.height=(bot-top)+'px';
-    im.style.objectPosition='50% '+lerp(72,60,o)+'%';
-  });
-  const wo=sc.three?so:open;
-  sc.wallc.style.opacity=1-clamp(wo*(sc.mode==='close'?7:1.8));
-  sc.wallc.style.visibility=wo>.6?'hidden':'visible';
-  if(sc.top){sc.top.style.opacity=sc.wallc.style.opacity;sc.top.style.visibility=sc.wallc.style.visibility}
-  sc.cap.style.opacity=capT; sc.cap.style.transform=`translateY(${(1-capT)*18}px)`;
-}
-function proof(){document.querySelectorAll('.al').forEach(a=>{const w=a.clientWidth,h=a.clientHeight;a.style.clipPath=almond(w/2,h/2,w,h)})}
-function all(){scenes.forEach(s=>{layout(s);draw(s)});proof()}
-let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{scenes.forEach(draw);tick=false})}},{passive:true});
-addEventListener('resize',all);
-function start(){if(T>=0)return;const t0=performance.now();(function f(n){T=(n-t0)/1000;draw(scenes[0]);if(T<3.8)requestAnimationFrame(f)})(t0)}
-{const g=document.querySelector('#mur .world img');all();if(!reduce){(g.complete?Promise.resolve():new Promise(r=>{g.onload=g.onerror=r})).then(()=>(g.decode?g.decode().catch(()=>{}):0)).then(start);setTimeout(start,2500)}}
-addEventListener('load',all);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
-all();
 try{const l=localStorage.getItem('anhaal-lang');if(l&&l!=='fr'&&I18N[l])setLang(l)}catch(e){}
+
+// ---------- the press ----------
+(()=>{
+  const po=[...document.querySelectorAll('.po')];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let ready=reduce?1:0, cur=-1;
+  const first=po[0].querySelector('.l2 img');
+  const go=()=>{if(!ready){ready=1;upd()}};
+  if(!reduce){(first.decode?first.decode():Promise.resolve()).then(()=>setTimeout(go,120),()=>setTimeout(go,120));setTimeout(go,900)}
+  function upd(){
+    const step=innerHeight*.9;
+    const n=ready?Math.min(po.length,1+Math.floor((scrollY+step*.5)/step)):0;
+    po.forEach((p,i)=>p.classList.toggle('on',i<n));
+    cur=n-1;
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  // the steam never sits quite still
+  if(!reduce){const a=document.getElementById('tb');let s=1;setInterval(()=>{if(cur===0){s=s%7+1;a.setAttribute('seed',s)}},170)}
+})();
 </script>
 <script>
 /* Cookieless visit count (GoatCounter). Not loaded inside the preview frame, so our own
