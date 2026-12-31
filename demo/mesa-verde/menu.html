@@ -114,6 +114,17 @@ img{display:block;max-width:100%}
 })();
 </script>
 <script>
+(function(){
+  var b = document.querySelector('a.book'), t = document.querySelector('.foot .tel, .cta');
+  if (!b || !t || !window.matchMedia) return;
+  b.addEventListener('click', function(e){
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    e.preventDefault();
+    t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+<script>
 /* Cookieless visit count (GoatCounter). Not loaded inside the preview frame or from a local file. */
 (function(){
   if (location.protocol === 'file:' || window.top !== window.self || /[?&]embed=1/.test(location.search)) return;
