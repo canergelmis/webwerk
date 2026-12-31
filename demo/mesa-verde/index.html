@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mesa Verde · vegetarian and fish in Luxembourg old town</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/tree/trunk-a-s.webp" media="(max-width:899px)">
 <link rel="preload" as="image" href="assets/tree/trunk-a.webp" media="(min-width:900px)">
 <link rel="preload" as="image" href="assets/tree/trunk-b-s.webp" media="(max-width:899px)">
@@ -223,6 +220,11 @@ h1,h2,p{margin:0}
   .nights .txt{left:calc(var(--tx) + var(--u)*26);top:calc(var(--u)*30);width:calc(var(--u)*84)}
   .nights .txt p{font-size:calc(var(--u)*3.9)}
 }
+.tag[hidden]{display:none}
+.tag.guest .front .txt{color:var(--red)}
+.tag.review .front .txt{color:var(--red)}
+.tag.review .back .txt{font-size:calc(var(--tw)*.2);line-height:1}
+.tag.review .back a{white-space:normal;font-size:.92em;line-height:1.05;margin-top:.35em}
 
 .disc{position:relative;z-index:8;margin:0;padding:1.1rem max(16px,6vw) 1.5rem;background:#090b07;color:#aab19f;font:400 .72rem/1.55 Jost,sans-serif;letter-spacing:.02em;text-align:center}
 .lang{position:fixed;top:.6rem;left:.6rem;z-index:30;display:flex;padding:0 .35rem;border-radius:99px;background:rgba(244,242,236,.9);box-shadow:0 2px 10px rgba(20,18,10,.18)}
@@ -310,9 +312,10 @@ h1,h2,p{margin:0}
 
     <section class="row wish R" id="wish">
       <div class="limb sway" id="wishlimb" data-rot="0" style="aspect-ratio:1100/663">
+        <button class="tag b s review" hidden style="--x:72;--y:36" data-front="how was it?" data-i-data-front="review.f" data-back="tell others on google.|write a review|https://search.google.com/local/writereview?placeid=ChIJff-klNJIlUcR1aCFIXPyyRA" data-i-data-back="review.b"></button>
         <img loading="lazy" src="assets/tree/old-a.webp" srcset="assets/tree/old-a-s.webp 800w, assets/tree/old-a.webp 1100w" sizes="(max-width:899px) 55vw, 100vw" alt="A low chestnut limb, old and mossy, within reach." data-i-alt="alt.l5">
       </div>
-      <h2 data-t="wish.h">The lowest limb is yours.</h2>
+      <h2 id="wishh" data-t="wish.h">The lowest limb is yours.</h2>
       <form class="pad" id="pad">
         <img src="assets/tree/tag-b.webp" alt="">
         <textarea id="wtxt" maxlength="60" rows="3" placeholder="write a wish…" data-i-placeholder="wish.ph" aria-label="Write a wish" data-i-aria-label="wish.aria"></textarea>
@@ -406,11 +409,19 @@ h1,h2,p{margin:0}
   var limb = document.getElementById('wishlimb'), pad = document.getElementById('pad');
   var wtxt = document.getElementById('wtxt'), wbtn = document.getElementById('wbtn');
   var SLOTS = [[36,73],[54,37],[72,36]], KEY = 'mesaverde:wishes', mine = [];
+  /* guest mode: the code on the bill. Checked for shape only here; a live version checks it on a server. */
+  var GK = 'mesaverde:guest', guest = false, rvw = document.querySelector('.tag.review');
+  try { var gc = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+    if (gc === 'OFF') localStorage.removeItem(GK); else if (/^[A-Z0-9]{4,8}$/.test(gc)) localStorage.setItem(GK, gc);
+    guest = !!localStorage.getItem(GK); } catch(e){}
+  if (guest) document.getElementById('wishh').textContent = MVT('js.guest.h');
+  /* the review invitation goes to every guest who ties a tag, whatever the tag says; nothing is given for it */
+  function invite(){ if (!guest || !rvw) return; rvw.hidden = !mine.length; var sl = SLOTS[Math.min(mine.length, 2)]; rvw.style.setProperty('--x', sl[0]); rvw.style.setProperty('--y', sl[1]); }
   function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]').slice(0,3); } catch(e){ return []; } }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(mine.map(function(m){ return m.text; }))); } catch(e){} }
   function place(){ mine.forEach(function(m, i){ m.el.style.setProperty('--x', SLOTS[i][0]); m.el.style.setProperty('--y', SLOTS[i][1]); }); }
   function hang(text, fly){
-    if (mine.length === 3){ var old = mine.shift(); tags.splice(tags.indexOf(old.el), 1); old.el.remove(); }
+    if (mine.length >= (guest ? 2 : 3)){ var old = mine.shift(); tags.splice(tags.indexOf(old.el), 1); old.el.remove(); }
     var t = document.createElement('button'); t.type = 'button'; t.className = 'tag mine s' + (mine.length % 2 ? ' b' : '');
     build(t);
     t.front.textContent = text;
@@ -419,10 +430,11 @@ h1,h2,p{margin:0}
     var sp = document.createElement('span'); sp.textContent = MVT('js.yourwish'); t.back.appendChild(sp);
     var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = MVT('js.down');
     rm.addEventListener('click', function(){
-      mine = mine.filter(function(m){ return m.el !== t; }); tags.splice(tags.indexOf(t), 1); t.remove(); place(); save();
+      mine = mine.filter(function(m){ return m.el !== t; }); tags.splice(tags.indexOf(t), 1); t.remove(); place(); save(); invite();
     });
     t.back.appendChild(rm);
-    limb.appendChild(t); mine.push({ text: text, el: t }); place();
+    if (guest) t.classList.add('guest');
+    limb.appendChild(t); mine.push({ text: text, el: t }); place(); invite();
     if (fly && !reduce){
       var a = pad.getBoundingClientRect(), b = t.getBoundingClientRect();
       t.style.setProperty('--fx', (a.left + a.width / 2 - b.left - b.width / 2) + 'px');
