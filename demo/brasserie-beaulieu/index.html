@@ -57,7 +57,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .chap small{display:block;margin-top:8px;font:600 13px var(--c);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
 .chap.fade{transform:translateY(26px);transition:opacity .4s,transform .55s cubic-bezier(.2,1.4,.35,1)}.chap.fade.on{transform:none}
 
-.slate{position:absolute;display:flex;flex-direction:column;justify-content:center;padding:0 6%;font-family:Caveat,cursive;color:#f1eee6;line-height:1.02;text-align:left;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 .05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
+.slate{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Caveat,cursive;color:#f1eee6;line-height:1.02;text-align:left;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 .05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
 .slate h2{margin:0 0 .28em;font:700 1.5em/1 Caveat,cursive;color:#f2d36b;transform-origin:0 50%}
 .slate ul{list-style:none;margin:0;padding:0}
 .slate li{font-weight:700;white-space:nowrap;transform-origin:0 50%}
@@ -140,7 +140,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
  <div class="tag">Bistrot des gens heureux</div>
  <a class="plaque" href="tel:+35226483302"><span data-i="cta">Réserver</span> 26 48 33 02</a>
 </div>
-<div class="slate fade" id="c_ardoise"><h2 data-i="a_h">À l'ardoise</h2><ul lang="fr"><li>la belle entrecôte</li><li>le cordon bleu crème champignon</li><li>le gros cassoulet</li><li>le gros jarret de cochon</li><li>le burger Beaulieu♥</li></ul></div>
+<div class="slate fade" id="c_ardoise"><div class="in"><h2 data-i="a_h">À l'ardoise</h2><ul lang="fr"><li>la belle entrecôte</li><li>le cordon bleu crème champignon</li><li>le gros cassoulet</li><li>le gros jarret de cochon</li><li>le burger Beaulieu♥</li></ul></div></div>
 <figure class="salle" id="salle">
  <img src="assets/salle-960.webp" srcset="assets/salle-960.webp 960w, assets/salle-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="Une table ronde à nappe vichy rouge, dressée, dans la salle de la Brasserie Beaulieu" data-ia="salle_alt">
  <figcaption><h2 data-i="t_h">Les belles<br>tablées</h2><p data-i="s_q">« un bistrot canon à la déco authentique, des plats généreux et un tiramisu minute dressé devant vous ! »</p><small data-i="s_by">Un client</small></figcaption>
@@ -313,7 +313,8 @@ function play(){if(!t0i)t0i=performance.now();tick();feed();if(performance.now()
 let vw=0,vh0=0;
 function size(){if(innerWidth===vw&&Math.abs(innerHeight-vh0)<160)return kick();vw=innerWidth;vh0=innerHeight;const r=Math.min(devicePixelRatio||1,3,Math.sqrt(6e6/(innerWidth*innerHeight)));for(const f of [A,B]){f.layout();f.cv.width=Math.round(innerWidth*r);f.cv.height=Math.round(innerHeight*r);f.cur=''}tick();feed()}
 function place(el,[x0,y0,x1,y1,W,H]){const s=Math.max(innerWidth/W,A.cv.clientHeight/H),ox=(innerWidth-W*s)/2,oy=(A.cv.clientHeight-H*s)/2;
- el.style.left=(ox+x0*W*s)+'px';el.style.top=(oy+y0*H*s)+'px';el.style.width=((x1-x0)*W*s)+'px';el.style.height=((y1-y0)*H*s)+'px';el.style.fontSize=Math.min((y1-y0)*H*s/7.6,(x1-x0)*W*s/15.5)+'px'}
+ el.style.left=(ox+x0*W*s)+'px';el.style.top=(oy+y0*H*s)+'px';el.style.width=((x1-x0)*W*s)+'px';el.style.height=((y1-y0)*H*s)+'px';el.style.fontSize=Math.min(.74*(y1-y0)*H*s/FIT[1],.82*(x1-x0)*W*s/FIT[0])+'px'}
+let FIT=[13,6.4];function fit(){const b=$('c_ardoise'),i=b.firstElementChild,o=b.style.fontSize;b.style.fontSize='100px';if(i.offsetWidth)FIT=[i.offsetWidth/100,i.offsetHeight/100];b.style.fontSize=o}
 const on=(id,v)=>$(id).classList.toggle('on',!!v);
 const salle=$('salle'),simg=salle.querySelector('img');
 function tick(){
@@ -348,15 +349,15 @@ const FRT={};document.querySelectorAll('[data-i]').forEach(e=>FRT[e.dataset.i]=e
 const FRA={};document.querySelectorAll('[data-ia]').forEach(e=>FRA[e.dataset.ia]=e.getAttribute(e.tagName==='IMG'?'alt':'aria-label'));
 function scrawl(e,txt){let h=0;for(const ch of txt)h=(h*31+ch.charCodeAt(0))>>>0;const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296-.5};
  const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c;
- e.style.transform='rotate('+(r()*2.6).toFixed(2)+'deg)';e.style.marginLeft=((r()+.5)*.45).toFixed(2)+'em';e.style.fontSize=(1+r()*.1).toFixed(3)+'em';
+ e.style.transform='rotate('+(r()*1.1).toFixed(2)+'deg)';e.style.marginLeft=((r()+.5)*.1).toFixed(2)+'em';e.style.fontSize=(1+r()*.1).toFixed(3)+'em';
  e.innerHTML='<span class="sr">'+[...txt].map(esc).join('')+'</span><span aria-hidden="true">'+txt.split(' ').map(w=>'<span class="w">'+[...w].map(c=>'<span class="c" style="transform:translateY('+(r()*.09).toFixed(3)+'em) rotate('+(r()*4.5).toFixed(1)+'deg) scale('+(1+r()*.14).toFixed(3)+');opacity:'+(.9+r()*.2).toFixed(2)+';margin-right:'+((r()+.5)*.035).toFixed(3)+'em">'+esc(c)+'</span>').join('')+'</span>').join(' ')+'</span>'}
 const slateH=document.querySelector('#c_ardoise h2');
-document.querySelectorAll('#c_ardoise li').forEach(e=>scrawl(e,e.textContent));scrawl(slateH,slateH.textContent);
+document.querySelectorAll('#c_ardoise li').forEach(e=>scrawl(e,e.textContent));scrawl(slateH,slateH.textContent);fit();document.fonts&&document.fonts.ready.then(fit);
 const FRM=document.querySelector('meta[name=description]').content, FRTI=document.title;
 function setLang(L){
  if(!I[L]&&L!=='fr')L='fr';const d=I[L]||{};
  document.documentElement.lang=L;
- document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=L==='fr'?FRT[e.dataset.i]:d[e.dataset.i]});scrawl(slateH,slateH.textContent);
+ document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=L==='fr'?FRT[e.dataset.i]:d[e.dataset.i]});scrawl(slateH,slateH.textContent);fit();
  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',L==='fr'?FRA[e.dataset.ia]:d['@'+e.dataset.ia]));
  document.querySelector('meta[name=description]').content=L==='fr'?FRM:d.meta;
  document.querySelectorAll('.lang [data-lang]').forEach(b=>{const o=b.dataset.lang===L;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
