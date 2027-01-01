@@ -62,6 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .slate ul{list-style:none;margin:0;padding:0}
 .slate li{font-weight:700;white-space:nowrap;transform-origin:0 50%}
 .slate li::before{content:"× ";color:#f3a9b9}
+.slate.fade:not(.on){opacity:.004}.slate.tall .in{max-width:9.6em}.slate.tall li{white-space:normal;padding-left:.8em;text-indent:-.8em;line-height:1.02}.slate.tall .w{text-indent:0}
 .slate li:nth-child(2n)::before{color:#9cc9ea}.slate li:nth-child(3n)::before{color:#bcd98c}
 /* chalk by hand: every letter sits a little differently (film.js scrawl), the stroke is dusty (mask) */
 .slate .w{display:inline-block;white-space:nowrap}.slate .c{display:inline-block;text-shadow:0 0 .05em rgba(241,238,230,.45)}
@@ -270,16 +271,17 @@ function Film(sec,cv,names,vh,skip){
  const o={sec,cv,cx:cv.getContext('2d'),cur:'',sets:{}};
  o.chs=()=>names.filter(n=>MAN[n]&&MAN[n][kind()]);
  o.layout=()=>{sec.style.height=(o.chs().length*vh+100)+'vh'};
- o.set=n=>{const k=kind(),key=k+n;return o.sets[key]||(o.sets[key]={n,k,N:Math.min(MAN[n][k],END[n]?END[n][k]+1:1e9),s0:skip||0,lo:[],hi:[],bm:new Map(),lf:0,dir:1})};
+ o.set=n=>{const k=kind(),key=k+n;return o.sets[key]||(o.sets[key]={n,k,N:Math.min(MAN[n][k],END[n]?END[n][k]+1:1e9),s0:skip||0,lo:[],hi:[],bm:new Map(),lf:0,dir:1,sh:0})};
  o.p=()=>{const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)))};
  o.near=()=>{const r=sec.getBoundingClientRect();return r.top<innerHeight*2&&r.bottom>-innerHeight};
  o.state=()=>{const c=o.chs(),x=Math.min(c.length-1e-6,o.p()*c.length),ci=Math.floor(x);return {ci,name:c[ci],t:x-ci,first:ci===0}};
- o.fidx=st=>{const s=o.set(st.name),t0=st.first?.12:XF;let f=st.t<t0?s.s0:st.t<PLAY?s.s0+(st.t-t0)/(PLAY-t0)*(s.N-1-s.s0):s.N-1;
-  if(st.first&&o.intro)f=Math.max(f,o.intro());return Math.round(Math.min(s.N-1,Math.max(s.s0,f)))};
+ // the opening scene starts from the frame its intro rests on, so the first scroll moves the film at once
+ o.fidx=st=>{const s=o.set(st.name),t0=st.first?.05:XF,b=st.first&&o.intro?o.intro():s.s0;let f=st.t<t0?b:st.t<PLAY?b+(st.t-t0)/(PLAY-t0)*(s.N-1-b):s.N-1;
+  return Math.round(Math.min(s.N-1,Math.max(s.s0,f)))};
  // the decoded sharp frame, else the nearest fast frame (earlier first, so a film never runs ahead of itself)
  o.pick=(s,i)=>{let x=s.bm.get(i);if(x)return [x,i+'b'];
   // while it moves, a decoded sharp frame a step or two away beats a soft one
-  if(moving())for(let d=1;d<=NEAR;d++)for(const j of [i-d*s.dir,i+d*s.dir])if((x=s.bm.get(j)))return [x,j+'b'];
+  if(moving())for(let d=1;d<=NEAR;d++)for(const j of [i-d*s.dir,i+d*s.dir])if((j-s.sh)*s.dir>=0&&(x=s.bm.get(j)))return [x,j+'b'];
   if(!BM&&!moving()&&ok(s.hi[i]))return [s.hi[i],i+'h'];for(let j=i;j>=s.s0;j--)if(ok(s.lo[j]))return [s.lo[j],j+'l'];
   for(let j=i+1;j<s.N;j++)if(ok(s.lo[j]))return [s.lo[j],j+'l'];return [null,'']};
  o.blit=(im,alpha)=>{const c=o.cx,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(cv.width/iw,cv.height/ih),w=iw*s,h=ih*s;c.imageSmoothingQuality='high';c.globalAlpha=alpha;c.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);c.globalAlpha=1};
@@ -287,7 +289,7 @@ function Film(sec,cv,names,vh,skip){
   const xf=(!st.first&&st.t<XF)?st.t/XF:1,ps=xf<1?o.set(c[st.ci-1]):0,[pm,pj]=ps?o.pick(ps,ps.N-1):[null,''];
   const key=s.k+s.n+j+':'+xf.toFixed(2)+pj;if(key===o.cur||(!im&&!pm))return st;
   if(pm)o.blit(pm,1);if(im)o.blit(im,pm?xf:1);
-  o.cur=key;return st};
+  o.cur=key;if(im)s.sh=parseInt(j);return st};
  return o}
 const A=Film($('filmA'),$('cvA'),['hero','ardoise','frites'],300);
 const B=Film($('filmB'),$('cvB'),['sign'],300,46);
@@ -315,17 +317,20 @@ const ready=()=>{const s=A.set('hero');for(let i=0;i<=INTRO();i++)if(!ok(s.lo[i]
 A.intro=()=>{if(calm||!t0i)return 0;const e=Math.min(1,(performance.now()-t0i)/1500);return INTRO()*(1-Math.pow(1-e,2))};
 function play(){if(!t0i)t0i=performance.now();tick();feed();if(performance.now()-t0i<1600)requestAnimationFrame(play)}
 let vw=0,vh0=0;
-function size(){if(innerWidth===vw&&Math.abs(innerHeight-vh0)<160)return kick();vw=innerWidth;vh0=innerHeight;const r=Math.min(devicePixelRatio||1,3,Math.sqrt(6e6/(innerWidth*innerHeight)));for(const f of [A,B]){f.layout();f.cv.width=Math.round(innerWidth*r);f.cv.height=Math.round(innerHeight*r);f.cur=''}tick();feed()}
-function place(el,[x0,y0,x1,y1,W,H]){const s=Math.max(innerWidth/W,A.cv.clientHeight/H),ox=(innerWidth-W*s)/2,oy=(A.cv.clientHeight-H*s)/2;
- el.style.left=(ox+x0*W*s)+'px';el.style.top=(oy+y0*H*s)+'px';el.style.width=((x1-x0)*W*s)+'px';el.style.height=((y1-y0)*H*s)+'px';el.style.fontSize=Math.min(.74*(y1-y0)*H*s/FIT[1],.82*(x1-x0)*W*s/FIT[0])+'px'}
-let FIT=[13,6.4];function fit(){const b=$('c_ardoise'),i=b.firstElementChild,o=b.style.fontSize;b.style.fontSize='100px';if(i.offsetWidth)FIT=[i.offsetWidth/100,i.offsetHeight/100];b.style.fontSize=o}
+function size(){if(innerWidth===vw&&Math.abs(innerHeight-vh0)<160)return kick();vw=innerWidth;vh0=innerHeight;const r=Math.min(devicePixelRatio||1,3,Math.sqrt(6e6/(innerWidth*innerHeight)));for(const f of [A,B]){f.layout();f.cv.width=Math.round(innerWidth*r);f.cv.height=Math.round(innerHeight*r);f.cur=''}fit();tick();feed()}
+function place(el,[x0,y0,x1,y1,W,H],z,Z){const vw=innerWidth,vh=A.cv.clientHeight,s=Math.max(vw/W,vh/H),ox=(vw-W*s)/2,oy=(vh-H*s)/2,l=ox+x0*W*s,t=oy+y0*H*s,w=(x1-x0)*W*s,h=(y1-y0)*H*s,cx=l+w/2,cy=t+h/2;
+ A.cv.style.transformOrigin=(cx/vw*100).toFixed(2)+'% '+(cy/vh*100).toFixed(2)+'%';A.cv.style.transform=z>1.001?'scale('+z.toFixed(4)+')':'';
+ const q=(a,v)=>{if(el.style[a]!==v)el.style[a]=v};q('left',(cx-w*Z/2).toFixed(1)+'px');q('top',(cy-h*Z/2).toFixed(1)+'px');q('width',(w*Z).toFixed(1)+'px');q('height',(h*Z).toFixed(1)+'px');q('fontSize',Math.min(.78*h*Z/FIT[1],.86*w*Z/FIT[0]).toFixed(2)+'px');q('transform',z<Z-.001?'scale('+(z/Z).toFixed(4)+')':'')}
+const ZB=.42;let FIT=[13,6.4];function fit(){const b=$('c_ardoise'),i=b.firstElementChild,o=b.style.fontSize;const w0=b.style.width;b.classList.toggle('tall',kind()==='m');i.style.width='';b.style.transform='';b.style.fontSize='100px';b.style.width='4000px';
+ if(i.offsetWidth){let l=1e9,r=-1e9;i.querySelectorAll('li,h2,.w').forEach(e=>{const q=e.getBoundingClientRect();if(e.className==='w')r=Math.max(r,q.right);else l=Math.min(l,q.left)});const w=(r-l)/100+.06;i.style.width=w.toFixed(3)+'em';FIT=[w,i.offsetHeight/100]}b.style.fontSize=o;b.style.width=w0}
 const on=(id,v)=>$(id).classList.toggle('on',!!v);
 const salle=$('salle'),simg=salle.querySelector('img');
 function tick(){
  const a=A.draw(),n=a.name,t=a.t,endA=A.p()>=1;
  $('hero').style.opacity=n==='hero'?(t<.9?1:Math.max(0,1-(t-.9)/.1)):0;
  $('hero').style.visibility=n==='hero'?'visible':'hidden';
- on('c_ardoise',n==='ardoise'&&t>.62&&t<.97);place($('c_ardoise'),kind()==='d'?[.319,.359,.681,.729,1920,1080]:[.278,.409,.755,.625,1080,1920]);
+ {const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},m=kind()==='m',z=m&&n==='ardoise'&&!calm?1+ZB*sm((t-.5)/.16)*(1-sm((t-.93)/.07)):1;
+ on('c_ardoise',n==='ardoise'&&t>.62&&t<(m?.94:.97));place($('c_ardoise'),m?[.278,.409,.755,.625,1080,1920]:[.319,.359,.681,.729,1920,1080],z,m&&!calm?1+ZB:1)}
  // the last fries frame dissolves slowly into their dining room
  {const k=(n==='frites'&&!calm)?Math.min(1,Math.max(0,(t-.84)/.13)):(n==='frites'&&t>.9?1:0),e=k*k*(3-2*k);salle.style.opacity=e.toFixed(3);salle.style.visibility=e>0?'visible':'hidden';simg.style.transform='scale('+(1.1-.1*e).toFixed(3)+')';salle.classList.toggle('cap',k>=.9)}
  const b=B.draw(),m=b.name,q=b.t,inB=B.p()>0;
@@ -343,9 +348,9 @@ const stops=()=>{const top=e=>e.getBoundingClientRect().top+scrollY,la=A.sec.off
  const max=document.documentElement.scrollHeight-innerHeight;return o.map(y=>Math.min(max,Math.round(y)))};
 const atEnd=()=>scrollY>=stops().pop()-8;
 const halt=()=>{cancelAnimationFrame(glide);aim=-1};
-function go(y){if(y===aim)return;halt();const y0=scrollY,d=y-y0;if(calm)return scrollTo(0,y);aim=y;went=performance.now();const T=Math.min(2400,Math.max(700,Math.abs(d)/innerHeight*850)),t0=went;
- // it leaves at once and lands softly: a slow start read as a button that had not heard the click
- const step=now=>{const v=Math.min(1,(now-t0)/T),u=(v<.1?v*v/.2:v-.05)/.95,e=1-Math.pow(1-u,2.3);scrollTo(0,y0+d*e);if(u<1)glide=requestAnimationFrame(step);else aim=-1};step(t0+16);glide=requestAnimationFrame(step)}
+function go(y){if(y===aim)return;halt();const y0=scrollY,d=y-y0;if(calm)return scrollTo(0,y);aim=y;went=performance.now();const T=Math.min(3900,Math.max(800,Math.abs(d)/innerHeight*1250)),t0=went;
+ // it leaves at once, runs at one even pace so every frame of the scene is shown in order, and lands softly
+ const step=now=>{const v=Math.min(1,(now-t0)/T),a=.06,b=.3,k=1/(1-a/2-b/2),e=v<a?k*v*v/(2*a):v<1-b?k*(v-a/2):1-k*(1-v)*(1-v)/(2*b);scrollTo(0,y0+d*e);if(v<1)glide=requestAnimationFrame(step);else aim=-1};step(t0+16);glide=requestAnimationFrame(step)}
 cue.addEventListener('click',()=>{if(aim>=0)return;if(atEnd())return go(0);go(stops().find(y=>y>scrollY+8))});
 for(const ev of ['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(aim<0||cue.contains(e.target)||(ev==='wheel'&&performance.now()-went<450))return;halt()},{passive:true});
 addEventListener('scroll',()=>cue.classList.toggle('up',atEnd()),{passive:true});
