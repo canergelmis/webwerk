@@ -824,34 +824,6 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
     fnext();
     film.classList.add('live');
     document.body.classList.add('filmed');
-    /* a frame's two edge columns, kept only where the blade is: steel stays, dark ground and embers go to black */
-    var edges = function(im){
-      if (im._ed !== undefined) return im._ed;
-      im._ed = null;
-      try {
-        var hh = im.height, cc = document.createElement('canvas'); cc.width = 2; cc.height = hh;
-        var x = cc.getContext('2d'), band = Math.max(4, Math.round(im.width / 116)), off = Math.max(3, Math.round(im.width / 155)), sm = Math.max(4, Math.round(hh / 208));   /* sized to the frame */
-        x.drawImage(im, off, 0, band, hh, 0, 0, 1, hh); x.drawImage(im, im.width - off - band, 0, band, hh, 1, 0, 1, hh);
-        var id = x.getImageData(0, 0, 2, hh), d = id.data, keep = [new Float32Array(hh), new Float32Array(hh)];
-        for (var y = 0; y < hh; y++) for (var s2 = 0; s2 < 2; s2++) {
-          var o = (y * 2 + s2) * 4, r = d[o], g = d[o + 1], b = d[o + 2], mn = Math.min(r, g, b), mx = Math.max(r, g, b);
-          keep[s2][y] = mn > 105 && mx - mn < 60 ? 1 : 0;   /* bright and grey: the blade */
-        }
-        for (y = 0; y < hh; y++) for (s2 = 0; s2 < 2; s2++) {
-          var a = 0, n = 0, R = 0, G = 0, B = 0;
-          for (var q = -sm; q <= sm; q++) { var yy = y + q; if (yy < 0 || yy >= hh) continue; a += keep[s2][yy]; n++; if (keep[s2][yy]) { var oo = (yy * 2 + s2) * 4; R += d[oo]; G += d[oo + 1]; B += d[oo + 2]; } }
-          var on = a / n, m = a || 1; o = (y * 2 + s2) * 4;
-          d[o + 3] = 255;
-          im['_c' + s2] = im['_c' + s2] || []; im['_c' + s2][y] = [R / m * on, G / m * on, B / m * on];
-        }
-        for (y = 0; y < hh; y++) for (s2 = 0; s2 < 2; s2++) { o = (y * 2 + s2) * 4; var v = im['_c' + s2][y]; d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; }
-        x.putImageData(id, 0, 0);
-        var wide8 = document.createElement('canvas'); wide8.width = 8; wide8.height = hh;   /* four columns a side, so a stretched draw never samples past the edge */
-        var x8 = wide8.getContext('2d'); x8.imageSmoothingEnabled = false; x8.drawImage(cc, 0, 0, 1, hh, 0, 0, 4, hh); x8.drawImage(cc, 1, 0, 1, hh, 4, 0, 4, hh);
-        im._ed = wide8;
-      } catch (e) {}
-      return im._ed;
-    };
     /* the name opens the page: the heading moves onto the film, the hero keeps it as a poster line */
     var h1 = $('.hero h1');
     if (h1 && cue) {
@@ -874,19 +846,17 @@ try { var saved = localStorage.getItem("diplomate_lang"); if (saved && saved !==
       var c = cv.getContext('2d');
       c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
       if (im) {
-        var wide = W / H >= .75;               /* phone: cover. Wide screen: full height on black, the blade carried to both edges */
+        var wide = W / H >= .75;               /* phone: cover. Wide screen: full height on black, the blade comes out of the dark */
         var k = wide ? H / im.height : Math.max(W / im.width, H / im.height);
         var w = im.width * k, h = im.height * k, x0 = (W - w) / 2;
-        if (wide && x0 > 1) {
-          var ed = edges(im);
-          if (ed) { c.imageSmoothingEnabled = true; c.drawImage(ed, 1, 0, 2, im.height, 0, 0, x0 + 2, H); c.drawImage(ed, 5, 0, 2, im.height, x0 + w - 2, 0, W - x0 - w + 2, H); }
-        }
         c.drawImage(im, x0, (H - h) / 2, w, h);
-        if (wide && x0 > 1) {             /* the blade comes out of the dark at both sides: no seam where the frame ends */
-          var gl = c.createLinearGradient(0, 0, x0 + w * .16, 0); gl.addColorStop(0, 'rgba(0,0,0,.96)'); gl.addColorStop(.55, 'rgba(0,0,0,.5)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
-          c.fillStyle = gl; c.fillRect(0, 0, x0 + w * .16, H);
-          var gr = c.createLinearGradient(W, 0, x0 + w * .84, 0); gr.addColorStop(0, 'rgba(0,0,0,.96)'); gr.addColorStop(.55, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-          c.fillStyle = gr; c.fillRect(x0 + w * .84, 0, W - x0 - w * .84, H);
+        if (wide && x0 > 1) {             /* fully black where the frame ends, clear before the skewer: no seam, no invented steel */
+          var fw = w * .25, xl = Math.floor(x0), xr = Math.ceil(x0 + w);
+          [[xl, xl + fw], [xr, xr - fw]].forEach(function(e){
+            var g = c.createLinearGradient(e[0], 0, e[1], 0);
+            for (var s = 0; s <= 8; s++) { var u = Math.max(0, s / 8 * 1.04 - .04); g.addColorStop(s / 8, 'rgba(0,0,0,' + (1 - u * u * (3 - 2 * u)).toFixed(3) + ')'); }
+            c.fillStyle = g; c.fillRect(Math.min(e[0], e[1]) - 1, 0, fw + 2, H);
+          });
         }
       }
     }
