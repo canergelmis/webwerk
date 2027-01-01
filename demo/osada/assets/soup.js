@@ -45,7 +45,49 @@
         film.addEventListener('timeupdate',function(){if(film.currentTime>.45)show();});setTimeout(show,3000);}
       var go=function(){var pm=film.play();if(pm&&pm.catch)pm.catch(function(){});};go();
       addEventListener('pointerdown',function(){if(film.paused&&!film.ended)go();},{passive:true});
+      film.addEventListener('ended',function(){afloat(base+'-end.jpg');},{once:true});
     }
+  }
+
+  /* ---------- after the film: its last picture keeps floating ----------
+     The film slows to a stop by itself. Its last frame is then drawn over it and pushed about by a few slow, wide
+     waves that grow from nothing, so there is no jump. It rests while the first screen is out of view. Without WebGL the film just holds. */
+  function afloat(src){
+    var c=doc.createElement('canvas'),g=null,im=new Image();
+    try{g=c.getContext('webgl',{antialias:false,alpha:false,depth:false});}catch(e){}
+    if(!g)return;
+    c.id='afloat';c.setAttribute('aria-hidden','true');
+    im.onload=function(){
+      c.width=im.naturalWidth;c.height=im.naturalHeight;
+      var mk=function(type,s){var o=g.createShader(type);g.shaderSource(o,s);g.compileShader(o);g.attachShader(pg,o);},pg=g.createProgram();
+      mk(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x+1.,1.-a.y)*.5;gl_Position=vec4(a,0.,1.);}');
+      mk(g.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 r;uniform float t,k;void main(){'+
+        'vec2 p=v*r;vec2 d=vec2(sin(p.y*4.1+t*.62)+.6*sin(p.x*3.3-t*.47+1.3),sin(p.x*4.6-t*.55+.7)+.6*sin(p.y*2.9+t*.71+2.1));vec2 e=smoothstep(0.,.12,v)*smoothstep(0.,.12,1.-v);'+
+        'gl_FragColor=texture2D(s,v+d*k*e.x*e.y/r);}');
+      g.linkProgram(pg);if(!g.getProgramParameter(pg,g.LINK_STATUS))return;
+      g.useProgram(pg);g.viewport(0,0,c.width,c.height);
+      g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+      var l=g.getAttribLocation(pg,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+      g.bindTexture(g.TEXTURE_2D,g.createTexture());
+      g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);
+      [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(function(q){g.texParameteri(g.TEXTURE_2D,q[0],q[1]);});
+      var m=Math.min(c.width,c.height),ut=g.getUniformLocation(pg,'t'),uk=g.getUniformLocation(pg,'k');
+      g.uniform2f(g.getUniformLocation(pg,'r'),c.width/m,c.height/m);
+      var s=0,last=0,dead=false,far=c.height>c.width?.0105:.0075;   // a phone is small: the same drift would not be seen
+      c.addEventListener('webglcontextlost',function(){dead=true;c.remove();});
+      var draw=function(now){
+        if(dead)return;
+        requestAnimationFrame(draw);
+        if(now-last<30||film.getBoundingClientRect().bottom<0)return;
+        s+=Math.min(.05,(now-last)/1000);last=now;       // its own clock: no leap after a pause
+        var q=Math.min(1,s/5);
+        g.uniform1f(ut,s);g.uniform1f(uk,far*q*q*(3-2*q));
+        g.drawArrays(g.TRIANGLES,0,3);
+        if(!c.parentNode){film.parentNode.appendChild(c);c.getBoundingClientRect();c.style.opacity=1;}
+      };
+      last=performance.now();requestAnimationFrame(draw);
+    };
+    im.src=src;
   }
 
   /* ---------- the surface ---------- */

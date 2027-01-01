@@ -22,9 +22,11 @@ ul{list-style:none;padding:0}
 /* the liquid */
 /* body carries the ruby the page ends on (the white soup layer covers it above the seam), so the footer's real ground is declared */
 #bg{position:absolute;inset:0;z-index:0;background:var(--milk) url(white-tile.jpg) center top/var(--tw) auto repeat-y}
-#filmw{position:absolute;top:0;left:0;right:0;height:calc(var(--tw)*16/9);overflow:hidden;z-index:0;pointer-events:none}
-#film{position:absolute;top:0;left:50%;width:var(--tw);aspect-ratio:9/16;transform:translateX(-50%);display:block;object-fit:cover;
+#filmw{position:absolute;top:0;left:0;right:0;height:calc(var(--tw)*16/9);overflow:hidden;z-index:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+/* #afloat: the film's last frame, drawn over it once it ends (soup.js) */
+#film,#afloat{position:absolute;top:0;left:50%;width:var(--tw);aspect-ratio:9/16;transform:translateX(-50%);display:block;object-fit:cover}
+#afloat{opacity:0;transition:opacity 1s linear}
 #redl{position:fixed;inset:0;z-index:1;background:url(red-tile.jpg) center 0/var(--tw) auto repeat-y;clip-path:inset(100% 0 0 0);will-change:clip-path}
 html:not(.js) #filmw{display:none}
 canvas#soup{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
@@ -156,9 +158,9 @@ footer .langs{margin-top:6px;margin-left:-13px;font:700 13px/1 Lato,sans-serif;l
   /* the plain lines under the big Polish names read at arm's length */
   .row p,.sub span,.meta{font-size:clamp(18px,1.55vw,24px)}
   .tel{white-space:nowrap;font-size:clamp(44px,7.4vw,112px)}
-  .wide #filmw{height:100vh;height:100svh}
-  .wide #film{left:0;transform:none;width:100%;height:100%;aspect-ratio:auto;
+  .wide #filmw{height:100vh;height:100svh;
     -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .wide #film,.wide #afloat{left:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
   .row{min-height:52vh}
   .row.ph{max-width:none;flex-direction:row;align-items:center;justify-content:space-between;gap:6vw}
   .row.ph>.dual{flex:1 1 0;max-width:780px}
