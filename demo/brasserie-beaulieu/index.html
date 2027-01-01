@@ -258,7 +258,7 @@ function get(s,tier,i){const blob=tier==='hi'&&BM,im=blob?{ac:new AbortControlle
  im.decoding='async';im.onerror=done;im.onload=()=>{tier==='hi'&&im.decode?im.decode().then(done,done):done()};
  im.src=url(s,tier,i)}
 const url=(s,tier,i)=>FR+s.n+'/'+s.k+(tier==='lo'?'l':'')+'/'+String(i).padStart(3,'0')+'.webp';
-const WIN=[3,kind()==='d'?10:7],MAXD=4,NEAR=3;
+const WIN=[3,10],MAXD=4,NEAR=3;
 function cool(s,a,b){for(const [i,x] of s.bm)if(i<a||i>b){if(x)x.close();s.bm.delete(i)}}
 function warm(s,f){if(!BM)return;const dir=f>=s.lf?1:-1;if(f!==s.lf)s.dir=dir;s.lf=f;
  const a=f-(s.dir>0?WIN[0]:WIN[1]),b=f+(s.dir>0?WIN[1]:WIN[0]);cool(s,a,b);
@@ -266,6 +266,7 @@ function warm(s,f){if(!BM)return;const dir=f>=s.lf?1:-1;if(f!==s.lf)s.dir=dir;s.
  for(let d=0;d<=WIN[1]&&busy<MAXD;d++)for(const i of d?[f+d*s.dir,f-d*s.dir]:[f])if(i>=a&&i<=b&&ok(s.hi[i])&&!s.bm.has(i)&&busy<MAXD){busy++;s.bm.set(i,0);
   createImageBitmap(s.hi[i].blob).then(x=>{if(s.bm.get(i)===0){s.bm.set(i,x);kick()}else x.close()},()=>{s.bm.delete(i)})}}
 function hold(s,i){if(BM&&ok(s.hi[i])&&!s.bm.has(i)){s.bm.set(i,0);createImageBitmap(s.hi[i].blob).then(x=>{if(s.bm.get(i)===0){s.bm.set(i,x);kick()}else x.close()},()=>{s.bm.delete(i)})}}
+function* fwd(s,tier,f,R){for(const g of [s.dir,-s.dir])for(let d=g===s.dir?0:1;d<=R;d++){const i=f+d*g;if(i>=s.s0&&i<s.N&&!s[tier][i])yield [s,tier,i]}}
 function* ring(s,tier,f,R){for(let d=0;d<=R;d++)for(const i of d?[f+d,f-d]:[f])if(i>=s.s0&&i<s.N&&!s[tier][i])yield [s,tier,i]}
 function Film(sec,cv,names,vh,skip){
  const o={sec,cv,cx:cv.getContext('2d'),cur:'',sets:{}};
@@ -304,13 +305,20 @@ function feed(){
  if(live.size>=MAXC)return;
  const plan=function*(){
   if(document.readyState!=='complete'){yield* ring(s,'lo',f,INTRO()+6);return}  // keep the page's own load short
+  // the frame the opening comes to rest on is the first sharp one to fetch
+  if(act===A&&st.first&&st.t<.05)yield* ring(s,'hi',INTRO(),0);
   yield* ring(s,'lo',f,s.N);
-  yield* ring(s,'hi',f,lean?0:8);
+  yield* fwd(s,'hi',f,lean?0:8);
   if(pv){yield* ring(pv,'lo',pv.N-1,0);yield* ring(pv,'hi',pv.N-1,0)}
   yield* ring(s,'hi',s.N-1,0);
   if(nx&&!lean)yield* ring(nx,'hi',nx.s0,2);
+  // in the first half of a scene its own sharp frames come first; past the middle the next scene matters more than what is
+  // left behind, and its whole sharp set loads while the visitor reads
+  const ah=nx&&st.t>.5;
+  if(nx)yield* ring(nx,'lo',nx.s0,ah?nx.N:12);
+  if(!lean){if(ah)yield* ring(nx,'hi',nx.s0,nx.N);yield* fwd(s,'hi',f,s.N)}
   if(nx)yield* ring(nx,'lo',nx.s0,nx.N);
-  if(!lean){yield* ring(s,'hi',f,s.N);if(nx)yield* ring(nx,'hi',nx.s0,30)}
+  if(nx&&!lean&&!ah)yield* ring(nx,'hi',nx.s0,30);
   if(pv)yield* ring(pv,'lo',pv.N-1,pv.N)};
  for(const [z,tier,i] of plan()){get(z,tier,i);if(live.size>=MAXC)break}}
 const ready=()=>{const s=A.set('hero');for(let i=0;i<=INTRO();i++)if(!ok(s.lo[i]))return false;return true};
