@@ -50,8 +50,14 @@ h1,h2{font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 .stage canvas,.poster,.scrim{display:none}
 /* their own photos, large: full width in the still version, arch windows in the walk */
 .win{display:block;width:100%;max-width:none;height:72vh;object-fit:cover}
-.arrow{display:block;font-size:var(--t-l);line-height:1;color:var(--gold)}
-@media(prefers-reduced-motion:no-preference){.arrow{animation:bob 2.6s ease-in-out infinite}}
+/* the round button plays the walk to the first stop */
+.arrow{display:block;width:52px;height:52px;border-radius:50%;color:var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.arrow svg{display:block;width:100%;height:100%;overflow:visible}
+.arrow .ring{fill:rgba(18,10,6,.66);stroke:currentColor;stroke-width:1.6}
+.arrow .chev{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.arrow:hover .ring{fill:rgba(60,44,30,.82)}}
+.arrow:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.arrow svg{animation:bob 2.6s ease-in-out infinite}}
 @keyframes bob{50%{transform:translateY(8px)}}
 .cap{position:relative;min-height:100vh;min-height:100svh;padding:14vh var(--m) 16vh;display:flex;flex-direction:column;justify-content:flex-end;gap:1.1rem;
   background:linear-gradient(180deg,rgba(18,10,6,.45),rgba(18,10,6,.1) 40%,rgba(18,10,6,.62)),var(--bg) center/cover no-repeat;
@@ -85,6 +91,8 @@ html.scrub .stage .sharp.on{opacity:1;transition:opacity .5s ease}
 /* arch windows onto the real plates: they come out of the far end of the arcade */
 html.scrub .win{position:absolute;z-index:2;left:11vw;top:8svh;width:78vw;height:min(43svh,calc(100svh - 440px));border-radius:39vw 39vw 0 0;opacity:0;visibility:hidden;will-change:transform,opacity;box-shadow:0 0 0 2px var(--gold),0 26px 70px rgba(18,10,6,.65)}
 html.scrub .c1{top:11vh}
+/* over open sky the shade is wide and soft, so it reads as weather, not a smudge */
+html.scrub .cap.c1:not(.c0):not(.c6)::before{inset:-110% -60% -130%;background:radial-gradient(closest-side,rgba(18,10,6,.42),rgba(18,10,6,.26) 50%,rgba(18,10,6,0))}
 html.scrub .c2{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media(max-width:899px){html.scrub .c2 h2{font-size:var(--t-l)}}
 html.scrub .c3{bottom:calc(112px + env(safe-area-inset-bottom));justify-items:end;text-align:right}
@@ -170,10 +178,10 @@ footer .call{display:inline-block}
     <header class="cap c0" style="--bg:url(assets/f/000.webp)">
       <img src="assets/logo-cream.webp" width="840" height="460" fetchpriority="high" alt="Restaurant Gurman, Spécialités Croates" data-i18n-alt="logo_alt">
       <h1 class="l" data-i18n="door">Poussez la porte.</h1>
-      <span class="arrow" aria-hidden="true">↓</span>
+      <a class="arrow" id="go" href="#c1" aria-label="Voir la suite" data-i18n-aria="next"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring" cx="24" cy="24" r="22.5"/><path class="chev" d="M16.5 20.5 L24 28 L31.5 20.5"/></svg></a>
     </header>
 
-    <section class="cap c1" style="--bg:url(assets/f/028.webp)">
+    <section class="cap c1" id="c1" style="--bg:url(assets/f/020.webp)">
       <h2 class="l" data-i18n="sea_h">La Croatie, à Belvaux.</h2>
     </section>
 
@@ -188,17 +196,17 @@ footer .call{display:inline-block}
     </section>
 
     <img class="win" id="w2" src="assets/plj.jpg" width="960" height="760" loading="lazy" alt="Une pljeskavica grillée avec du lard, des oignons, de l'ajvar et de la salade" data-i18n-alt="alt3">
-    <section class="cap c3" style="--bg:url(assets/f/066.webp)">
+    <section class="cap c3" style="--bg:url(assets/f/064.webp)">
       <h2 class="l" data-i18n="q1">« Alors venez avec un bon appétit ! »</h2>
       <p class="lab" data-i18n="qc1">Avis d'un client</p>
     </section>
 
-    <section class="cap c4" style="--bg:url(assets/f/078.webp)">
-      <h2 class="l" data-i18n="q4">« C'est un restaurant familial, le service est chaleureux. »</h2>
+    <section class="cap c4" style="--bg:url(assets/f/070.webp)">
+      <h2 class="l" data-i18n="q4">« C'est un restaurant familial, le service est chaleureux… »</h2>
       <p class="lab" data-i18n="qc1">Avis d'un client</p>
     </section>
 
-    <section class="cap c5" style="--bg:url(assets/f/086.webp)">
+    <section class="cap c5" style="--bg:url(assets/f/078.webp)">
       <h2 class="xl" data-i18n="take_h">Sur place ou à emporter.</h2>
       <p data-i18n="strip1">On réserve par téléphone.</p>
     </section>
@@ -246,6 +254,7 @@ var I18N = {
     cv_aria: "Illustration : un petit port de pierre au bord de la mer, traversé au fil de la page",
     logo_alt: "Restaurant Gurman, Spécialités Croates",
     door: "Poussez la porte.",
+    next: "Voir la suite",
     sea_h: "La Croatie, à Belvaux.",
     qc1: "Avis d'un client",
     grill_h: "Le gril croate.",
@@ -256,7 +265,7 @@ var I18N = {
     q1: "« Alors venez avec un bon appétit ! »",
     alt3: "Une pljeskavica grillée avec du lard, des oignons, de l'ajvar et de la salade",
     hours_h: "Midi et soir, fermé le lundi.",
-    q4: "« C'est un restaurant familial, le service est chaleureux. »",
+    q4: "« C'est un restaurant familial, le service est chaleureux… »",
     alt2: "Une grande assiette de grillades mixtes : brochette, saucisse, ćevapčići et viande grillée",
     take_h: "Sur place ou à emporter.",
     strip1: "On réserve par téléphone.",
@@ -274,6 +283,7 @@ var I18N = {
     cv_aria: "Illustration: ein kleiner steinerner Hafen am Meer, den man beim Scrollen durchschreitet",
     logo_alt: "Restaurant Gurman, Kroatische Spezialitäten",
     door: "Treten Sie ein.",
+    next: "Weiter",
     sea_h: "Kroatien, in Belvaux.",
     qc1: "Gästestimme, übersetzt",
     grill_h: "Vom kroatischen Grill.",
@@ -284,7 +294,7 @@ var I18N = {
     q1: "„Bringen Sie also guten Appetit mit!“",
     alt3: "Eine gegrillte Pljeskavica mit Speck, Zwiebeln, Ajvar und Salat",
     hours_h: "Mittags und abends, montags geschlossen.",
-    q4: "„Es ist ein familiäres Restaurant, der Service ist herzlich.“",
+    q4: "„Es ist ein familiäres Restaurant, der Service ist herzlich …“",
     alt2: "Ein großer Teller mit gemischtem Grillfleisch: Spieß, Wurst, Ćevapčići und Gegrilltes",
     take_h: "Vor Ort oder zum Mitnehmen.",
     strip1: "Reserviert wird telefonisch.",
@@ -302,6 +312,7 @@ var I18N = {
     cv_aria: "Illustration: a small stone harbour by the sea, walked through as the page scrolls",
     logo_alt: "Restaurant Gurman, Croatian specialities",
     door: "Push the door open.",
+    next: "See more",
     sea_h: "Croatia, in Belvaux.",
     qc1: "From a customer review, translated",
     grill_h: "The Croatian grill.",
@@ -312,7 +323,7 @@ var I18N = {
     q1: "“So bring a good appetite!”",
     alt3: "A grilled pljeskavica with bacon, onion, ajvar and salad",
     hours_h: "Lunch and dinner, closed on Mondays.",
-    q4: "“It's a family restaurant, and the service is warm.”",
+    q4: "“It's a family restaurant, and the service is warm…”",
     alt2: "A large plate of mixed grill: skewer, sausage, ćevapčići and grilled meat",
     take_h: "Eat in or take away.",
     strip1: "Book by phone.",
@@ -379,7 +390,7 @@ var I18N = {
   var plate = document.getElementById('plate'), wide = window.matchMedia('(min-width:900px)');
   function cl(x) { return Math.max(0, Math.min(1, x)); }
   /* each stop: scroll in, scroll out, film position in, film position out. After a gentle start the walk keeps one pace: the film position is a straight line of the scroll. The last words before the table end while the walk is still in the arcade: the table by the water arrives with no text on it. */
-  var S = [[0, 0.06, 0, 0.031], [0.22, 0.325, 0.2027, 0.3154], [0.375, 0.47, 0.3690, 0.4710], [0.515, 0.585, 0.5193, 0.5944], [0.612, 0.667, 0.6233, 0.6824], [0.692, 0.742, 0.7092, 0.7628], [0.963, 1.012, 1, 1]].map(function (s) { return [s[0] * K, s[1] * K, s[2], s[3]]; });
+  var S = [[0, 0.06, 0, 0.031], [0.14, 0.24, 0.1168, 0.2242], [0.375, 0.47, 0.3690, 0.4710], [0.515, 0.585, 0.5083, 0.5500], [0.612, 0.667, 0.5667, 0.6083], [0.692, 0.742, 0.6250, 0.6667], [0.963, 1.012, 1, 1]].map(function (s) { return [s[0] * K, s[1] * K, s[2], s[3]]; });
   var wins = [[document.getElementById('w1'), 2], [document.getElementById('w2'), 3]];
   var pts = []; S.forEach(function (s) { pts.push([s[0], s[2]], [s[1], s[3]]); });
 
@@ -463,6 +474,19 @@ var I18N = {
     dockAt(p);
     requestAnimationFrame(tick);
   }
+  /* the round button glides the page to the first stop; any touch, wheel or key hands the scroll back */
+  var go = document.getElementById('go'), glide = 0;
+  function halt() { if (glide) cancelAnimationFrame(glide); glide = 0; }
+  go.addEventListener('click', function (ev) {
+    ev.preventDefault(); halt();
+    var r = walk.getBoundingClientRect(), y0 = window.scrollY, y = y0 + r.top + (S[1][0] + S[1][1]) / 2 * (r.height - window.innerHeight), d = y - y0;
+    var T = Math.min(3900, Math.max(800, Math.abs(d) / window.innerHeight * 1250)), t0 = performance.now();
+    (function step(now) {
+      var v = Math.min(1, (now - t0) / T), a = 0.06, b = 0.3, k = 1 / (1 - a / 2 - b / 2), e = v < a ? k * v * v / (2 * a) : v < 1 - b ? k * (v - a / 2) : 1 - k * (1 - v) * (1 - v) / (2 * b);
+      window.scrollTo(0, y0 + d * e); glide = v < 1 ? requestAnimationFrame(step) : 0;
+    })(t0);
+  });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (n) { window.addEventListener(n, function (e) { if (glide && !go.contains(e.target)) halt(); }, { passive: true }); });
   window.addEventListener('resize', size); size(); requestAnimationFrame(tick);
 })();
 </script>
