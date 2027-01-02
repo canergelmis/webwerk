@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Go Ten, bar and café by the Grand Ducal Palace, Luxembourg</title><meta name="description" content="Coffee, all-day breakfast, burgers, flammkuchen and cocktails at 10, rue du Marché-aux-Herbes in Luxembourg."><meta name="theme-color" content="#090302"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:title" content="Go Ten, bar and café by the Grand Ducal Palace, Luxembourg"><meta property="og:description" content="Coffee, all-day breakfast, burgers, flammkuchen and cocktails at 10, rue du Marché-aux-Herbes in Luxembourg."><meta property="og:url" content="https://webwerk.lu/demo/go-ten/"><meta property="og:image" content="https://webwerk.lu/demo/go-ten/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="preload" as="font" type="font/woff2" href="assets/antonio.woff2" crossorigin>
+<style>
+@font-face{font-family:Antonio;src:url(assets/antonio.woff2) format("woff2");font-weight:100 700;font-display:swap}@font-face{font-family:RedHat;src:url(assets/redhat.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{background:#090302;color:#fbeedb;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 RedHat,sans-serif;overflow-x:clip}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#c{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh}
+#t1,#t2,#t3{position:relative}.gap{height:540vh}#t2 .gap{height:320vh}#t3 .gap{height:90vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}#l0{opacity:1;visibility:visible}
+h1,h2,.big{font-family:Antonio,sans-serif;font-weight:500;line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:54px}p{text-wrap:pretty}
+.logo{position:absolute;left:50%;top:11svh;width:148px;height:98px;transform:translateX(-50%);color:#fbf0dc}
+.logo svg{width:100%;height:100%;display:block}
+.hl{position:fixed;z-index:4;display:none}
+.up{bottom:calc(98px + env(safe-area-inset-bottom))}
+#l0 p,#l5 h2{position:absolute;left:16px;right:16px;text-align:center;font:500 min(7.7vw,34px)/1.05 Antonio,sans-serif}#l5 h2{font-size:42px}
+#l1 h2{white-space:pre-line;position:absolute;left:22px;right:22px;font-size:41px}
+.txt{position:absolute;left:22px;right:22px;top:26px}.txt p,.b p{margin-top:12px;max-width:33ch;color:#f3dcbd}
+#l4 .txt{top:auto}#l3::before{content:'';position:absolute;inset:0 0 55%;background:linear-gradient(#090302 30%,rgba(9,3,2,.7) 60%,transparent)}
+#pick{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:0 12px;pointer-events:auto}
+#pick button{font:500 19px/1.1 Antonio,sans-serif;text-align:left;min-height:46px;padding:6px 10px;opacity:.78;border-bottom:2px solid transparent}
+#pick button[aria-pressed=true]{opacity:1;color:#ffc98f;border-color:#ffc98f}
+.lang{display:flex}.lang button{min-width:44px;height:44px;font-size:16px;font-weight:600}.lang [aria-pressed=true]{color:#ffc98f;box-shadow:inset 0 -2px #ffc98f}
+#l0 .lang{position:absolute;right:10px;top:8px;pointer-events:auto}.hl .lang{display:none}
+.cta{position:fixed;z-index:5;pointer-events:auto;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:52px;background:#f4c690;color:#220704;text-decoration:none;font-weight:650;font-size:18px;display:grid;place-items:center;border-radius:3px;transition:background .2s}
+.fade{position:fixed;z-index:5;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#090302 62%);pointer-events:none}.cta:hover{background:#ffdcb2}.cta:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.b{position:relative;z-index:1;background:#090302;overflow:hidden}
+#food{height:100vh;height:100svh;min-height:600px}#food img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#menu{background:#1b0604;padding-bottom:70px}#tiles{position:absolute;inset:0;width:100%;height:100%}
+#menu picture,#menu .ph{display:block;position:relative}#menu .ph img{display:block;width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:60% 50%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+#card{position:relative;padding:6px 22px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:0 22px}.tabs button{font:500 25px/1 Antonio,sans-serif;min-height:48px;padding:0;opacity:.8}.tabs [aria-selected=true]{opacity:1;color:#ffc98f;box-shadow:inset 0 -2px #ffc98f}
+#lists{display:grid;margin-top:16px}.list{grid-area:1/1;visibility:hidden;opacity:0;list-style:none;padding:0}.list.on{visibility:visible;opacity:1;transition:opacity .35s .12s}
+.list li{padding:8px 0}.list b{display:block;font:500 23px/1.15 Antonio,sans-serif}.list span{display:block;color:#f6dfc4;line-height:1.38}
+#map .win{position:relative;height:112vw;overflow:hidden}
+.city{position:absolute;width:158vw;height:158vw;left:-27vw;top:-20vw}.city img{position:absolute;inset:0;width:100%;height:100%}
+.city .dim{filter:brightness(.2) saturate(.8)}
+@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
+.city .lit{will-change:mask-image;-webkit-mask:radial-gradient(circle at 47% 45%,#000 var(--r),transparent calc(var(--r) + 14%));mask:radial-gradient(circle at 47% 45%,#000 var(--r),transparent calc(var(--r) + 14%));transition:--r 2.4s cubic-bezier(.3,.1,.3,1)}.on .city .lit{--r:110%}
+.city i{position:absolute;font:600 15px/1.1 RedHat,sans-serif;color:#fff3df;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--a,0deg));text-shadow:0 0 5px #1a0502,0 0 3px #1a0502,0 1px 9px #1a0502}
+.city .st{font-size:13px}.city .pal{color:#2a0603;text-shadow:none;font-weight:700;}.city i.me{font:500 25px/1 Antonio,sans-serif;color:#fff}
+.hit{position:absolute;inset:0;display:block}.city img{pointer-events:none}#l0 h1{pointer-events:auto}
+#map .win::after{content:'';position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#090302);pointer-events:none}
+#where{position:relative;padding:4px 22px 84px}#where .ad{font:500 26px/1.2 Antonio,sans-serif;color:#ffc98f}#where h2{font-size:46px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}.links a{font-weight:600;font-size:18px;padding:10px 0;text-underline-offset:5px;text-decoration-color:#c25e29;text-decoration-thickness:2px}
+footer{position:relative;z-index:1;background:#090302;padding:36px 22px calc(104px + env(safe-area-inset-bottom));font-size:16px}footer .logo{position:static;transform:none;width:100px;height:66px}footer p{max-width:64ch;margin-top:12px;color:#e6cfb2}footer .lang{margin:12px 0 0 -10px}
+@media(min-width:800px){
+ h2{font-size:clamp(54px,5.6vw,92px)}
+ .fade{position:static;height:0;background:none}.hl{display:flex;left:0;right:0;top:0;padding:26px 36px;justify-content:space-between;pointer-events:none}.hl::before{content:'';position:absolute;inset:0 0 -50px;background:radial-gradient(34% 100% at 84% 0,rgba(9,3,2,.85),transparent)}.hl>*{position:relative}.hl>*{pointer-events:auto}.hl .logo{transition:opacity .2s;position:relative;left:0;top:0;transform:none;width:126px;height:84px}.hl .lang{display:flex;margin:2px 210px 0 0}
+ #l0 .logo,#l0 .lang,#l5 .logo{display:none}
+ .cta{left:auto;right:34px;top:28px;bottom:auto;height:50px;width:186px}
+ #l0 p{bottom:4.6vh;font-size:clamp(40px,4.3vw,66px)}#l5 h2{bottom:4.6vh;font-size:clamp(52px,6vw,96px)}
+ #l1 h2{white-space:normal;left:5vw;right:auto;bottom:5vh;font-size:clamp(40px,4.3vw,70px)}
+ .txt{left:5vw;right:auto;top:25vh;width:min(36vw,560px)}.txt p,.b p{font-size:20px;margin-top:20px}#l4 .txt{top:30vh;bottom:auto}
+ #l3::before{display:none}
+ #l2 h2{font-size:clamp(64px,7vw,116px)}
+ #pick{left:calc(5vw - 10px);right:auto;bottom:8vh;grid-template-columns:auto auto;gap:4px 34px}#pick button{font-size:25px}
+ #food img{object-position:100% 50%}
+ #menu{min-height:100vh;padding:0;display:grid;grid-template-columns:57% 43%}#menu .ph{order:2}#menu .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:62% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+ #card{padding:150px 2vw 70px 5vw;align-self:center}.tabs{gap:4px 34px}.tabs button{font-size:clamp(30px,2.7vw,42px);min-height:58px}#lists{margin-top:30px}.list.on,.list{columns:2;column-gap:44px}.list li{break-inside:avoid;padding:0 0 24px}.list b{font-size:clamp(27px,2.3vw,38px)}.list span{font-size:18px;margin-top:4px}
+ #map{min-height:100vh;display:flex;align-items:center}#map .win{position:absolute;inset:0;height:auto}.city{width:max(82vw,125vh);height:max(82vw,125vh);left:auto;right:-6vw;top:50%;margin-top:calc(max(82vw,125vh)*-.48)}
+ #map .win::after{inset:0;height:auto;background:linear-gradient(90deg,#090302 20%,rgba(9,3,2,.75) 34%,transparent 52%)}.city i,.city .st{font-size:17px}.city i.me{font-size:34px}
+ #where{padding:120px 0 60px 5vw;width:min(39vw,620px);z-index:3}#where h2{font-size:clamp(50px,5vw,84px)}#where .ad{font-size:30px}
+ footer{padding:56px 5vw 60px;display:grid;grid-template-columns:150px 1fr}footer>div{grid-column:2}footer .links{margin-top:0}
+}
+@media(min-width:800px) and (max-height:720px){.txt{top:20vh}#l2 h2{font-size:64px}#pick button{font-size:21px}#card{padding-top:135px}#where{padding:130px 0 24px 5vw}#where h2{font-size:46px}#where p{margin-top:10px}.links{margin-top:8px}}
+@media(max-width:799px) and (max-height:720px){#food img{object-position:50% 40%}#l0 .logo,#l5 .logo{top:8svh}#l1 h2{font-size:31px}.txt{top:13px}#l2 h2{font-size:38px}h2{font-size:42px}.txt p{font-size:16px;margin-top:2px}#pick{bottom:calc(78px + env(safe-area-inset-bottom))}#pick button{font-size:16px;min-height:44px}.up{bottom:calc(82px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.nogl #c{display:none}.nogl .gap{display:none}.nogl .stage{position:static;height:auto}.nogl .layer{position:relative;height:100vh;height:100svh;opacity:1!important;visibility:visible!important;background:center/cover}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 400 265"><g fill="none" stroke="currentColor" stroke-width="17"><path d="M57 92V160Q57 181 37 181T17 160V98Q17 77 37 77Q57 77 57 98M57 86Q60 76 72 76M28 181Q16 192 22 203Q30 212 42 211Q62 212 62 231Q62 250 39 250T16 231Q16 214 34 210"/><path d="M105 102Q105 77 126 77T147 102V190Q147 215 126 215T105 190Z"/><path d="M165 9H245M205 9V224"/><path d="M258 150H298V102Q298 77 278 77T258 102V190Q258 215 278 215T298 190V178"/><path d="M328 224V68M328 104Q330 77 350 77T370 102V224"/></g></symbol></svg>
+<canvas id="c" aria-hidden="true"></canvas>
+<header class="hl"><div class="logo" role="img" aria-label="Go Ten"><svg aria-hidden="true"><use href="#g"/></svg></div><div class="lang" role="group" aria-label="FR DE EN"><button data-l="fr">FR</button><button data-l="de">DE</button><button data-l="en">EN</button></div></header>
+<main>
+<section id="t1"><div class="stage">
+ <div class="layer" id="l0" data-bg="room"><div class="lang" role="group" aria-label="FR DE EN"><button data-l="fr">FR</button><button data-l="de">DE</button><button data-l="en">EN</button></div><h1 class="logo" aria-label="Go Ten"><svg aria-hidden="true"><use href="#g"/></svg></h1><p class="up" data-t="tag">Coffee, cocktails, food, music.</p></div>
+ <div class="layer" id="l1" data-bg="room"><h2 class="up" data-t="warm">A little warmth,
+a little character,
+a lot of atmosphere.</h2></div>
+ <div class="layer" id="l2" data-bg="lux"><div class="txt" aria-live="polite"><h2 id="dn"></h2><p id="dd"></p></div><div id="pick" role="group"></div></div>
+</div><div class="gap"></div>
+<div class="b" id="food"><picture><source media="(min-width:800px)" srcset="assets/burger-d.webp"><img src="assets/burger-p.webp" alt="" loading="lazy" decoding="async"></picture><div class="txt"><h2 data-t="not">Not only drinks 😉</h2><p data-t="not2">Burgers with beef, chicken or grilled vegetables. Fries if you want them.</p></div></div>
+</section>
+<section class="b" id="menu" aria-labelledby="tb1"><canvas id="tiles" aria-hidden="true"></canvas><div class="ph"><img src="assets/flam.webp" alt="" loading="lazy" decoding="async"></div><div id="card"><div class="tabs" role="tablist"><button role="tab" id="tb0" aria-controls="ls0" aria-selected="false" data-t="m0">All-day breakfast</button><button role="tab" id="tb1" aria-controls="ls1" aria-selected="true" data-t="m1">Flammkuchen</button><button role="tab" id="tb2" aria-controls="ls2" aria-selected="false" data-t="m2">Burgers</button><button role="tab" id="tb3" aria-controls="ls3" aria-selected="false" data-t="m3">Salads, snacks</button><button role="tab" id="tb4" aria-controls="ls4" aria-selected="false" data-t="m4">Desserts</button></div><div id="lists"><ul class="list" role="tabpanel" id="ls0" aria-labelledby="tb0"></ul><ul class="list on" role="tabpanel" id="ls1" aria-labelledby="tb1"></ul><ul class="list" role="tabpanel" id="ls2" aria-labelledby="tb2"></ul><ul class="list" role="tabpanel" id="ls3" aria-labelledby="tb3"></ul><ul class="list" role="tabpanel" id="ls4" aria-labelledby="tb4"></ul></div></div></section>
+<section id="t2"><div class="stage">
+ <div class="layer" id="l3" data-bg="morn"><div class="txt"><h2 data-t="br">Breakfast, but make it Go Ten</h2><p data-t="br2">Shakshuka: poached eggs in tomato and pepper sauce, feta, bread. Served all day.</p></div></div>
+ <div class="layer" id="l4" data-bg="dark"><div class="txt up"><h2 data-t="dk">Go Ten after dark</h2><p data-t="dk2">Cocktails. Late bites. Good vibes.</p><p data-t="dk3">Bar of the Year 2023, Gault&amp;Millau Luxembourg.</p></div></div>
+</div><div class="gap"></div>
+<div class="b" id="map"><div class="win"><a class="hit" href="https://maps.google.com/?cid=3774442653560170594" target="_blank" rel="noopener" data-a="mapl"><div class="city"><img class="dim" src="assets/map.webp" alt="" loading="lazy" decoding="async"><img class="lit" src="assets/map.webp" alt="" loading="lazy" decoding="async">
+<i class="me" style="left:47%;top:45%">Go Ten</i><i class="pal" style="left:61%;top:53%" data-t="pal">Palace</i><i style="left:37%;top:20.6%;--a:-12deg">Grand-Rue</i><i class="st" style="left:61%;top:66.5%;--a:51deg">Rue du Marché-aux-Herbes</i></div></a></div>
+<div id="where"><h2 data-t="mp">Across from the Palace</h2><p class="ad">10, rue du Marché-aux-Herbes</p><p data-t="mp2">Every day from 11:00 until late. The terrace is covered and heated.</p><p data-t="mp3">Booking is for meals. Just drinks? Walk in. More than eight of you? Call us.</p><div class="links"><a href="tel:+352661829741">+352 661 829 741</a><a href="https://maps.google.com/?cid=3774442653560170594" target="_blank" rel="noopener" data-t="maps">Open in Maps</a><a href="https://wolt.com/fr/lux/luxembourg/restaurant/go-ten-bar-cafe-1" target="_blank" rel="noopener" data-t="wolt">Order on Wolt</a></div></div></div>
+</section>
+</main>
+<div id="t3"><div class="stage"><div class="layer" id="l5" data-bg="room"><div class="logo" aria-hidden="true"><svg aria-hidden="true"><use href="#g"/></svg></div><h2 class="up" data-t="end">See you at the bar.</h2></div></div><div class="gap"></div>
+<footer><div class="logo" role="img" aria-label="Go Ten"><svg aria-hidden="true"><use href="#g"/></svg></div><div><div class="links"><a href="https://www.instagram.com/go_ten_bar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/gotenbar" target="_blank" rel="noopener">Facebook</a><a href="https://wolt.com/fr/lux/luxembourg/restaurant/go-ten-bar-cafe-1" target="_blank" rel="noopener" data-t="wolt">Order on Wolt</a></div><div class="lang" role="group" aria-label="FR DE EN"><button data-l="fr">FR</button><button data-l="de">DE</button><button data-l="en">EN</button></div><p data-t="disc">An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visitor statistics, with no cookies and no personal data.</p><p data-t="cred">Map data from OpenStreetMap contributors.</p><p><a href="https://webwerk.lu" target="_blank" rel="noopener">Webwerk</a></p></div></footer>
+</div>
+<div class="fade"><a class="cta" href="https://bookings.zenchef.com/results?rid=386166&amp;pid=1001" target="_blank" rel="noopener" data-t="book">Book a table</a></div>
+<script>
+const IMG={},T={"en":{"tag":"Coffee, cocktails, food, music.","warm":"A little warmth,\na little character,\na lot of atmosphere.","not":"Not only drinks 😉","not2":"Burgers with beef, chicken or grilled vegetables. Fries if you want them.","menu":"Menu","m0":"All-day breakfast","m1":"Flammkuchen","m2":"Burgers","m3":"Salads, snacks","m4":"Desserts","br":"Breakfast, but make it Go Ten","br2":"Shakshuka: poached eggs in tomato and pepper sauce, feta, bread. Served all day.","dk":"Go Ten after dark","dk2":"Cocktails. Late bites. Good vibes.","dk3":"Bar of the Year 2023, Gault&Millau Luxembourg.","mp":"Across from the Palace","mp2":"Every day from 11:00 until late. The terrace is covered and heated.","mp3":"Booking is for meals. Just drinks? Walk in. More than eight of you? Call us.","maps":"Open in Maps","wolt":"Order on Wolt","end":"See you at the bar.","book":"Book a table","drinks":"Cocktails","mapl":"Go Ten on the map","disc":"An unofficial website proposal by Webwerk, built from public information and photos, not affiliated with the venue. Anonymous visitor statistics, with no cookies and no personal data.","cred":"Map data from OpenStreetMap contributors.","d0":"A cocktail of Tamar Gin, house-made coffee and vanilla, citrus and fig leaf soda.","d1":"Toki Whisky, fig, honey, citrus, Angostura.","d2":"Two rums from the Philippines, coffee and vanilla syrup, citrus.","d3":"Cazadores Reposado, pink peppercorn, citrus, grapefruit soda.","pal":"Palace"},"fr":{"tag":"Café, cocktails, cuisine, musique.","warm":"Un peu de chaleur,\nun peu de caractère,\nbeaucoup d’atmosphère.","not":"Pas que des cocktails 😉","not2":"Burgers au bœuf, au poulet ou aux légumes grillés. Avec des frites, si le cœur vous en dit.","menu":"Carte","m0":"Petit-déjeuner","m1":"Flammkuchen","m2":"Burgers","m3":"Salades, snacks","m4":"Desserts","br":"Le petit-déjeuner, façon Go Ten","br2":"Shakshuka : œufs pochés, sauce tomate et poivron, feta, pain. Servie toute la journée.","dk":"Go Ten, la nuit tombée","dk2":"Des cocktails, de quoi grignoter tard, une bonne ambiance.","dk3":"Bar de l’année 2023, Gault&Millau Luxembourg.","mp":"En face du Palais","mp2":"Tous les jours, de 11 h à tard le soir. La terrasse est couverte et chauffée.","mp3":"On réserve pour manger. Juste un verre ? Entrez. Plus de huit ? Appelez-nous.","maps":"Ouvrir dans Maps","wolt":"Commander sur Wolt","end":"On se voit au bar.","book":"Réserver une table","drinks":"Cocktails","mapl":"Go Ten sur le plan","disc":"Proposition de site non officielle, réalisée par Webwerk à partir d’informations et de photos publiques, sans lien avec l’établissement. Statistiques de fréquentation anonymes, sans cookie ni donnée personnelle.","cred":"Plan : données des contributeurs OpenStreetMap.","d0":"Un cocktail au Tamar Gin, café et vanille maison, agrumes, soda à la feuille de figuier.","d1":"Whisky Toki, figue, miel, agrumes, Angostura.","d2":"Deux rhums des Philippines, sirop café-vanille, agrumes.","d3":"Cazadores Reposado, baies roses, agrumes, soda au pamplemousse.","pal":"Palais"},"de":{"tag":"Kaffee, Cocktails, Küche, Musik.","warm":"Ein bisschen Wärme,\nein bisschen Charakter,\nganz viel Atmosphäre.","not":"Nicht nur Drinks 😉","not2":"Burger mit Rind, Hähnchen oder gegrilltem Gemüse. Auf Wunsch mit Pommes.","menu":"Karte","m0":"Frühstück","m1":"Flammkuchen","m2":"Burger","m3":"Salate, Snacks","m4":"Desserts","br":"Frühstück, aber à la Go Ten","br2":"Shakshuka: pochierte Eier in Tomaten-Paprika-Sauce, Feta, Brot. Den ganzen Tag.","dk":"Go Ten bei Nacht","dk2":"Cocktails, späte Snacks, gute Stimmung.","dk3":"Bar des Jahres 2023, Gault&Millau Luxemburg.","mp":"Gegenüber vom Palast","mp2":"Täglich von 11 Uhr bis spät. Die Terrasse ist überdacht und beheizt.","mp3":"Reservieren Sie zum Essen. Nur ein Drink? Einfach reinkommen. Mehr als acht? Rufen Sie an.","maps":"In Maps öffnen","wolt":"Bei Wolt bestellen","end":"Wir sehen uns an der Bar.","book":"Tisch reservieren","drinks":"Cocktails","mapl":"Go Ten auf der Karte","disc":"Inoffizieller Website-Vorschlag von Webwerk, erstellt aus öffentlichen Informationen und Fotos, ohne Verbindung zum Lokal. Anonyme Besuchsstatistik, ohne Cookies und ohne personenbezogene Daten.","cred":"Karte: Daten der OpenStreetMap-Mitwirkenden.","d0":"Ein Cocktail mit Tamar Gin, hausgemachtem Kaffee und Vanille, Zitrusfrüchten und Feigenblatt-Soda.","d1":"Toki Whisky, Feige, Honig, Zitrus, Angostura.","d2":"Zwei Rums von den Philippinen, Kaffee-Vanille-Sirup, Zitrus.","d3":"Cazadores Reposado, rosa Pfeffer, Zitrus, Grapefruit-Soda.","pal":"Palast"}},MENU=[[["Shakshuka","Poached eggs, tomato and pepper sauce, feta, bread","Œufs pochés, sauce tomate et poivron, feta, pain","Pochierte Eier, Tomaten-Paprika-Sauce, Feta, Brot"],["Pota-toast","Gromperekichelcher, scrambled eggs, feta","Gromperekichelcher, œufs brouillés, feta","Gromperekichelcher, Rührei, Feta"],["Perfectly poached","Poached eggs on toast, beetroot hummus, hollandaise","Œufs pochés sur pain grillé, houmous de betterave, sauce hollandaise","Pochierte Eier auf Röstbrot, Rote-Bete-Hummus, Hollandaise"],["French Toast Waffles","Crispy waffles, homemade forest fruit marmalade","Gaufres croustillantes, confiture maison aux fruits des bois","Knusprige Waffeln, hausgemachte Waldfruchtmarmelade"]],[["Classic","Crème fraîche, onion, bacon, mozzarella","Crème fraîche, oignons, lardons, mozzarella","Crème fraîche, Zwiebeln, Speck, Mozzarella"],["Honey & Goat Cheese","Crème fraîche, goat cheese, a touch of honey","Crème fraîche, chèvre, une touche de miel","Crème fraîche, Ziegenkäse, etwas Honig"],["Salmon","Crème fraîche, smoked salmon, pickled onions","Crème fraîche, saumon fumé, oignons au vinaigre","Crème fraîche, Räucherlachs, eingelegte Zwiebeln"],["Italian Smoked Ham","Cherry tomatoes, rocket, mozzarella","Tomates cerises, roquette, mozzarella","Kirschtomaten, Rucola, Mozzarella"],["Salami Piccante","Spiced salami, mozzarella","Salami épicé, mozzarella","Pikante Salami, Mozzarella"],["Vegetarian","Crème fraîche, seasonal vegetables","Crème fraîche, légumes de saison","Crème fraîche, Gemüse der Saison"]],[["Cheese","100% beef patty, melted cheese, pickles","Steak 100 % bœuf, fromage fondu, pickles","Patty aus 100 % Rind, geschmolzener Käse, Gewürzgurken"],["Chicken","Pan-fried chicken breast, homemade creamy sauce","Blanc de poulet poêlé, sauce crémeuse maison","Gebratene Hähnchenbrust, hausgemachte cremige Sauce"],["Veggie","Grilled vegetables, house sauce","Légumes grillés, sauce maison","Gegrilltes Gemüse, Haussauce"]],[["Greek","Cucumber, feta, bell pepper, olives, oregano","Concombre, feta, poivron, olives, origan","Gurke, Feta, Paprika, Oliven, Oregano"],["Salmon","Smoked salmon, boiled egg, capers, cucumber","Saumon fumé, œuf dur, câpres, concombre","Räucherlachs, gekochtes Ei, Kapern, Gurke"],["Chicken","Chicken breast, olives, carrot, Caesar sauce","Blanc de poulet, olives, carotte, sauce César","Hähnchenbrust, Oliven, Karotte, Caesar-Sauce"],["Beetroot Hummus","With bread","Avec du pain","Mit Brot"],["Fries, olives","","",""]],[["Pistachio Cheesecake","","",""],["Carrot cake","","",""],["Chocolate cake","","",""],["Oatmeal & Raisins Cookie","","",""]]];
+const DR=[['lux','Made in Luxembourg'],['toki','Fig & Toki'],['daiq','Golden Island Daiquiri'],['paloma','Go Ten’s Paloma']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cv=$('#c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,src=n=>IMG[n]||'assets/'+n+'.webp';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+let L='en',shown=0;
+function lang(l){L=l;document.documentElement.lang=l;$$('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$$('[data-a]').forEach(e=>e.setAttribute('aria-label',T[l][e.dataset.a]));$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));$('#pick').setAttribute('aria-label',T[l].drinks);$('.tabs').setAttribute('aria-label',T[l].menu);$('#dd').textContent=T[l]['d'+shown];
+ const k={en:1,fr:2,de:3}[l];MENU.forEach((g,i)=>{const u=$('#ls'+i);u.textContent='';g.forEach(x=>{const e=document.createElement('li'),b=document.createElement('b');b.textContent=x[0]=='Fries, olives'?{en:x[0],fr:'Frites, olives',de:'Pommes, Oliven'}[l]:x[0];e.append(b);if(x[k]){const s=document.createElement('span');s.textContent=x[k];e.append(s)}u.append(e)})});tiles()}
+$$('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+// the mosaic bar top: one ring of light runs out from the tapped word
+const tc=$('#tiles'),tx=tc.getContext('2d'),menu=$('#menu');let Ti=[],tw=0,wave=null,tq=0;
+function tiles(){const w=menu.clientWidth,h=menu.clientHeight,d=Math.min(devicePixelRatio||1,1.5);tc.width=w*d;tc.height=h*d;tw=(w<800?w/8:w/24);let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;Ti=[];
+ for(let y=0;y*tw<h;y++)for(let x=0;x*tw<w;x++){const r=R(),c=r<.07?[214,74,30]:r<.30?[150,22,16]:r<.68?[104,14,12]:[66,10,10];Ti.push([x*tw,y*tw,c,.75+R()*.5,R()])}tx.setTransform(d,0,0,d,0,0);paint(0)}
+function paint(now){const g=tw*.045,w=menu.clientWidth;tx.fillStyle='#0d0403';tx.fillRect(0,0,w,menu.clientHeight);const q=wave?(now-wave[2])/1300:9;
+ for(const[x,y,c,v,n]of Ti){let k=.27*v;if(q<1){const D=Math.hypot(x+tw/2-wave[0],y+tw/2-wave[1])/(tw*9),z=(q*1.5-D-n*.12);k+=z>0?Math.exp(-z*5)*.75*(1-q*.6):0}
+  const a=tw-2*g;tx.fillStyle=`rgb(${c[0]*k+6|0},${c[1]*k+2|0},${c[2]*k+2|0})`;tx.beginPath();tx.roundRect(x+g,y+g,a,a,tw*.05);tx.fill();tx.fillStyle=`rgba(255,190,140,${.05+.1*n*k})`;tx.fillRect(x+g*1.6,y+g*1.6,a-g*1.2,g*.9);tx.fillStyle='rgba(0,0,0,.2)';tx.fillRect(x+g,y+tw-g*2.6,a,g*1.6)}
+ if(q<1)tq=requestAnimationFrame(paint);else wave=null}
+function glow(x,y){if(calm)return;cancelAnimationFrame(tq);wave=[x,y,performance.now()];tq=requestAnimationFrame(paint)}
+const tabs=$$('.tabs button');function tab(i,f){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1;$('#ls'+j).classList.toggle('on',i==j)});const a=tabs[i].getBoundingClientRect(),m=menu.getBoundingClientRect();glow(a.left+a.width/2-m.left,a.top+20-m.top);if(f)tabs[i].focus()}
+tabs.forEach((b,i)=>{b.tabIndex=i==1?0:-1;b.onclick=()=>tab(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:4}[e.key];if(d){e.preventDefault();tab((i+d)%5,1)}}});
+const see=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;see.unobserve(e.target);if(e.target.id=='card')tab(1);else e.target.parentNode.classList.add('on')}),{threshold:.35});see.observe($('#card'));see.observe($('.win'));
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+const FS=`#version 300 es
+precision highp float;out vec4 o;
+uniform sampler2D G,M,A,B;uniform vec2 R,C,sA,sB,oA,oB;uniform float S,t,thr,clr,drk,bar,ray;
+// thr 0..1 lit glass becomes a view · clr 0..1 panes turn clear · A shown when clear, B the picture leaving (bar>0)
+vec2 cov(vec2 q,vec2 s,vec2 of){return q*s+of;}
+vec3 ph(sampler2D T,vec2 q,vec2 s,vec2 of,float l){return textureLod(T,clamp(cov(q,s,of),.002,.998),l).rgb;}
+vec3 rip(sampler2D T,vec2 q,vec2 s,vec2 of,vec2 P,float h){
+ float r=fract(P.x/21.)-.5;vec2 d=vec2(r*46.*S/R.x,sin(P.y/5.)*3.*S/R.y);
+ vec3 c=ph(T,q+d,s,of,3.6);float L=dot(c,vec3(.333));
+ vec3 k=h<.25?vec3(1.25,.42,.20):h<.5?vec3(1.3,.62,.25):h<.75?vec3(1.15,.28,.16):vec3(1.3,.85,.45);
+ return (c*.35+L*.95)*k*(.9+.22*r)+vec3(.125,.03,.016);}
+void main(){
+ vec2 x=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=x/R,P=vec2(x.x-C.x,C.y-x.y)/S;
+ float below=step(P.y,0.);vec2 Pm=vec2(P.x,abs(P.y)*mix(1.,1.25,below));
+ vec2 u=vec2(Pm.x+1000.,1370.-Pm.y)/vec2(2000.,1400.);
+ vec3 m=texture(M,u).rgb;float ld=m.r;
+ float on=smoothstep(m.g,m.g+.16,t);
+ vec3 g=textureLod(G,u,below*4.6).rgb;
+ float warm=exp(-length(P)/420.);
+ float far=length(P),hh=fract(m.b*91.7+m.g*23.3);vec3 lit=g*mix(.035,1.02*mix(1.,mix(.22,1.,hh),smoothstep(360.,640.,far))*(1.-.78*smoothstep(640.,980.,far)),on);
+ lit+=vec3(.30,.085,.02)*warm*smoothstep(0.,.3,t)*.22;
+ if(below>.5){float f=pow(1.-clamp(-P.y*S/(R.y-C.y),0.,1.),1.6);lit=lit*.36*f+vec3(.035,.014,.01);ld=0.;}
+ float h=fract(m.b*37.13+m.g*11.7);
+ vec3 view=rip(A,q,sA,oA,P,h);
+ if(below>.5)view=mix(vec3(.035,.014,.01),view*.5,.55);
+ vec3 glass=mix(lit,view,thr);
+ // lead lines: dark, edge-lit
+ vec3 lead=vec3(.047,.024,.02)+glass*.05+textureLod(G,u,2.5).rgb*smoothstep(.5,1.2,t)*ld*(1.-ld)*1.5*(1.-below)*(1.-thr);
+ float tb=mix(m.b,.86,below);
+ float c=smoothstep(tb*.8,tb*.8+.2,clr);
+ vec3 clear=ph(A,q,sA,oA,0.);
+ float ll=ld*(1.-smoothstep(.72,1.,clr));
+ vec3 col=mix(glass,clear,c);
+ col=mix(col,lead,ll);
+ // the next picture arrives: panes of glass close over the one that is leaving
+ if(bar<1.){float w=smoothstep(tb*.75,tb*.75+.25,bar);vec3 old=ph(B,q,sB,oB,0.);float la=ld*smoothstep(0.,.3,bar);
+  col=mix(mix(old,lead,la*(1.-step(.999,bar))),col,w);}
+ // light through the glass, lying across the dark side of a photo
+ if(ray>0.){vec2 w=vec2(q.x*1500.-360.+q.y*420.,900.-q.y*820.+q.x*260.);vec3 L=textureLod(G,vec2(w.x+300.,1370.-w.y)/vec2(2000.,1400.),4.2).rgb;
+  float a=(1.-smoothstep(.12,.62,q.x))*ray;col+=L*a*.17;}
+ col*=1.-drk*smoothstep(.45,1.,q.y);
+ o=vec4(col,1);}`;
+let U={},tex={},wide=innerWidth>=800,dirty=true,t0=0,leaving=-1,swap=1,ready=false;
+function sh(ty,s){const x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
+// pictures are decoded off the main thread and sent to the graphics card one at a time
+let up=Promise.resolve();const get=n=>fetch(src(n)).then(r=>{if(!r.ok)throw 0;return r.blob()}),bmp=n=>get(n).catch(()=>get(n)).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}));
+const load=n=>tex[n]?tex[n].p:(tex[n]={},tex[n].p=bmp(n).then(i=>up=up.then(()=>new Promise(ok=>requestAnimationFrame(()=>{const T=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,n=='panes'?gl.LINEAR:gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ Object.assign(tex[n],{T,w:i.width,h:i.height});i.close();dirty=true;ok()})))),tex[n].p);
+const pic=k=>k+(wide?'-d':'-p');
+function size(){wide=innerWidth>=800;const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);dirty=true;if(ready)load(pic('room')).then(rest)}
+function cover(k,W,H){const a=tex[k];if(!a||!a.T)return null;const r=Math.max(W/a.w,H/a.h),sx=W/(a.w*r),sy=H/(a.h*r),fx=wide&&!k.startsWith('room')?1:.5;return{T:a.T,s:[sx,sy],o:[(1-sx)*fx,(1-sy)*(!wide&&!/^(room|dark)/.test(k)&&H/W<1.9?1:.5)]}}
+const rest=()=>{DR.forEach(x=>load(pic(x[0])));load(pic('morn'));load(pic('dark'));$$('main img').reduce((q,i)=>q.then(()=>{i.loading='eager';return i.decode().catch(()=>{})}),Promise.resolve())};
+// three stretches of the page play on the glass: opening to drinks, breakfast to night, the last glow
+const TR=['#t1','#t2','#t3'].map($),st=$('.stage');let pos=0,last=0,seg=-1;
+function layer(el,o){el=$(el);el.style.opacity=o;el.style.visibility=o>.01?'visible':'hidden'}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!ready)return;
+ const ih=innerHeight,mb=menu.getBoundingClientRect().bottom;$('.hl .logo').style.opacity=mb>0&&mb<ih*.88?0:1;const r=TR.map(e=>e.getBoundingClientRect());let g=r[2].top<ih?2:r[1].top<ih?1:0;if(r[g].bottom<=0)return;
+ const q=Math.min(-r[g].top/ih,[6.5,4.3,2.1][g]);if(g!=seg){seg=g;pos=q;dirty=true}
+ const d=q-pos;if(Math.abs(d)>.0004){pos=calm?q:pos+d*(1-Math.exp(-dt*9));dirty=true}
+ let t=calm?1.2:Math.min(1.25,Math.max(0,(now-t0-350)/2700));if(t<1.25)dirty=true;
+ if(swap<1){swap=calm?1:Math.min(1,swap+dt/1.25);dirty=true;if(swap>=1)leaving=-1}
+ if(!dirty)return;dirty=false;
+ const W=cv.width,H=cv.height,dp=W/cv.clientWidth,hy=(wide?.828*H:.717*st.clientHeight*dp);
+ let S=Math.min(W/795,H*.00109);S=Math.max(S,W/1960,hy/1365);
+ let a,b=null,thr=1,clr=1,bar=1,drk=0,ray=0;
+ if(g==0){thr=sm(.3,.75,pos);const c1=clamp((pos-.7)/.95),c2=clamp((pos-3.1)/.85),second=pos>2.55;
+  if(second){a=pic(DR[shown][0]);b=pic('room');thr=1;clr=c2;bar=clamp((pos-2.55)/.6);ray=sm(.5,1,c2);if(swap<1&&leaving>=0&&c2>=.999){b=pic(DR[leaving][0]);bar=clamp(swap/.5);clr=clamp((swap-.42)/.58)}}
+  else{a=pic('room');clr=c1;drk=.9*sm(.75,1,c1)}
+  layer('#l0',1-sm(.12,.42,pos));layer('#l1',sm(1.45,1.7,pos)*(1-sm(2.4,2.62,pos)));const o=sm(3.75,4,pos);layer('#l2',o);$('#pick').inert=o<.5;$('#l0').inert=pos>.3}
+ else if(g==1){const n=pos>.85;a=pic(n?'dark':'morn');if(n){b=pic('morn');bar=clamp((pos-.85)/.6);clr=clamp((pos-1.4)/.85);drk=wide?0:.55*sm(.7,1,clr)}else ray=1;
+  layer('#l3',sm(-.3,-.05,pos)*(1-sm(.7,.92,pos)));layer('#l4',sm(2.05,2.3,pos))}
+ else{a=pic('room');thr=0;clr=0;t=calm?.33:.4*sm(-.35,.75,pos)*.83;layer('#l5',sm(.05,.4,pos))}
+ a=cover(a,W,H)||cover(pic('room'),W,H)||cover('glass',W,H);if(!a)return;b=b&&cover(b,W,H)||a;
+ [['G',tex.glass.T],['M',tex.panes.T],['A',a.T],['B',b.T]].forEach(([n,T],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T);gl.uniform1i(U[n],i)});
+ gl.uniform2f(U.R,W,H);gl.uniform2f(U.C,W/2,hy);gl.uniform1f(U.S,S);gl.uniform1f(U.t,t);gl.uniform1f(U.thr,thr);gl.uniform1f(U.clr,clr);gl.uniform1f(U.bar,bar);
+ gl.uniform2f(U.sA,...a.s);gl.uniform2f(U.oA,...a.o);gl.uniform2f(U.sB,...b.s);gl.uniform2f(U.oB,...b.o);
+ gl.uniform1f(U.drk,drk);gl.uniform1f(U.ray,wide?ray:0);gl.drawArrays(gl.TRIANGLES,0,3)}
+function choose(i,first){if(!first&&(i==shown||swap<1))return;const go=()=>{if(!first){leaving=shown;swap=0}shown=i;$('#dn').textContent=DR[i][1];$('#dd').textContent=T[L]['d'+i];$$('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));dirty=true};first||nogl?go():load(pic(DR[i][0])).then(go)}
+let nogl=!gl;function flat(){nogl=true;document.documentElement.classList.add('nogl');$$('.layer').forEach(e=>e.style.backgroundImage=`linear-gradient(rgba(9,3,2,.35),rgba(9,3,2,.35)),url(${src(pic(e.dataset.bg))})`)}
+DR.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d[1];b.onclick=()=>choose(i);$('#pick').append(b)});choose(0,true);
+{const n=(navigator.language||'en').slice(0,2);lang(T[n]?n:'en')}document.fonts.ready.then(tiles);
+let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth!=rw||(innerWidth>=800&&innerHeight!=rh)){rw=innerWidth;rh=innerHeight;tiles();if(!nogl)size()}});
+if(nogl)flat();else{try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ for(const n of['G','M','A','B','R','C','S','t','thr','clr','drk','bar','ray','sA','sB','oA','oB'])U[n]=gl.getUniformLocation(pr,n);
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();flat()});size();
+ Promise.all([load('glass'),load('panes')]).then(()=>{ready=true;t0=performance.now();window.__ready=1;return load(pic('room'))}).then(()=>setTimeout(rest,scrollY>50?0:1500)).catch(e=>{console.error(e);flat()});requestAnimationFrame(frame)}catch(e){flat()}}
+</script><script>(function(){if(window.top!==window.self||/[?&]embed=1/.test(location.search)||!/^http/.test(location.protocol))return;var g=document.createElement('script');g.async=true;g.src='//gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://webwerklu.goatcounter.com/count');document.body.appendChild(g)})();</script></body></html>
